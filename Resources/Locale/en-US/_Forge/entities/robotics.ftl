@@ -55,6 +55,11 @@ ent-N14BorgMedicalInjector = integrated medical injector
 ent-N14BorgModuleEyebotCombat = scrapeyebot combat module
     .desc = A laser emitter and a contact discharge unit.
 
+# #Forge-Change-Start
+ent-N14BorgModuleEyebotRepair = scrap eyebot repair module
+    .desc = A built-in welding tool for repairing robot chassis.
+# #Forge-Change-End
+
 ent-N14BorgModuleMrHandyLaser = Mr Handy laser module
     .desc = A laser emitter and a manipulator saw.
 

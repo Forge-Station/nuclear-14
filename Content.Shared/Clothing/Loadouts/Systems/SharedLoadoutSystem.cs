@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Shared.Body.Systems;
+using Content.Shared.CCVar; // #Forge-Change
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.Loadouts.Prototypes;
 using Content.Shared.Customization.Systems;
@@ -51,17 +52,25 @@ public sealed class SharedLoadoutSystem : EntitySystem
         _station.EquipStartingGear(uid, proto);
     }
 
-    public (List<EntityUid>, List<(EntityUid, LoadoutPreference, int)>) ApplyCharacterLoadout(
-        EntityUid uid,
-        ProtoId<JobPrototype> job,
-        HumanoidCharacterProfile profile,
-        Dictionary<string, TimeSpan> playTimes,
-        bool whitelisted,
-        out List<(EntityUid, LoadoutPreference)> heirlooms)
+    // #Forge-Change-Start: apply the editor's budget rule before issuing a deferred loadout.
+    public void TrimLoadoutsToBudget(HumanoidCharacterProfile profile)
     {
-        var jobPrototype = _prototype.Index(job);
-        return ApplyCharacterLoadout(uid, jobPrototype, profile, playTimes, whitelisted, out heirlooms);
+        var points = _configuration.GetCVar(CCVars.GameLoadoutsPoints);
+        var purchases = profile.LoadoutPreferences
+            .Where(preference => preference.Selected)
+            .Select(preference => (Preference: preference,
+                Cost: _prototype.TryIndex<LoadoutPrototype>(preference.LoadoutName, out var loadout) ? loadout.Cost : 0))
+            .OrderByDescending(purchase => purchase.Cost);
+
+        foreach (var (preference, cost) in purchases)
+        {
+            if (cost <= points)
+                points -= cost;
+            else
+                profile.LoadoutPreferences.Remove(preference);
+        }
     }
+    // #Forge-Change-End
 
     /// <summary>
     ///     Equips entities from a <see cref="HumanoidCharacterProfile"/>'s loadout preferences to a given entity
@@ -130,6 +139,12 @@ public sealed class SharedLoadoutSystem : EntitySystem
                         // If the loadout can't equip here or we've already deleted an item from this slot, skip it
                         if (!clothingComp.Slots.HasFlag(curSlot.SlotFlags) || deleted)
                             continue;
+
+                        // #Forge-Change-Start: borg slots share PREVENTEQUIP and distinguish equipment by whitelist.
+                        if (curSlot.SlotFlags == SlotFlags.PREVENTEQUIP &&
+                            !_inventory.CanEquip(uid, item, curSlot.Name, out _, onSpawn: true, bypassAccessCheck: true))
+                            continue;
+                        // #Forge-Change-End
 
                         slot = curSlot.Name;
 

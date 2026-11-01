@@ -1138783,4 +1138783,28 @@ entities:
     - type: Transform
       pos: 94.50197,-157.03867
       parent: 1
+#Forge-Change-Start: borg roundstart spawns share existing player spawn positions.
+- proto: N14SpawnPointJunkbot
+  entities:
+  - uid: 153700
+    components:
+    - type: Transform
+      pos: -10.5,-68.5
+      parent: 1
+  - uid: 153701
+    components:
+    - type: Transform
+      pos: 134.5,-98.5
+      parent: 1
+  - uid: 153702
+    components:
+    - type: Transform
+      pos: 130.5,-98.5
+      parent: 1
+  - uid: 153703
+    components:
+    - type: Transform
+      pos: 47.5,-70.5
+      parent: 1
+#Forge-Change-End
 ...

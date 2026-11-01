@@ -2725,28 +2725,6 @@ namespace Content.Client.Lobby.UI
         }
 
         // Forge-Change-Start
-        private void RemoveSuperfluousLoadouts()
-        {
-            if (Profile?.LoadoutPreferences == null)
-                return;
-
-            var points = _cfgManager.GetCVar(CCVars.GameLoadoutsPoints);
-            foreach (var pref in Profile.LoadoutPreferences
-                .Where(l => l.Selected)
-                .OrderByDescending(l => _prototypeManager.Index<LoadoutPrototype>(l.LoadoutName)?.Cost))
-            {
-                var cost = _prototypeManager.Index<LoadoutPrototype>(pref.LoadoutName)!.Cost;
-                if (points - cost < 0)
-                {
-                    Profile.LoadoutPreferences.Remove(pref);
-                }
-                else
-                {
-                    points -= cost;
-                }
-            }
-        }
-
         private void RemoveSponsorLoadouts()
         {
             if (Profile?.LoadoutPreferences == null)
@@ -2780,7 +2758,10 @@ namespace Content.Client.Lobby.UI
         {
             // Removes unnecessary items if they exceed the limit /ᐠ˵- ⩊ -˵マ
             RemoveSuperfluousTraits(); // Forge-Change
-            RemoveSuperfluousLoadouts(); // Forge-Change
+            // #Forge-Change-Start: share the budget check with deferred loadout issuance.
+            if (Profile != null)
+                _entManager.System<SharedLoadoutSystem>().TrimLoadoutsToBudget(Profile);
+            // #Forge-Change-End
             RemoveSponsorLoadouts(); // Forge-Change
 
             RefreshJobs(); // #Forge-Change
