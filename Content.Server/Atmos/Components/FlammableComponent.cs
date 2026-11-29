@@ -23,6 +23,9 @@ namespace Content.Server.Atmos.Components
         [DataField]
         public float MaximumFireStacks = 10f;
 
+        [DataField]
+        public float? MaxBurnTemperature; // #Forge-Change
+
         [ViewVariables(VVAccess.ReadWrite)]
         [DataField]
         public float MinimumFireStacks = -10f;

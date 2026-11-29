@@ -14,6 +14,8 @@
     price: 0
   - type: SpawnItemsOnUse
     items:
+      - id: N14NukaCocktail
+        prob: 0.10
       - id: N14CurrencyCap # Our dudes should carry some money.
         prob: 0.6
         orGroup: StashCash

@@ -124,7 +124,7 @@ public sealed class TemperatureSystem : EntitySystem
     }
 
     public void ChangeHeat(EntityUid uid, float heatAmount, bool ignoreHeatResistance = false,
-        TemperatureComponent? temperature = null)
+        TemperatureComponent? temperature = null, float? maxTemperature = null) // #Forge-Change
     {
         if (!Resolve(uid, ref temperature, false))
             return;
@@ -137,7 +137,17 @@ public sealed class TemperatureSystem : EntitySystem
         }
 
         float lastTemp = temperature.CurrentTemperature;
-        temperature.CurrentTemperature += heatAmount / GetHeatCapacity(uid, temperature);
+        // #Forge-Change-Start
+        var change = heatAmount / GetHeatCapacity(uid, temperature);
+
+        if (maxTemperature is { } limit && change > 0f)
+        {
+            var remainingDegrees = Math.Max(0f, limit - lastTemp);
+            change = Math.Min(change, remainingDegrees);
+        }
+
+        temperature.CurrentTemperature += change;
+        // #Forge-Change-End
         float delta = temperature.CurrentTemperature - lastTemp;
 
         RaiseLocalEvent(uid, new OnTemperatureChangeEvent(temperature.CurrentTemperature, lastTemp, delta), true);

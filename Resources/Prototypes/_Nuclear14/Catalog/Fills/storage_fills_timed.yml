@@ -1954,6 +1954,9 @@
         - id: LongMagazine556Rifle
           prob: 0.4
           orGroup: Weapon
+        - id: 40mmGrenadeFire
+          prob: 0.70
+          orGroup: Ammunition
         - id: Magazine556Rifle
           prob: 0.4
           orGroup: Ammunition
