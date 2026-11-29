@@ -35,6 +35,8 @@
         sprite: Mobs/Customization/masking_helpers.rsi
         state: female_full
         visible: false
+      - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ]
+      - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ]
       - map: [ "jumpsuit" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
@@ -74,6 +76,15 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: Ghoul
+  - type: Bloodstream
+    bloodReagent: WastelandBlood
+  - type: PassiveDamage
+    damage:
+      types:
+        Heat: -0.07
+        Radiation: -0.05
+      groups:
+        Brute: -0.07
   - type: RadiationReceiver
   - type: RadiationHealing
   - type: MobThresholds
@@ -132,6 +143,8 @@
         sprite: Mobs/Customization/masking_helpers.rsi
         state: female_full
         visible: false
+      - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ]
+      - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ]
       - map: [ "jumpsuit" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
@@ -171,6 +184,15 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: GhoulGlowing
+  - type: Bloodstream
+    bloodReagent: WastelandBlood
+  - type: PassiveDamage
+    damage:
+      types:
+        Heat: -0.07
+        Radiation: -0.1
+      groups:
+        Brute: -0.07
   - type: RadiationReceiver
   - type: RadiationHealing
   - type: MobThresholds

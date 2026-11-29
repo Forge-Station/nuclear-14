@@ -188,7 +188,7 @@ reagent-desc-antidote = Мощный антитоксин, изготовлен�
 reagent-name-healing-poultice = целебная припарка
 reagent-desc-healing-poultice = Порошок, сделанный из большой смеси растений.
 reagent-name-bitterdrink = горький напиток
-reagent-desc-bitterdrink = Смесь измельченных растений с водой, нейтрализующая яд и радиацию в организме.
+reagent-desc-bitterdrink = Смесь измельченных растений с водой.
 reagent-name-smelling-salts = нюхательная соль
 reagent-desc-smelling-salts = Зернистая смесь камней с невероятно сильным запахом.
 reagent-name-mourning-poultice = траурная припарка
@@ -263,6 +263,7 @@ reagent-desc-antiseptic = Чистящий раствор, сделанный и
 materials-gunpowder = порох
 materials-lead = свинец
 materials-lead-scrap = лом свинца
+materials-circuitry = электронная схема
 materials-raw-lead = необработанный свинец
 materials-aluminum = алюминий
 materials-raw-N14aluminum = необработанный алюминий
@@ -297,6 +298,8 @@ reagent-name-fertilizer = удобрение
 reagent-desc-fertilizer = Чудесное удобрение для ваших растений.
 reagent-name-dung = навоз
 reagent-desc-dung = Навоз животных. Созревает для превращения в компост.
+reagent-name-bone-meal = костная мука
+reagent-desc-bone-meal = Перемолотые кости животных. Хорошее удобрение.
 reagent-name-sulfur = сера
 reagent-desc-sulfur = Молотая сера в порошкообразном виде. Вам стоит надеть противогаз при работе с ним.
 # Other
@@ -310,3 +313,15 @@ reagent-name-scorpiontail = яд скорпиона
 reagent-desc-scorpiontail = Яд скорпиона. Можно из него сделать противоядие.
 compost-mixing-success = компостная смесь
 mixing-verb-composting = Смесь компоста.
+
+reagent-effect-mentats-sharp-mind = Мысли становятся чёткими, ум — острым.
+reagent-effect-mentats-focus = В голове проясняется, детали становятся заметнее.
+reagent-effect-mentats-clarity = Мир словно замедляется, а мысли ускоряются.
+
+reagent-effect-buffout-strength = Мышцы наливаются силой.
+reagent-effect-buffout-endurance = Выносливость растёт, усталость отступает.
+reagent-effect-buffout-power = Ты чувствуешь себя сильнее и выносливее.
+
+reagent-effect-mentats-grape-festive = Настроение становится праздничным, хочется улыбаться.
+reagent-effect-mentats-grape-charisma = Ты чувствуешь невероятное обаяние — окружающие сами тянутся к тебе.
+reagent-effect-mentats-grape-party = Кажется, сегодня отличный день для вечеринки.

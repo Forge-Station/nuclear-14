@@ -103,7 +103,7 @@
 - type: Tag
   id: YaoguaiHide
 
-- type: Tag 
+- type: Tag
   id: NightstalkerPelt
 
 - type: Tag # Forge-add
@@ -175,6 +175,11 @@
 - type: Tag
   id: N14Igniter
 
+# Forge-Add-Start
+- type: Tag
+  id: N14NukaBottle
+# Forge-Add-End
+
 - type: Tag
   id: Capacitor2
 
@@ -195,7 +200,7 @@
 
 - type: Tag
   id: N14Welder
-  
+
 - type: Tag # forge-add
   id: N14HealingPowder
 
@@ -319,7 +324,7 @@
   id: N14LMGMagazine556Rifle
 
 # Forge-Add-Start
-- type: Tag 
+- type: Tag
   id: Magazine556Rifle30
 # Forge-Add-End
 
@@ -331,6 +336,9 @@
 
 - type: Tag
   id: N14Magazine762Belt
+
+- type: Tag
+  id: Magazine762PKMBox
 
 - type: Tag
   id: N14MagazineShotgun12
@@ -438,3 +446,8 @@
 
 - type: Tag
   id: Yaoguai
+
+# Forge-Add-Start
+- type: Tag
+  id: N14FlamerTank
+# Forge-Add-End

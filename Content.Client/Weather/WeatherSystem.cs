@@ -1,11 +1,13 @@
 using System.Numerics;
 using Content.Shared.Light.Components;
+using Content.Shared.CCVar; // #Forge-Change
 using Content.Shared.Weather;
 using Robust.Client.Audio;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.GameStates;
+using Robust.Shared.Configuration; // #Forge-Change
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -15,14 +17,21 @@ namespace Content.Client.Weather;
 
 public sealed class WeatherSystem : SharedWeatherSystem
 {
+    private static readonly TimeSpan AudioOcclusionInterval = TimeSpan.FromSeconds(0.25); // #Forge-Change
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly MapSystem _mapSystem = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
+    // #Forge-Change-Start
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    private float _ambienceGain;
+    // #Forge-Change-End
+
     public override void Initialize()
     {
         base.Initialize();
+        Subs.CVar(_cfg, CCVars.AmbienceVolume, value => _ambienceGain = value, true); // #Forge-Change
         SubscribeLocalEvent<WeatherComponent, ComponentHandleState>(OnWeatherHandleState);
     }
 
@@ -48,27 +57,34 @@ public sealed class WeatherSystem : SharedWeatherSystem
         if (!Timing.IsFirstTimePredicted || weatherProto.Sound == null)
             return;
 
-        weather.Stream ??= _audio.PlayGlobal(weatherProto.Sound, Filter.Local(), true)?.Entity;
+        // #Forge-Change-Start: recalculate occlusion immediately when creating a new stream.
+        if (weather.Stream == null)
+        {
+            weather.Stream = PlayWeatherSound(weatherProto);
+            weather.NextAudioOcclusionUpdate = TimeSpan.Zero;
+        }
+        // #Forge-Change-End
         if (!TryComp(weather.Stream, out AudioComponent? comp))
             return;
 
-        /// Forge-Change-Start
-        // Throttle audio occlusion BFS to 4 Hz instead of every tick.
-        // The BFS flood-fill allocates new Queue+HashSet each run; per-tick was wasteful
-        // since audio occlusion changes slowly as the player moves.
-        const float AudioBFSInterval = 0.25f;
-        weather.AudioBFSAccumulator += frameTime;
-        var runBFS = weather.AudioBFSAccumulator >= AudioBFSInterval;
-        if (runBFS)
-            weather.AudioBFSAccumulator = 0f;
 
-        var occlusion = entXform.GridUid == null ? 0f : comp.Occlusion;
-        /// Forge-Change-End
+        // #Forge-Change-Start: reuse occlusion between updates, recalculating at 4 Hz.
+        var occlusion = comp.Occlusion;
 
-        // Work out tiles nearby to determine volume.
-        /// Forge-Change
-        if (runBFS && TryComp<MapGridComponent>(entXform.GridUid, out var grid))
+        // Keep gain/fades updating every tick, but only run the tile BFS at 4 Hz.
+        // A new listener, grid or stream needs an immediate calculation.
+        if (!TryComp<MapGridComponent>(entXform.GridUid, out var grid))
         {
+            occlusion = 0f;
+            weather.AudioOcclusionGrid = null;
+        }
+        else if (Timing.CurTime >= weather.NextAudioOcclusionUpdate
+                 || weather.AudioOcclusionEntity != ent
+                 || weather.AudioOcclusionGrid != entXform.GridUid)
+        {
+            weather.NextAudioOcclusionUpdate = Timing.CurTime + AudioOcclusionInterval;
+            weather.AudioOcclusionEntity = ent;
+            weather.AudioOcclusionGrid = entXform.GridUid;
             TryComp(entXform.GridUid, out RoofComponent? roofComp);
             var gridId = entXform.GridUid.Value;
             // FloodFill to the nearest tile and use that for audio.
@@ -126,12 +142,26 @@ public sealed class WeatherSystem : SharedWeatherSystem
                 occlusion = 3f;
             }
         }
+        // #Forge-Change-End
 
         var alpha = GetPercent(weather, uid);
         alpha *= SharedAudioSystem.VolumeToGain(weatherProto.Sound.Params.Volume);
+        alpha *= _ambienceGain; // #Forge-Change: apply the ambience slider without changing fades or occlusion.
         _audio.SetGain(weather.Stream, alpha, comp);
         comp.Occlusion = occlusion;
     }
+
+    // #Forge-Change-Start
+    private EntityUid? PlayWeatherSound(WeatherPrototype weatherProto)
+    {
+        if (weatherProto.Sound is not { } sound)
+            return null;
+
+        // Apply the setting at creation too, so muted weather never starts at full volume.
+        var audioParams = sound.Params.WithVolume(sound.Params.Volume + SharedAudioSystem.GainToVolume(_ambienceGain));
+        return _audio.PlayGlobal(sound, Filter.Local(), true, audioParams)?.Entity;
+    }
+    // #Forge-Change-End
 
     protected override bool SetState(EntityUid uid, WeatherState state, WeatherComponent comp, WeatherData weather, WeatherPrototype weatherProto)
     {
@@ -143,7 +173,8 @@ public sealed class WeatherSystem : SharedWeatherSystem
 
         // TODO: Fades (properly)
         weather.Stream = _audio.Stop(weather.Stream);
-        weather.Stream = _audio.PlayGlobal(weatherProto.Sound, Filter.Local(), true)?.Entity;
+        weather.Stream = PlayWeatherSound(weatherProto);
+        weather.NextAudioOcclusionUpdate = TimeSpan.Zero; // #Forge-Change: the replacement stream has no cached occlusion.
         return true;
     }
 

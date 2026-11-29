@@ -4,6 +4,7 @@
   name: brahdo
   description: "Neigh? That thing has too many legs... Think it bites? Might ride it. Might eat it."
   components:
+  - type: ProximityNPC # Forge-Change: sleep distant brahdo and inherited variants
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -51,6 +52,12 @@
     spawned:
     - id: N14FoodMeatRadRaw
       amount: 4
+    - id: ForgeAnimalGenericHide # Forge-Change-Start
+      amount: 1
+    - id: ForgeAnimalBone2
+      amount: 1
+    - id: ForgeAnimalSinew
+      amount: 2 # Forge-Change-End
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: WastelandAnimal

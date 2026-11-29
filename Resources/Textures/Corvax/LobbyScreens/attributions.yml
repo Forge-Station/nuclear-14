@@ -27,3 +27,8 @@
   license: "CC-BY-NC-SA-4.0"
   copyright: "miaurokku on discord"
   source: "https://github.com/Forge-Station/nuclear-14"
+
+- files: ["nain.png"]
+  license: "Custom"
+  copyright: "NaiN on discord. All rights reserved."
+  source: "https://github.com/Forge-Station/nuclear-14"

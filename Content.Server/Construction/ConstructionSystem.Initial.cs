@@ -8,6 +8,7 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Construction.Steps;
 using Content.Shared.Coordinates;
 using Content.Shared.Database;
+using Content.Shared._Forge.DoAfter;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -246,6 +247,11 @@ namespace Content.Server.Construction
                 return null;
             }
 
+            // Forge-Change: construction speed from jobs/traits.
+            // This do-after has no used item, so TryStartDoAfter will not see a tool.
+            if (TryComp<DoAfterSpeedModifierComponent>(user, out var doAfterSpeed) && doAfterSpeed.ToolSpeed > 0f)
+                doAfterTime /= doAfterSpeed.ToolSpeed;
+
             var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new AwaitedDoAfterEvent(), null)
             {
                 BreakOnDamage = true,
@@ -268,7 +274,11 @@ namespace Content.Server.Construction
             if (!TryComp(newEntity, out ConstructionComponent? construction))
             {
                 Log.Error($"Initial construction does not have a valid target entity! It is missing a ConstructionComponent.\nGraph: {graph.ID}, Initial Target: {edge.Target}, Ent. Prototype: {newEntityProto}\nCreated Entity {ToPrettyString(newEntity)} will be deleted.");
-                Del(newEntity); // Screw you, make proper construction graphs.
+                /// Forge-Change-Del Del(newEntity); // Screw you, make proper construction graphs.
+                /// Forge-Change-Start
+                Del(newEntity);
+                FailCleanup();
+                /// Forge-Change-End
                 return null;
             }
 

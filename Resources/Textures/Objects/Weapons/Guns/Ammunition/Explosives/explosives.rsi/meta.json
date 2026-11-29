@@ -20,6 +20,9 @@
             "name": "frag"
         },
         {
+            "name": "incendenary"
+        },
+        {
             "name": "rpg"
         },
         {
@@ -36,6 +39,9 @@
         },
         {
             "name": "spent"
+        },
+        {
+            "name": "bullet"
         }
     ]
 }

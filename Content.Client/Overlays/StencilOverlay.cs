@@ -33,16 +33,7 @@ public sealed partial class StencilOverlay : Overlay
     private IRenderTexture? _blep;
 
     private readonly ShaderInstance _shader;
-    /// Forge-Change-Start
-    private readonly ShaderInstance _weatherDrawShader;
-
-    // Stencil mask throttle: while the view is static the roofed-tile
-    // stencil mask only needs rebuilding at 4 Hz to catch tile/roof changes, instead
-    // of every frame. Any view change rebuilds it, since the mask is screen space.
-    private TimeSpan _nextStencilUpdate;
-    private Matrix3x2 _lastStencilMatrix;
-    private MapId? _lastStencilMap;
-    /// Forge-Change-End
+    private readonly ShaderInstance _weatherDrawShader; // #Forge-Change
 
     public StencilOverlay(ParallaxSystem parallax, SharedTransformSystem transform, SpriteSystem sprite, WeatherSystem weather)
     {
@@ -53,8 +44,7 @@ public sealed partial class StencilOverlay : Overlay
         _weather = weather;
         IoCManager.InjectDependencies(this);
         _shader = _protoManager.Index<ShaderPrototype>("WorldGradientCircle").InstanceUnique();
-        /// Forge-Change
-        _weatherDrawShader = _protoManager.Index<ShaderPrototype>("WeatherDraw").InstanceUnique();
+        _weatherDrawShader = _protoManager.Index<ShaderPrototype>("WeatherDraw").InstanceUnique(); // #Forge-Change
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -65,21 +55,27 @@ public sealed partial class StencilOverlay : Overlay
         if (_blep?.Texture.Size != args.Viewport.Size)
         {
             _blep?.Dispose();
-            _blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "weather-stencil");
-            /// Forge-Change
-            _lastStencilMap = null;
+            _blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "overlay-stencil"); // #Forge-Change
         }
 
         if (_entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
         {
+            var maskPrepared = false; // #Forge-Change: one mask preparation for all weather effects.
             foreach (var (proto, weather) in comp.Weather)
             {
                 if (!_protoManager.TryIndex<WeatherPrototype>(proto, out var weatherProto))
                     continue;
                 if (weatherProto.Sprite == null)
                     continue;
+                // #Forge-Change-Start: prepare once per viewport draw, rather than once per effect.
+                if (!maskPrepared)
+                {
+                    UpdateWeatherMask(args, invMatrix);
+                    maskPrepared = true;
+                }
+                // #Forge-Change-End
                 var alpha = _weather.GetPercent(weather, mapUid);
-                DrawWeather(args, weatherProto, alpha, invMatrix);
+                DrawWeather(args, weatherProto, alpha, invMatrix); // #Forge-Change
             }
         }
 
@@ -87,21 +83,26 @@ public sealed partial class StencilOverlay : Overlay
         if (_entManager.TryGetComponent<NCCloudLayerComponent>(mapUid, out var cloudLayer))
         {
             DrawCloudLayer(args, cloudLayer, invMatrix);
-            /// Forge-Change-Start
-            // Other overlays share this render target and can overwrite the weather mask.
-            _lastStencilMap = null;
-            /// Forge-Change-End
         }
         // NC - Clouds
 
         if (_entManager.TryGetComponent<RestrictedRangeComponent>(mapUid, out var restrictedRangeComponent))
         {
             DrawRestrictedRange(args, restrictedRangeComponent, invMatrix);
-            /// Forge-Change
-            _lastStencilMap = null;
         }
 
         args.WorldHandle.UseShader(null);
         args.WorldHandle.SetTransform(Matrix3x2.Identity);
     }
+
+    // #Forge-Change-Start: release the cached weather mask and other owned rendering resources.
+    protected override void DisposeBehavior()
+    {
+        _blep?.Dispose();
+        _weatherMask?.Dispose();
+        _shader.Dispose();
+        _weatherDrawShader.Dispose(); // #Forge-Change
+        base.DisposeBehavior();
+    }
+    // #Forge-Change-End
 }

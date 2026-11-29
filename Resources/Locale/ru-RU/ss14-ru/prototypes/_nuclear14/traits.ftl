@@ -4,6 +4,9 @@ trait-description-LanguageTribal = Вы понимаете и говорите �
 trait-name-LanguageChinese = Китайский язык
 trait-description-LanguageChinese = Вы понимаете и говорите на китайском языке. Будь то благодаря обучению или вашей предыстории.
 
+trait-name-LanguageSpanish = Испанский язык
+trait-description-LanguageSpanish = Вы понимаете и говорите на испанском языке. Будь то благодаря обучению или вашей предыстории.
+
 trait-name-N14SignLanguage = Язык жестов
 trait-description-N14SignLanguage =
     Вы понимаете и используете базовый общепринятый язык жестов.
@@ -225,6 +228,7 @@ trait-name-N14WorldChampion = Чемпион мира
 trait-description-N14WorldChampion =
     С такими ударами вы могли бы стать чемпионом. Или уже были.
     Ваши удары отбрасывают противников.
+    Удар чемпиона наносит 20 дробящего урона, 50 урона выносливости и толчок. Перезарядка 20 секунд.
 
 trait-name-N14SittingDuck = Сидячая утка
 trait-description-N14SittingDuck =

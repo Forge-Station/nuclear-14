@@ -4,6 +4,9 @@ trait-description-LanguageTribal = You can understand and speak the local Tribal
 trait-name-LanguageChinese = Chinese Language
 trait-description-LanguageChinese = You can understand and speak the Chinese language. Whether through learning or backstory.
 
+trait-name-LanguageSpanish = Spanish Language
+trait-description-LanguageSpanish = You can understand and speak the Spanish language, whether through learning or backstory.
+
 trait-name-N14SignLanguage = Sign Language
 trait-description-N14SignLanguage =
     You can understand and use a basic & generally accepted sign language.
@@ -226,6 +229,7 @@ trait-name-N14WorldChampion = World Champion
 trait-description-N14WorldChampion =
     You could've been world champion with those punches and kicks, or maybe you were a champion.
     You gain a knockback effect to your unarmed melee punches.
+    Champion Strike deals 20 blunt damage, 50 stamina damage and a shove, with a 20 second cooldown.
 
 trait-name-N14SittingDuck = Sitting Duck
 trait-description-N14SittingDuck =
