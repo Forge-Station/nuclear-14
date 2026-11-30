@@ -133,20 +133,14 @@
   - type: Stack
     stackType: N14Paper
     count: 10
-    baseLayer: base
-    layerStates:
-    - paper
   - type: Material
   - type: Sprite
     sprite: /Textures/_Nuclear14/Objects/Misc/clutter.rsi
     state: paper
-    layers:
-    - state: paper
-      map: ["base"]
   - type: Item
     heldPrefix: paper
-  - type: Appearance #Forge-add
   - type: Construction
+
     graph: N14Paper
     node: paper
   - type: PhysicalComposition

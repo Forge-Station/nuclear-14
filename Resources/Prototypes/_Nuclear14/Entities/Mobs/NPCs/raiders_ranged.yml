@@ -21,6 +21,7 @@
       capacity: 10
       count: 10
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 10
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
@@ -106,8 +107,8 @@
       capacity: 20
       count: 20
     - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 12
       rechargeAmount: 20
+      rechargeCooldown: 12
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
     - type: Loadout
@@ -269,8 +270,8 @@
       capacity: 2
       count: 2
     - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 4
       rechargeAmount: 2
+      rechargeCooldown: 4
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
     - type: Loadout
@@ -358,6 +359,7 @@
       capacity: 25
       count: 25
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 25
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
@@ -446,6 +448,7 @@
       capacity: 8
       count: 8
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 8
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
@@ -534,6 +537,7 @@
       capacity: 28
       count: 28
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 28
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
@@ -615,6 +619,7 @@
       capacity: 30
       count: 30
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 30
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/SMGs/smg_magin.ogg
@@ -696,6 +701,7 @@
       capacity: 10
       count: 10
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 10
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
@@ -781,6 +787,7 @@
       capacity: 6
       count: 6
     - type: RechargeBasicEntityAmmo
+      rechargeAmount: 6
       rechargeCooldown: 2
       rechargeSound:
         path: /Audio/_Nuclear14/Weapons/Effects/Reload/Pistols/pistol_magin.ogg
