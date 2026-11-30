@@ -33,6 +33,7 @@ public sealed partial class StencilOverlay : Overlay
     private IRenderTexture? _blep;
 
     private readonly ShaderInstance _shader;
+    private readonly ShaderInstance _weatherDrawShader; // #Forge-Change
 
     public StencilOverlay(ParallaxSystem parallax, SharedTransformSystem transform, SpriteSystem sprite, WeatherSystem weather)
     {
@@ -43,6 +44,7 @@ public sealed partial class StencilOverlay : Overlay
         _weather = weather;
         IoCManager.InjectDependencies(this);
         _shader = _protoManager.Index<ShaderPrototype>("WorldGradientCircle").InstanceUnique();
+        _weatherDrawShader = _protoManager.Index<ShaderPrototype>("WeatherDraw").InstanceUnique(); // #Forge-Change
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -73,7 +75,7 @@ public sealed partial class StencilOverlay : Overlay
                 }
                 // #Forge-Change-End
                 var alpha = _weather.GetPercent(weather, mapUid);
-                DrawWeather(args, weatherProto, alpha); // #Forge-Change
+                DrawWeather(args, weatherProto, alpha, invMatrix); // #Forge-Change
             }
         }
 
@@ -99,6 +101,7 @@ public sealed partial class StencilOverlay : Overlay
         _blep?.Dispose();
         _weatherMask?.Dispose();
         _shader.Dispose();
+        _weatherDrawShader.Dispose(); // #Forge-Change
         base.DisposeBehavior();
     }
     // #Forge-Change-End
