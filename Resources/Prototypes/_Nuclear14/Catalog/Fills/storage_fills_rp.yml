@@ -2450,6 +2450,9 @@
         - id: N14WeaponLaserRifleRecharger
           prob: 0.1
           orGroup: Weapon
+        - id: 40mmGrenadeFire
+          prob: 0.30
+          orGroup: Ammunition
         - id: Magazine556Rifle
           prob: 0.1
           orGroup: Ammunition

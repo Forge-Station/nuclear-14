@@ -5,6 +5,11 @@
   name: Urist McHands
   abstract: true
   components:
+  - type: Flammable #Forge-Change
+    maxBurnTemperature: 335 # K
+    damage:
+      types:
+        Heat: 1.65
   - type: Perishable
     rotAfter: 1800 # Half an in-game day.
   - type: Hunger # Forge-Change
