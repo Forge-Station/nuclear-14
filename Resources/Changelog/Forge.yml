@@ -248,3 +248,22 @@ Entries:
   id: 23
   time: '2026-11-30T10:38:55.0000000+00:00'
   url: https://github.com/Forge-Station/nuclear-14/pull/576
+- author: Salniy
+  changes:
+    - type: Add
+      message: >-
+        Добавлены новые варианты рейдеров (Hunter, Skirmisher, Psycho, Boss) и
+        NPC-оружие с дозарядкой.
+    - type: Add
+      message: >-
+        В `RechargeBasicEntityAmmo` добавлен параметр `rechargeAmount` для
+        дозарядки нескольких патронов за цикл.
+    - type: Tweak
+      message: Переработаны лоадауты и внешний вид рейдеров.
+    - type: Tweak
+      message: Ослаблена силовая броня NPC (отражение и скорость).
+    - type: Tweak
+      message: Обновлены пороги здоровья новых НПС и локализация.
+  id: 24
+  time: '2026-11-30T13:18:05.0000000+00:00'
+  url: https://github.com/Forge-Station/nuclear-14/pull/577
