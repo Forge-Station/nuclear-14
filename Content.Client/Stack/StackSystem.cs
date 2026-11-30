@@ -53,7 +53,8 @@ namespace Content.Client.Stack
 
         private void OnAppearanceChange(EntityUid uid, StackComponent comp, ref AppearanceChangeEvent args)
         {
-            if (args.Sprite == null || comp.LayerStates.Count < 1)
+            // RoundToEqualLevels / RoundToNearestLevels require at least 2 states.
+            if (args.Sprite == null || comp.LayerStates.Count < 2)
                 return;
 
             // Skip processing if no actual
