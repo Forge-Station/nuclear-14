@@ -229,3 +229,22 @@ Entries:
   id: 22
   time: '2026-11-22T12:34:56.0000000+00:00'
   url: https://github.com/Forge-Station/nuclear-14/pull/574
+- author: yanus42
+  changes:
+    - type: Add
+      message: 'Небольшие правки D: '
+    - type: Fix
+      message: Исправили отображение снимков в газетах у гостов :D
+    - type: Fix
+      message: >-
+        В огнемётный бак теперь нельзя залить какую-либо жидкость кроме напалма
+        и топлива :(
+    - type: Tweak
+      message: Дали доступ к редактору шаблонов газетного стола :D
+    - type: Tweak
+      message: Тайловый огонь светит ярче (не относится к горящим стенам)
+    - type: Remove
+      message: Убраны англоязычные боевые кличи ^_^
+  id: 23
+  time: '2026-11-30T10:38:55.0000000+00:00'
+  url: https://github.com/Forge-Station/nuclear-14/pull/576
