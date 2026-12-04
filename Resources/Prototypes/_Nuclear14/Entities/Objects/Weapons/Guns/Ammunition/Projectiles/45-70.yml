@@ -7,5 +7,5 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 35
-        Blunt: 5
+        Piercing: 40
+        Blunt: 8
