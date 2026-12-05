@@ -1,5 +1,10 @@
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
+// #Forge-Change-Start
+using Content.Client.DamageState;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+// #Forge-Change-End
 using Robust.Client.GameObjects;
 using Robust.Shared.Timing;
 
@@ -27,6 +32,12 @@ public sealed class ClientSpriteMovementSystem : SharedSpriteMovementSystem
     {
         if (!_spriteQuery.TryGetComponent(ent, out var sprite))
             return;
+
+        // #Forge-Change-Start: dragging a corpse must preserve its damage-state sprite.
+        if (HasComp<DamageStateVisualsComponent>(ent) && TryComp<MobStateComponent>(ent, out var mobState) &&
+            mobState.CurrentState != MobState.Alive)
+            return;
+        // #Forge-Change-End
 
         if (ent.Comp.IsMoving)
         {

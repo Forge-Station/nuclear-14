@@ -11,8 +11,10 @@
     min: 3600 # 1 час
   icon: JobIconBorg
   supervisors: job-supervisors-wastelander
-  jobEntity: PlayerN14Junkbot
-  spawnLoadout: false
+  #Forge-Change-Start
+  jobEntity: PlayerN14BorgSelectable
+  jobPreviewEntity: ForgeBorgChassisPreviewJunkbot
+  #Forge-Change-End
   applyTraits: false
 
 - type: playTimeTracker

@@ -3,8 +3,6 @@ using System.Linq;
 using Content.Client.Examine;
 using Content.Client.Strip;
 using Content.Client.Verbs.UI;
-using Content.Shared._Shitmed.Body.Events; // Shitmed Change
-using Content.Shared.Body.Part; // Shitmed Change
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -28,6 +26,7 @@ namespace Content.Client.Hands.Systems
         [Dependency] private readonly IUserInterfaceManager _ui = default!;
 
         [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
+        [Dependency] private readonly SpriteSystem _sprites = default!; // #Forge-Change
         [Dependency] private readonly StrippableSystem _stripSys = default!;
         [Dependency] private readonly ExamineSystem _examine = default!;
 
@@ -50,8 +49,6 @@ namespace Content.Client.Hands.Systems
             SubscribeLocalEvent<HandsComponent, ComponentShutdown>(OnHandsShutdown);
             SubscribeLocalEvent<HandsComponent, ComponentHandleState>(HandleComponentState);
             SubscribeLocalEvent<HandsComponent, VisualsChangedEvent>(OnVisualsChanged);
-            SubscribeLocalEvent<HandsComponent, BodyPartRemovedEvent>(HandleBodyPartRemoved); // Shitmed Change
-            SubscribeLocalEvent<HandsComponent, BodyPartDisabledEvent>(HandleBodyPartDisabled); // Shitmed Change
 
             OnHandSetActive += OnHandActivated;
         }
@@ -245,34 +242,16 @@ namespace Content.Client.Hands.Systems
 
         #region visuals
 
-        // Shitmed Change Start
-        private void HideLayers(EntityUid uid, HandsComponent component, Entity<BodyPartComponent> part, SpriteComponent? sprite = null)
+        // #Forge-Change-Start: use the same cleanup for anatomical hands and module slots.
+        private void ClearHandVisualLayers(Entity<SpriteComponent?> sprite, HashSet<string> layers)
         {
-            if (part.Comp.PartType != BodyPartType.Hand || !Resolve(uid, ref sprite, logMissing: false))
-                return;
+            foreach (var key in layers)
+                _sprites.RemoveLayer(sprite, key, logMissing: false);
 
-            var location = part.Comp.Symmetry switch
-            {
-                BodyPartSymmetry.None => HandLocation.Middle,
-                BodyPartSymmetry.Left => HandLocation.Left,
-                BodyPartSymmetry.Right => HandLocation.Right,
-                _ => throw new ArgumentOutOfRangeException(nameof(part.Comp.Symmetry))
-            };
-
-            if (component.RevealedLayers.TryGetValue(location, out var revealedLayers))
-            {
-                foreach (var key in revealedLayers)
-                    sprite.RemoveLayer(key);
-
-                revealedLayers.Clear();
-            }
+            layers.Clear();
         }
+        // #Forge-Change-End
 
-        private void HandleBodyPartRemoved(EntityUid uid, HandsComponent component, ref BodyPartRemovedEvent args) => HideLayers(uid, component, args.Part);
-
-        private void HandleBodyPartDisabled(EntityUid uid, HandsComponent component, ref BodyPartDisabledEvent args) => HideLayers(uid, component, args.Part);
-
-        // Shitmed Change End
         protected override void HandleEntityInserted(EntityUid uid, HandsComponent hands, EntInsertedIntoContainerMessage args)
         {
             base.HandleEntityInserted(uid, hands, args);
@@ -329,12 +308,7 @@ namespace Content.Client.Hands.Systems
             // may eventually bloat the player with lots of layers.
             if (handComp.RevealedLayers.TryGetValue(hand.Location, out var revealedLayers))
             {
-                foreach (var key in revealedLayers)
-                {
-                    sprite.RemoveLayer(key);
-                }
-
-                revealedLayers.Clear();
+                ClearHandVisualLayers((uid, sprite), revealedLayers); // #Forge-Change
             }
             else
             {
@@ -441,14 +415,27 @@ namespace Content.Client.Hands.Systems
         }
         public override void RemoveHand(EntityUid uid, string handName, HandsComponent? handsComp = null)
         {
-            if (uid == _playerManager.LocalEntity && handsComp != null &&
-                handsComp.Hands.ContainsKey(handName) && uid ==
-                _playerManager.LocalEntity)
-            {
+            // #Forge-Change-Start
+            if (!Resolve(uid, ref handsComp, false) || !handsComp.Hands.TryGetValue(handName, out var hand))
+                return;
+
+            if (uid == _playerManager.LocalEntity)
                 OnPlayerRemoveHand?.Invoke(handName);
-            }
 
             base.RemoveHand(uid, handName, handsComp);
+
+            // The container can update after the hand has been removed from the list.
+            if (!handsComp.RevealedLayers.TryGetValue(hand.Location, out var layers) ||
+                !TryComp<SpriteComponent>(uid, out var sprite))
+                return;
+
+            // Several module slots can share a sprite location.
+            var remaining = handsComp.Hands.Values.FirstOrDefault(other => other.Location == hand.Location && !other.IsEmpty);
+            if (remaining?.HeldEntity is { } held)
+                UpdateHandVisuals(uid, held, remaining, handsComp, sprite);
+            else
+                ClearHandVisualLayers((uid, sprite), layers);
+            // #Forge-Change-End
         }
 
         private void OnHandActivated(Entity<HandsComponent>? ent)

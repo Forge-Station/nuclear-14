@@ -61,9 +61,13 @@ public sealed class FollowDistanceSystem : EntitySystem
 
     private void OnCameraFollowRemove(EntityUid uid, CameraFollowComponent component, ComponentRemove args)
     {
-        if(component.ActionEntity == null || TerminatingOrDeleted(component.ActionEntity.Value))
+        // #Forge-Change-Start: the action may already have been detached from the selection shell.
+        if (component.ActionEntity is not { } actionId || TerminatingOrDeleted(actionId) ||
+            !_actionsSystem.TryGetActionData(actionId, out var action) || action.AttachedEntity != uid)
             return;
-        _actionsSystem.RemoveAction(uid, component.ActionEntity);
+
+        _actionsSystem.RemoveAction(uid, actionId, action: action);
+        // #Forge-Change-End
     }
 
     private void OnPickedUp(EntityUid uid, FollowDistanceComponent followDistance, HandSelectedEvent args)

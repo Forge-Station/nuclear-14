@@ -1,0 +1,138 @@
+# The actual player prototypes are the source of truth for all gameplay and physical properties.
+- type: borgChassisProfile
+  id: ForgeJunkbot
+  name: forge-borg-chassis-junkbot-name
+  description: forge-borg-chassis-junkbot-description
+  preview: ForgeBorgChassisPreviewJunkbot
+  entity: PlayerN14Junkbot
+  availableModules:
+  - N14BorgModuleJunkCombat
+  - N14BorgModuleJunkConstruction
+  - N14BorgModuleJunkManipulator
+  - N14BorgModuleJunkTools
+  - N14BorgModuleJunkGardening
+  - N14BorgModuleJunkBureaucracy
+  - N14BorgModuleJunkMining
+  - N14BorgModuleJunkMusique
+
+- type: borgChassisProfile
+  id: ForgeMrHandy
+  name: forge-borg-chassis-mr-handy-name
+  description: forge-borg-chassis-mr-handy-description
+  preview: ForgeBorgChassisPreviewMrHandy
+  entity: PlayerN14BorgMrHandy
+  availableModules:
+  - N14BorgModuleJunkManipulator
+  - N14BorgModuleJunkTools
+  - N14BorgModuleMrHandyMedical
+  - N14BorgModuleMrHandySurgery
+  - N14BorgModuleMrHandyDefibrillator
+  - N14BorgModuleMrHandyLaser
+  - N14BorgModuleMrHandyPlasma
+  - N14BorgModuleJunkGardening
+  - N14BorgModuleJunkBureaucracy
+  - N14BorgModuleJunkMining
+  - N14BorgModuleJunkMusique
+
+- type: borgChassisProfile
+  id: ForgeEyebot
+  name: forge-borg-chassis-eyebot-name
+  description: forge-borg-chassis-eyebot-description
+  preview: ForgeBorgChassisPreviewEyebot
+  entity: PlayerN14BorgEyebot
+  availableModules: [N14BorgModuleEyebotCombat, N14BorgModuleEyebotRepair]
+
+# Only the lobby role receives a selection. Existing assembled/player presets stay usable directly.
+- type: entity
+  id: PlayerN14BorgSelectable
+  parent: PlayerN14Junkbot
+  suffix: Chassis selection
+  categories: [HideSpawnMenu]
+  components:
+  - type: ContainerFill
+    containers:
+      borg_brain: [N14JunktronPositronicBrain]
+      borg_module: []
+  - type: BorgChassis
+    maxModules: 0
+  # Keep the brain and power supply for the handoff, but expose only chassis selection.
+  - type: RemoveComponents
+    components:
+    - ShowJobIcons
+    - ShowMindShieldIcons
+    - CameraFollow
+    - HandheldLight
+    - ActionGrant
+    - IntrinsicUI
+    - ActivatableUI
+    - Inventory
+    - InventorySlots
+    - Strippable
+    - Stripping
+    - Construction
+    - CombatMode
+    - CombatModeVisuals
+    - GuideHelp
+  - type: TraitSpeedModifier
+    walkModifier: 0
+    sprintModifier: 0
+  - type: BorgChassisSelection
+    profiles: [ForgeJunkbot, ForgeMrHandy, ForgeEyebot]
+  - type: UserInterface
+    interfaces:
+      enum.BorgChassisSelectionUiKey.Key:
+        type: BorgChassisSelectionBoundUserInterface
+
+# Visual-only previews avoid starting brains, modules, cameras and gameplay systems in nullspace.
+- type: entity
+  id: ForgeBorgChassisPreviewJunkbot
+  name: junkbot
+  categories: [HideSpawnMenu]
+  components:
+  - type: Inventory
+    templateId: N14JunkbotBorgInventory
+  - type: Sprite
+    sprite: _Forge/Mobs/Cyborgs/junkbot.rsi
+    layers:
+    - state: robot
+    - state: robot_e
+      shader: unshaded
+
+- type: entity
+  id: ForgeBorgChassisPreviewMrHandy
+  name: Mister Handy
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: _Forge/Mobs/Cyborgs/mrhandy.rsi
+    layers:
+    - state: icon
+    - state: light_on
+      shader: unshaded
+
+- type: entity
+  id: ForgeBorgChassisPreviewEyebot
+  name: eyebot
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: _Forge/Mobs/Cyborgs/eyebot.rsi
+    layers:
+    - state: icon
+    - state: shadow_eyebot
+    - state: light_on
+      shader: unshaded
+
+- type: entity
+  id: ForgeActionSelectBorgChassis
+  name: Select chassis
+  description: Choose your robot's chassis. This choice is permanent for this body.
+  categories: [HideSpawnMenu]
+  components:
+  - type: InstantAction
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Forge/Mobs/Cyborgs/junkbot.rsi
+      state: robot
+    event: !type:SelectBorgChassisActionEvent
+    useDelay: 0.5

@@ -30,6 +30,7 @@
         overflowJobs:
         - Wastelander
         availableJobs:
+          Junkbot: [ 4, 4 ] #Forge-Change
           Wastelander: [ -1, -1 ]
           # WastelandScavenger: [ 3, 5 ]
           WastelandReporter: [ 1, 1 ]

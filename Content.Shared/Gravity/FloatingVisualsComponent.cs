@@ -3,7 +3,8 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.Gravity;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+// #Forge-Change: refresh levitation on replicated state, including late joins.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 [Access(typeof(SharedFloatingVisualizerSystem))]
 public sealed partial class FloatingVisualsComponent : Component
 {

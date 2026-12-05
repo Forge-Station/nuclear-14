@@ -310,6 +310,16 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
     {
         EntityUid dummyEnt;
 
+        // #Forge-Change-Start: port of Space Wizards #33763 (PJB3005), adapted to our loadout API.
+        if (humanoid != null && jobClothes)
+        {
+            var previewJob = GetPreferredJob(humanoid);
+            var previewEntity = previewJob.JobPreviewEntity ?? (EntProtoId?) previewJob.JobEntity;
+            if (previewEntity != null)
+                return EntityManager.SpawnEntity(previewEntity, MapCoordinates.Nullspace);
+        }
+        // #Forge-Change-End
+
         if (humanoid is not null)
         {
             var dummy = _prototypeManager.Index<SpeciesPrototype>(humanoid.Species).DollPrototype;

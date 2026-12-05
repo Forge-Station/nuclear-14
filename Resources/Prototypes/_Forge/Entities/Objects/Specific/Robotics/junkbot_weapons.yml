@@ -33,7 +33,7 @@
     backStrength: 6
   - type: AmmoCounter
   - type: Gun
-    fireRate: 4
+    fireRate: 6 #Forge-Change
     cameraRecoilScalar: 0.1
     minAngle: 3
     maxAngle: 15
@@ -45,12 +45,17 @@
     fireOnDropChance: 0
     soundGunshot:
       collection: N14LaserGatlingGunshot
+  #Forge-Change-Start
+  - type: GunCondition
+    maxCondition: 400
+    condition: 400
+  #Forge-Change-End
   - type: Battery
     maxCharge: 720
     startingCharge: 720
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 10
+    autoRechargeRate: 15 #Forge-Change
   - type: HitscanBatteryAmmoProvider
     proto: RedLaser
     fireCost: 30
@@ -101,8 +106,10 @@
       params:
         volume: -25
   - type: GunCondition
-    maxCondition: 400
-    condition: 400
+    #Forge-Change-Start
+    maxCondition: 800
+    condition: 800
+    #Forge-Change-End
 
 - type: entity
   abstract: true

@@ -3,6 +3,7 @@ using Content.Server.GameTicking;
 using Content.Server.Paint;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Server.Station.Systems;
+using Content.Shared._Forge.Silicons.Chassis; // #Forge-Change
 using Content.Shared.CCVar;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.Loadouts.Prototypes;
@@ -61,13 +62,22 @@ public sealed class LoadoutSystem : EntitySystem
             || !_configurationManager.GetCVar(CCVars.GameLoadoutsEnabled))
             return;
 
-        ApplyCharacterLoadout(
-            ev.Mob,
-            ev.JobId,
-            ev.Profile,
-            _playTimeTracking.GetTrackerTimes(ev.Player),
-            ev.Player.ContentData()?.Whitelisted ?? false,
-            jobProto: job);
+        // #Forge-Change-Start: issue the roundstart borg loadout once its chassis is selected.
+        var playTimes = _playTimeTracking.GetTrackerTimes(ev.Player);
+        var whitelisted = ev.Player.ContentData()?.Whitelisted ?? false;
+
+        if (job.SpawnLoadout && TryComp<BorgChassisSelectionComponent>(ev.Mob, out var chassis) &&
+            chassis.SelectedProfile == null)
+        {
+            var profile = ev.Profile.Clone();
+            profile.LoadoutPreferences.RemoveWhere(preference => !preference.Selected);
+            _loadout.TrimLoadoutsToBudget(profile);
+            chassis.PendingLoadout = (job.ID, profile, playTimes, whitelisted);
+            return;
+        }
+
+        ApplyCharacterLoadout(ev.Mob, ev.JobId, ev.Profile, playTimes, whitelisted, jobProto: job);
+        // #Forge-Change-End
     }
 
 
@@ -81,9 +91,12 @@ public sealed class LoadoutSystem : EntitySystem
         bool deleteFailed = false,
         JobPrototype? jobProto = null)
     {
+        // #Forge-Change-Start: reuse the resolved job for loadout issuance and its special hooks.
+        jobProto ??= _protoMan.Index(job);
         // Spawn the loadout, get a list of items that failed to equip
         var (failedLoadouts, allLoadouts) =
-            _loadout.ApplyCharacterLoadout(uid, job, profile, playTimes, whitelisted, out var heirlooms);
+            _loadout.ApplyCharacterLoadout(uid, jobProto, profile, playTimes, whitelisted, out var heirlooms);
+        // #Forge-Change-End
 
         // Try to find back-mounted storage apparatus
         if (_inventory.TryGetSlotEntity(uid, "back", out var item) &&
@@ -142,10 +155,10 @@ public sealed class LoadoutSystem : EntitySystem
             Dirty(heirloom.Item1, comp);
         }
 
-        if (jobProto != null ||
-            _protoMan.TryIndex(job, out jobProto))
-            foreach (var special in jobProto.AfterLoadoutSpecial)
-                special.AfterEquip(uid);
+        // #Forge-Change-Start: the job has already been resolved above.
+        foreach (var special in jobProto.AfterLoadoutSpecial)
+            special.AfterEquip(uid);
+        // #Forge-Change-End
     }
 
     // Corvax-Change-Start

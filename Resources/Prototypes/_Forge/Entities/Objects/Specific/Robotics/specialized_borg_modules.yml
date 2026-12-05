@@ -186,6 +186,24 @@
   - type: ItemBorgModule
     items: [N14EyebotLaserEmitter, N14EyebotShockEmitter]
 
+#Forge-Change-Start
+- type: entity
+  id: N14BorgModuleEyebotRepair
+  parent: N14BaseSpecializedBorgModule
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Nuclear14/Objects/Specific/Robotics/borgmodule.rsi
+      state: n14_generic
+      color: "#6080FF"
+    - sprite: Objects/Specific/Robotics/borgmodule.rsi
+      state: icon-tools
+  - type: Tag
+    tags: [N14BorgModuleEyebot]
+  - type: ItemBorgModule
+    items: [Welder]
+#Forge-Change-End
+
 - type: entity
   id: N14BorgModuleMrHandyLaser
   parent: N14BaseSpecializedBorgModule
@@ -284,6 +302,11 @@
     resetOnHandSelected: false
     soundGunshot:
       collection: N14RechargerRifleGunshot
+  #Forge-Change-Start
+  - type: GunCondition
+    maxCondition: 200
+    condition: 200
+  #Forge-Change-End
   - type: BasicEntityAmmoProvider
     proto: BulletLaser
     capacity: 9
@@ -371,6 +394,11 @@
     fireOnDropChance: 0
     soundGunshot:
       path: /Audio/Effects/Lightning/lightningshock.ogg
+  #Forge-Change-Start
+  - type: GunCondition
+    maxCondition: 200
+    condition: 200
+  #Forge-Change-End
   - type: BasicEntityAmmoProvider
     proto: N14EyebotContactArc
     capacity: 1

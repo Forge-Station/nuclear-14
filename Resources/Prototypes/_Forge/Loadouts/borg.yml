@@ -1,0 +1,58 @@
+- type: loadoutCategory
+  id: ForgeBorg
+  root: true
+
+# Оплаченный предмет остаётся рядом с боргом, если его слот уже занят.
+- type: loadout
+  id: LoadoutBorgOpticsNightVision
+  category: ForgeBorg
+  cost: 14
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeNightVision]
+
+- type: loadout
+  id: LoadoutBorgOpticsUniversalHud
+  category: ForgeBorg
+  cost: 6
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeUniversalHud]
+
+- type: loadout
+  id: LoadoutBorgOpticsFlashProtection
+  category: ForgeBorg
+  cost: 4
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeFlashProtection]
+
+- type: loadout
+  id: LoadoutBorgArmorLight
+  category: ForgeBorg
+  cost: 4
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeArmorLight]
+
+- type: loadout
+  id: LoadoutBorgArmorMedium
+  category: ForgeBorg
+  cost: 4
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeArmor]
+
+- type: loadout
+  id: LoadoutBorgArmorHeavy
+  category: ForgeBorg
+  cost: 4
+  requirements:
+  - !type:CharacterJobRequirement
+    jobs: [Junkbot]
+  items: [N14BorgUpgradeArmorHeavy]

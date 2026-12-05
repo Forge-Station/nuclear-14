@@ -34,6 +34,11 @@ ent-N14BorgMedicalInjector = встроенный медицинский инъ�
 ent-N14BorgModuleEyebotCombat = боевой модуль хламоглаза
     .desc = Лазерный излучатель и контактный разрядник.
 
+# #Forge-Change-Start
+ent-N14BorgModuleEyebotRepair = ремонтный модуль хламоглаза
+    .desc = Встроенный сварочный аппарат для ремонта корпусов.
+# #Forge-Change-End
+
 ent-N14BorgModuleMrHandyLaser = лазерный модуль Мистера Помощника
     .desc = Лазерный излучатель и пила для манипулятора.
 

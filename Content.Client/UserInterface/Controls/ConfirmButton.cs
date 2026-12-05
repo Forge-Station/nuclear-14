@@ -77,6 +77,18 @@ public sealed class ConfirmButton : Button
         base.OnPressed += HandleOnPressed;
     }
 
+    // #Forge-Change-Start: discard both timers when the pending selection changes.
+    public void ResetConfirmation(bool disabled = false)
+    {
+        _nextReset = null;
+        _nextCooldown = null;
+        IsConfirming = false;
+        Disabled = disabled;
+        base.Text = Text;
+        DrawModeChanged();
+    }
+    // #Forge-Change-End
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
         if (IsConfirming && _gameTiming.CurTime > _nextReset)
