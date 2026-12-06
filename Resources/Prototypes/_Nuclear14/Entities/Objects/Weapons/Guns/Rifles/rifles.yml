@@ -100,6 +100,15 @@
     angleDecay: 16
     soundGunshot:
       collection: N14RifleR91Gunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -148,6 +157,15 @@
     fireRate: 4
     soundGunshot:
       collection: N14ChineseRifleGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -199,6 +217,15 @@
     availableModes:
     - FullAuto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -253,6 +280,15 @@
     availableModes:
     - SemiAuto
     - FullAuto # Forge-Change
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 45
+    jamPeak: 25
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -312,6 +348,15 @@
     availableModes:
     - SemiAuto
     - Burst # Corvax-Add
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -366,6 +411,15 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -386,6 +440,7 @@
             - N14Cartridge556Rifle
   - type: FollowDistance
     backStrength: 3.2  # Forge-Change
+
 - type: entity
   name: scout rifle
   parent: N14WeaponRifleBase
@@ -417,6 +472,15 @@
     availableModes:
     - FullAuto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 35
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -527,6 +591,15 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.5
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -579,6 +652,15 @@
     availableModes:
     - SemiAuto
     - FullAuto # Forge-Change
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 45
+    jamPeak: 25
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -631,6 +713,15 @@
     availableModes:
     - FullAuto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -682,6 +773,15 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 45
+    jamPeak: 25
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -734,6 +834,15 @@
     availableModes:
     - FullAuto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -788,6 +897,15 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -841,6 +959,15 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -892,6 +1019,15 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.05
+    jamChanceMax: 0.15
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -941,6 +1077,15 @@
     fireRate: 3
     soundGunshot:
       collection: N14SniperVarmintGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.05
+    jamChanceMax: 0.15
+    jamCurve: 0.95
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -980,6 +1125,15 @@
       - N14Cartridge556Rifle
     capacity: 25
     proto: N14Cartridge556Rifle
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 25
+    jamChanceMin: 0.05
+    jamChanceMax: 0.15
+    jamCurve: 0.95
   - type: FollowDistance
     backStrength: 5
   - type: StaticPrice
@@ -1018,6 +1172,15 @@
   - type: GunWieldBonus
     minAngle: -20
     maxAngle: -40
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 45
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -1039,3 +1202,4 @@
             - N14Cartridge556Rifle
   - type: StaticPrice
     price: 75
+
