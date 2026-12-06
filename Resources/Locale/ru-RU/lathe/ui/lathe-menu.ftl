@@ -20,6 +20,8 @@ lathe-menu-material-amount-missing = { $amount ->
 lathe-menu-no-materials-message = Материалы не загружены
 lathe-menu-connected-to-silo-message = Подключен к хранилищу ресурсов.
 lathe-menu-fabricating-message = Создаем...
+# #Forge-Change
+lathe-menu-production-paused = Пауза · {$time}
 lathe-menu-materials-title = Материалы
 lathe-menu-queue-title = Очередь создания
 lathe-menu-blueprints-title = Чертежи

@@ -3,6 +3,10 @@
   id: N14MobHumanTribal
   name: Tribal
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Tribe
+    #Forge-Change-End
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/tribal.rsi
       state: tribal

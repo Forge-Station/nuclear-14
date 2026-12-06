@@ -8,6 +8,8 @@
     state: cadet
   - type: RandomHumanoidAppearance
     randomizeName: true
+  - type: FactionResearchAffiliation
+    faction: NCR
   - type: NpcFactionMember
     factions:
     - Wastelander
