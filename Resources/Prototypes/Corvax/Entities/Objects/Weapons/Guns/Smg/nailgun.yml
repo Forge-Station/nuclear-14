@@ -41,6 +41,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.05
+    repairAmount: 80
+    unjamTime: 0
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0
+    jamCurve: 0
   - type: ItemSlots
     slots:
       gun_magazine:

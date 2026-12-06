@@ -71,7 +71,7 @@
     - suitStorage
   - type: AmmoCounter
   - type: Appearance
-  - type: Wieldable           
+  - type: Wieldable
   - type: Gun
     fireRate: 0.75
     selectedMode: SemiAuto
@@ -125,7 +125,7 @@
   - type: GunWieldBonus
     minAngle: -23
     maxAngle: -102
-    angleIncrease: -8 # Forge-end 
+    angleIncrease: -8 # Forge-end
   - type: Gun
     minAngle: 24
     maxAngle: 105
@@ -159,7 +159,7 @@
   - type: GunWieldBonus
     minAngle: -23
     maxAngle: -102
-    angleIncrease: -8 # Forge-end 
+    angleIncrease: -8 # Forge-end
   - type: Gun
     minAngle: 24
     maxAngle: 105
@@ -301,17 +301,17 @@
   - type: Item # Forge-Change
     size: Large # Forge-Change
   - type: Gun
-    minAngle: 8              
-    maxAngle: 35            
-    angleIncrease: 3         
+    minAngle: 8
+    maxAngle: 35
+    angleIncrease: 3
     angleDecay: 12
     fireRate: 2
     soundGunshot:
       collection: N14LeverCarbineGunshot
   - type: GunWieldBonus
-    minAngle: -7            
+    minAngle: -7
     maxAngle: -32
-    angleIncrease: -6 # Forge-end 
+    angleIncrease: -6 # Forge-end
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -339,15 +339,15 @@
     sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/leverrifle.rsi
   - type: Gun
     fireRate: 1.5
-    minAngle: 7             
-    maxAngle: 30            
-    angleIncrease: 4         
+    minAngle: 7
+    maxAngle: 30
+    angleIncrease: 4
     angleDecay: 16
     soundGunshot:
       collection: N14LeverRifleGunshot
   - type: GunWieldBonus
-    minAngle: -6            
-    maxAngle: -28  
+    minAngle: -6
+    maxAngle: -28
     angleIncrease: -4 # Forge-end
   - type: BallisticAmmoProvider
     whitelist:
@@ -450,7 +450,7 @@
   - type: GunWieldBonus
     minAngle: -8
     maxAngle: -45
-    angleIncrease: -6 # Forge-end 
+    angleIncrease: -6 # Forge-end
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -525,9 +525,9 @@
     soundGunshot:
       collection: N14LeverRifleGunshot
   - type: GunWieldBonus
-    minAngle: -6            
-    maxAngle: -28  
-    angleIncrease: -4 # Forge-end
+    minAngle: -6
+    maxAngle: -28
+    angleIncrease: -4
   - type: BallisticAmmoProvider
     whitelist:
       tags:
@@ -711,9 +711,9 @@
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: GunWieldBonus
-    minAngle: -20
+    minAngle: -22
     maxAngle: -42
-    angleIncrease: -2 # Forge-end
+    angleIncrease: -4 # Forge-end
   - type: Gun
     minAngle: 24
     maxAngle: 45
