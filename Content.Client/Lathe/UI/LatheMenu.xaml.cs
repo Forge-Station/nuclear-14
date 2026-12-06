@@ -25,6 +25,7 @@ public sealed partial class LatheMenu : DefaultWindow
     [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!; // DeltaV
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // #Forge-Change
 
     private readonly SpriteSystem _spriteSystem;
     private readonly LatheSystem _lathe;
@@ -44,6 +45,10 @@ public sealed partial class LatheMenu : DefaultWindow
     public EntityUid Entity;
 
     private uint? _lastMiningPoints; // DeltaV: used to avoid Loc.GetString every frame
+    // #Forge-Change-Start
+    private LatheProductionTiming? _productionTiming;
+    private long? _displayedProductionSeconds;
+    // #Forge-Change-End
 
     public LatheMenu()
     {
@@ -127,6 +132,7 @@ public sealed partial class LatheMenu : DefaultWindow
     {
         base.FrameUpdate(args);
 
+        UpdateProductionProgress(); // #Forge-Change
         if (_entityManager.TryGetComponent<MiningPointsComponent>(Entity, out var points))
             UpdateMiningPoints(points.Points);
     }
@@ -323,17 +329,48 @@ public sealed partial class LatheMenu : DefaultWindow
         }
     }
 
-    public void SetQueueInfo(LatheRecipePrototype? recipe)
+    // #Forge-Change-Start
+    public void SetQueueInfo(LatheRecipePrototype? recipe, LatheProductionTiming? timing)
     {
         FabricatingContainer.Visible = recipe != null;
+        FabricatingProgress.Visible = timing != null;
+        FabricatingTime.Visible = timing != null;
+        _productionTiming = timing;
+        _displayedProductionSeconds = null;
+
         if (recipe == null)
             return;
 
-        FabricatingDisplayContainer.Children.Clear();
+        FabricatingDisplayContainer.DisposeAllChildren();
         FabricatingDisplayContainer.AddChild(GetRecipeDisplayControl(recipe));
-
         NameLabel.Text = _lathe.GetRecipeName(recipe);
+        FabricatingContainer.ToolTip = NameLabel.Text;
+        UpdateProductionProgress();
     }
+
+    private void UpdateProductionProgress()
+    {
+        if (_productionTiming is not { } timing)
+            return;
+
+        var now = timing.PoweredOffAt ?? _timing.CurTime;
+        var duration = timing.Duration.TotalSeconds;
+        var elapsed = Math.Clamp((now - timing.StartTime).TotalSeconds, 0, duration);
+        FabricatingProgress.Value = (float) (elapsed / duration);
+
+        var remaining = (long) Math.Ceiling(duration - elapsed);
+        if (_displayedProductionSeconds == remaining)
+            return;
+
+        _displayedProductionSeconds = remaining;
+        var time = remaining < 3600
+            ? $"{remaining / 60}:{remaining % 60:00}"
+            : $"{remaining / 3600}:{remaining / 60 % 60:00}:{remaining % 60:00}";
+        FabricatingTime.Text = timing.PoweredOffAt != null
+            ? Loc.GetString("lathe-menu-production-paused", ("time", time))
+            : time;
+    }
+    // #Forge-Change-End
 
     public Control GetRecipeDisplayControl(LatheRecipePrototype recipe)
     {

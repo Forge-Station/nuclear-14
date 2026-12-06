@@ -1,0 +1,39 @@
+- type: entity
+  id: N14ResearchDiskPrinter
+  parent: BaseMachinePowered
+  name: faction research disk printer
+  description: Prints point disks for a faction research workbench. Printing time depends on the denomination.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Machines/rndpointsource.rsi
+    layers:
+    - state: rndpointsource-off
+    - state: rndpointsource
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+  - type: Appearance
+  - type: ApcPowerReceiver
+    powerLoad: 2500
+  - type: Lathe
+    producingSound: /Audio/Machines/circuitprinter.ogg
+    staticRecipes:
+    - N14PrintFactionResearchDisk
+    - N14PrintFactionResearchDisk1000
+    - N14PrintFactionResearchDisk2500
+    - N14PrintFactionResearchDisk5000
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Plastic
+  - type: ActivatableUI
+    key: enum.LatheUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.LatheUiKey.Key:
+        type: LatheBoundUserInterface

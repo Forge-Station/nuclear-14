@@ -10,6 +10,10 @@
       randomizeName: true
     - type: Loadout
       prototypes: [TownspersonGear]
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Townsfolk
+    #Forge-Change-End
     - type: NpcFactionMember
       factions:
       - Wastelander

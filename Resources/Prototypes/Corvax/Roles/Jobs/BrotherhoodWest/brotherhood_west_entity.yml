@@ -1,5 +1,15 @@
+#Forge-Change-Start
 - type: entity
   parent: N14MobHumanBoS
+  id: N14MobHumanBoSWestBase
+  abstract: true
+  components:
+  - type: FactionResearchAffiliation
+    faction: BrotherhoodWest
+#Forge-Change-End
+
+- type: entity
+  parent: N14MobHumanBoSWestBase #Forge-Change
   id: N14BoSWestElderCommander
   name: BoSWestElderCommander
   components:
@@ -22,7 +32,7 @@
       - BrotherhoodWest
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWestBase #Forge-Change
   id: N14MobHumanBoSWestKnight
   name: BoSWestKnight
   components:
@@ -36,7 +46,7 @@
       factions:
       - BrotherhoodWest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWestBase #Forge-Change
   id: N14MobHumanBoSWestPaladin
   name: BoSWestPaladin
   components:
@@ -57,7 +67,7 @@
       factions:
       - BrotherhoodWest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWestBase #Forge-Change
   id: N14MobHumanBoSWestScribe
   name: BoSWestScribe
   components:
@@ -74,7 +84,7 @@
       factions:
       - BrotherhoodWest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWestBase #Forge-Change
   id: N14MobHumanBoSWestGunsmith
   name: BoSWestGunsmith
   components:

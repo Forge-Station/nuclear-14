@@ -1,26 +1,24 @@
-using System.Linq;
+// #Forge-Change-Start
 using Content.Server.Cargo.Components;
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Shared._Misfits.FactionResearch;
 using Content.Shared._Misfits.FactionResearch.Components;
 using Content.Shared._Misfits.FactionResearch.Prototypes;
-using Content.Shared.Interaction;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
 using Content.Shared.UserInterface;
-using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
-using Robust.Server.Player;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
+// #Forge-Change-End
 
 namespace Content.Server._Misfits.FactionResearch;
 
@@ -32,21 +30,30 @@ public sealed class FactionResearchSystem : EntitySystem
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    // #Forge-Change-Start
+    [Dependency] private readonly SharedStorageSystem _storage = default!;
     private static readonly SoundPathSpecifier FaxSound = new("/Audio/Machines/printer.ogg");
-    private readonly Dictionary<EntityUid, EntityUid> _tabsUsers = new();
-    private readonly Dictionary<EntityUid, ICommonSession> _tabsSessions = new();
+    private readonly HashSet<EntityUid> _uiUpdates = new();
+    // #Forge-Change-End
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<FactionResearchComponent, AfterActivatableUIOpenEvent>(OnAfterUiOpen);
+        // #Forge-Change-Start
+        SubscribeLocalEvent<FactionResearchComponent, BoundUIOpenedEvent>(OnUiOpened);
+        SubscribeLocalEvent<UserInterfaceUserComponent, RoleAddedEvent>(OnActorRoleChanged);
+        SubscribeLocalEvent<UserInterfaceUserComponent, RoleRemovedEvent>(OnActorRoleChanged);
+        SubscribeLocalEvent<UserInterfaceUserComponent, MindAddedMessage>(OnActorMindChanged);
+        SubscribeLocalEvent<UserInterfaceUserComponent, MindRemovedMessage>(OnActorMindChanged);
+        SubscribeNetworkEvent<FactionResearchRequestStateMessage>(OnRequestState);
+        SubscribeLocalEvent<FactionResearchComponent, FactionResearchOpenStorageMessage>(OnOpenStorage);
+        SubscribeLocalEvent<FactionResearchComponent, EntInsertedIntoContainerMessage>(OnStorageChanged);
+        SubscribeLocalEvent<FactionResearchComponent, EntRemovedFromContainerMessage>(OnStorageChanged);
+        // #Forge-Change-End
         SubscribeLocalEvent<FactionResearchComponent, FactionResearchPrintMessage>(OnPrint);
         SubscribeLocalEvent<FactionResearchComponent, FactionResearchConvertMessage>(OnConvert);
         SubscribeLocalEvent<FactionResearchComponent, FactionResearchWithdrawDiskMessage>(OnWithdrawDisk);
-        SubscribeLocalEvent<FactionResearchComponent, BoundUIClosedEvent>(OnBoundUiClosed);
-        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
     }
 
     public override void Update(float frameTime)
@@ -75,8 +82,20 @@ public sealed class FactionResearchSystem : EntitySystem
                 continue;
 
             research.Points[source.Faction] = GetPoints(research, source.Faction) + source.PointsPerSecond;
-            Dirty(bench, research);
+            _uiUpdates.Add(bench); // #Forge-Change
         }
+
+        // #Forge-Change-Start
+        foreach (var bench in _uiUpdates)
+        {
+            if (!TryComp<FactionResearchComponent>(bench, out var research))
+                continue;
+
+            foreach (var user in _ui.GetActors(bench, FactionResearchUiKey.Key))
+                SendState(bench, research, user);
+        }
+        _uiUpdates.Clear();
+        // #Forge-Change-End
     }
 
     private bool TryFindBench(TransformComponent sourceXform, float radius, out EntityUid bench)
@@ -105,55 +124,84 @@ public sealed class FactionResearchSystem : EntitySystem
         return research.Points.GetValueOrDefault(faction, 0);
     }
 
+    // #Forge-Change-Start
     private ProtoId<DepartmentPrototype>? GetUserFaction(EntityUid user)
     {
-        if (!TryComp<MindContainerComponent>(user, out var mindContainer))
-            return null;
+        // Taking over a spawned faction body retains the previous job on the player's mind.
+        if (TryComp<FactionResearchAffiliationComponent>(user, out var affiliation))
+            return affiliation.Faction;
 
-        if (!_jobs.MindTryGetJob(mindContainer.Mind, out _, out var jobPrototype))
-            return null;
-
-        if (!_jobs.TryGetDepartment(jobPrototype.ID, out var department))
-            return null;
-
-        return department.ID;
-    }
-
-    private void OnAfterUiOpen(EntityUid uid, FactionResearchComponent component, AfterActivatableUIOpenEvent args)
-    {
-        _tabsUsers[uid] = args.User;
-
-        if (_player.TryGetSessionByEntity(args.User, out var session))
-            _tabsSessions[uid] = session;
-
-        UpdateUi(uid, component, args.User);
-    }
-
-    private void OnBoundUiClosed(EntityUid uid, FactionResearchComponent component, BoundUIClosedEvent args)
-    {
-        if (args.UiKey is not FactionResearchUiKey)
-            return;
-
-        _tabsUsers.Remove(uid);
-        _tabsSessions.Remove(uid);
-    }
-
-    private void OnPlayerAttached(PlayerAttachedEvent args)
-    {
-        if (args.Player.AttachedEntity is not { } body)
-            return;
-
-        foreach (var (uid, session) in _tabsSessions)
+        if (TryComp<MindContainerComponent>(user, out var mindContainer)
+            && _jobs.MindTryGetJob(mindContainer.Mind, out _, out var job)
+            && _jobs.TryGetDepartment(job.ID, out var department))
         {
-            if (session != args.Player)
-                continue;
+            return department.ID;
+        }
 
-            _tabsUsers[uid] = body;
+        return null;
+    }
 
-            if (TryComp<FactionResearchComponent>(uid, out var research))
-                UpdateUi(uid, research, body);
+    private void OnActorRoleChanged(EntityUid uid, UserInterfaceUserComponent actor, RoleEvent args)
+    {
+        QueueActorUpdates(actor);
+    }
+
+    private void OnActorMindChanged(EntityUid uid, UserInterfaceUserComponent actor, MindEvent args)
+    {
+        QueueActorUpdates(actor);
+    }
+
+    private void QueueActorUpdates(UserInterfaceUserComponent actor)
+    {
+        foreach (var (bench, keys) in actor.OpenInterfaces)
+        {
+            if (keys.Contains(FactionResearchUiKey.Key))
+                _uiUpdates.Add(bench);
         }
     }
+
+    private void OnUiOpened(EntityUid uid, FactionResearchComponent component, BoundUIOpenedEvent args)
+    {
+        if (Equals(args.UiKey, FactionResearchUiKey.Key))
+            _ui.SetUiState(uid, FactionResearchUiKey.Key, new FactionResearchViewReadyState());
+    }
+
+    private void OnRequestState(FactionResearchRequestStateMessage message, EntitySessionEventArgs args)
+    {
+        // Observers may read an open window even when they cannot perform workbench actions.
+        if (args.SenderSession.AttachedEntity is not { } viewer
+            || !TryGetEntity(message.Bench, out var bench)
+            || bench is not { } uid
+            || !HasComp<FactionResearchComponent>(uid)
+            || !_ui.IsUiOpen(uid, FactionResearchUiKey.Key, viewer))
+            return;
+
+        _uiUpdates.Add(uid);
+    }
+
+    private void SendState(EntityUid uid, FactionResearchComponent component, EntityUid user)
+    {
+        RaiseNetworkEvent(BuildResearchState(uid, component, user), user);
+    }
+
+    private void OnStorageChanged(EntityUid uid, FactionResearchComponent component, ContainerModifiedMessage args)
+    {
+        if (TryComp<StorageComponent>(uid, out var storage) && args.Container == storage.Container)
+            _uiUpdates.Add(uid);
+    }
+
+    private void OnOpenStorage(
+        EntityUid uid,
+        FactionResearchComponent component,
+        FactionResearchOpenStorageMessage args)
+    {
+        if (_ui.IsUiOpen(uid, StorageComponent.StorageUiKey.Key, args.Actor))
+            return;
+
+        _ui.CloseUserUis<StorageComponent.StorageUiKey>(args.Actor);
+        _storage.OpenStorageUI(uid, args.Actor, silent: false);
+    }
+    // #Forge-Change-End
 
     private void OnPrint(EntityUid uid, FactionResearchComponent component, FactionResearchPrintMessage args)
     {
@@ -202,8 +250,7 @@ public sealed class FactionResearchSystem : EntitySystem
         if (learned)
             component.NextPrint = _timing.CurTime + component.PrintCooldown;
 
-        Dirty(uid, component);
-        UpdateUi(uid, component, args.Actor);
+        _uiUpdates.Add(uid); // #Forge-Change
     }
 
     private static string GetPrintGroup(FactionResearchPrintPrototype print)
@@ -265,7 +312,7 @@ public sealed class FactionResearchSystem : EntitySystem
         if (!TryGetEntity(args.Item, out var item) || item == null)
             return;
 
-        if (!storage.Container.Contains(item.Value))
+        if (!storage.Container.Contains(item.Value) || EntityManager.IsQueuedForDeletion(item.Value)) // #Forge-Change
             return;
 
         var points = GetItemValue(item.Value);
@@ -275,11 +322,14 @@ public sealed class FactionResearchSystem : EntitySystem
         component.Points[faction.Value] = GetPoints(component, faction.Value) + points;
         _popup.PopupEntity(Loc.GetString("faction-research-converted", ("points", points)), uid, args.Actor);
         QueueDel(item.Value);
-        Dirty(uid, component);
-        UpdateUi(uid, component, args.Actor);
+        _uiUpdates.Add(uid); // #Forge-Change
     }
 
-    private void OnWithdrawDisk(EntityUid uid, FactionResearchComponent component, FactionResearchWithdrawDiskMessage args)
+    // #Forge-Change-Start
+    private void OnWithdrawDisk(
+        EntityUid uid,
+        FactionResearchComponent component,
+        FactionResearchWithdrawDiskMessage args)
     {
         var faction = GetUserFaction(args.Actor);
         if (faction == null || args.Amount <= 0)
@@ -294,11 +344,10 @@ public sealed class FactionResearchSystem : EntitySystem
         var disk = Spawn("N14FactionResearchDiskBase", Transform(uid).Coordinates);
         var value = EnsureComp<FactionResearchValueComponent>(disk);
         value.PointsOverride = args.Amount;
-        Dirty(disk, value);
 
-        Dirty(uid, component);
-        UpdateUi(uid, component, args.Actor);
+        _uiUpdates.Add(uid);
     }
+    // #Forge-Change-End
 
     public int GetItemValue(EntityUid item)
     {
@@ -316,23 +365,20 @@ public sealed class FactionResearchSystem : EntitySystem
         return (int) MathF.Ceiling((float) price * multiplier);
     }
 
-    public void UpdateUi(EntityUid uid, FactionResearchComponent? component = null, EntityUid? user = null)
-    {
-        if (!Resolve(uid, ref component, false) || user == null)
-            return;
-
-        _ui.SetUiState(uid, FactionResearchUiKey.Key, BuildResearchState(uid, component, user.Value));
-    }
-
-    private FactionResearchBoundInterfaceState BuildResearchState(EntityUid uid, FactionResearchComponent component, EntityUid user)
+    // #Forge-Change-Start
+    private FactionResearchStateMessage BuildResearchState(
+        EntityUid uid,
+        FactionResearchComponent component,
+        EntityUid user)
     {
         var faction = GetUserFaction(user);
 
-        var state = new FactionResearchBoundInterfaceState
+        var state = new FactionResearchStateMessage
         {
+            Bench = GetNetEntity(uid),
             Faction = faction?.Id ?? string.Empty,
             Points = faction == null ? 0 : GetPoints(component, faction.Value),
-            CanCraft = false,
+            NextPrint = component.NextPrint,
         };
 
         if (faction != null)
@@ -344,27 +390,35 @@ public sealed class FactionResearchSystem : EntitySystem
 
                 var learned = print.RandomSheet == null && component.LearnedPrints.Contains(print.ID);
                 var unlocked = IsTierUnlocked(component, print);
+                var name = print.ID;
+
+                if (print.Name is { } locName)
+                    name = Loc.GetString(locName);
+                else if (print.Item is { } item)
+                    name = _proto.Index<EntityPrototype>(item).Name;
 
                 state.Prints.Add(new FactionResearchPrintState
                 {
                     Id = print.ID,
-                    Name = print.Name is { } locName
-                        ? Loc.GetString(locName)
-                        : print.Item is { } item ? _proto.Index<EntityPrototype>(item).Name : print.ID,
-                    Category = print.Category is { } category ? Loc.GetString(category) : string.Empty,
+                    Name = name,
+                    Group = GetPrintGroup(print),
+                    Blueprint = print.Item,
+                    Random = print.RandomSheet != null,
                     Tier = print.Tier,
                     Cost = print.Cost,
                     Learned = learned,
                     Locked = !learned && !unlocked,
-                    Available = learned || (unlocked && state.Points >= print.Cost),
                 });
             }
         }
 
-        if (TryComp<StorageComponent>(uid, out var storage))
+        if (faction != null && TryComp<StorageComponent>(uid, out var storage))
         {
             foreach (var item in storage.Container.ContainedEntities)
             {
+                if (EntityManager.IsQueuedForDeletion(item))
+                    continue;
+
                 var value = GetItemValue(item);
                 if (value <= 0)
                     continue;
@@ -380,4 +434,5 @@ public sealed class FactionResearchSystem : EntitySystem
 
         return state;
     }
+    // #Forge-Change-End
 }

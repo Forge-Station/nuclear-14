@@ -3,6 +3,10 @@
   id: N14MobHumanWastelander
   name: Wastelander
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Wastelander
+    #Forge-Change-End
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/wastelanders.rsi
       state: wastelander
@@ -34,6 +38,10 @@
   id: N14MobHumanReporter
   name: Reporter
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Townsfolk
+    #Forge-Change-End
     - type: Icon
       state: reporter
     - type: RandomHumanoidAppearance
@@ -64,6 +72,10 @@
   id: N14MobHumanFarmer
   name: Farmer
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Townsfolk
+    #Forge-Change-End
     - type: Icon
       state: farmer
     - type: RandomHumanoidAppearance
@@ -79,6 +91,10 @@
   id: N14MobHumanChaplain
   name: Chaplain
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Townsfolk
+    #Forge-Change-End
     - type: Icon
       state: chaplain
     - type: RandomHumanoidAppearance
@@ -94,6 +110,10 @@
   id: N14MobHumanBartender
   name: Bartender
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Townsfolk
+    #Forge-Change-End
     - type: Icon
       state: bartender
     - type: RandomHumanoidAppearance
