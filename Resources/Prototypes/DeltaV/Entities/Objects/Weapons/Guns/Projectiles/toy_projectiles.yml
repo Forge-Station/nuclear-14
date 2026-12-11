@@ -4,6 +4,7 @@
   name: BB
   parent: BaseItem
   components:
+    - type: NonLethalOnExecution #Forge-Change
     - type: Item
       size: Tiny
     - type: Reflective

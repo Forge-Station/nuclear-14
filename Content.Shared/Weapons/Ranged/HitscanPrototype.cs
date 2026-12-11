@@ -20,6 +20,12 @@ public sealed partial class HitscanPrototype : IPrototype, IShootable
     [ViewVariables(VVAccess.ReadWrite), DataField("damage")]
     public DamageSpecifier? Damage;
 
+    // #Forge-Change-Start
+    /// <summary>Apply normal beam damage during an execution.</summary>
+    [DataField]
+    public bool NonLethalOnExecution;
+    // #Forge-Change-End
+
     [ViewVariables(VVAccess.ReadOnly), DataField("muzzleFlash")]
     public SpriteSpecifier? MuzzleFlash;
 
