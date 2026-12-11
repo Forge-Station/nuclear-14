@@ -4,11 +4,13 @@ using Content.Server.Cargo.Systems;
 using Content.Shared.Contests;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Weapons.Ranged.Components;
+using Content.Shared._Forge.Weapons.Ranged.Components; // #Forge-Change
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Effects;
 using Content.Shared.Projectiles;
+using Content.Shared.Verbs; // #Forge-Change
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
@@ -44,6 +46,8 @@ public sealed partial class GunSystem : SharedGunSystem
     {
         base.Initialize();
         SubscribeLocalEvent<BallisticAmmoProviderComponent, PriceCalculationEvent>(OnBallisticPrice);
+        // #Forge-Change
+        SubscribeLocalEvent<AmmoCounterDisplayComponent, GetVerbsEvent<AlternativeVerb>>(OnAmmoCounterDisplayVerbs);
     }
 
     private void OnBallisticPrice(EntityUid uid, BallisticAmmoProviderComponent component, ref PriceCalculationEvent args)
@@ -62,10 +66,14 @@ public sealed partial class GunSystem : SharedGunSystem
         args.Price += price * component.UnspawnedCount;
     }
 
+    // #Forge-Change-Start
     public override void Shoot(EntityUid gunUid, GunComponent gun, List<(EntityUid? Entity, IShootable Shootable)> ammo,
-        EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse, EntityUid? user = null, bool throwItems = false)
+        EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse,
+        EntityUid? user = null, bool throwItems = false, EntityUid? executionTarget = null) // #Forge-Change-End
     {
         userImpulse = true;
+        // #Forge-Change: The shooter also needs server audio when a DoAfter fires the shot.
+        var predictingUser = executionTarget == null ? user : null;
 
         if (user != null)
         {
@@ -81,6 +89,16 @@ public sealed partial class GunSystem : SharedGunSystem
         var fromMap = fromCoordinates.ToMap(EntityManager, TransformSystem);
         var toMap = toCoordinates.ToMapPos(EntityManager, TransformSystem);
         var mapDirection = toMap - fromMap.Position;
+        // #Forge-Change-Start
+        var contactShot = executionTarget != null && mapDirection == Vector2.Zero;
+        if (contactShot)
+        {
+            // Same-tile shots have no aim vector and cannot impart directional recoil.
+            mapDirection = TransformSystem.GetWorldRotation(gunUid).ToVec();
+            userImpulse = false;
+        }
+        // #Forge-Change-End
+
         var mapAngle = mapDirection.ToAngle();
         var angle = GetRecoilAngle(Timing.CurTime, gun, mapDirection.ToAngle(), user);
 
@@ -89,9 +107,15 @@ public sealed partial class GunSystem : SharedGunSystem
             ? fromCoordinates.WithEntityId(gridUid, EntityManager)
             : new EntityCoordinates(MapManager.GetMapEntityId(fromMap.MapId), fromMap.Position);
 
-        // Update shot based on the recoil
-        toMap = fromMap.Position + angle.ToVec() * mapDirection.Length();
-        mapDirection = toMap - fromMap.Position;
+        // #Forge-Change-Start
+        // Aimed executions use the selected target's direction. Pellet spread still applies.
+        if (executionTarget == null)
+        {
+            toMap = fromMap.Position + angle.ToVec() * mapDirection.Length();
+            mapDirection = toMap - fromMap.Position;
+        }
+        // #Forge-Change-End
+
         var gunVelocity = Physics.GetMapLinearVelocity(fromEnt);
 
         // I must be high because this was getting tripped even when true.
@@ -129,7 +153,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     else
                     {
                         userImpulse = false;
-                        Audio.PlayPredicted(gun.SoundEmpty, gunUid, user);
+                        Audio.PlayPredicted(gun.SoundEmpty, gunUid, predictingUser); // #Forge-Change
                     }
 
                     // Something like ballistic might want to leave it in the container still
@@ -157,7 +181,14 @@ public sealed partial class GunSystem : SharedGunSystem
                     //in the situation when user == null, means that the cannon fires on its own (via signals). And we need the gun to not fire by itself in this case
                     var lastUser = user ?? gunUid;
 
-                    if (hitscan.Reflective != ReflectType.None)
+                    // #Forge-Change-Start
+                    var lethalExecution = false;
+                    if (executionTarget is { } victim)
+                    {
+                        (lastHit, lethalExecution) = TraceExecutionHitscan(hitscan, fromCoordinates, dir, gunUid,
+                            user, victim, contactShot);
+                    }
+                    else if (hitscan.Reflective != ReflectType.None) // #Forge-Change-End
                     {
                         for (var reflectAttempt = 0; reflectAttempt < 3; reflectAttempt++)
                         {
@@ -219,7 +250,10 @@ public sealed partial class GunSystem : SharedGunSystem
                         var dmg = hitscan.Damage;
 
                         var hitName = ToPrettyString(hitEntity);
-                        if (dmg != null)
+                        // #Forge-Change-Start
+                        if (lethalExecution)
+                            dmg = ApplyShotDamage(hitEntity, dmg, user, lethalExecution);
+                        else if (dmg != null) // #Forge-Change-End
                             dmg = Damageable.TryChangeDamage(hitEntity, dmg, origin: user);
 
                         // check null again, as TryChangeDamage returns modified damage values
@@ -248,12 +282,12 @@ public sealed partial class GunSystem : SharedGunSystem
                             }
                         }
                     }
-                    else
+                    else if (executionTarget == null) // #Forge-Change: execution traces draw their own misses.
                     {
                         FireEffects(fromEffect, hitscan.MaxLength, dir.ToAngle(), hitscan);
                     }
 
-                    Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
+                    Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, predictingUser); // #Forge-Change
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -275,30 +309,34 @@ public sealed partial class GunSystem : SharedGunSystem
                 var angles = LinearSpread(mapAngle - spreadEvent.Spread / 2,
                     mapAngle + spreadEvent.Spread / 2, ammoSpreadComp.Count);
 
-                ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, gunUid, user);
+                // #Forge-Change
+                ShootOrThrow(ammoEnt, angles[0].ToVec(), gunVelocity, gun, gunUid, user, executionTarget);
                 shotProjectiles.Add(ammoEnt);
 
                 for (var i = 1; i < ammoSpreadComp.Count; i++)
                 {
                     var newuid = Spawn(ammoSpreadComp.Proto, fromEnt);
-                    ShootOrThrow(newuid, angles[i].ToVec(), gunVelocity, gun, gunUid, user);
+                    // #Forge-Change
+                    ShootOrThrow(newuid, angles[i].ToVec(), gunVelocity, gun, gunUid, user, executionTarget);
                     shotProjectiles.Add(newuid);
                 }
             }
             else
             {
-                ShootOrThrow(ammoEnt, mapDirection, gunVelocity, gun, gunUid, user);
+                ShootOrThrow(ammoEnt, mapDirection, gunVelocity, gun, gunUid, user, executionTarget); // #Forge-Change
                 shotProjectiles.Add(ammoEnt);
             }
 
             MuzzleFlash(gunUid, ammoComp, mapDirection.ToAngle(), user);
-            Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
+            Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, predictingUser); // #Forge-Change
         }
     }
 
-    private void ShootOrThrow(EntityUid uid, Vector2 mapDirection, Vector2 gunVelocity, GunComponent gun, EntityUid gunUid, EntityUid? user)
+    // #Forge-Change-Start
+    private void ShootOrThrow(EntityUid uid, Vector2 mapDirection, Vector2 gunVelocity, GunComponent gun,
+        EntityUid gunUid, EntityUid? user, EntityUid? executionTarget = null) // #Forge-Change-End
     {
-        if (gun.Target is { } target && !TerminatingOrDeleted(target))
+        if ((executionTarget ?? gun.Target) is { } target && !TerminatingOrDeleted(target)) // #Forge-Change
         {
             var targeted = EnsureComp<TargetedProjectileComponent>(uid);
             targeted.Target = target;
@@ -306,7 +344,7 @@ public sealed partial class GunSystem : SharedGunSystem
         }
 
         // Do a throw
-        if (!HasComp<ProjectileComponent>(uid))
+        if (!TryComp<ProjectileComponent>(uid, out var projectile)) // #Forge-Change
         {
             RemoveShootable(uid);
             // TODO: Someone can probably yeet this a billion miles so need to pre-validate input somewhere up the call stack.
@@ -314,6 +352,7 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
+        projectile.ExecutionTarget = executionTarget; // #Forge-Change
         ShootProjectile(uid, mapDirection, gunVelocity, gunUid, user, gun.ProjectileSpeedModified);
     }
 

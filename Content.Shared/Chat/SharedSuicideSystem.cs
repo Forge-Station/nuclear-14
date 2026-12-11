@@ -1,6 +1,8 @@
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Mobs; // #Forge-Change
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems; // #Forge-Change
 using Robust.Shared.Prototypes;
 using System.Linq;
 
@@ -9,35 +11,40 @@ namespace Content.Shared.Chat;
 public sealed class SharedSuicideSystem : EntitySystem
 {
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
+    [Dependency] private readonly MobThresholdSystem _thresholds = default!; // #Forge-Change
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
 
+    // #Forge-Change-Start
     /// <summary>
     /// Applies lethal damage spread out across the damage types given.
     /// </summary>
-    public void ApplyLethalDamage(Entity<DamageableComponent> target, DamageSpecifier damageSpecifier)
+    public DamageSpecifier? ApplyLethalDamage(Entity<DamageableComponent> target, DamageSpecifier damageSpecifier,
+        EntityUid? origin = null)
     {
-        // Create a new damageSpecifier so that we don't make alterations to the original DamageSpecifier
-        // Failing  to do this will permanently change a weapon's damage making it insta-kill people
-        var appliedDamageSpecifier = new DamageSpecifier(damageSpecifier);
-        if (!TryComp<MobThresholdsComponent>(target, out var mobThresholds))
-            return;
+        if (!_thresholds.TryGetThresholdForState(target, MobState.Dead, out var deathThreshold))
+            return null;
 
-        // Mob thresholds are sorted from alive -> crit -> dead,
-        // grabbing the last key will give us how much damage is needed to kill a target from zero
-        // The exact lethal damage amount is adjusted based on their current damage taken
-        var lethalAmountOfDamage = mobThresholds.Thresholds.Keys.Last() - target.Comp.TotalDamage;
-        var totalDamage = appliedDamageSpecifier.GetTotal();
+        var remaining = deathThreshold.Value - target.Comp.TotalDamage;
+        if (remaining <= 0)
+            return null;
 
-        // Removing structural because it causes issues against entities that cannot take structural damage,
-        // then getting the total to use in calculations for spreading out damage.
-        appliedDamageSpecifier.DamageDict.Remove("Structural");
+        var damage = new DamageSpecifier();
+        foreach (var (type, amount) in damageSpecifier.DamageDict)
+        {
+            if (amount > 0 && type != "Structural" && target.Comp.Damage.DamageDict.ContainsKey(type))
+                damage.DamageDict.Add(type, amount);
+        }
 
-        // Split the total amount of damage needed to kill the target by every damage type in the DamageSpecifier
-        foreach (var (key, value) in appliedDamageSpecifier.DamageDict)
-            appliedDamageSpecifier.DamageDict[key] = Math.Ceiling((double) (value * lethalAmountOfDamage / totalDamage));
+        if (damage.Empty)
+            damage.DamageDict.Add("Blunt", 1);
 
-        _damageableSystem.TryChangeDamage(target, appliedDamageSpecifier, true, origin: target);
+        var scale = (double) remaining / (double) damage.GetTotal();
+        foreach (var (type, amount) in damage.DamageDict)
+            damage.DamageDict[type] = Math.Ceiling((double) amount * scale);
+
+        return _damageableSystem.TryChangeDamage(target, damage, true, origin: origin ?? target.Owner);
     }
+    // #Forge-Change-End
 
     /// <summary>
     /// Applies lethal damage in a single type, specified by a single damage type.

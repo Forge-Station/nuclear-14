@@ -69,26 +69,30 @@ public sealed class WieldableSystem : EntitySystem
         }
     }
 
+    // #Forge-Change-Start
+    public bool RequiresWieldToShoot(EntityUid weapon, EntityUid user)
+    {
+        return HasComp<GunRequiresWieldComponent>(weapon) &&
+            TryComp<WieldableComponent>(weapon, out var wieldable) && !wieldable.Wielded &&
+            !(HasComp<DualWieldableComponent>(weapon) && HasComp<AmbidextrousComponent>(user));
+    }
+    // #Forge-Change-End
+
     private void OnShootAttempt(EntityUid uid, GunRequiresWieldComponent component, ref ShotAttemptedEvent args)
     {
-        // Forge-Change: ambidextrous users can fire one-handed sidearms without wielding.
-        if (HasComp<DualWieldableComponent>(uid) && HasComp<AmbidextrousComponent>(args.User))
+        if (!RequiresWieldToShoot(uid, args.User)) // #Forge-Change
             return;
 
-        if (TryComp<WieldableComponent>(uid, out var wieldable) &&
-            !wieldable.Wielded)
-        {
-            args.Cancel();
+        args.Cancel();
 
-            var time = _timing.CurTime;
-            if (time > component.LastPopup + component.PopupCooldown &&
-                !HasComp<MeleeWeaponComponent>(uid) &&
-                !HasComp<MeleeRequiresWieldComponent>(uid))
-            {
-                component.LastPopup = time;
-                var message = Loc.GetString("wieldable-component-requires", ("item", uid));
-                _popupSystem.PopupClient(message, args.Used, args.User);
-            }
+        var time = _timing.CurTime;
+        if (time > component.LastPopup + component.PopupCooldown &&
+            !HasComp<MeleeWeaponComponent>(uid) &&
+            !HasComp<MeleeRequiresWieldComponent>(uid))
+        {
+            component.LastPopup = time;
+            var message = Loc.GetString("wieldable-component-requires", ("item", uid));
+            _popupSystem.PopupClient(message, args.Used, args.User);
         }
     }
 

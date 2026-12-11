@@ -1,6 +1,6 @@
 - type: entity
   name: energy gun
-  parent: BaseWeaponBattery
+  parent: [BaseWeaponBattery, N14BaseFirearmExecution] #Forge-Change
   id: WeaponEnergyGun
   description: "A basic hybrid energy gun with two settings: disable and kill."
   components:
@@ -53,7 +53,7 @@
 
 - type: entity
   name: x-01 multiphase energy gun
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponEnergyGunMultiphase
   description: This is an expensive, modern recreation of an antique laser gun. This gun has several unique firemodes, but lacks the ability to recharge over time.
   components:
@@ -118,7 +118,7 @@
 
 - type: entity
   name: miniature energy gun
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponEnergyGunMini
   description: A light version of the Energy gun with a smaller capacity.
   components:
@@ -187,7 +187,7 @@
 
 - type: entity
   name: PDW-9 Energy Pistol
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponEnergyGunPistol
   description: A military grade sidearm, used by many militia forces throughout the local sector.
   components:
@@ -263,7 +263,7 @@
 
 - type: entity
   name: IK-60 laser carbine
-  parent: BaseWeaponBattery
+  parent: [BaseWeaponBattery, N14BaseFirearmExecution] #Forge-Change
   id: WeaponGunLaserCarbineAutomatic
   description: "A 20 round semi-automatic laser carbine."
   components:

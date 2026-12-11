@@ -1,6 +1,6 @@
 - type: entity
   name: BaseWeaponHeavyMachineGun
-  parent: BaseItem
+  parent: [BaseItem, N14BaseFirearmExecution] #Forge-Change
   id: BaseWeaponHeavyMachineGun
   description: Spray and pray
   abstract: true
@@ -19,7 +19,6 @@
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
   - type: StaticPrice
     price: 500
-  - type: Execution
   # No chamber because HMG may want its own
   - type: MeleeWeapon
     attackRate: 1.5
