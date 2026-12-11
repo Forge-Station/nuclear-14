@@ -2,8 +2,8 @@ using Content.Server.Administration.Logs;
 using Content.Server.Damage.Systems;
 using Content.Server.Effects;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._Forge.Weapons.Ranged.Components; // #Forge-Change
 using Content.Shared.Camera;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Events;
 using Content.Shared.Database;
 using Content.Shared.Projectiles;
@@ -17,7 +17,6 @@ public sealed class ProjectileSystem : SharedProjectileSystem
 {
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
     [Dependency] private readonly GunSystem _guns = default!;
     [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoil = default!;
 
@@ -41,6 +40,7 @@ public sealed class ProjectileSystem : SharedProjectileSystem
         RaiseLocalEvent(target, ref attemptEv);
         if (attemptEv.Cancelled)
         {
+            component.ExecutionTarget = null; // #Forge-Change
             SetShooter(uid, component, target);
             return;
         }
@@ -49,7 +49,11 @@ public sealed class ProjectileSystem : SharedProjectileSystem
         RaiseLocalEvent(uid, ref ev);
 
         var otherName = ToPrettyString(target);
-        var modifiedDamage = _damageableSystem.TryChangeDamage(target, ev.Damage, component.IgnoreResistances, origin: component.Shooter);
+        // #Forge-Change-Start
+        var lethalExecution = component.ExecutionTarget == target && !HasComp<NonLethalOnExecutionComponent>(uid);
+        var modifiedDamage = _guns.ApplyShotDamage(target, ev.Damage, component.Shooter, lethalExecution,
+            component.IgnoreResistances);
+        // #Forge-Change-End
         var deleted = Deleted(target);
 
         if (modifiedDamage is not null && EntityManager.EntityExists(component.Shooter))
@@ -72,6 +76,7 @@ public sealed class ProjectileSystem : SharedProjectileSystem
         }
 
         component.DamagedEntity = true;
+        component.ExecutionTarget = null; // #Forge-Change
 
         if (component.DeleteOnCollide)
             QueueDel(uid);

@@ -84,6 +84,7 @@ public sealed partial class GunSystem : SharedGunSystem
         // Plays animated effects on the client.
         SubscribeNetworkEvent<HitscanEvent>(OnHitscan);
 
+        InitializeAmmoCounterDisplay(); // #Forge-Change
         InitializeMagazineVisuals();
         InitializeSpentAmmo();
         InitializeThrowingAmmoCounter(); // Forge-Change Throwing Ammo Provider
@@ -205,8 +206,10 @@ public sealed partial class GunSystem : SharedGunSystem
         });
     }
 
+    // #Forge-Change-Start
     public override void Shoot(EntityUid gunUid, GunComponent gun, List<(EntityUid? Entity, IShootable Shootable)> ammo,
-        EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse, EntityUid? user = null, bool throwItems = false)
+        EntityCoordinates fromCoordinates, EntityCoordinates toCoordinates, out bool userImpulse,
+        EntityUid? user = null, bool throwItems = false, EntityUid? executionTarget = null) // #Forge-Change-End
     {
         userImpulse = true;
 

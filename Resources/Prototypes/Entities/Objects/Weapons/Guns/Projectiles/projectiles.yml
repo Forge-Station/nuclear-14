@@ -92,7 +92,7 @@
 - type: entity
   id: BaseBulletPractice
   name: base bullet practice
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -107,7 +107,7 @@
 - type: entity
   id: BaseBulletRubber
   name: base bullet rubber
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -179,7 +179,7 @@
 - type: entity
   name: taser bolt
   id: BulletTaser
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: FlyBySound
@@ -221,7 +221,7 @@
 - type: entity
   name : disabler bolt
   id: BulletDisabler
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Reflective
@@ -263,7 +263,7 @@
 - type: entity
   name : disabler bolt practice
   id: BulletDisablerPractice
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: FlyBySound
@@ -700,7 +700,7 @@
 - type: entity
   id: BulletGrenadeBaton
   name: baton grenade
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -794,7 +794,7 @@
 - type: entity
   id: BulletCap
   name: cap bullet
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -926,7 +926,7 @@
 - type: entity
   name : disabler bolt smg
   id: BulletDisablerSmg
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   categories: [ HideSpawnMenu ]
   components:
   - type: Reflective

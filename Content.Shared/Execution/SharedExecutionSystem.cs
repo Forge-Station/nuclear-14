@@ -1,4 +1,10 @@
 using Content.Shared.ActionBlocker;
+// #Forge-Change-Start
+using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
+using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.Wieldable;
+// #Forge-Change-End
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Containers.ItemSlots;
@@ -25,6 +31,11 @@ namespace Content.Shared.Execution;
 /// </summary>
 public sealed class SharedExecutionSystem : EntitySystem
 {
+    // #Forge-Change-Start
+    [Dependency] private readonly SharedGunSystem _guns = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+    [Dependency] private readonly WieldableSystem _wieldable = default!;
+    // #Forge-Change-End
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
@@ -52,22 +63,34 @@ public sealed class SharedExecutionSystem : EntitySystem
 
     private void OnGetInteractionsVerbs(EntityUid uid, ExecutionComponent comp, GetVerbsEvent<UtilityVerb> args)
     {
-        if (args.Hands == null || args.Using == null || !args.CanAccess || !args.CanInteract)
+        if (args.Hands == null || args.Using != uid || !args.CanAccess || !args.CanInteract) // #Forge-Change
             return;
 
         var attacker = args.User;
-        var weapon = args.Using.Value;
+        var weapon = uid; // #Forge-Change
         var victim = args.Target;
 
         if (!CanBeExecuted(victim, attacker, weapon))
             return;
 
+        // #Forge-Change-Start
+        var shoot = HasComp<GunComponent>(weapon);
+        if (!shoot && !HasComp<MeleeWeaponComponent>(weapon))
+            return;
+
+        var needsWield = shoot && _wieldable.RequiresWieldToShoot(weapon, attacker);
+        // #Forge-Change-End
         UtilityVerb verb = new()
         {
             Act = () => TryStartExecutionDoAfter(weapon, victim, attacker, comp),
             Impact = LogImpact.High,
             Text = Loc.GetString("execution-verb-name"),
-            Message = Loc.GetString("execution-verb-message"),
+            // #Forge-Change-Start
+            Disabled = needsWield,
+            Message = needsWield
+                ? Loc.GetString("wieldable-component-requires", ("item", weapon))
+                : Loc.GetString("execution-verb-message"),
+            // #Forge-Change-End
         };
 
         args.Verbs.Add(verb);
@@ -78,6 +101,37 @@ public sealed class SharedExecutionSystem : EntitySystem
         if (!CanBeExecuted(victim, attacker, weapon))
             return;
 
+        // #Forge-Change-Start
+        var shoot = HasComp<GunComponent>(weapon);
+        if (shoot && !CanAimExecutionShot(weapon, attacker, victim))
+            return;
+
+        var after = new ExecutionDoAfterEvent { Shoot = shoot };
+        var doAfter = new DoAfterArgs(EntityManager, attacker, comp.DoAfterDuration, after, weapon, target: victim,
+            used: weapon)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+            MultiplyDelay = !shoot,
+            DistanceThreshold = shoot ? SharedInteractionSystem.InteractionRange : null,
+        };
+
+        if (!shoot)
+            ShowMeleeStartPopup(comp, attacker, victim, weapon);
+
+        if (!_doAfter.TryStartDoAfter(doAfter) || !shoot)
+            return;
+
+        var message = attacker == victim ? "gun-execution-start-self" : "gun-execution-start";
+        _popup.PopupPredicted(Loc.GetString(message, ("user", Identity.Entity(attacker, EntityManager)),
+            ("target", Identity.Entity(victim, EntityManager))), attacker, attacker);
+        // #Forge-Change-End
+    }
+
+    // #Forge-Change
+    private void ShowMeleeStartPopup(ExecutionComponent comp, EntityUid attacker, EntityUid victim, EntityUid weapon)
+    {
         if (attacker == victim)
         {
             ShowExecutionInternalPopup(comp.InternalSelfExecutionMessage, attacker, victim, weapon);
@@ -88,18 +142,16 @@ public sealed class SharedExecutionSystem : EntitySystem
             ShowExecutionInternalPopup(comp.InternalMeleeExecutionMessage, attacker, victim, weapon);
             ShowExecutionExternalPopup(comp.ExternalMeleeExecutionMessage, attacker, victim, weapon);
         }
-
-        var doAfter =
-            new DoAfterArgs(EntityManager, attacker, comp.DoAfterDuration, new ExecutionDoAfterEvent(), weapon, target: victim, used: weapon)
-            {
-                BreakOnMove = true,
-                BreakOnDamage = true,
-                NeedHand = true
-            };
-
-        _doAfter.TryStartDoAfter(doAfter);
-
     }
+
+    // #Forge-Change-Start
+    private bool CanAimExecutionShot(EntityUid weapon, EntityUid attacker, EntityUid victim)
+    {
+        return _guns.TryGetGun(attacker, out var held, out _) && held == weapon &&
+            !_wieldable.RequiresWieldToShoot(weapon, attacker) &&
+            _interaction.InRangeAndAccessible(attacker, victim);
+    }
+    // #Forge-Change-End
 
     public bool CanBeExecuted(EntityUid victim, EntityUid attacker, EntityUid weapon)
     {
@@ -139,7 +191,7 @@ public sealed class SharedExecutionSystem : EntitySystem
 
     private void OnSuicideByEnvironment(Entity<ExecutionComponent> entity, ref SuicideByEnvironmentEvent args)
     {
-        if (!TryComp<MeleeWeaponComponent>(entity, out var melee))
+        if (!entity.Comp.UseForSuicide || !TryComp<MeleeWeaponComponent>(entity, out var melee)) // #Forge-Change
             return;
 
         string? internalMsg = entity.Comp.CompleteInternalSelfExecutionMessage;
@@ -193,15 +245,26 @@ public sealed class SharedExecutionSystem : EntitySystem
         if (args.Handled || args.Cancelled || args.Used == null || args.Target == null)
             return;
 
-        if (!TryComp<MeleeWeaponComponent>(entity, out var meleeWeaponComp))
-            return;
-
         var attacker = args.User;
         var victim = args.Target.Value;
         var weapon = args.Used.Value;
 
         if (!_execution.CanBeExecuted(victim, attacker, weapon))
             return;
+
+        // #Forge-Change-Start
+        if (args.Shoot)
+        {
+            if (TryComp<GunComponent>(weapon, out var gun) && CanAimExecutionShot(weapon, attacker, victim))
+                _guns.ShootExecution((weapon, gun), attacker, victim);
+
+            args.Handled = true;
+            return;
+        }
+
+        if (!TryComp<MeleeWeaponComponent>(entity, out var meleeWeaponComp))
+            return;
+        // #Forge-Change-End
 
         // This is needed so the melee system does not stop it.
         var prev = _combat.IsInCombatMode(attacker);

@@ -171,7 +171,7 @@
 
 - type: entity
   name: svalinn laser pistol
-  parent: BaseWeaponPowerCellSmall
+  parent: [BaseWeaponPowerCellSmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponLaserSvalinn
   description: A cheap and widely used laser pistol.
   components:
@@ -192,7 +192,7 @@
 
 - type: entity
   name: retro laser blaster
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponLaserGun
   description: A weapon using light amplified by the stimulated emission of radiation.
   components:
@@ -215,7 +215,7 @@
 
 - type: entity
   name: makeshift laser pistol
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponMakeshiftLaser
   description: Better pray it won't burn your hands off.
   components:
@@ -238,7 +238,7 @@
 
 - type: entity
   name: tesla gun
-  parent: BaseWeaponBattery
+  parent: [BaseWeaponBattery, N14BaseFirearmExecution] #Forge-Change
   id: WeaponTeslaGun
   description: The power of the primordial element of lightning in your hands.
   components:
@@ -267,7 +267,7 @@
 
 - type: entity
   name: laser rifle
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponLaserCarbine
   description: Favoured by Nanotrasen Security for being cheap and easy to use.
   components:
@@ -309,7 +309,7 @@
 
 - type: entity
   name: pulse pistol
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponPulsePistol
   description: A state of the art energy pistol favoured as a sidearm by the NT operatives.
   components:
@@ -356,7 +356,7 @@
 
 - type: entity
   name: pulse carbine
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponPulseCarbine
   description: A high tech energy carbine favoured by the NT-ERT operatives.
   components:
@@ -387,7 +387,7 @@
 
 - type: entity
   name: pulse rifle
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponPulseRifle
   description: A weapon that is almost as infamous as its users.
   components:
@@ -414,7 +414,7 @@
 
 - type: entity
   name: laser cannon
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponLaserCannon
   description: A heavy duty, high powered laser weapon.
   components:
@@ -493,7 +493,7 @@
 
 - type: entity
   name: x-ray cannon
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponXrayCannon
   description: An experimental weapon that uses concentrated x-ray energy against its target.
   components:
@@ -521,7 +521,7 @@
 
 - type: entity
   name: disabler
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponDisabler
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
   components:
@@ -568,7 +568,7 @@
 
 - type: entity
   name: disabler SMG
-  parent: BaseWeaponBattery
+  parent: [BaseWeaponBattery, N14BaseFirearmExecution] #Forge-Change
   id: WeaponDisablerSMG
   description: Advanced weapon that exhausts organic targets, weakening them until they collapse.
   components:
@@ -642,7 +642,7 @@
 
 - type: entity
   name: taser
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponTaser
   description: A low-capacity, energy-based stun gun used by security teams to subdue targets at range.
   components:
@@ -678,7 +678,7 @@
 
 - type: entity
   name: antique laser pistol
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponAntiqueLaser
   description: This is an antique laser pistol. All craftsmanship is of the highest quality. It is decorated with assistant leather and chrome. The object menaces with spikes of energy.
   components:
@@ -731,7 +731,7 @@
 
 - type: entity
   name: advanced laser pistol
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponAdvancedLaser
   description: An experimental high-energy laser pistol with a self-charging nuclear battery.
   components:
@@ -837,7 +837,7 @@
 
 - type: entity
   name: eye of a behonker
-  parent: BaseWeaponBatterySmall
+  parent: [BaseWeaponBatterySmall, N14BaseFirearmExecution] #Forge-Change
   id: WeaponBehonkerLaser
   description: The eye of a behonker, it fires a laser when squeezed.
   components:
@@ -866,7 +866,7 @@
 
 - type: entity
   name: energy shotgun
-  parent: [BaseWeaponBattery, BaseGunWieldable]
+  parent: [BaseWeaponBattery, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: WeaponEnergyShotgun
   description: A one-of-a-kind prototype energy weapon that uses various shotgun configurations. It offers the possibility of both lethal and non-lethal shots, making it a versatile weapon.
   components:

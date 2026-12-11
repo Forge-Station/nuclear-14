@@ -4,6 +4,12 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Execution;
 
 [Serializable, NetSerializable]
-public sealed partial class ExecutionDoAfterEvent : SimpleDoAfterEvent
+// #Forge-Change-Start
+public sealed partial class ExecutionDoAfterEvent : DoAfterEvent
 {
+    [DataField]
+    public bool Shoot;
+
+    public override DoAfterEvent Clone() => new ExecutionDoAfterEvent { Shoot = Shoot };
 }
+// #Forge-Change-End

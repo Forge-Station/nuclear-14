@@ -2,7 +2,7 @@
 
 - type: entity
   id: N14BaseWeaponPowerCell
-  parent: BaseWeaponBattery
+  parent: [BaseWeaponBattery, N14BaseFirearmExecution] #Forge-Change
   abstract: true
   components:
   - type: Sprite
@@ -271,7 +271,7 @@
 
 - type: entity
   name: recharger rifle
-  parent: [ BaseWeaponBattery, ForgeGunConditionProfileLaser ]
+  parent: [ BaseWeaponBattery, ForgeGunConditionProfileLaser, N14BaseFirearmExecution ] #Forge-Change
   id: N14WeaponLaserRifleRecharger
   description: The first model for a self-charging laser rifle, its low energy consumption and advanced internal battery lets this gun last for centuries without recharging.
   components:
@@ -312,7 +312,7 @@
 
 - type: entity
   name: recharger pistol
-  parent: [ BaseWeaponBatterySmall, ForgeGunConditionProfileLaser ]
+  parent: [ BaseWeaponBatterySmall, ForgeGunConditionProfileLaser, N14BaseFirearmExecution ] #Forge-Change
   id: N14WeaponLaserPistolRecharger
   description: The upgraded version of the recharger rifle, compact but maintaining the same power, its low energy consumption and advanced internal battery makes this gun last for centuries without recharging.
   components:
