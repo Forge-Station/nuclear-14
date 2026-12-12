@@ -1,3 +1,7 @@
+// #Forge-Change-Start
+using Content.Shared.FixedPoint;
+using Content.Shared.Mobs;
+// #Forge-Change-End
 using Content.Shared.Roles;
 using Content.Shared.GameTicking.Prototypes;
 using Robust.Shared.Network;
@@ -176,6 +180,12 @@ namespace Content.Shared.GameTicking
             public bool Observer;
 
             public bool Connected;
+
+            // #Forge-Change-Start
+            public string? LastWords;
+            public MobState? BodyState;
+            public Dictionary<string, FixedPoint2>? DamagePerGroup;
+            // #Forge-Change-End
         }
 
         public string GamemodeTitle { get; }

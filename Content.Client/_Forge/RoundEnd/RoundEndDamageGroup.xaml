@@ -1,0 +1,6 @@
+<PanelContainer xmlns="https://spacestation14.io" StyleClasses="PanelBackgroundLight">
+    <BoxContainer Orientation="Vertical" Margin="2" SeparationOverride="0">
+        <Label Name="Amount" Align="Center" />
+        <Label Name="GroupName" StyleClasses="LabelSubText" />
+    </BoxContainer>
+</PanelContainer>

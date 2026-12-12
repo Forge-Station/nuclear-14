@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Forge.RoundEnd; // #Forge-Change
 using Content.Server.Announcements;
 using Content.Server.Discord;
 using Content.Server.GameTicking.Events;
@@ -30,6 +31,7 @@ namespace Content.Server.GameTicking
         [Dependency] private readonly DiscordWebhook _discord = default!;
         [Dependency] private readonly ITaskManager _taskManager = default!;
         [Dependency] private readonly AnnouncerSystem _announcer = default!;
+        [Dependency] private readonly RoundEndManifestSystem _roundEndManifest = default!; // #Forge-Change
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -405,17 +407,12 @@ namespace Content.Server.GameTicking
 
                 var antag = _roles.MindIsAntagonist(mindId);
 
-                var playerIcName = "Unknown";
+                var playerIcName = Loc.GetString("round-end-manifest-unknown-name"); // #Forge-Change
 
                 if (mind.CharacterName != null)
                     playerIcName = mind.CharacterName;
                 else if (mind.CurrentEntity != null && TryName(mind.CurrentEntity.Value, out var icName))
                     playerIcName = icName;
-
-                if (TryGetEntity(mind.OriginalOwnedEntity, out var entity))
-                {
-                    _pvsOverride.AddGlobalOverride(entity.Value);
-                }
 
                 var roles = _roles.MindGetAllRoles(mindId);
 
@@ -427,7 +424,6 @@ namespace Content.Server.GameTicking
                     // Character name takes precedence over current entity name
                     PlayerICName = playerIcName,
                     PlayerGuid = userId,
-                    PlayerNetEntity = GetNetEntity(entity),
                     Role = antag
                         ? roles.First(role => role.Antagonist).Name
                         : roles.FirstOrDefault().Name ?? Loc.GetString("game-ticker-unknown-role"),
@@ -437,6 +433,7 @@ namespace Content.Server.GameTicking
                     Observer = observer,
                     Connected = connected
                 };
+                _roundEndManifest.PopulatePlayerInfo((mindId, mind), ref playerEndRoundInfo); // #Forge-Change
                 listOfPlayerInfo.Add(playerEndRoundInfo);
             }
 
