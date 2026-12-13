@@ -167,10 +167,13 @@ namespace Content.Shared.Storage
 
         public readonly NetEntity StorageUid;
 
-        public StorageInteractWithItemEvent(NetEntity interactedItemUid, NetEntity storageUid)
+        public readonly uint InteractionId; // #Forge-Change
+
+        public StorageInteractWithItemEvent(NetEntity interactedItemUid, NetEntity storageUid, uint interactionId = 0) // #Forge-Change
         {
             InteractedItemUid = interactedItemUid;
             StorageUid = storageUid;
+            InteractionId = interactionId; // #Forge-Change
         }
     }
 

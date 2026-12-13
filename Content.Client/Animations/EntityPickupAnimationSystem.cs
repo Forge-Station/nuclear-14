@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Shared._Forge.Interaction; // #Forge-Change
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Shared.Animations;
@@ -13,6 +14,7 @@ namespace Content.Client.Animations;
 /// </summary>
 public sealed partial class EntityPickupAnimationSystem : EntitySystem
 {
+    [Dependency] private InteractionEffectSystem _effects = default!; // #Forge-Change
     [Dependency] private AnimationPlayerSystem _animations = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private TransformSystem _transform = default!;
@@ -41,7 +43,7 @@ public sealed partial class EntityPickupAnimationSystem : EntitySystem
 
         var metadata = MetaData(uid);
 
-        if (IsPaused(uid, metadata))
+        if (IsPaused(uid, metadata) || !_effects.CanCopySprite(uid)) // #Forge-Change
             return;
 
         var animatableClone = SpawnAttachedTo("clientsideclone", initial);

@@ -1,0 +1,17 @@
+- type: Tag
+  id: IgnoreInteractionParticle
+
+- type: entity
+  id: N14InteractionEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Forge/Effects/interaction.rsi
+    state: hand
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 1
+  - type: Tag
+    tags:
+    - HideContextMenu
