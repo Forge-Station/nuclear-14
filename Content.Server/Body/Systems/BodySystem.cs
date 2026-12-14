@@ -20,7 +20,7 @@ using Content.Shared.Gibbing.Events;
 
 namespace Content.Server.Body.Systems;
 
-public sealed class BodySystem : SharedBodySystem
+public sealed partial class BodySystem : SharedBodySystem
 {
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IGameTiming _gameTiming = default!;

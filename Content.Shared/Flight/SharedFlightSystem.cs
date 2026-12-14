@@ -8,7 +8,7 @@ using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Flight.Events;
 
 namespace Content.Shared.Flight;
-public abstract class SharedFlightSystem : EntitySystem
+public abstract partial class SharedFlightSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;

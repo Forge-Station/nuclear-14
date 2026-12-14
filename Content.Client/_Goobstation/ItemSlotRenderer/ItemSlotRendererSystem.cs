@@ -21,7 +21,7 @@ namespace Content.Goobstation.Client.ItemSlotRenderer;
 /// with extra layers added on top of the mapped layer.
 /// Updates are event-driven off item-slot changes rather than polled every frame.
 /// </summary>
-public sealed class ItemSlotRendererSystem : EntitySystem
+public sealed partial class ItemSlotRendererSystem : EntitySystem
 {
     [Dependency] private IReflectionManager _reflection = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
@@ -137,7 +137,7 @@ public sealed class ItemSlotRendererSystem : EntitySystem
             {
                 // The item's own sprite is empty (items inside containers can have their
                 // layers cleared client-side), fall back to the prototype's icon.
-                var meta = EntityManager.GetComponent<MetaDataComponent>(item.Value);
+                var meta = Comp<MetaDataComponent>(item.Value);
                 if (meta.EntityPrototype == null)
                 {
                     ClearVisuals(uid, sprite, comp, layerIndex);

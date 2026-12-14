@@ -13,7 +13,7 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.WhiteDream.BloodCult.Constructs.PhaseShift;
 
-public abstract class SharedPhaseShiftSystem : EntitySystem
+public abstract partial class SharedPhaseShiftSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;

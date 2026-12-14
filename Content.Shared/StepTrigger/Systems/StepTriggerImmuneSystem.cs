@@ -5,7 +5,7 @@ using Content.Shared.Tag;
 
 namespace Content.Shared.StepTrigger.Systems;
 
-public sealed class StepTriggerImmuneSystem : EntitySystem
+public sealed partial class StepTriggerImmuneSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
 

@@ -6,7 +6,7 @@ using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.Server.Station.Systems;
 
-public sealed class StationSurfaceSystem : EntitySystem
+public sealed partial class StationSurfaceSystem : EntitySystem
 {
     [Dependency] private BiomeSystem _biome = default!;
     [Dependency] private MapSystem _map = default!;

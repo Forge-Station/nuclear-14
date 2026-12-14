@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Abilities.Psionics;
 using Content.Shared.Actions.Events;
 using Content.Shared.Psionics.Glimmer;
@@ -37,7 +38,7 @@ public sealed partial class AnomalyPowerSystem : EntitySystem
     [Dependency] private ExplosionSystem _boom = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private PuddleSystem _puddle = default!;
     [Dependency] private FlammableSystem _flammable = default!;
 

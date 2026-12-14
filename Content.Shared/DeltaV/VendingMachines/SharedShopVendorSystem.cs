@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.DeltaV.VendingMachines;
 
-public abstract class SharedShopVendorSystem : EntitySystem
+public abstract partial class SharedShopVendorSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private MiningPointsSystem _points = default!;

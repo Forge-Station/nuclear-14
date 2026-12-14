@@ -41,7 +41,7 @@ using Vector2 = System.Numerics.Vector2;
 
 namespace Content.Client.Mapping;
 
-public sealed class MappingState : GameplayStateBase
+public sealed partial class MappingState : GameplayStateBase
 {
     [Dependency] private IClientAdminManager _admin = default!;
     [Dependency] private IEntityManager _entityManager = default!;

@@ -21,7 +21,7 @@ namespace Content.Server.Crafting;
 /// Система рецептов. Она добавляет в описание к инструментам (например наборам скинов) список рецептов которые можно сделать
 /// с помощью лёгких рецептов и этого набора
 /// </summary>
-public sealed class STSkinsKitSystem : EntitySystem
+public sealed partial class STSkinsKitSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ILogManager _logManager = default!;

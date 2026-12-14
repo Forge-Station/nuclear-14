@@ -11,7 +11,7 @@ namespace Content.Shared.Shipyard;
 /// Handles shipyard console interaction.
 /// <c>ShipyardSystem</c> does the heavy lifting serverside.
 /// </summary>
-public abstract class SharedShipyardConsoleSystem : EntitySystem
+public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
     [Dependency] protected AccessReaderSystem _access = default!;
     [Dependency] protected IPrototypeManager _proto = default!;

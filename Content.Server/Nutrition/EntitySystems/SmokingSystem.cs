@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -23,7 +24,7 @@ namespace Content.Server.Nutrition.EntitySystems
     public sealed partial class SmokingSystem : EntitySystem
     {
         [Dependency] private ReactiveSystem _reactiveSystem = default!;
-        [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
         [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
         [Dependency] private AtmosphereSystem _atmos = default!;
         [Dependency] private TransformSystem _transformSystem = default!;

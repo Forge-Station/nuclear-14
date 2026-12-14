@@ -23,12 +23,11 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using InventoryComponent = Content.Shared.Inventory.InventoryComponent;
 using Content.Shared.Traits.Assorted.Components;
-using Robust.Shared.Random;
 using Content.Shared.Eye.Blinding.Systems;
 
 namespace Content.Server.Flash
 {
-    internal sealed class FlashSystem : SharedFlashSystem
+    internal sealed partial class FlashSystem : SharedFlashSystem
     {
         [Dependency] private AppearanceSystem _appearance = default!;
         [Dependency] private AudioSystem _audio = default!;

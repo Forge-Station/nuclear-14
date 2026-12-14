@@ -17,7 +17,7 @@ namespace Content.Shared._EstacaoPirata.Cards.Card;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class CardSystem : EntitySystem
+public sealed partial class CardSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private CardStackSystem _cardStack = default!;
@@ -145,7 +145,7 @@ public sealed class CardSystem : EntitySystem
         {
             return SpawnInContainerOrDrop(prototype, container.Owner, container.ID);
         }
-        return Spawn(prototype, Transform(uid).Coordinates);
+        return SpawnAttachedTo(prototype, Transform(uid).Coordinates);
     }
 
     // Frontier: hacky misuse of the activation verb, but allows us a separate way to draw cards without needing additional buttons and event fiddling

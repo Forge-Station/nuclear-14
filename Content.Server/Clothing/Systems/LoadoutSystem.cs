@@ -25,7 +25,7 @@ using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Clothing.Systems;
 
-public sealed class LoadoutSystem : EntitySystem
+public sealed partial class LoadoutSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private SharedLoadoutSystem _loadout = default!;
@@ -87,14 +87,14 @@ public sealed class LoadoutSystem : EntitySystem
 
         // Try to find back-mounted storage apparatus
         if (_inventory.TryGetSlotEntity(uid, "back", out var item) &&
-            EntityManager.TryGetComponent<StorageComponent>(item, out var inventory))
+            TryComp<StorageComponent>(item, out var inventory))
             // Try inserting the entity into the storage, if it can't, it leaves the loadout item on the ground
             foreach (var loadout in failedLoadouts)
-                if ((!EntityManager.TryGetComponent<ItemComponent>(loadout, out var itemComp)
+                if ((!TryComp<ItemComponent>(loadout, out var itemComp)
                         || !_storage.CanInsert(item.Value, loadout, out _, inventory, itemComp)
                         || !_storage.Insert(item.Value, loadout, out _, playSound: false))
                     && deleteFailed)
-                    EntityManager.QueueDeleteEntity(loadout);
+                    QueueDel(loadout);
 
         foreach (var loadout in allLoadouts)
         {
@@ -103,7 +103,7 @@ public sealed class LoadoutSystem : EntitySystem
                 || Deleted(loadout.Item1))
             {
                 _sawmill.Warning($"Loadout {loadout.Item2.LoadoutName} failed to load properly, deleting.");
-                EntityManager.QueueDeleteEntity(loadout.Item1);
+                QueueDel(loadout.Item1);
 
                 continue;
             }
@@ -123,7 +123,7 @@ public sealed class LoadoutSystem : EntitySystem
 
                 var comp = (Component) _serialization.CreateCopy(component.Component, notNullableOverride: true);
                 comp.Owner = loadout.Item1;
-                EntityManager.AddComponent(loadout.Item1, comp);
+                AddComp(loadout.Item1, comp);
             }
 
             foreach (var function in loadoutProto.Functions)
@@ -206,7 +206,7 @@ public sealed class LoadoutSystem : EntitySystem
             return;
         }    
 
-        EntityManager.DeleteEntity(helmet);
+        Del(helmet);
     }
     // Corvax-Change-End
 }

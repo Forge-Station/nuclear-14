@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 namespace Content.Server.Construction;
 
 /// <inheritdoc/>
-public sealed class FlatpackSystem : SharedFlatpackSystem
+public sealed partial class FlatpackSystem : SharedFlatpackSystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
@@ -88,7 +88,7 @@ public sealed class FlatpackSystem : SharedFlatpackSystem
         if (!MaterialStorage.TryChangeMaterialAmount((ent, null), cost))
             return;
 
-        var flatpack = Spawn(comp.BaseFlatpackPrototype, Transform(ent).Coordinates);
+        var flatpack = SpawnAttachedTo(comp.BaseFlatpackPrototype, Transform(ent).Coordinates);
         SetupFlatpack(flatpack, machineBoard);
         Del(machineBoard);
     }

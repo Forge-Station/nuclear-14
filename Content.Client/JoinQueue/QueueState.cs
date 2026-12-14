@@ -7,7 +7,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client.JoinQueue;
 
-public sealed class QueueState : State
+public sealed partial class QueueState : State
 {
     [Dependency] private IUserInterfaceManager _userInterface = default!;
     [Dependency] private IClientConsoleHost _console = default!;

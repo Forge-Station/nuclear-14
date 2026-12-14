@@ -13,7 +13,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Abilities.Psionics;
 
-public sealed class AssayPowerSystem : EntitySystem
+public sealed partial class AssayPowerSystem : EntitySystem
 {
     [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;
     [Dependency] private IGameTiming _gameTiming = default!;

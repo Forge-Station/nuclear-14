@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Overlays.Switchable;
 
-public abstract class SwitchableOverlaySystem<TComp, TEvent> : EntitySystem
+public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySystem
     where TComp : SwitchableOverlayComponent
     where TEvent : InstantActionEvent
 {

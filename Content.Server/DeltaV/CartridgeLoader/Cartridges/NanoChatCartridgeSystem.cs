@@ -18,7 +18,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.DeltaV.CartridgeLoader.Cartridges;
 
-public sealed class NanoChatCartridgeSystem : EntitySystem
+public sealed partial class NanoChatCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridge = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;

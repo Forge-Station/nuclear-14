@@ -11,7 +11,7 @@ using SignalReceivedEvent = Content.Server.DeviceLinking.Events.SignalReceivedEv
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed class LogicGateSystem : EntitySystem
+public sealed partial class LogicGateSystem : EntitySystem
 {
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;

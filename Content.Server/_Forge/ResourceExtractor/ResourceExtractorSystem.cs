@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.ResourceExtractor;
 
-public sealed class ResourceExtractorSystem : SharedResourceExtractorSystem
+public sealed partial class ResourceExtractorSystem : SharedResourceExtractorSystem
 {
     [Dependency] private ResourceExtractorFuelSystem _fuel = default!;
     [Dependency] private ResourceExtractorOutputSystem _output = default!;

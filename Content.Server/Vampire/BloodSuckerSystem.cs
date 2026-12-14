@@ -21,7 +21,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Vampiric
 {
-    public sealed class BloodSuckerSystem : EntitySystem
+    public sealed partial class BloodSuckerSystem : EntitySystem
     {
         [Dependency] private BodySystem _bodySystem = default!;
         [Dependency] private SharedSolutionContainerSystem _solutionSystem = default!;
@@ -76,7 +76,7 @@ namespace Content.Server.Vampiric
         private void OnHealthExamined(EntityUid uid, BloodSuckedComponent component, HealthBeingExaminedEvent args)
         {
             args.Message.PushNewline();
-            args.Message.AddMarkup(Loc.GetString("bloodsucked-health-examine", ("target", uid)));
+            args.Message.AddMarkupOrThrow(Loc.GetString("bloodsucked-health-examine", ("target", uid)));
         }
 
         private void OnDamageChanged(EntityUid uid, BloodSuckedComponent component, DamageChangedEvent args)
@@ -115,7 +115,7 @@ namespace Content.Server.Vampiric
                 }
 
                 if (_inventorySystem.TryGetSlotEntity(bloodsucker, "mask", out var maskUid) &&
-                    EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+                    TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
                     blocker.Enabled)
                 {
                     _popups.PopupEntity(Loc.GetString("bloodsucker-fail-mask", ("mask", maskUid)), victim, bloodsucker, Shared.Popups.PopupType.Medium);

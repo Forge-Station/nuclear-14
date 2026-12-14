@@ -32,8 +32,8 @@ public sealed partial class NPCUtilitySystem
     private bool CanSelectRetaliationTarget(NPCBlackboard blackboard, EntityUid target, UtilityQueryPrototype query)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        if (!TryComp<TransformComponent>(owner, out var xform) ||
-            !TryComp<TransformComponent>(target, out var targetXform) ||
+        if (!TryComp(owner, out TransformComponent? xform) ||
+            !TryComp(target, out TransformComponent? targetXform) ||
             !xform.Coordinates.TryDistance(EntityManager, _transform, targetXform.Coordinates, out var distance))
             return false;
 

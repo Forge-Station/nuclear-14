@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
@@ -24,7 +25,7 @@ using System.Linq;
 namespace Content.Server.Destructible
 {
     [UsedImplicitly]
-    public sealed class DestructibleSystem : SharedDestructibleSystem
+    public sealed partial class DestructibleSystem : SharedDestructibleSystem
     {
         [Dependency] public IRobustRandom Random = default!;
         public new IEntityManager EntityManager => base.EntityManager;
@@ -36,7 +37,7 @@ namespace Content.Server.Destructible
         [Dependency] public ExplosionSystem ExplosionSystem = default!;
         [Dependency] public StackSystem StackSystem = default!;
         [Dependency] public TriggerSystem TriggerSystem = default!;
-        [Dependency] public SolutionContainerSystem SolutionContainerSystem = default!;
+        [Dependency] public SharedSolutionContainerSystem SolutionContainerSystem = default!;
         [Dependency] public PuddleSystem PuddleSystem = default!;
         [Dependency] public SharedContainerSystem ContainerSystem = default!;
         [Dependency] public IPrototypeManager PrototypeManager = default!;

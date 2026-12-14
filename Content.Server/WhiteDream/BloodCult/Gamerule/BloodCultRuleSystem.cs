@@ -41,7 +41,7 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.WhiteDream.BloodCult.Gamerule;
 
-public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
+public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
 
@@ -129,7 +129,7 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
                     !mindContainer.Mind.HasValue)
                     continue;
 
-                var harvester = Spawn(cult.HarvesterPrototype, Transform(ent.Owner).Coordinates);
+                var harvester = SpawnAttachedTo(cult.HarvesterPrototype, Transform(ent.Owner).Coordinates);
                 _mind.TransferTo(mindContainer.Mind.Value, harvester);
                 _body.GibBody(ent);
             }

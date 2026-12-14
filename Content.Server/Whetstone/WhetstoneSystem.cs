@@ -9,7 +9,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Whetstone;
 
-public sealed class WhetstoneSystem : EntitySystem
+public sealed partial class WhetstoneSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private AudioSystem _audio = default!;

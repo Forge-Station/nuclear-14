@@ -7,7 +7,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Telescope;
 
-public abstract class SharedTelescopeSystem : EntitySystem
+public abstract partial class SharedTelescopeSystem : EntitySystem
 {
     [Dependency] private SharedEyeSystem _eye = default!;
 

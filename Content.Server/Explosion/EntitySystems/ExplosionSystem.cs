@@ -176,7 +176,7 @@ public sealed partial class ExplosionSystem : EntitySystem
             user);
 
         if (explosive.DeleteAfterExplosion ?? delete)
-            EntityManager.QueueDeleteEntity(uid);
+            QueueDel(uid);
     }
 
     /// <summary>
@@ -421,6 +421,6 @@ public sealed partial class ExplosionSystem : EntitySystem
         var value = MathF.Round((1f - component.DamageCoefficient) * 100, 1);
 
         args.Msg.PushNewline();
-        args.Msg.AddMarkup(Loc.GetString(component.Examine, ("value", value)));
+        args.Msg.AddMarkupOrThrow(Loc.GetString(component.Examine, ("value", value)));
     }
 }

@@ -17,7 +17,7 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Shadowkin;
 
-public sealed class EtherealSystem : SharedEtherealSystem
+public sealed partial class EtherealSystem : SharedEtherealSystem
 {
     [Dependency] private VisibilitySystem _visibilitySystem = default!;
     [Dependency] private SharedStealthSystem _stealth = default!;

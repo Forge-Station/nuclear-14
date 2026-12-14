@@ -29,7 +29,7 @@ namespace Content.Server.Chemistry.EntitySystems
     /// <seealso cref="ChemMasterComponent"/>
     /// </summary>
     [UsedImplicitly]
-    public sealed class ChemMasterSystem : EntitySystem
+    public sealed partial class ChemMasterSystem : EntitySystem
     {
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private AudioSystem _audioSystem = default!;
@@ -202,7 +202,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             if (maybeContainer == null)
             {
-                var canister = _entityManager.SpawnEntity(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
+                var canister = _entityManager.SpawnAttachedTo(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
                 _itemSlotsSystem.TryInsert(chemMaster.Owner, SharedChemMaster.OutputSlotName, canister, null);
                 maybeContainer = canister;
             }
@@ -233,7 +233,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             for (var i = 0; i < message.Number; i++)
             {
-                var item = Spawn(PillPrototypeId, Transform(container).Coordinates);
+                var item = SpawnAttachedTo(PillPrototypeId, Transform(container).Coordinates);
                 _storageSystem.Insert(container, item, out _, user: user, storage);
                 _labelSystem.Label(item, message.Label);
 
@@ -270,7 +270,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             if (maybeContainer == null)
             {
-                var canister = _entityManager.SpawnEntity(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
+                var canister = _entityManager.SpawnAttachedTo(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
                 _itemSlotsSystem.TryInsert(chemMaster.Owner, SharedChemMaster.OutputSlotName, canister, null);
                 maybeContainer = canister;
             }

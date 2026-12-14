@@ -9,7 +9,7 @@ namespace Content.Server.Holiday.Christmas;
 /// <summary>
 /// This handles handing out items from item givers.
 /// </summary>
-public sealed class LimitedItemGiverSystem : EntitySystem
+public sealed partial class LimitedItemGiverSystem : EntitySystem
 {
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private HolidaySystem _holiday = default!;
@@ -39,7 +39,7 @@ public sealed class LimitedItemGiverSystem : EntitySystem
             if (item is null)
                 continue;
 
-            var spawned = Spawn(item, coords);
+            var spawned = SpawnAttachedTo(item, coords);
             _hands.PickupOrDrop(args.User, spawned);
         }
 

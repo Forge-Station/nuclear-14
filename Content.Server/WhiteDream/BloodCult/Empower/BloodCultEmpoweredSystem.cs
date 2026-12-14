@@ -9,7 +9,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.WhiteDream.BloodCult.Empower;
 
-public sealed class BloodCultEmpoweredSystem : EntitySystem
+public sealed partial class BloodCultEmpoweredSystem : EntitySystem
 {
     [Dependency] private ITileDefinitionManager _tileDefinition = default!;
 

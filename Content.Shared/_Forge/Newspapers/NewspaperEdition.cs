@@ -83,7 +83,7 @@ public sealed partial class NewspaperEdition
         Blocks = Blocks.Select(block => block.Clone()).ToList(),
     };
 }
-[Prototype("newspaperTemplate")]
+[Prototype]
 public sealed partial class NewspaperTemplatePrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;

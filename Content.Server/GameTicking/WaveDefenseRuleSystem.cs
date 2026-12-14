@@ -24,7 +24,7 @@ namespace Content.Server.GameTicking.Rules;
 /// <summary>
 /// Assign vault dwellers objectives at round-start and late-join.
 /// </summary>
-public sealed class WaveDefenseRuleSystem : GameRuleSystem<WaveDefenseRuleComponent>
+public sealed partial class WaveDefenseRuleSystem : GameRuleSystem<WaveDefenseRuleComponent>
 {
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IEntityManager _entMan = default!;
@@ -163,7 +163,7 @@ public sealed class WaveDefenseRuleSystem : GameRuleSystem<WaveDefenseRuleCompon
         foreach (var ent in PickMonsters(wave))
         {
             var coord = RandomExtensions.Pick(_random, spawns);
-            var mob = _entMan.SpawnEntity(ent, coord);
+            var mob = _entMan.SpawnAttachedTo(ent, coord);
             var info = EnsureComp<WaveMobComponent>(mob);
             // TODO: set info here
         }

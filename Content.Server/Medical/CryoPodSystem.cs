@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos;
 using Content.Server.Atmos.EntitySystems;
@@ -44,7 +45,7 @@ public sealed partial class CryoPodSystem : SharedCryoPodSystem
     [Dependency] private GasCanisterSystem _gasCanisterSystem = default!;
     [Dependency] private ClimbSystem _climbSystem = default!;
     [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
     [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;

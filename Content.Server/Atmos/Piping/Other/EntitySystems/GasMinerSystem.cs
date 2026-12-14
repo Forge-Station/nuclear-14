@@ -9,7 +9,7 @@ using Robust.Server.GameObjects;
 namespace Content.Server.Atmos.Piping.Other.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class GasMinerSystem : EntitySystem
+    public sealed partial class GasMinerSystem : EntitySystem
     {
         [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
         [Dependency] private TransformSystem _transformSystem = default!;

@@ -10,7 +10,7 @@ using Content.Server.Mail.Systems;
 namespace Content.Server.Mail;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class MailToCommand : IConsoleCommand
+public sealed partial class MailToCommand : IConsoleCommand
 {
     public string Command => "mailto";
     public string Description => Loc.GetString("command-mailto-description", ("requiredComponent", nameof(MailReceiverComponent)));
@@ -102,7 +102,7 @@ public sealed class MailToCommand : IConsoleCommand
             return;
         }
 
-        var mailUid = _entityManager.SpawnEntity(mailPrototype, _entityManager.GetComponent<TransformComponent>(containerUid).Coordinates); // Frontier: _blankMailPrototype<mailPrototype
+        var mailUid = _entityManager.SpawnAttachedTo(mailPrototype, _entityManager.GetComponent<TransformComponent>(containerUid).Coordinates); // Frontier: _blankMailPrototype<mailPrototype
         var mailContents = containerSystem.EnsureContainer<Container>(mailUid, MailContainer);
 
         if (!_entityManager.TryGetComponent<MailComponent>(mailUid, out var mailComponent))
@@ -129,7 +129,7 @@ public sealed class MailToCommand : IConsoleCommand
 }
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class MailNowCommand : IConsoleCommand
+public sealed partial class MailNowCommand : IConsoleCommand
 {
     public string Command => "mailnow";
     public string Description => Loc.GetString("command-mailnow");

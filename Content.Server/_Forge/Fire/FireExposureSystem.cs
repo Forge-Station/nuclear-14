@@ -22,7 +22,7 @@ public readonly record struct FireExposure(
 /// <summary>
 /// Central adapter between new fire sources and Nuclear-14's existing entity fire and damage systems.
 /// </summary>
-public sealed class FireExposureSystem : EntitySystem
+public sealed partial class FireExposureSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private FlammableSystem _flammable = default!;

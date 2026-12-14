@@ -7,7 +7,7 @@ using Content.Shared.Shadowkin;
 
 namespace Content.Client.Overlays;
 
-public sealed class EtherealOverlay : Overlay
+public sealed partial class EtherealOverlay : Overlay
 {
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IPlayerManager _player = default!;

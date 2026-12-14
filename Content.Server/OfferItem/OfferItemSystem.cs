@@ -8,7 +8,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.OfferItem;
 
-public sealed class OfferItemSystem : SharedOfferItemSystem
+public sealed partial class OfferItemSystem : SharedOfferItemSystem
 {
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private SharedHandsSystem _hands = default!;

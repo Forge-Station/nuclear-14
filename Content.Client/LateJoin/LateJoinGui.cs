@@ -23,7 +23,7 @@ using Content.Shared._NC.Sponsor; // Forge-Change
 
 namespace Content.Client.LateJoin
 {
-    public sealed class LateJoinGui : DefaultWindow
+    public sealed partial class LateJoinGui : DefaultWindow
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IClientConsoleHost _consoleHost = default!;

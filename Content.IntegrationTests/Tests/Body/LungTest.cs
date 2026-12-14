@@ -74,10 +74,9 @@ namespace Content.IntegrationTests.Tests.Body
 
             await server.WaitPost(() =>
             {
-                Assert.That(mapLoader.TryLoadMap(new ResPath(testMapName), out _, out var loadedGrids));
-
-                Assert.That(loadedGrids, Is.Not.Empty);
-                grid = loadedGrids!.First().Owner;
+                mapSys.CreateMap(out var mapId);
+                Assert.That(mapLoader.TryLoadGrid(mapId, new ResPath(testMapName), out var gridEnt));
+                grid = gridEnt!.Value.Owner;
             });
 
             Assert.That(grid, Is.Not.Null, $"Test blueprint {testMapName} not found.");
@@ -97,7 +96,7 @@ namespace Content.IntegrationTests.Tests.Body
             {
                 var center = new Vector2(0.5f, 0.5f);
                 var coordinates = new EntityCoordinates(grid.Value, center);
-                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
+                human = entityManager.SpawnAttachedTo("HumanLungDummy", coordinates);
                 relevantAtmos = entityManager.GetComponent<GridAtmosphereComponent>(grid.Value);
                 startingMoles = 100f; // Hardcoded because GetMapMoles returns 900 here for some reason.
 
@@ -150,9 +149,9 @@ namespace Content.IntegrationTests.Tests.Body
 
             await server.WaitPost(() =>
             {
-                Assert.That(mapLoader.TryLoadMap(new ResPath(testMapName), out _, out var loadedGrids), Is.True);
-                Assert.That(loadedGrids, Is.Not.Empty);
-                grid = loadedGrids!.First().Owner;
+                mapSys.CreateMap(out var mapId);
+                Assert.That(mapLoader.TryLoadGrid(mapId, new ResPath(testMapName), out var gridEnt));
+                grid = gridEnt!.Value.Owner;
             });
 
             Assert.That(grid, Is.Not.Null, $"Test blueprint {testMapName} not found.");
@@ -162,7 +161,7 @@ namespace Content.IntegrationTests.Tests.Body
                 var center = new Vector2(0.5f, 0.5f);
 
                 var coordinates = new EntityCoordinates(grid.Value, center);
-                human = entityManager.SpawnEntity("HumanLungDummy", coordinates);
+                human = entityManager.SpawnAttachedTo("HumanLungDummy", coordinates);
 
                 var mixture = entityManager.System<AtmosphereSystem>().GetContainingMixture(human);
 #pragma warning disable NUnit2045

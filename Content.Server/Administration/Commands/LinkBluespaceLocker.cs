@@ -5,7 +5,7 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class LinkBluespaceLocker : IConsoleCommand
+public sealed partial class LinkBluespaceLocker : IConsoleCommand
 {
     [Dependency] private IEntityManager _entManager = default!;
 

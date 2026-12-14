@@ -22,7 +22,7 @@ using Content.Shared.CCVar;
 
 namespace Content.Server.Mood;
 
-public sealed class MoodSystem : EntitySystem
+public sealed partial class MoodSystem : EntitySystem
 {
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;

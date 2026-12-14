@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Components;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Chemistry.EntitySystems;
@@ -17,7 +18,7 @@ using System.Numerics;
 
 namespace Content.Server.Fluids.EntitySystems;
 
-public sealed class SpraySystem : EntitySystem
+public sealed partial class SpraySystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private GravitySystem _gravity = default!;
@@ -25,7 +26,7 @@ public sealed class SpraySystem : EntitySystem
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private VaporSystem _vapor = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -66,7 +67,7 @@ public sealed class SpraySystem : EntitySystem
         var userXform = xformQuery.GetComponent(args.User);
 
         var userMapPos = _transform.GetMapCoordinates(userXform);
-        var clickMapPos = args.ClickLocation.ToMap(EntityManager, _transform);
+        var clickMapPos = _transform.ToMapCoordinates(args.ClickLocation);
 
         var diffPos = clickMapPos.Position - userMapPos.Position;
         if (diffPos == Vector2.Zero || diffPos == Vector2Helpers.NaN)

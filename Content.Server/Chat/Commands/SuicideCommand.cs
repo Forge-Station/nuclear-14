@@ -1,6 +1,5 @@
 using Content.Server.GameTicking;
 using Content.Server.Popups;
-using Content.Server.Popups;
 using Content.Shared.Administration;
 using Content.Shared.Chat;
 using Content.Shared.Mind;
@@ -10,7 +9,7 @@ using Robust.Shared.Enums;
 namespace Content.Server.Chat.Commands
 {
     [AnyCommand]
-    internal sealed class SuicideCommand : IConsoleCommand
+    internal sealed partial class SuicideCommand : IConsoleCommand
     {
         [Dependency] private IEntityManager _entityManager = default!;
 

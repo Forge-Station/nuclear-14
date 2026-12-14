@@ -15,7 +15,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Telescope;
 
-public sealed class TelescopeSystem : SharedTelescopeSystem
+public sealed partial class TelescopeSystem : SharedTelescopeSystem
 {
     [Dependency] private InputSystem _inputSystem = default!;
     [Dependency] private IGameTiming _timing = default!;

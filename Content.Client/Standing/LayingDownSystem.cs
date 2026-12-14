@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Standing;
 
-public sealed class LayingDownSystem : SharedLayingDownSystem
+public sealed partial class LayingDownSystem : SharedLayingDownSystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IEyeManager _eyeManager = default!;
@@ -48,7 +48,7 @@ public sealed class LayingDownSystem : SharedLayingDownSystem
             || !_standing.IsDown(uid)
             || _buckle.IsBuckled(uid)
             || _animation.HasRunningAnimation(uid, "rotate")
-            || !TryComp<TransformComponent>(uid, out var transform)
+            || !TryComp(uid, out TransformComponent? transform)
             || !TryComp<SpriteComponent>(uid, out var sprite)
             || !TryComp<RotationVisualsComponent>(uid, out var rotationVisuals))
             return;
@@ -73,7 +73,7 @@ public sealed class LayingDownSystem : SharedLayingDownSystem
 
         var uid = GetEntity(ev.User);
 
-        if (!TryComp<TransformComponent>(uid, out var transform) || !TryComp<RotationVisualsComponent>(uid, out var rotationVisuals))
+        if (!TryComp(uid, out TransformComponent? transform) || !TryComp<RotationVisualsComponent>(uid, out var rotationVisuals))
             return;
 
         var rotation = transform.LocalRotation + (_eyeManager.CurrentEye.Rotation - (transform.LocalRotation - transform.WorldRotation));

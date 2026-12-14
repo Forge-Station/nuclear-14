@@ -39,7 +39,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Disposal.Unit.EntitySystems;
 
-public sealed class DisposalUnitSystem : SharedDisposalUnitSystem
+public sealed partial class DisposalUnitSystem : SharedDisposalUnitSystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;

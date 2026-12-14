@@ -15,7 +15,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Movement.Systems;
 
-public sealed class WaddleAnimationSystem : EntitySystem
+public sealed partial class WaddleAnimationSystem : EntitySystem
 {
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private GravitySystem _gravity = default!;

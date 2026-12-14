@@ -6,7 +6,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Teleport;
 
-public sealed class CultRuneTeleportSystem : EntitySystem
+public sealed partial class CultRuneTeleportSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private CultRuneBaseSystem _cultRune = default!;

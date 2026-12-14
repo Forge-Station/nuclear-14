@@ -171,7 +171,7 @@ namespace Content.Server.GameTicking
             if (_mapSystem.MapExists(targetMapId))
             {
                 var existingMapUid = _mapSystem.GetMapOrInvalid(targetMapId);
-                EntityManager.DeleteEntity(existingMapUid);
+                Del(existingMapUid);
             }
 
             _map.TryLoadMapWithId(targetMapId, ev.GameMap.MapPath, out _, out var grids,

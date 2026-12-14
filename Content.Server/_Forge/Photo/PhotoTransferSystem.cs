@@ -13,7 +13,7 @@ namespace Content.Server._Forge.Photo;
 /// <summary>
 /// Handles photo-card UI state and secure image transfer from server to clients.
 /// </summary>
-public sealed class PhotoTransferSystem : EntitySystem
+public sealed partial class PhotoTransferSystem : EntitySystem
 {
     [Dependency] private PhotoBlobStoreSystem _photoBlobStore = default!;
     [Dependency] private IGameTiming _timing = default!;

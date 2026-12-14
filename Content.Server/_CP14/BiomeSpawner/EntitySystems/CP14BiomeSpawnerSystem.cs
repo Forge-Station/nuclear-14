@@ -18,7 +18,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._CP14.BiomeSpawner.EntitySystems;
 
-public sealed class CP14BiomeSpawnerSystem : EntitySystem
+public sealed partial class CP14BiomeSpawnerSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private BiomeSystem _biome = default!;
@@ -90,6 +90,6 @@ public sealed class CP14BiomeSpawnerSystem : EntitySystem
         }
 
         if (_biome.TryGetEntity(vec, biome.Layers, tile.Value, _seed, map, out var entityProto))
-            Spawn(entityProto, new EntityCoordinates(gridUid, tileCenterVec));
+            SpawnAttachedTo(entityProto, new EntityCoordinates(gridUid, tileCenterVec));
     }
 }

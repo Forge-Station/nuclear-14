@@ -693,7 +693,7 @@ namespace Content.Client.Lobby.UI
 
         public void RefreshAntags()
         {
-            AntagList.DisposeAllChildren();
+            AntagList.RemoveAllChildren();
             var items = new[]
             {
                 ("humanoid-profile-editor-antag-preference-yes-button", 0),
@@ -892,7 +892,7 @@ namespace Content.Client.Lobby.UI
 
         public void RefreshJobs()
         {
-            JobList.DisposeAllChildren();
+            JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
             _rankSelectors.Clear(); // #Forge-Change
@@ -1033,7 +1033,7 @@ namespace Content.Client.Lobby.UI
 
         private void UpdateRoleRequirements()
         {
-            JobList.DisposeAllChildren();
+            JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
             var firstCategory = true;
@@ -1313,7 +1313,9 @@ namespace Content.Client.Lobby.UI
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
             _gameTicker.JobRestrictionsUpdated -= RefreshJobs;
-            _entManager.System<Content.Client._RMC14.Roles.Ranks.RankSystem>().PreferencesUpdated -= RefreshJobs; // #Forge-Change
+            // #Forge-Change: systems may already be shut down when the UI is disposed on client shutdown
+            if (_entManager.EntitySysManager.TryGetEntitySystem<Content.Client._RMC14.Roles.Ranks.RankSystem>(out var rankSystem))
+                rankSystem.PreferencesUpdated -= RefreshJobs;
         }
 
         private void SetAge(int newAge)
@@ -2540,7 +2542,7 @@ namespace Content.Client.Lobby.UI
                         continue;
                     }
 
-                    entity = _entManager.SpawnEntity(item, MapCoordinates.Nullspace);
+                    entity = _entManager.Spawn(item, MapCoordinates.Nullspace);
                     _dummyLoadouts[selector.Loadout.ID + selector.Loadout.Items.IndexOf(item)] = entity;
 
                     if (!_entManager.HasComponent<ClothingComponent>(entity))

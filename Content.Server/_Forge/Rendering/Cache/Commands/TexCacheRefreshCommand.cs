@@ -11,7 +11,7 @@ namespace Content.Server._Forge.Rendering.Cache.Commands;
 
 [UsedImplicitly]
 [AdminCommand(AdminFlags.Host)]
-public sealed class TexCacheRefreshCommand : IConsoleCommand
+public sealed partial class TexCacheRefreshCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IPlayerManager _players = default!;

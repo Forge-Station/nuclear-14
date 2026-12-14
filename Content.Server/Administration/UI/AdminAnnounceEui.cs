@@ -10,7 +10,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Administration.UI
 {
-    public sealed class AdminAnnounceEui : BaseEui
+    public sealed partial class AdminAnnounceEui : BaseEui
     {
         [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private IChatManager _chatManager = default!;

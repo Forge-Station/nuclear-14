@@ -3,7 +3,7 @@ using Content.Shared.Clothing;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class AddAccentClothingSystem : EntitySystem
+public sealed partial class AddAccentClothingSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
 
@@ -39,9 +39,9 @@ public sealed class AddAccentClothingSystem : EntitySystem
 
         // try to remove accent
         var componentType = _componentFactory.GetRegistration(component.Accent).Type;
-        if (EntityManager.HasComponent(args.Wearer, componentType))
+        if (HasComp(args.Wearer, componentType))
         {
-            EntityManager.RemoveComponent(args.Wearer, componentType);
+            RemComp(args.Wearer, componentType);
         }
 
         component.IsActive = false;

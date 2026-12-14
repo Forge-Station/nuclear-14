@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Atmos.Rotting;
 
-public sealed class RottingSystem : SharedRottingSystem
+public sealed partial class RottingSystem : SharedRottingSystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AtmosphereSystem _atmosphere = default!;
@@ -137,7 +137,7 @@ public sealed class RottingSystem : SharedRottingSystem
                 var stage = RotStage(uid, rotting, perishable);
                 if (stage >= rotInto.Stage)
                 {
-                    Spawn(rotInto.Entity, xform.Coordinates);
+                    SpawnAttachedTo(rotInto.Entity, xform.Coordinates);
                     QueueDel(uid);
                     continue;
                 }

@@ -61,7 +61,7 @@ public sealed partial class CreateEntityTileReaction : ITileReaction
 
             var center = entMan.System<TurfSystem>().GetTileCenter(tile);
             var pos = center.Offset(new Vector2(xoffs, yoffs));
-            entMan.SpawnEntity(Entity, pos);
+            entMan.SpawnAttachedTo(Entity, pos);
 
             return Usage;
         }

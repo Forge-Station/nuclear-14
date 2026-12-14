@@ -4,7 +4,7 @@ using Content.Server.Objectives;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class N14RuleSystem : GameRuleSystem<N14RuleComponent>
+public sealed partial class N14RuleSystem : GameRuleSystem<N14RuleComponent>
 {
     [Dependency] private MindSystem _mindSystem = default!;
     [Dependency] private ObjectivesSystem _objectives = default!;

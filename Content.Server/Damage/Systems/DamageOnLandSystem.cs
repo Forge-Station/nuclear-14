@@ -5,7 +5,7 @@ using Content.Shared.Throwing;
 
 namespace Content.Server.Damage.Systems
 {
-    public sealed class DamageOnLandSystem : EntitySystem
+    public sealed partial class DamageOnLandSystem : EntitySystem
     {
         [Dependency] private DamageableSystem _damageableSystem = default!;
 

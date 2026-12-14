@@ -15,7 +15,7 @@ namespace Content.Shared.Plunger.Systems;
 /// <summary>
 /// Plungers can be used to unblock entities with PlungerUseComponent.
 /// </summary>
-public sealed class PlungerSystem : EntitySystem
+public sealed partial class PlungerSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -69,7 +69,7 @@ public sealed class PlungerSystem : EntitySystem
         var spawn = _proto.Index<WeightedRandomEntityPrototype>(plunge.PlungerLoot).Pick(_random);
 
         _audio.PlayPredicted(plunge.Sound, uid, uid);
-        Spawn(spawn, Transform(target).Coordinates);
+        SpawnAttachedTo(spawn, Transform(target).Coordinates);
         RemComp<PlungerUseComponent>(target);
         Dirty(target, plunge);
 

@@ -8,7 +8,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Anomaly.Effects;
 
-public sealed class EntityAnomalySystem : SharedEntityAnomalySystem
+public sealed partial class EntityAnomalySystem : SharedEntityAnomalySystem
 {
     [Dependency] private SharedAnomalySystem _anomaly = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -95,7 +95,7 @@ public sealed class EntityAnomalySystem : SharedEntityAnomalySystem
 
         foreach (var tileref in tiles)
         {
-            Spawn(_random.Pick(entry.Spawns), _mapSystem.ToCenterCoordinates(tileref, grid));
+            SpawnAttachedTo(_random.Pick(entry.Spawns), _mapSystem.ToCenterCoordinates(tileref, grid));
         }
     }
 }

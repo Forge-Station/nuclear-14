@@ -152,7 +152,7 @@ public sealed partial class FlatpackCreatorMenu : FancyWindow
                 ("amount", amountText),
                 ("material", Loc.GetString(matProto.Name)));
 
-            msg.AddMarkup(text);
+            msg.AddMarkupOrThrow(text);
 
             if (i != orderedCosts.Length - 1)
                 msg.PushNewline();

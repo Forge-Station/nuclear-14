@@ -40,7 +40,7 @@ namespace Content.IntegrationTests.Tests.Construction
 
                     try
                     {
-                        ent = entMan.SpawnEntity(proto.ID, new MapCoordinates(Vector2.Zero, map.MapId));
+                        ent = entMan.Spawn(proto.ID, new MapCoordinates(Vector2.Zero, map.MapId));
                     }
                     catch (Exception e)
                     {

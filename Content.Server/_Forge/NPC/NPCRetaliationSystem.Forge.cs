@@ -91,8 +91,8 @@ public sealed partial class NPCRetaliationSystem
                retaliation.AttackMemories.TryGetValue(target, out var until) && until > _timing.CurTime &&
                HasComp<ActorComponent>(target) &&
                TryComp<MobStateComponent>(target, out var state) && state.CurrentState == MobState.Alive &&
-               TryComp<TransformComponent>(uid, out var victimXform) &&
-               TryComp<TransformComponent>(target, out var attackerXform) &&
+               TryComp(uid, out TransformComponent? victimXform) &&
+               TryComp(target, out TransformComponent? attackerXform) &&
                attackerXform.MapID == victimXform.MapID;
     }
 
@@ -104,7 +104,7 @@ public sealed partial class NPCRetaliationSystem
         attacker = default;
         if (!HasComp<ProximityNPCComponent>(uid) ||
             !TryComp<NPCRetaliationComponent>(uid, out var retaliation) ||
-            !TryComp<TransformComponent>(uid, out var victimXform))
+            !TryComp(uid, out TransformComponent? victimXform))
             return false;
 
         var latest = TimeSpan.Zero;
@@ -114,7 +114,7 @@ public sealed partial class NPCRetaliationSystem
                 !HasComp<ActorComponent>(candidate) ||
                 !TryComp<MobStateComponent>(candidate, out var state) ||
                 state.CurrentState != MobState.Alive ||
-                !TryComp<TransformComponent>(candidate, out var attackerXform) ||
+                !TryComp(candidate, out TransformComponent? attackerXform) ||
                 attackerXform.MapID != victimXform.MapID)
                 continue;
 

@@ -8,7 +8,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class DarkSwapSystem : EntitySystem
+    public sealed partial class DarkSwapSystem : EntitySystem
     {
         [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;
         [Dependency] private SharedPopupSystem _popup = default!;

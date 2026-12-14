@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.ShortConstruction;
 
-public sealed class ShortConstructionSystem : EntitySystem
+public sealed partial class ShortConstructionSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private IPlacementManager _placement = default!;

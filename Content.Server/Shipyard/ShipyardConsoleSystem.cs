@@ -9,7 +9,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Shipyard;
 
-public sealed class ShipyardConsoleSystem : SharedShipyardConsoleSystem
+public sealed partial class ShipyardConsoleSystem : SharedShipyardConsoleSystem
 {
     [Dependency] private CargoSystem _cargo = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;

@@ -11,7 +11,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class CargoGiftsRule : StationEventSystem<CargoGiftsRuleComponent>
+public sealed partial class CargoGiftsRule : StationEventSystem<CargoGiftsRuleComponent>
 {
     [Dependency] private CargoSystem _cargoSystem = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;

@@ -13,7 +13,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Rending;
 
-public sealed class CultRuneRendingSystem : EntitySystem
+public sealed partial class CultRuneRendingSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private AudioSystem _audio = default!;

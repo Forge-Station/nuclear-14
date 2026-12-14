@@ -6,7 +6,7 @@ using Robust.Shared.Network;
 namespace Content.Client._NC.Sponsor;
 
 [UsedImplicitly]
-public sealed class SponsorManager : ISharedSponsorManager
+public sealed partial class SponsorManager : ISharedSponsorManager
 {
     [Dependency] private IClientNetManager _netMgr = default!;
     private Dictionary<NetUserId, SponsorLevel> _sponsors = new();

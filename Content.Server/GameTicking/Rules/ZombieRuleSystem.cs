@@ -20,7 +20,7 @@ using System.Globalization;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
+public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;

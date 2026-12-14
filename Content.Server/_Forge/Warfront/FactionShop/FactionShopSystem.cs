@@ -132,7 +132,7 @@ public sealed partial class FactionShopSystem : EntitySystem
             return;
         }
 
-        var product = Spawn(args.Product, Transform(buyer).Coordinates);
+        var product = SpawnAttachedTo(args.Product, Transform(buyer).Coordinates);
         _hands.PickupOrDrop(buyer, product);
         _audio.PlayEntity(BuySound, buyer, uid);
 

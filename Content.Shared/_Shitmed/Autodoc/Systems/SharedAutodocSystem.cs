@@ -23,7 +23,7 @@ using System.Linq;
 
 namespace Content.Shared._Shitmed.Autodoc.Systems;
 
-public abstract class SharedAutodocSystem : EntitySystem
+public abstract partial class SharedAutodocSystem : EntitySystem
 {
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] protected IGameTiming Timing = default!;

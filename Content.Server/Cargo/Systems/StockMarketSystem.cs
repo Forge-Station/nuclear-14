@@ -18,7 +18,7 @@ namespace Content.Server.DeltaV.Cargo.Systems;
 /// <summary>
 /// This handles the stock market updates
 /// </summary>
-public sealed class StockMarketSystem : EntitySystem
+public sealed partial class StockMarketSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private CargoSystem _cargo = default!;

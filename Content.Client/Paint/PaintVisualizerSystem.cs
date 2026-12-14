@@ -8,7 +8,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Paint;
 
-public sealed class PaintedVisualizerSystem : VisualizerSystem<PaintedComponent>
+public sealed partial class PaintedVisualizerSystem : VisualizerSystem<PaintedComponent>
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;

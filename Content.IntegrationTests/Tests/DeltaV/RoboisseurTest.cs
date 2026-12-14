@@ -44,7 +44,7 @@ public sealed class RoboisseurTest
                 Assert.That(prototypeManager.TryIndex(proto, out var _),
                     $"Roboisseur has invalid prototype {proto}!");
 
-                var spawned = entityManager.SpawnEntity(proto, coordinates);
+                var spawned = entityManager.SpawnAttachedTo(proto, coordinates);
 
                 Assert.That(entityManager.HasComponent<ItemComponent>(spawned),
                     $"Roboisseur can request non-item  {proto}");

@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using Robust.Shared.IoC;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
@@ -17,7 +18,7 @@ using static Content.Shared.Administration.Logs.AdminLogsEuiMsg;
 
 namespace Content.Server.Administration.Logs;
 
-public sealed class AdminLogsEui : BaseEui
+public sealed partial class AdminLogsEui : BaseEui
 {
     [Dependency] private IAdminLogManager _adminLogs = default!;
     [Dependency] private IAdminManager _adminManager = default!;
@@ -51,7 +52,7 @@ public sealed class AdminLogsEui : BaseEui
         };
     }
 
-    private int CurrentRoundId => EntitySystem.Get<GameTicker>().RoundId;
+    private int CurrentRoundId => IoCManager.Resolve<IEntityManager>().System<GameTicker>().RoundId;
 
     public override async void Opened()
     {

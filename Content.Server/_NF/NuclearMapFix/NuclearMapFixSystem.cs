@@ -8,7 +8,7 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server._NF.NuclearMapFix
 {
-    public sealed class NuclearMapFix : EntitySystem
+    public sealed partial class NuclearMapFix : EntitySystem
     {
         [Dependency] private IServerConsoleHost _host = default!;
 

@@ -12,7 +12,7 @@ namespace Content.Server.Explosion.EntitySystems;
 /// <summary>
 /// Handles creating smoke when <see cref="SmokeOnTriggerComponent"/> is triggered.
 /// </summary>
-public sealed class SmokeOnTriggerSystem : SharedSmokeOnTriggerSystem
+public sealed partial class SmokeOnTriggerSystem : SharedSmokeOnTriggerSystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SmokeSystem _smoke = default!;
@@ -37,7 +37,7 @@ public sealed class SmokeOnTriggerSystem : SharedSmokeOnTriggerSystem
         }
 
         var coords = _mapSystem.MapToGrid(gridUid, mapCoords);
-        var ent = Spawn(comp.SmokePrototype, coords.SnapToGrid());
+        var ent = SpawnAttachedTo(comp.SmokePrototype, coords.SnapToGrid());
         if (!TryComp<SmokeComponent>(ent, out var smoke))
         {
             Log.Error($"Smoke prototype {comp.SmokePrototype} was missing SmokeComponent");

@@ -18,7 +18,7 @@ public sealed partial class InternalEncryptionKeySpawner : EntitySystem
             || string.IsNullOrEmpty(earEquipString))
             return;
 
-        var earEntity = entityManager.SpawnEntity(earEquipString, entityManager.GetComponent<TransformComponent>(target).Coordinates);
+        var earEntity = entityManager.SpawnAttachedTo(earEquipString, entityManager.GetComponent<TransformComponent>(target).Coordinates);
         if (!entityManager.HasComponent<EncryptionKeyHolderComponent>(earEntity)
             || !entityManager.TryGetComponent<ContainerFillComponent>(earEntity, out var fillComp)
             || !fillComp.Containers.TryGetValue(EncryptionKeyHolderComponent.KeyContainerName, out var defaultKeys))

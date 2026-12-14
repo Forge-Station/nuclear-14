@@ -63,7 +63,7 @@ public sealed partial class StackCurrencyHandler : ICurrencyHandler
                 EntityUid spawned;
                 try
                 {
-                    spawned = _ents.SpawnEntity(proto.Spawn, coords);
+                    spawned = _ents.SpawnAttachedTo(proto.Spawn, coords);
                 }
                 catch (Exception e)
                 {

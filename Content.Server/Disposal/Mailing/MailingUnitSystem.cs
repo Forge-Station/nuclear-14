@@ -12,7 +12,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Disposal.Mailing;
 
-public sealed class MailingUnitSystem : EntitySystem
+public sealed partial class MailingUnitSystem : EntitySystem
 {
     [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
     [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
@@ -155,7 +155,7 @@ public sealed class MailingUnitSystem : EntitySystem
         if (args.Handled || !args.Complex)
             return;
 
-        if (!EntityManager.TryGetComponent(args.User, out ActorComponent? actor))
+        if (!TryComp(args.User, out ActorComponent? actor))
         {
             return;
         }

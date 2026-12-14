@@ -12,7 +12,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.BloodSpear;
 
-public sealed class BloodSpearSystem : EntitySystem
+public sealed partial class BloodSpearSystem : EntitySystem
 {
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private AudioSystem _audio = default!;

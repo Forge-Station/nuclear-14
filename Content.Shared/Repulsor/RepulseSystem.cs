@@ -6,7 +6,7 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Repulsor;
 
-public sealed class RepulseSystem : EntitySystem
+public sealed partial class RepulseSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedStunSystem _stunSystem = default!;

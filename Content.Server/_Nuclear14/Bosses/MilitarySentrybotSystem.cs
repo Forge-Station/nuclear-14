@@ -13,7 +13,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Nuclear14.Bosses;
 
-public sealed class MilitarySentrybotSystem : EntitySystem
+public sealed partial class MilitarySentrybotSystem : EntitySystem
 {
     [Dependency] private NpcFactionSystem _npc = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;

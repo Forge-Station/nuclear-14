@@ -6,7 +6,7 @@ using Content.Shared.Actions.Events;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class NoosphericZapPowerSystem : EntitySystem
+    public sealed partial class NoosphericZapPowerSystem : EntitySystem
     {
         [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;
         [Dependency] private StunSystem _stunSystem = default!;

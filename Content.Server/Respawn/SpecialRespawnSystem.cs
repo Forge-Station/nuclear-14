@@ -14,7 +14,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Respawn;
 
-public sealed class SpecialRespawnSystem : SharedSpecialRespawnSystem
+public sealed partial class SpecialRespawnSystem : SharedSpecialRespawnSystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
@@ -130,8 +130,8 @@ public sealed class SpecialRespawnSystem : SharedSpecialRespawnSystem
     /// <param name="coords">The place where it will be spawned</param>
     private void Respawn(EntityUid oldEntity, string prototype, EntityCoordinates coords)
     {
-        var entity = Spawn(prototype, coords);
-        _adminLog.Add(LogType.Respawn, LogImpact.High, $"{ToPrettyString(oldEntity)} was deleted and was respawned at {coords.ToMap(EntityManager, _transform)} as {ToPrettyString(entity)}");
+        var entity = SpawnAttachedTo(prototype, coords);
+        _adminLog.Add(LogType.Respawn, LogImpact.High, $"{ToPrettyString(oldEntity)} was deleted and was respawned at {_transform.ToMapCoordinates(coords)} as {ToPrettyString(entity)}");
         _chat.SendAdminAlert($"{MetaData(oldEntity).EntityName} was deleted and was respawned as {ToPrettyString(entity)}");
     }
 

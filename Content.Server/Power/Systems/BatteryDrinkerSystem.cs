@@ -16,7 +16,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.Power;
 
-public sealed class BatteryDrinkerSystem : EntitySystem
+public sealed partial class BatteryDrinkerSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -122,6 +122,6 @@ public sealed class BatteryDrinkerSystem : EntitySystem
 
         _popup.PopupEntity(Loc.GetString("ipc-recharge-tip"), uid, uid, PopupType.SmallCaution);
         _audio.PlayPvs(sourceComp.DrinkSound, source);
-        Spawn("EffectSparks", Transform(source).Coordinates);
+        SpawnAttachedTo("EffectSparks", Transform(source).Coordinates);
     }
 }

@@ -10,7 +10,7 @@ namespace Content.Server._Forge.Fire;
 /// Propagates entity and surface fire to explicitly configured combustible entities on all eight neighboring tiles.
 /// Surface fire is deliberately not created by this system.
 /// </summary>
-public sealed class FirePropagationSystem : EntitySystem
+public sealed partial class FirePropagationSystem : EntitySystem
 {
     private static readonly TimeSpan PropagationInterval = TimeSpan.FromSeconds(1);
 

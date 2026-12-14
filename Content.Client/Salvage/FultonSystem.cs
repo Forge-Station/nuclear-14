@@ -12,7 +12,7 @@ using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 
 namespace Content.Client.Salvage;
 
-public sealed class FultonSystem : SharedFultonSystem
+public sealed partial class FultonSystem : SharedFultonSystem
 {
     [Dependency] private ISerializationManager _serManager = default!;
     [Dependency] private AnimationPlayerSystem _player = default!;
@@ -70,7 +70,7 @@ public sealed class FultonSystem : SharedFultonSystem
         if (Deleted(entity) || !TryComp<SpriteComponent>(entity, out var entSprite))
             return;
 
-        var animationEnt = Spawn(null, coordinates);
+        var animationEnt = SpawnAttachedTo(null, coordinates);
         // TODO: Spawn fulton layer
         var sprite = AddComp<SpriteComponent>(animationEnt);
         _serManager.CopyTo(entSprite, ref sprite, notNullableOverride: true);

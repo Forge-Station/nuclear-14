@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace Content.Shared.SubFloor;
 
-public abstract class SharedTrayScannerSystem : EntitySystem
+public abstract partial class SharedTrayScannerSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 

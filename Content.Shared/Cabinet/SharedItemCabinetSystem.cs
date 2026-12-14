@@ -10,7 +10,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Cabinet;
 
-public abstract class SharedItemCabinetSystem : EntitySystem
+public abstract partial class SharedItemCabinetSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;

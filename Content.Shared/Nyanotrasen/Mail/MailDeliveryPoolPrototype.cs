@@ -5,7 +5,7 @@ namespace Content.Shared.Mail;
 /// <summary>
 /// Generic random weighting dataset to use.
 /// </summary>
-[Prototype("mailDeliveryPool")]
+[Prototype]
 public sealed partial class MailDeliveryPoolPrototype : IPrototype
 {
     [IdDataFieldAttribute] public string ID { get; set; } = default!;

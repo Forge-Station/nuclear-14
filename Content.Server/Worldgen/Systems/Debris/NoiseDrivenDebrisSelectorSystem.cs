@@ -7,7 +7,7 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles selecting debris with probability decided by a noise channel.
 /// </summary>
-public sealed class NoiseDrivenDebrisSelectorSystem : BaseWorldSystem
+public sealed partial class NoiseDrivenDebrisSelectorSystem : BaseWorldSystem
 {
     [Dependency] private NoiseIndexSystem _index = default!;
     [Dependency] private TransformSystem _xformSys = default!;
@@ -28,7 +28,7 @@ public sealed class NoiseDrivenDebrisSelectorSystem : BaseWorldSystem
     private void OnSelectDebrisKind(EntityUid uid, NoiseDrivenDebrisSelectorComponent component,
         ref TryGetPlaceableDebrisFeatureEvent args)
     {
-        var coords = WorldGen.WorldToChunkCoords(args.Coords.ToMapPos(EntityManager, _xformSys));
+        var coords = WorldGen.WorldToChunkCoords(_xformSys.ToMapCoordinates(args.Coords).Position);
         var prob = _index.Evaluate(uid, component.NoiseChannel, coords);
 
         if (prob is < 0 or > 1)

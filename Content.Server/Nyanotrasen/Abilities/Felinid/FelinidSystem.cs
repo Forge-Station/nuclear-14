@@ -31,7 +31,7 @@ public sealed partial class FelinidSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private HungerSystem _hungerSystem = default!;
     [Dependency] private VomitSystem _vomitSystem = default!;
-    [Dependency] private SolutionContainerSystem _solutionSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionSystem = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private InventorySystem _inventorySystem = default!;
@@ -106,7 +106,7 @@ public sealed partial class FelinidSystem : EntitySystem
     private void OnHairball(EntityUid uid, FelinidComponent component, HairballActionEvent args)
     {
         if (_inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-        EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+        TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
         blocker.Enabled)
         {
             _popupSystem.PopupEntity(Loc.GetString("hairball-mask", ("mask", maskUid)), uid, uid);
@@ -139,7 +139,7 @@ public sealed partial class FelinidSystem : EntitySystem
         }
 
         if (_inventorySystem.TryGetSlotEntity(uid, "mask", out var maskUid) &&
-        EntityManager.TryGetComponent<IngestionBlockerComponent>(maskUid, out var blocker) &&
+        TryComp<IngestionBlockerComponent>(maskUid, out var blocker) &&
         blocker.Enabled)
         {
             _popupSystem.PopupEntity(Loc.GetString("hairball-mask", ("mask", maskUid)), uid, uid, Shared.Popups.PopupType.SmallCaution);
@@ -169,7 +169,7 @@ public sealed partial class FelinidSystem : EntitySystem
 
     private void SpawnHairball(EntityUid uid, FelinidComponent component)
     {
-        var hairball = EntityManager.SpawnEntity(component.HairballPrototype, Transform(uid).Coordinates);
+        var hairball = SpawnAttachedTo(component.HairballPrototype, Transform(uid).Coordinates);
         var hairballComp = Comp<HairballComponent>(hairball);
 
         if (TryComp<BloodstreamComponent>(uid, out var bloodstream) && bloodstream.ChemicalSolution.HasValue)

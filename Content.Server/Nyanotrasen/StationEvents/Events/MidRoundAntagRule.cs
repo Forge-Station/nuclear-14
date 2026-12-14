@@ -25,7 +25,7 @@ public sealed class MidRoundAntagRule : StationEventSystem<MidRoundAntagRuleComp
 
         var proto = component.Spawner;
         Log.Info($"Spawning midround antag {proto} at {spawn.Coordinates}");
-        Spawn(proto, spawn.Coordinates);
+        SpawnAttachedTo(proto, spawn.Coordinates);
     }
 
     private List<TransformComponent> FindSpawns(EntityUid station)

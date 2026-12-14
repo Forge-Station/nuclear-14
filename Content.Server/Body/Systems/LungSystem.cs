@@ -12,7 +12,7 @@ using Robust.Server.Containers;
 
 namespace Content.Server.Body.Systems;
 
-public sealed class LungSystem : EntitySystem
+public sealed partial class LungSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
     [Dependency] private InternalsSystem _internals = default!;

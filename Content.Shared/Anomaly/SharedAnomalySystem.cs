@@ -24,7 +24,7 @@ using System.Numerics;
 
 namespace Content.Shared.Anomaly;
 
-public abstract class SharedAnomalySystem : EntitySystem
+public abstract partial class SharedAnomalySystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] protected IGameTiming Timing = default!;
@@ -213,7 +213,7 @@ public abstract class SharedAnomalySystem : EntitySystem
         if (Terminating(uid) || _net.IsClient)
             return;
 
-        Spawn(supercritical ? component.CorePrototype : component.CoreInertPrototype, Transform(uid).Coordinates);
+        SpawnAttachedTo(supercritical ? component.CorePrototype : component.CoreInertPrototype, Transform(uid).Coordinates);
 
         QueueDel(uid);
     }

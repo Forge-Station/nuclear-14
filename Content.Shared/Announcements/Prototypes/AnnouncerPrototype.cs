@@ -6,7 +6,7 @@ namespace Content.Shared.Announcements.Prototypes;
 /// <summary>
 ///     Defines an announcer and their announcement file paths
 /// </summary>
-[Prototype("announcer")]
+[Prototype]
 public sealed partial class AnnouncerPrototype : IPrototype
 {
     [IdDataField]

@@ -11,7 +11,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.VoidTorch;
 
-public sealed class VoidTorchSystem : EntitySystem
+public sealed partial class VoidTorchSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private AudioSystem _audio = default!;

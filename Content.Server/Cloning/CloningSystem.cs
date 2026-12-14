@@ -197,7 +197,7 @@ public sealed partial class CloningSystem : EntitySystem
         if (ClonesWaitingForMind.TryGetValue(mind, out var clone))
         {
             if (!allowLivingPeople &&
-                EntityManager.EntityExists(clone) &&
+                Exists(clone) &&
                 !_mobStateSystem.IsDead(clone) &&
                 TryComp<MindContainerComponent>(clone, out var cloneMindComp) &&
                 (cloneMindComp.Mind == null || cloneMindComp.Mind == mindEnt))
@@ -232,7 +232,7 @@ public sealed partial class CloningSystem : EntitySystem
         if (!ev.NameHandled)
             _metaSystem.SetEntityName(mob, MetaData(bodyToClone).EntityName);
 
-        var cloneMindReturn = EntityManager.AddComponent<BeingClonedComponent>(mob);
+        var cloneMindReturn = AddComp<BeingClonedComponent>(mob);
         cloneMindReturn.Mind = mindEnt.Comp;
         cloneMindReturn.Parent = uid;
         _containerSystem.Insert(mob, clonePod.BodyContainer);

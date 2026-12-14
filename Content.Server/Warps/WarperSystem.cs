@@ -17,7 +17,7 @@ using System.Numerics;
 
 namespace Content.Server.Warps;
 
-public class WarperSystem : EntitySystem
+public partial class WarperSystem : EntitySystem
 {
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;

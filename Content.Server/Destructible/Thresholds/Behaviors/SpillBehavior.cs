@@ -1,3 +1,5 @@
+using Robust.Shared.IoC;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared.Fluids.Components;
@@ -22,8 +24,8 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
         /// <param name="cause"></param>
         public void Execute(EntityUid owner, DestructibleSystem system, EntityUid? cause = null)
         {
-            var solutionContainerSystem = EntitySystem.Get<SolutionContainerSystem>();
-            var spillableSystem = EntitySystem.Get<PuddleSystem>();
+            var solutionContainerSystem = IoCManager.Resolve<IEntityManager>().System<SharedSolutionContainerSystem>();
+            var spillableSystem = IoCManager.Resolve<IEntityManager>().System<PuddleSystem>();
 
             var coordinates = system.EntityManager.GetComponent<TransformComponent>(owner).Coordinates;
 

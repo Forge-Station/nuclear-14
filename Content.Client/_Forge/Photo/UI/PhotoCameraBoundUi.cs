@@ -10,7 +10,7 @@ using System.Numerics;
 
 namespace Content.Client._Forge.Photo.UI;
 
-public sealed class PhotoCameraBoundUserInterface : BoundUserInterface
+public sealed partial class PhotoCameraBoundUserInterface : BoundUserInterface
 {
     private readonly EyeSystem _eyeSystem;
     private readonly PhotoSystem _photoSystem;

@@ -5,7 +5,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.TelescopicBaton;
 
-public sealed class TelescopicBatonSystem : EntitySystem
+public sealed partial class TelescopicBatonSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
 

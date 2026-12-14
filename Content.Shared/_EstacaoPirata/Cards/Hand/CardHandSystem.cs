@@ -19,7 +19,7 @@ namespace Content.Shared._EstacaoPirata.Cards.Hand;
 /// This handles...
 /// </summary>
 
-public sealed class CardHandSystem : EntitySystem
+public sealed partial class CardHandSystem : EntitySystem
 {
     public readonly EntProtoId CardHandBaseName = "CardHandBase";
     public readonly EntProtoId CardDeckBaseName = "CardDeckBase";
@@ -227,7 +227,7 @@ public sealed class CardHandSystem : EntitySystem
                 Log.Error($"Failed to spawn {prototype} in container {container.ID}");
             return entity;
         }
-        var worldEntity = Spawn(prototype, Transform(uid).Coordinates);
+        var worldEntity = SpawnAttachedTo(prototype, Transform(uid).Coordinates);
         if (!Exists(worldEntity))
             Log.Error($"Failed to spawn {prototype} at coordinates {Transform(uid).Coordinates}");
         return worldEntity;

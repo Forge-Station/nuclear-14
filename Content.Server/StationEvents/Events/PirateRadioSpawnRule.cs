@@ -18,7 +18,7 @@ using System.Linq;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class PirateRadioSpawnRule : StationEventSystem<PirateRadioSpawnRuleComponent>
+public sealed partial class PirateRadioSpawnRule : StationEventSystem<PirateRadioSpawnRuleComponent>
 {
     [Dependency] private MapLoaderSystem _map = default!;
     [Dependency] private IRobustRandom _random = default!;

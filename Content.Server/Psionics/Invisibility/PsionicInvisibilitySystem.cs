@@ -10,7 +10,7 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Psionics
 {
-    public sealed class PsionicInvisibilitySystem : EntitySystem
+    public sealed partial class PsionicInvisibilitySystem : EntitySystem
     {
         [Dependency] private VisibilitySystem _visibilitySystem = default!;
         [Dependency] private PsionicInvisibilityPowerSystem _invisSystem = default!;
@@ -78,7 +78,7 @@ namespace Content.Server.Psionics
 
         private void OnInvisInit(EntityUid uid, PsionicallyInvisibleComponent component, ComponentStartup args)
         {
-            var visibility = EntityManager.EnsureComponent<VisibilityComponent>(uid);
+            var visibility = EnsureComp<VisibilityComponent>(uid);
 
             _visibilitySystem.AddLayer((uid, visibility), (int) VisibilityFlags.PsionicInvisibility, false);
             _visibilitySystem.RemoveLayer((uid, visibility), (int) VisibilityFlags.Normal, false);
@@ -110,14 +110,14 @@ namespace Content.Server.Psionics
         {
             if (set == true)
             {
-                if (EntityManager.TryGetComponent(uid, out EyeComponent? eye))
+                if (TryComp(uid, out EyeComponent? eye))
                 {
                     _eye.SetVisibilityMask(uid, eye.VisibilityMask | (int) VisibilityFlags.PsionicInvisibility, eye);
                 }
             }
             else
             {
-                if (EntityManager.TryGetComponent(uid, out EyeComponent? eye))
+                if (TryComp(uid, out EyeComponent? eye))
                 {
                     _eye.SetVisibilityMask(uid, eye.VisibilityMask & ~(int) VisibilityFlags.PsionicInvisibility, eye);
                 }

@@ -18,7 +18,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.ShortConstruction.UI;
 
 [UsedImplicitly]
-public sealed class ShortConstructionMenuBUI : BoundUserInterface
+public sealed partial class ShortConstructionMenuBUI : BoundUserInterface
 {
     [Dependency] private IClyde _displayManager = default!;
     [Dependency] private IInputManager _inputManager = default!;

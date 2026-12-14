@@ -31,7 +31,7 @@ using HumanoidProfileEditor = Content.Client.Lobby.UI.HumanoidProfileEditor;
 
 namespace Content.Client.Lobby;
 
-public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
+public sealed partial class LobbyUIController : UIController, IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
 {
     [Dependency] private IClientPreferencesManager _preferencesManager = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
@@ -294,7 +294,7 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
             if (itemType == string.Empty)
                 continue;
 
-            var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
+            var item = EntityManager.Spawn(itemType, MapCoordinates.Nullspace);
             _inventory.TryEquip(dummy, item, slot.Name, true, true);
         }
     }
@@ -313,10 +313,10 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         if (humanoid is not null)
         {
             var dummy = _prototypeManager.Index<SpeciesPrototype>(humanoid.Species).DollPrototype;
-            dummyEnt = EntityManager.SpawnEntity(dummy, MapCoordinates.Nullspace);
+            dummyEnt = EntityManager.Spawn(dummy, MapCoordinates.Nullspace);
         }
         else
-            dummyEnt = EntityManager.SpawnEntity(
+            dummyEnt = EntityManager.Spawn(
                 _prototypeManager.Index<SpeciesPrototype>(DefaultSpecies).DollPrototype,
                 MapCoordinates.Nullspace);
 

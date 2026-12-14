@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
@@ -18,9 +19,9 @@ using Robust.Shared.Player;
 namespace Content.Server.Nutrition.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class CreamPieSystem : SharedCreamPieSystem
+    public sealed partial class CreamPieSystem : SharedCreamPieSystem
     {
-        [Dependency] private SolutionContainerSystem _solutions = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutions = default!;
         [Dependency] private PuddleSystem _puddle = default!;
         [Dependency] private ItemSlotsSystem _itemSlots = default!;
         [Dependency] private TriggerSystem _trigger = default!;
@@ -42,7 +43,7 @@ namespace Content.Server.Nutrition.EntitySystems
         {
             _audio.PlayPvs(_audio.GetSound(creamPie.Sound), uid, AudioParams.Default.WithVariation(0.125f));
 
-            if (EntityManager.TryGetComponent(uid, out FoodComponent? foodComp))
+            if (TryComp(uid, out FoodComponent? foodComp))
             {
                 if (_solutions.TryGetSolution(uid, foodComp.Solution, out _, out var solution))
                 {
@@ -52,13 +53,13 @@ namespace Content.Server.Nutrition.EntitySystems
                 {
                     foreach (var trash in foodComp.Trash)
                     {
-                        EntityManager.SpawnEntity(trash, Transform(uid).Coordinates);
+                        SpawnAttachedTo(trash, Transform(uid).Coordinates);
                     }
                 }
             }
             ActivatePayload(uid);
 
-            EntityManager.QueueDeleteEntity(uid);
+            QueueDel(uid);
         }
 
         private void OnConsume(Entity<CreamPieComponent> entity, ref ConsumeDoAfterEvent args)

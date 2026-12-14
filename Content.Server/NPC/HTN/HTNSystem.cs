@@ -22,7 +22,7 @@ using Robust.Server.GameObjects; // Corvax
 
 namespace Content.Server.NPC.HTN;
 
-public sealed class HTNSystem : EntitySystem
+public sealed partial class HTNSystem : EntitySystem
 {
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private IGameTiming _gameTiming = default!;

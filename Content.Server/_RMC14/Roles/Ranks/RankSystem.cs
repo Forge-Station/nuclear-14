@@ -15,7 +15,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server._RMC14.Roles.Ranks;
 
-public sealed class RankSystem : SharedRankSystem
+public sealed partial class RankSystem : SharedRankSystem
 {
     [Dependency] private CharacterRequirementsSystem _requirements = default!;
     [Dependency] private IConfigurationManager _configuration = default!;

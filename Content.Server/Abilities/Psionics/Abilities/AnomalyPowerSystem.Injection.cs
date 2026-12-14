@@ -43,7 +43,7 @@ public sealed partial class AnomalyPowerSystem
 
             //Spawn Effect
             var uidXform = Transform(ent);
-            Spawn(injection.VisualEffectPrototype, uidXform.Coordinates);
+            SpawnAttachedTo(injection.VisualEffectPrototype, uidXform.Coordinates);
         }
     }
 
@@ -72,7 +72,7 @@ public sealed partial class AnomalyPowerSystem
 
             //Spawn Effect
             var uidXform = Transform(ent);
-            Spawn(injection.VisualEffectPrototype, uidXform.Coordinates);
+            SpawnAttachedTo(injection.VisualEffectPrototype, uidXform.Coordinates);
         }
     }
 }

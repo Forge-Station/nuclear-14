@@ -44,7 +44,7 @@ public sealed partial class CableSystem
         if (TryComp<StackComponent>(placer, out var stack) && !_stack.Use(placer, 1, stack))
             return;
 
-        var newCable = EntityManager.SpawnEntity(component.CablePrototypeId, EntityManager.System<SharedMapSystem>().GridTileToLocal(grid.Owner, grid, snapPos));
+        var newCable = SpawnAttachedTo(component.CablePrototypeId, EntityManager.System<SharedMapSystem>().GridTileToLocal(grid.Owner, grid, snapPos));
         _adminLogger.Add(LogType.Construction, LogImpact.Low,
             $"{ToPrettyString(args.User):player} placed {ToPrettyString(newCable):cable} at {Transform(newCable).Coordinates}");
         args.Handled = true;

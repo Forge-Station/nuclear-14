@@ -12,7 +12,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.RatKing;
 
-public abstract class SharedRatKingSystem : EntitySystem
+public abstract partial class SharedRatKingSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] protected IPrototypeManager PrototypeManager = default!;
@@ -137,7 +137,7 @@ public abstract class SharedRatKingSystem : EntitySystem
 
         var spawn = PrototypeManager.Index<WeightedRandomEntityPrototype>(component.RummageLoot).Pick(Random);
         if (_net.IsServer)
-            Spawn(spawn, Transform(uid).Coordinates);
+            SpawnAttachedTo(spawn, Transform(uid).Coordinates);
     }
 
     public void UpdateAllServants(EntityUid uid, RatKingComponent component)

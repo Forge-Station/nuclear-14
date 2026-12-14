@@ -7,7 +7,7 @@ namespace Content.Server._Forge.Photo.Commands;
 
 [UsedImplicitly]
 [AdminCommand(AdminFlags.Host)]
-public sealed class PhotoStatsCommand : IConsoleCommand
+public sealed partial class PhotoStatsCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
 

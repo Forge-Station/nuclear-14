@@ -23,7 +23,7 @@ namespace Content.Server.Nutrition.EntitySystems;
 /// <summary>
 /// This handles logic and interactions related to <see cref="ReproductiveComponent"/>
 /// </summary>
-public sealed class AnimalHusbandrySystem : EntitySystem
+public sealed partial class AnimalHusbandrySystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private HungerSystem _hunger = default!;
@@ -191,7 +191,7 @@ public sealed class AnimalHusbandrySystem : EntitySystem
         var spawns = EntitySpawnCollection.GetSpawns(component.Offspring, _random);
         foreach (var spawn in spawns)
         {
-            var offspring = Spawn(spawn, xform.Coordinates.Offset(_random.NextVector2(0.3f)));
+            var offspring = SpawnAttachedTo(spawn, xform.Coordinates.Offset(_random.NextVector2(0.3f)));
             _transform.AttachToGridOrMap(offspring);
             if (component.MakeOffspringInfant)
             {

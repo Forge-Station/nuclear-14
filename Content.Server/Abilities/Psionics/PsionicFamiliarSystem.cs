@@ -41,7 +41,7 @@ public sealed partial class PsionicFamiliarSystem : EntitySystem
             return;
 
         args.Handled = true;
-        var familiar = Spawn(args.FamiliarProto, Transform(uid).Coordinates);
+        var familiar = SpawnAttachedTo(args.FamiliarProto, Transform(uid).Coordinates);
         EnsureComp<PsionicFamiliarComponent>(familiar, out var familiarComponent);
         familiarComponent.Master = uid;
         psionicComponent.Familiars.Add(familiar);

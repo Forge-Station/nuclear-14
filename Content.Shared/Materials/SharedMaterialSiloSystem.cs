@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Materials;
 
-public abstract class SharedMaterialSiloSystem : EntitySystem
+public abstract partial class SharedMaterialSiloSystem : EntitySystem
 {
     [Dependency] protected SharedDeviceLinkSystem DeviceLink = default!;
 

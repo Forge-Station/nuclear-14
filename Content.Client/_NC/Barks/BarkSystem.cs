@@ -16,7 +16,7 @@ namespace Content.Client._NC.Speech.Synthesis.System;
 /// <summary>
 /// The system responsible for the sound transmission for each subscriber
 /// </summary>
-public sealed class BarkSystem : EntitySystem
+public sealed partial class BarkSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IConfigurationManager _cfg = default!;

@@ -23,7 +23,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._Forge.Cross;
 
 
-public sealed class CrossServerSystem : EntitySystem
+public sealed partial class CrossServerSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -538,7 +538,7 @@ public sealed class CrossServerSystem : EntitySystem
 
         if (hasTarget && cross.Comp.OccupiedOverlayEntity == null)
         {
-            cross.Comp.OccupiedOverlayEntity = Spawn(
+            cross.Comp.OccupiedOverlayEntity = SpawnAttachedTo(
                 cross.Comp.OccupiedOverlayPrototype,
                 new(cross.Owner, Vector2.Zero));
         }
@@ -588,7 +588,7 @@ public sealed class CrossServerSystem : EntitySystem
         if (HasCrossRestraints((target, cuffable)))
             return;
 
-        var restraints = Spawn(cross.Comp.RestraintPrototype, Transform(target).Coordinates);
+        var restraints = SpawnAttachedTo(cross.Comp.RestraintPrototype, Transform(target).Coordinates);
         if (!TryComp<HandcuffComponent>(restraints, out _) ||
             !_cuffs.TryAddNewCuffs(target, target, restraints, cuffable))
             QueueDel(restraints);

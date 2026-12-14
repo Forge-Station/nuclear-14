@@ -14,7 +14,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Arcadis.Computer;
 
-public sealed class ComputerDiskSystem : EntitySystem
+public sealed partial class ComputerDiskSystem : EntitySystem
 {
     public string BlankDiskPrototype = "UnburnedDiskPrototype";
 

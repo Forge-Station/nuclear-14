@@ -14,7 +14,7 @@ using Robust.Shared.Random;
 namespace Content.Server.FootPrint;
 
 
-public sealed class FootPrintsSystem : EntitySystem
+public sealed partial class FootPrintsSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
@@ -65,12 +65,12 @@ public sealed class FootPrintsSystem : EntitySystem
             return;
 
         // Spawn the footprint
-        var footprintUid = Spawn(component.StepProtoId, CalcCoords(gridUid, component, args.Component, dragging));
+        var footprintUid = SpawnAttachedTo(component.StepProtoId, CalcCoords(gridUid, component, args.Component, dragging));
         var stepTransform = Transform(footprintUid);
         var footPrintComponent = EnsureComp<FootPrintComponent>(footprintUid);
 
         // transfer owner DNA into the footsteps
-        var forensics = EntityManager.EnsureComponent<ForensicsComponent>(footprintUid);
+        var forensics = EnsureComp<ForensicsComponent>(footprintUid);
         if (TryComp<ForensicsComponent>(uid, out var ownerForensics))
             forensics.DNAs.UnionWith(ownerForensics.DNAs);
 

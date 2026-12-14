@@ -7,7 +7,7 @@ namespace Content.Client.Lamiae;
 /// This system turns on our always-on overlay. I have no opinion on this design pattern or the existence of this file.
 /// It also fetches the deps it needs.
 /// </summary>
-public sealed class SnakeOverlaySystem : EntitySystem
+public sealed partial class SnakeOverlaySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IResourceCache _resourceCache = default!;

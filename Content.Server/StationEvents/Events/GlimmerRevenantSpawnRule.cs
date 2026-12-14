@@ -6,7 +6,7 @@ using Content.Server.StationEvents.Components;
 
 namespace Content.Server.StationEvents.Events;
 
-internal sealed class GlimmerRevenantRule : StationEventSystem<GlimmerRevenantRuleComponent>
+internal sealed partial class GlimmerRevenantRule : StationEventSystem<GlimmerRevenantRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
 
@@ -28,6 +28,6 @@ internal sealed class GlimmerRevenantRule : StationEventSystem<GlimmerRevenantRu
         var coords = Transform(_random.Pick(glimmerSources)).Coordinates;
 
         Sawmill.Info($"Spawning revenant at {coords}");
-        EntityManager.SpawnEntity(component.RevenantPrototype, coords);
+        SpawnAttachedTo(component.RevenantPrototype, coords);
     }
 }

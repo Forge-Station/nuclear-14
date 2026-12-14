@@ -5,7 +5,7 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.DeltaV.Salvage.Systems;
 
-public sealed class MiningPointsSystem : EntitySystem
+public sealed partial class MiningPointsSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;

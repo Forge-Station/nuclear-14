@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Construction;
 
-public sealed class MachineFrameSystem : EntitySystem
+public sealed partial class MachineFrameSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -392,6 +392,6 @@ public sealed class MachineFrameSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
         if (component.HasBoard)
-            args.PushMarkup(Loc.GetString("machine-frame-component-on-examine-label", ("board", EntityManager.GetComponent<MetaDataComponent>(component.BoardContainer.ContainedEntities[0]).EntityName)));
+            args.PushMarkup(Loc.GetString("machine-frame-component-on-examine-label", ("board", Comp<MetaDataComponent>(component.BoardContainer.ContainedEntities[0]).EntityName)));
     }
 }

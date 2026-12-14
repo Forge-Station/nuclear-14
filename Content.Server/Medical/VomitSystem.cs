@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Chemistry.Containers.EntitySystems;
@@ -17,7 +18,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Medical
 {
-    public sealed class VomitSystem : EntitySystem
+    public sealed partial class VomitSystem : EntitySystem
     {
         [Dependency] private IPrototypeManager _proto = default!;
         [Dependency] private AudioSystem _audio = default!;
@@ -25,7 +26,7 @@ namespace Content.Server.Medical
         [Dependency] private HungerSystem _hunger = default!;
         [Dependency] private PopupSystem _popup = default!;
         [Dependency] private PuddleSystem _puddle = default!;
-        [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
         [Dependency] private StunSystem _stun = default!;
         [Dependency] private ThirstSystem _thirst = default!;
         [Dependency] private ForensicsSystem _forensics = default!;

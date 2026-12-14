@@ -14,12 +14,12 @@ using Robust.Shared.Timing;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class NcStoreSystem : EntitySystem
+public sealed partial class NcStoreSystem : EntitySystem
 {
     private const float MaxCrateDistance = 4f;
     private const int MaxTransactionCount = 1000;
     private static readonly TimeSpan InvalidMessageWarningInterval = TimeSpan.FromSeconds(5);
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore");
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore"); // RT 298 disposes sawmills with their log manager
     private static readonly SoundSpecifier TransactionSuccessSound =
         new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
 

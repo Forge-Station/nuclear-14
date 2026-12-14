@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Showers
 {
-    public abstract class SharedShowerSystem : EntitySystem
+    public abstract partial class SharedShowerSystem : EntitySystem
     {
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;

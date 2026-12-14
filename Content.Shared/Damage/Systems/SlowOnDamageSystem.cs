@@ -7,7 +7,7 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Shared.Damage
 {
-    public sealed class SlowOnDamageSystem : EntitySystem
+    public sealed partial class SlowOnDamageSystem : EntitySystem
     {
         [Dependency] private MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
 
@@ -26,7 +26,7 @@ namespace Content.Shared.Damage
 
         private void OnRefreshMovespeed(EntityUid uid, SlowOnDamageComponent component, RefreshMovementSpeedModifiersEvent args)
         {
-            if (!EntityManager.TryGetComponent<DamageableComponent>(uid, out var damage))
+            if (!TryComp<DamageableComponent>(uid, out var damage))
                 return;
 
             if (damage.TotalDamage == FixedPoint2.Zero)

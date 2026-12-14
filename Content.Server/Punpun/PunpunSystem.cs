@@ -8,7 +8,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Punpun;
 
-public sealed class PunpunSystem : EntitySystem
+public sealed partial class PunpunSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ServerMetaDataSystem _meta = default!;
@@ -30,8 +30,8 @@ public sealed class PunpunSystem : EntitySystem
     {
         if (_punpunData.Item1 > component.Lifetime)
         {
-            EntityManager.SpawnEntity("PaperWrittenPunpunNote", Transform(uid).Coordinates);
-            EntityManager.QueueDeleteEntity(uid);
+            SpawnAttachedTo("PaperWrittenPunpunNote", Transform(uid).Coordinates);
+            QueueDel(uid);
             _punpunData = (1, string.Empty, string.Empty, string.Empty);
 
             return;
@@ -40,7 +40,7 @@ public sealed class PunpunSystem : EntitySystem
         var meta = MetaData(uid);
         _meta.SetEntityName(uid, $"{meta.EntityName} {ToRomanNumeral(_punpunData.Item1)}", meta);
 
-        if (!EntityManager.TryGetComponent<InventoryComponent>(uid, out _))
+        if (!TryComp<InventoryComponent>(uid, out _))
             return;
         EquipItem(uid, "head", _punpunData.Item2);
         EquipItem(uid, "mask", _punpunData.Item3);
@@ -52,16 +52,16 @@ public sealed class PunpunSystem : EntitySystem
     private void OnRoundEnd(RoundEndTextAppendEvent ev)
     {
         // I couldn't find a method to get a single entity, so this just enumerates over the first and disposes it
-        var punpunComponents = EntityManager.EntityQueryEnumerator<PunpunComponent>();
+        var punpunComponents = EntityQueryEnumerator<PunpunComponent>();
         punpunComponents.MoveNext(out var punpun, out _);
 
-        if (!EntityManager.TryGetComponent<MobStateComponent>(punpun, out var mobState)
+        if (!TryComp<MobStateComponent>(punpun, out var mobState)
             || mobState.CurrentState == MobState.Dead)
             _punpunData = (1, string.Empty, string.Empty, string.Empty);
 
         _punpunData.Item1++;
 
-        if (EntityManager.HasComponent<InventoryComponent>(punpun))
+        if (HasComp<InventoryComponent>(punpun))
         {
             _punpunData.Item2 = CheckSlot(punpun, "head");
             _punpunData.Item3 = CheckSlot(punpun, "mask");
@@ -77,18 +77,18 @@ public sealed class PunpunSystem : EntitySystem
         if (item == string.Empty)
             return;
 
-        var itemEnt = EntityManager.SpawnEntity(item, EntityManager.GetComponent<TransformComponent>(uid).Coordinates);
+        var itemEnt = SpawnAttachedTo(item, Comp<TransformComponent>(uid).Coordinates);
         if (_inventory.TryEquip(uid, itemEnt, slot, true, true))
             _meta.SetEntityName(itemEnt, $"{MetaData(uid).EntityName}'s {MetaData(itemEnt).EntityName}");
         else
-            EntityManager.DeleteEntity(itemEnt);
+            Del(itemEnt);
     }
 
     // Checks if an item exists in a slot, and returns its name
     private string CheckSlot(EntityUid uid, string slot)
     {
         return _inventory.TryGetSlotEntity(uid, slot, out var item)
-            ? EntityManager.GetComponent<MetaDataComponent>(item.Value).EntityPrototype!.ID
+            ? Comp<MetaDataComponent>(item.Value).EntityPrototype!.ID
             : string.Empty;
     }
 

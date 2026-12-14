@@ -17,7 +17,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Chapel;
 
-public sealed class SacrificialAltarSystem : SharedSacrificialAltarSystem
+public sealed partial class SacrificialAltarSystem : SharedSacrificialAltarSystem
 {
     [Dependency] private GlimmerSystem _glimmer = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -53,7 +53,7 @@ public sealed class SacrificialAltarSystem : SharedSacrificialAltarSystem
         if (ent.Comp.RewardPool is not null && _random.Prob(ent.Comp.BaseItemChance * psionic.CurrentDampening))
         {
             var proto = _proto.Index(_random.Pick(ent.Comp.RewardPool));
-            Spawn(proto.ToString(), Transform(ent).Coordinates);
+            SpawnAttachedTo(proto.ToString(), Transform(ent).Coordinates);
         }
         // TODO GOLEMS: create a soul crystal and transfer mind into it
 

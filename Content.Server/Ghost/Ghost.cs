@@ -7,7 +7,7 @@ using Robust.Shared.Console;
 namespace Content.Server.Ghost
 {
     [AnyCommand]
-    public sealed class Ghost : IConsoleCommand
+    public sealed partial class Ghost : IConsoleCommand
     {
         [Dependency] private IEntityManager _entities = default!;
 

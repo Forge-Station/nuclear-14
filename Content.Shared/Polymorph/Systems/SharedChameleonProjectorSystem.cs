@@ -14,7 +14,7 @@ namespace Content.Shared.Polymorph.Systems;
 /// Handles whitelist/blacklist checking.
 /// Actual polymorphing and deactivation is done serverside.
 /// </summary>
-public abstract class SharedChameleonProjectorSystem : EntitySystem
+public abstract partial class SharedChameleonProjectorSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISerializationManager _serMan = default!;

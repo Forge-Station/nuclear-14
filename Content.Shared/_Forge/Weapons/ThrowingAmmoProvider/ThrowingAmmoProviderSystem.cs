@@ -14,7 +14,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public sealed class ThrowingAmmoProviderSystem : EntitySystem
+public sealed partial class ThrowingAmmoProviderSystem : EntitySystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedContainerSystem _containers = default!;

@@ -4,7 +4,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Chat.Systems;
 
-public sealed class AnnounceOnSpawnSystem : EntitySystem
+public sealed partial class AnnounceOnSpawnSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private AnnouncerSystem _announcer = default!;

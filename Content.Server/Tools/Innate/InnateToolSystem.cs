@@ -16,7 +16,7 @@ namespace Content.Server.Tools.Innate;
 ///     Spawns a list unremovable tools in hands if possible. Used for drones,
 ///     borgs, or maybe even stuff like changeling armblades!
 /// </summary>
-public sealed class InnateToolSystem : EntitySystem
+public sealed partial class InnateToolSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private SharedHandsSystem _sharedHandsSystem = default!;
@@ -48,7 +48,7 @@ public sealed class InnateToolSystem : EntitySystem
 
         var toSpawn = component.ToSpawn.First();
 
-        var item = Spawn(toSpawn, spawnCoord);
+        var item = SpawnAttachedTo(toSpawn, spawnCoord);
         AddComp<UnremoveableComponent>(item);
         if (!_sharedHandsSystem.TryPickupAnyHand(uid, item, checkActionBlocker: false))
         {

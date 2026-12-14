@@ -17,7 +17,7 @@ namespace Content.Server.Holiday.Christmas;
 /// <summary>
 /// This handles granting players their gift.
 /// </summary>
-public sealed class RandomGiftSystem : EntitySystem
+public sealed partial class RandomGiftSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private HandsSystem _hands = default!;
@@ -58,11 +58,11 @@ public sealed class RandomGiftSystem : EntitySystem
             return;
 
         var coords = Transform(args.User).Coordinates;
-        var handsEnt = Spawn(component.SelectedEntity, coords);
+        var handsEnt = SpawnAttachedTo(component.SelectedEntity, coords);
         _adminLogger.Add(LogType.EntitySpawn, LogImpact.Low, $"{ToPrettyString(args.User)} used {ToPrettyString(uid)} which spawned {ToPrettyString(handsEnt)}");
         EnsureComp<ItemComponent>(handsEnt); // For insane mode.
         if (component.Wrapper is not null)
-            Spawn(component.Wrapper, coords);
+            SpawnAttachedTo(component.Wrapper, coords);
 
         args.Handled = true;
         _audio.PlayPvs(component.Sound, args.User);

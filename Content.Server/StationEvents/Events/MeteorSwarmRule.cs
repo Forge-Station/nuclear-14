@@ -9,7 +9,7 @@ using Robust.Shared.Spawners;
 
 namespace Content.Server.StationEvents.Events
 {
-    public sealed class MeteorSwarmRule : StationEventSystem<MeteorSwarmRuleComponent>
+    public sealed partial class MeteorSwarmRule : StationEventSystem<MeteorSwarmRuleComponent>
     {
         [Dependency] private SharedPhysicsSystem _physics = default!;
 
@@ -67,7 +67,7 @@ namespace Content.Server.StationEvents.Events
                 var offset = angle.RotateVec(new Vector2((maximumDistance - minimumDistance) * RobustRandom.NextFloat() + minimumDistance, 0));
                 var spawnPosition = new MapCoordinates(center + offset, mapId);
                 var meteor = Spawn("MeteorLarge", spawnPosition);
-                var physics = EntityManager.GetComponent<PhysicsComponent>(meteor);
+                var physics = Comp<PhysicsComponent>(meteor);
                 _physics.SetBodyStatus(meteor, physics, BodyStatus.InAir);
                 _physics.SetLinearDamping(meteor, physics, 0f);
                 _physics.SetAngularDamping(meteor, physics, 0f);

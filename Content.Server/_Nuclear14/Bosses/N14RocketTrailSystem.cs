@@ -6,7 +6,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Nuclear14.Bosses;
 
-public sealed class N14RocketTrailSystem : EntitySystem
+public sealed partial class N14RocketTrailSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;

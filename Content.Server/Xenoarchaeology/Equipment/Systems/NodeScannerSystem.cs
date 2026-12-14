@@ -6,7 +6,7 @@ using Content.Shared.Timing;
 
 namespace Content.Server.Xenoarchaeology.Equipment.Systems;
 
-public sealed class NodeScannerSystem : EntitySystem
+public sealed partial class NodeScannerSystem : EntitySystem
 {
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private PopupSystem _popupSystem = default!;

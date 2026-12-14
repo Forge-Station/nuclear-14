@@ -8,7 +8,7 @@ namespace Content.Server._Forge.WorldTime;
 
 // Marks the main map as the single source of time-of-day readings for the round.
 // Additional maps never replace this source.
-public sealed class WorldTimeSourceSystem : EntitySystem
+public sealed partial class WorldTimeSourceSystem : EntitySystem
 {
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;

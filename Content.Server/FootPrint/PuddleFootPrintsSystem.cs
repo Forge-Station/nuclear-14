@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.FootPrint;
 
-public sealed class PuddleFootPrintsSystem : EntitySystem
+public sealed partial class PuddleFootPrintsSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;

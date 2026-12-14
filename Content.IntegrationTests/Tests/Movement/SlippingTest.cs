@@ -15,7 +15,7 @@ namespace Content.IntegrationTests.Tests.Movement;
 
 public sealed class SlippingTest : MovementTest
 {
-    public sealed class SlipTestSystem : EntitySystem
+    public sealed partial class SlipTestSystem : EntitySystem
     {
         [Dependency] public IConfigurationManager Config = default!;
         public HashSet<EntityUid> Slipped = new();

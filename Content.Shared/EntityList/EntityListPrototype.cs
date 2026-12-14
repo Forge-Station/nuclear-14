@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.EntityList
 {
-    [Prototype("entityList")]
+    [Prototype]
     public sealed partial class EntityListPrototype : IPrototype
     {
         [ViewVariables]

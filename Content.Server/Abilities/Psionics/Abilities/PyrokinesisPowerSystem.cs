@@ -6,7 +6,7 @@ using Content.Shared.Actions.Events;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class PyrokinesisPowerSystem : EntitySystem
+    public sealed partial class PyrokinesisPowerSystem : EntitySystem
     {
         [Dependency] private FlammableSystem _flammableSystem = default!;
         [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;

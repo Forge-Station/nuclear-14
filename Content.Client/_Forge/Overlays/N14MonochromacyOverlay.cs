@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Forge.Overlays;
 
-public sealed class N14MonochromacyOverlay : Overlay
+public sealed partial class N14MonochromacyOverlay : Overlay
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;

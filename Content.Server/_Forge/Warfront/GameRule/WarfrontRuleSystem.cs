@@ -9,7 +9,7 @@ using Robust.Shared.Maths;
 
 namespace Content.Server._Forge.Warfront.GameRule;
 
-public sealed class WarfrontRuleSystem : GameRuleSystem<WarfrontRuleComponent>
+public sealed partial class WarfrontRuleSystem : GameRuleSystem<WarfrontRuleComponent>
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private RoundEndSystem _roundEnd = default!;

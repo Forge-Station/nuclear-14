@@ -12,7 +12,7 @@ namespace Content.Server._NC.Clouds;
 /// <summary>
 ///     Ensures the cloud layer drifts with a consistent direction for everyone on the server.
 /// </summary>
-public sealed class NCCloudLayerSystem : EntitySystem
+public sealed partial class NCCloudLayerSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;

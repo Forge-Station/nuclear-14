@@ -609,7 +609,7 @@ public sealed partial class EntityScreenshotRenderService
 
     private readonly record struct PixelRect(int Left, int Top, int Width, int Height);
 
-    private sealed class EntityScreenshotRenderControl : Control
+    private sealed partial class EntityScreenshotRenderControl : Control
     {
         private static readonly Color ExportBackgroundColor = new(128, 128, 128, 0);
 

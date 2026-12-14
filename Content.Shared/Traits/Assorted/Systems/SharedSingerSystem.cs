@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Traits.Assorted.Systems;
 
-public abstract class SharedSingerSystem : EntitySystem
+public abstract partial class SharedSingerSystem : EntitySystem
 {
     [Dependency] protected IPrototypeManager ProtoMan = default!;
 

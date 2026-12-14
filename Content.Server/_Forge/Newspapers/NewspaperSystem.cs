@@ -16,7 +16,7 @@ using Content.Shared.GameTicking;
 
 namespace Content.Server._Forge.Newspapers;
 
-public sealed class NewspaperSystem : EntitySystem
+public sealed partial class NewspaperSystem : EntitySystem
 {
     private const int MaxPrintCount = 10;
     private const int MaxPhotoBytes = 4 * 1024 * 1024;
@@ -519,7 +519,7 @@ public sealed class NewspaperSystem : EntitySystem
         ent.Comp.NextPrint = _timing.RealTime + ent.Comp.PrintCooldown;
         for (var i = 0; i < msg.Count; i++)
         {
-            var copy = Spawn(ent.Comp.PrintedPrototype, Transform(ent).Coordinates);
+            var copy = SpawnAttachedTo(ent.Comp.PrintedPrototype, Transform(ent).Coordinates);
             var component = Comp<NewspaperCopyComponent>(copy);
             component.Edition = edition;
             if (TryComp<PaperSurfaceComponent>(copy, out var surface))

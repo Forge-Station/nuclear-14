@@ -9,7 +9,7 @@ public sealed class CultRuneBarrierSystem : EntitySystem
 
     private void OnBarrierRuneInvoked(Entity<CultRuneBarrierComponent> ent, ref TryInvokeCultRuneEvent args)
     {
-        Spawn(ent.Comp.SpawnPrototype, Transform(ent).Coordinates);
+        SpawnAttachedTo(ent.Comp.SpawnPrototype, Transform(ent).Coordinates);
         Del(ent);
     }
 }

@@ -16,7 +16,7 @@ using Robust.Shared.Player;
 namespace Content.Server.DeltaV.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SpawnCharacter : IConsoleCommand
+public sealed partial class SpawnCharacter : IConsoleCommand
 {
     [Dependency] private IEntitySystemManager _entitySys = default!;
     [Dependency] private IEntityManager _entityManager = default!;

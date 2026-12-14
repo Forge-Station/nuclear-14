@@ -7,7 +7,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.TimedFactory;
 
-public sealed class TimedFactorySystem : EntitySystem
+public sealed partial class TimedFactorySystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private HandsSystem _hands = default!;
@@ -54,7 +54,7 @@ public sealed class TimedFactorySystem : EntitySystem
         if (factory.Comp.CooldownRemaining > 0)
             return;
 
-        var product = Spawn(args.SelectedItem, Transform(args.Actor).Coordinates);
+        var product = SpawnAttachedTo(args.SelectedItem, Transform(args.Actor).Coordinates);
         _hands.TryPickupAnyHand(args.Actor, product);
         factory.Comp.CooldownRemaining = factory.Comp.Cooldown;
         _appearance.SetData(factory, GenericCultVisuals.State, false);

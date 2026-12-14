@@ -16,7 +16,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Nutrition.EntitySystems;
 
-public sealed class FoodGuideDataSystem : SharedFoodGuideDataSystem
+public sealed partial class FoodGuideDataSystem : SharedFoodGuideDataSystem
 {
     public static readonly ProtoId<ReagentPrototype>[] ReagentWhitelist =
     [
@@ -71,7 +71,7 @@ public sealed class FoodGuideDataSystem : SharedFoodGuideDataSystem
             )
                 continue;
 
-            if (ent.TryGetComponent<ButcherableComponent>(out var butcherable, _componentFactory))
+            if (ent.TryComp<ButcherableComponent>(out var butcherable, _componentFactory))
             {
                 var butcheringSource = new FoodButcheringData(ent, butcherable);
                 foreach (var butchlet in butcherable.SpawnedEntities)
@@ -83,7 +83,7 @@ public sealed class FoodGuideDataSystem : SharedFoodGuideDataSystem
                 }
             }
 
-            if (ent.TryGetComponent<SliceableFoodComponent>(out var sliceable, _componentFactory) && sliceable.Slice is not null)
+            if (ent.TryComp<SliceableFoodComponent>(out var sliceable, _componentFactory) && sliceable.Slice is not null)
             {
                 _sources.GetOrNew(sliceable.Slice).Add(new FoodSlicingData(ent, sliceable.Slice.Value, sliceable.TotalCount));
             }
@@ -112,7 +112,7 @@ public sealed class FoodGuideDataSystem : SharedFoodGuideDataSystem
         foreach (var (result, sources) in _sources)
         {
             var proto = _protoMan.Index<EntityPrototype>(result);
-            var composition = proto.TryGetComponent<FoodComponent>(out var food, _componentFactory) && proto.TryGetComponent<SolutionContainerManagerComponent>(out var manager)
+            var composition = proto.TryComp<FoodComponent>(out var food, _componentFactory) && proto.TryGetComponent<SolutionContainerManagerComponent>(out var manager)
                 ? manager?.Solutions?[food.Solution]?.Contents?.ToArray() ?? []
                 : [];
 

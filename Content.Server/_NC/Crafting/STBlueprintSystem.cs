@@ -24,7 +24,7 @@ namespace Content.Server.Crafting;
 /// Система рецептов. Её фишка в том, что предметы-рецепты созданные с её помощью всегда будут иметь корретные
 /// ингридиенты, потому что она будет брать данные напрямую из прототипа-рецепта (craftRecipe).
 /// </summary>
-public sealed class STBlueprintSystem : EntitySystem
+public sealed partial class STBlueprintSystem : EntitySystem
 {
     [Dependency] private MetaDataSystem _metaSystem = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -43,7 +43,7 @@ public sealed class STBlueprintSystem : EntitySystem
         base.Initialize();
         _sawmill = _logManager.GetSawmill("Blueprint");
         _workbenchNamesById = _proto.EnumeratePrototypes<EntityPrototype>().Where(entity =>
-            entity.TryGetComponent<TagComponent>(out var tag, _componentFactory) && _tagSystem.HasTag(tag, WORKBENCH_TAG)
+            entity.TryComp<TagComponent>(out var tag, _componentFactory) && _tagSystem.HasTag(tag, WORKBENCH_TAG)
         ).ToDictionary(entity => entity.ID, entity => entity.Name);
 
         if (_workbenchNamesById.Count == 0)

@@ -23,7 +23,7 @@ using Content.Shared.Roles.Jobs; // Einstein Engines - use JobComponent
 
 namespace Content.Server._Goobstation.Ghostbar;
 
-public sealed class GhostBarSystem : EntitySystem
+public sealed partial class GhostBarSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;

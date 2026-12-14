@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Popups;
@@ -12,9 +13,9 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Extinguisher;
 
-public sealed class FireExtinguisherSystem : EntitySystem
+public sealed partial class FireExtinguisherSystem : EntitySystem
 {
-    [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

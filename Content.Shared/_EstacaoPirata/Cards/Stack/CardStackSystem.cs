@@ -22,7 +22,7 @@ namespace Content.Shared._EstacaoPirata.Cards.Stack;
 /// It is used to shuffle, flip, insert, remove, and join stacks of cards.
 /// It also handles the events related to the stack of cards.
 /// </summary>
-public sealed class CardStackSystem : EntitySystem
+public sealed partial class CardStackSystem : EntitySystem
 {
     public const string ContainerId = "cardstack-container";
     public const int MaxCardsInStack = 212; // Frontier: four 53-card decks.
@@ -209,7 +209,7 @@ public sealed class CardStackSystem : EntitySystem
         var spawnedEntities = new List<EntityUid>();
         foreach (var id in comp.InitialContent)
         {
-            var ent = Spawn(id, coordinates);
+            var ent = SpawnAttachedTo(id, coordinates);
             spawnedEntities.Add(ent);
             if (TryInsertCard(uid, ent, comp))
                 continue;

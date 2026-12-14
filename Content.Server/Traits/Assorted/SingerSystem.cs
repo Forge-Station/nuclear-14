@@ -23,7 +23,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Traits.Assorted;
 
-public sealed class SingerSystem : SharedSingerSystem
+public sealed partial class SingerSystem : SharedSingerSystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private InventorySystem _inventory = default!;

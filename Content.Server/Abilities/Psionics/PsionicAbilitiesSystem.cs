@@ -18,7 +18,7 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Abilities.Psionics;
 
-public sealed class PsionicAbilitiesSystem : EntitySystem
+public sealed partial class PsionicAbilitiesSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -56,7 +56,7 @@ public sealed class PsionicAbilitiesSystem : EntitySystem
 
     private void OnPsionicShutdown(EntityUid uid, PsionicComponent component, ComponentShutdown args)
     {
-        if (!EntityManager.EntityExists(uid)
+        if (!Exists(uid)
             || HasComp<MindbrokenComponent>(uid))
             return;
 

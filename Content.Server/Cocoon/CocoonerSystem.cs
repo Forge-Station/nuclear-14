@@ -22,7 +22,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Cocoon
 {
-    public sealed class CocooningSystem : EntitySystem
+    public sealed partial class CocooningSystem : EntitySystem
     {
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private DoAfterSystem _doAfter = default!;
@@ -163,7 +163,7 @@ namespace Content.Server.Cocoon
 
             var spawnProto = HasComp<HumanoidAppearanceComponent>(args.Args.Target) ? "CocoonedHumanoid" : "CocoonSmall";
             Transform(args.Args.Target.Value).AttachToGridOrMap();
-            var cocoon = Spawn(spawnProto, Transform(args.Args.Target.Value).Coordinates);
+            var cocoon = SpawnAttachedTo(spawnProto, Transform(args.Args.Target.Value).Coordinates);
 
             if (!TryComp<ItemSlotsComponent>(cocoon, out var slots))
                 return;

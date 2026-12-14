@@ -9,7 +9,7 @@ using Content.Shared.Nyanotrasen.Kitchen.Components;
 
 namespace Content.Client.Kitchen.Visualizers
 {
-    public sealed class DeepFriedVisualizerSystem : VisualizerSystem<DeepFriedComponent>
+    public sealed partial class DeepFriedVisualizerSystem : VisualizerSystem<DeepFriedComponent>
     {
         [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
         private readonly static string ShaderName = "Crispy";

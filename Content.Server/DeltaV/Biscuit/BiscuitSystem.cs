@@ -7,7 +7,7 @@ using Robust.Shared.Audio;
 
 namespace Content.Server.DeltaV.Biscuit;
 
-public sealed class BiscuitSystem : EntitySystem
+public sealed partial class BiscuitSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearanceSystem = default!;
     [Dependency] private ItemSlotsSystem _slotSystem = default!;

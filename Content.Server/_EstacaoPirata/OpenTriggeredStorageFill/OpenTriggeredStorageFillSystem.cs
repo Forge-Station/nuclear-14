@@ -15,7 +15,7 @@ namespace Content.Server._EstacaoPirata.OpenTriggeredStorageFill;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class OpenTriggeredStorageFillSystem : EntitySystem
+public sealed partial class OpenTriggeredStorageFillSystem : EntitySystem
 {
 
     [Dependency] private SharedStorageSystem _storage = default!;
@@ -46,7 +46,7 @@ public sealed class OpenTriggeredStorageFillSystem : EntitySystem
         {
             DebugTools.Assert(!_prototype.Index<EntityPrototype>(item)
                 .HasComponent(typeof(RandomSpawnerComponent)));
-            var ent = Spawn(item, coordinates);
+            var ent = SpawnAttachedTo(item, coordinates);
 
             if (!TryComp<ItemComponent>(ent, out var itemComp))
             {

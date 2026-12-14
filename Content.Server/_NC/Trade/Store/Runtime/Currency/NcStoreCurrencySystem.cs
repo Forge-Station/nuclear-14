@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Trade;
 
 
-public sealed class NcStoreCurrencySystem : EntitySystem, IStoreCurrencyService
+public sealed partial class NcStoreCurrencySystem : EntitySystem, IStoreCurrencyService
 {
     [Dependency] private IEntityManager _ents = default!;
     private readonly Dictionary<string, ICurrencyHandler> _handlerCache = new(StringComparer.Ordinal);

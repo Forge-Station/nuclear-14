@@ -11,7 +11,7 @@ using Content.Shared.Rejuvenate;
 
 namespace Content.Shared.Abilities.Psionics
 {
-    public sealed class SharedPsionicAbilitiesSystem : EntitySystem
+    public sealed partial class SharedPsionicAbilitiesSystem : EntitySystem
     {
         [Dependency] private EntityLookupSystem _lookup = default!;
         [Dependency] private SharedPopupSystem _popups = default!;

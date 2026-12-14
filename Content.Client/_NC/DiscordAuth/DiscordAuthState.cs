@@ -8,7 +8,7 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Client._NC.DiscordAuth;
 
-public sealed class DiscordAuthState : State
+public sealed partial class DiscordAuthState : State
 {
     [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
     [Dependency] private IClientNetManager _netManager = default!;

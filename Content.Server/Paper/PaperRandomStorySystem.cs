@@ -2,7 +2,7 @@ using Content.Server.RandomMetadata;
 
 namespace Content.Server.Paper;
 
-public sealed class PaperRandomStorySystem : EntitySystem
+public sealed partial class PaperRandomStorySystem : EntitySystem
 {
 
     [Dependency] private RandomMetadataSystem _randomMeta = default!;

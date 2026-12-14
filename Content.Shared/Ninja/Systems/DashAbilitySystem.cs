@@ -14,7 +14,7 @@ namespace Content.Shared.Ninja.Systems;
 /// <summary>
 /// Handles dashing logic including charge consumption and checking attempt events.
 /// </summary>
-public sealed class DashAbilitySystem : EntitySystem
+public sealed partial class DashAbilitySystem : EntitySystem
 {
     [Dependency] private ActionContainerSystem _actionContainer = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -67,7 +67,7 @@ public sealed class DashAbilitySystem : EntitySystem
         }
 
         var origin = _transform.GetMapCoordinates(user);
-        var target = args.Target.ToMap(EntityManager, _transform);
+        var target = _transform.ToMapCoordinates(args.Target);
         if (!_examine.InRangeUnOccluded(origin, target, SharedInteractionSystem.MaxRaycastRange, null))
         {
             // can only dash if the destination is visible on screen

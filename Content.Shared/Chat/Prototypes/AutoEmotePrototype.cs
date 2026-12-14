@@ -2,7 +2,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Chat.Prototypes;
 
-[Prototype("autoEmote")]
+[Prototype]
 public sealed partial class AutoEmotePrototype : IPrototype
 {
     /// <inheritdoc/>

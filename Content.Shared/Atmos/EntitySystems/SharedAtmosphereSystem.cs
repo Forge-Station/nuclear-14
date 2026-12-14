@@ -4,7 +4,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Atmos.EntitySystems
 {
-    public abstract class SharedAtmosphereSystem : EntitySystem
+    public abstract partial class SharedAtmosphereSystem : EntitySystem
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
 

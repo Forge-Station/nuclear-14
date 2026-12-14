@@ -16,7 +16,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Clothing.Loadouts.Systems;
 
-public sealed class SharedLoadoutSystem : EntitySystem
+public sealed partial class SharedLoadoutSystem : EntitySystem
 {
     [Dependency] private SharedStationSpawningSystem _station = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
@@ -120,7 +120,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                     heirlooms.Add((item, loadout));
 
                 // Equip it
-                if (EntityManager.TryGetComponent<ClothingComponent>(item, out var clothingComp)
+                if (TryComp<ClothingComponent>(item, out var clothingComp)
                     && _characterRequirements.CanEntityWearItem(uid, item, true)
                     && _inventory.TryGetSlots(uid, out var slotDefinitions))
                 {
@@ -140,7 +140,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                             if (!_inventory.TryGetSlotEntity(uid, curSlot.Name, out var slotItem))
                                 continue;
 
-                            EntityManager.DeleteEntity(slotItem.Value);
+                            Del(slotItem.Value);
                             deleted = true;
                         }
                     }

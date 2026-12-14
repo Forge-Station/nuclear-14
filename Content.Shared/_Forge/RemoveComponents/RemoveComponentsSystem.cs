@@ -1,6 +1,6 @@
 namespace Content.Shared._Forge.RemoveComponents;
 
-public sealed class RemoveComponentsSystem : EntitySystem
+public sealed partial class RemoveComponentsSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _factory = default!;
 
@@ -16,7 +16,7 @@ public sealed class RemoveComponentsSystem : EntitySystem
         foreach (var name in ent.Comp.Components)
         {
             if (_factory.TryGetRegistration(name, out var registration))
-                EntityManager.RemoveComponentDeferred(ent.Owner, registration.Type);
+                RemCompDeferred(ent.Owner, registration.Type);
         }
     }
 }

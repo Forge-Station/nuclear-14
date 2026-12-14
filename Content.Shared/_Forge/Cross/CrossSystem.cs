@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Forge.Cross;
 
 
-public sealed class CrossSystem : EntitySystem
+public sealed partial class CrossSystem : EntitySystem
 {
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private IGameTiming _timing = default!;

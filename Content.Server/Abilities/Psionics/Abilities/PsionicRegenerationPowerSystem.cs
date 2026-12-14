@@ -17,7 +17,7 @@ using Robust.Server.Audio;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class PsionicRegenerationPowerSystem : EntitySystem
+    public sealed partial class PsionicRegenerationPowerSystem : EntitySystem
     {
         [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
         [Dependency] private AudioSystem _audioSystem = default!;

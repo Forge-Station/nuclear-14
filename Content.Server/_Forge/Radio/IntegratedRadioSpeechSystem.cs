@@ -10,7 +10,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Forge.Radio;
 
-public sealed class IntegratedRadioSpeechSystem : EntitySystem
+public sealed partial class IntegratedRadioSpeechSystem : EntitySystem
 {
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private IPrototypeManager _proto = default!;

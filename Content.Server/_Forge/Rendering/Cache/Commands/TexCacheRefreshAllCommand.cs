@@ -8,7 +8,7 @@ namespace Content.Server._Forge.Rendering.Cache.Commands;
 
 [UsedImplicitly]
 [AdminCommand(AdminFlags.Host)]
-public sealed class TexCacheRefreshAllCommand : IConsoleCommand
+public sealed partial class TexCacheRefreshAllCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
 

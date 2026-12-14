@@ -7,7 +7,7 @@ using Content.Shared.CartridgeLoader.Cartridges;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
-public sealed class MailMetricsCartridgeSystem : EntitySystem
+public sealed partial class MailMetricsCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private StationSystem _station = default!;

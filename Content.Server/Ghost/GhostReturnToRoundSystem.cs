@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Ghost;
 
-public sealed class GhostReturnToRoundSystem : EntitySystem
+public sealed partial class GhostReturnToRoundSystem : EntitySystem
 {
     [Dependency] private MindSystem _mindSystem = default!; // WD EDIT
 

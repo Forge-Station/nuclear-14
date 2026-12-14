@@ -21,7 +21,7 @@ using Content.Shared.Standing;
 
 namespace Content.Shared.Shadowkin;
 
-public abstract class SharedEtherealSystem : EntitySystem
+public abstract partial class SharedEtherealSystem : EntitySystem
 {
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;

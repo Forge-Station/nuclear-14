@@ -71,7 +71,7 @@ public sealed partial class NcContractSystem : EntitySystem
     {
         try
         {
-            pinpointer = Spawn(pinpointerProtoId, pinpointerCoords);
+            pinpointer = SpawnAttachedTo(pinpointerProtoId, pinpointerCoords);
             return true;
         }
         catch (Exception e)

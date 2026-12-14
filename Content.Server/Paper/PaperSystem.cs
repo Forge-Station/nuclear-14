@@ -20,7 +20,7 @@ using static Content.Shared.Paper.SharedPaperComponent;
 
 namespace Content.Server.Paper
 {
-    public sealed class PaperSystem : EntitySystem
+    public sealed partial class PaperSystem : EntitySystem
     {
         [Dependency] private IAdminLogManager _adminLogger = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;

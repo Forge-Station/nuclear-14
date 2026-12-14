@@ -19,7 +19,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.Doors.Systems
 {
-    public sealed class FirelockSystem : EntitySystem
+    public sealed partial class FirelockSystem : EntitySystem
     {
         [Dependency] private SharedMapSystem _mapSystem = default!;
         [Dependency] private PopupSystem _popupSystem = default!;

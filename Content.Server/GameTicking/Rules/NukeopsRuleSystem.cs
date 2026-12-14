@@ -35,7 +35,7 @@ using Content.Shared.Store.Components;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleComponent>
+public sealed partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleComponent>
 {
     [Dependency] private EmergencyShuttleSystem _emergency = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;

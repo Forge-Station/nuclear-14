@@ -15,7 +15,7 @@ using AudioComponent = Robust.Shared.Audio.Components.AudioComponent;
 
 namespace Content.Client.Weather;
 
-public sealed class WeatherSystem : SharedWeatherSystem
+public sealed partial class WeatherSystem : SharedWeatherSystem
 {
     private static readonly TimeSpan AudioOcclusionInterval = TimeSpan.FromSeconds(0.25); // #Forge-Change
     [Dependency] private IPlayerManager _playerManager = default!;

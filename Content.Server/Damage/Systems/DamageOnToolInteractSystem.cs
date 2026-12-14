@@ -9,7 +9,7 @@ using ItemToggleComponent = Content.Shared.Item.ItemToggle.Components.ItemToggle
 
 namespace Content.Server.Damage.Systems
 {
-    public sealed class DamageOnToolInteractSystem : EntitySystem
+    public sealed partial class DamageOnToolInteractSystem : EntitySystem
     {
         [Dependency] private DamageableSystem _damageableSystem = default!;
         [Dependency] private IAdminLogManager _adminLogger = default!;
@@ -31,7 +31,7 @@ namespace Content.Server.Damage.Systems
                 return;
 
             if (component.WeldingDamage is {} weldingDamage
-            && EntityManager.TryGetComponent(args.Used, out WelderComponent? welder)
+            && TryComp(args.Used, out WelderComponent? welder)
             && itemToggle.Activated
             && !welder.TankSafe)
             {

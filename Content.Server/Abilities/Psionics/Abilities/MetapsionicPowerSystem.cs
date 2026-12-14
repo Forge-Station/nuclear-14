@@ -4,7 +4,7 @@ using Content.Shared.Actions.Events;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class MetapsionicPowerSystem : EntitySystem
+    public sealed partial class MetapsionicPowerSystem : EntitySystem
     {
         [Dependency] private EntityLookupSystem _lookup = default!;
         [Dependency] private SharedPopupSystem _popups = default!;

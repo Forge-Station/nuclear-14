@@ -14,7 +14,7 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class NcStoreLogicSystem : EntitySystem, IStoreRewardExecutionService, IStoreCurrencyDebitService
 {
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore-logic");
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore-logic"); // RT 298 disposes sawmills with their log manager
     private static readonly IComparer<string> OrdinalIds = new OrdinalIdComparer();
 
     [Dependency] private IComponentFactory _compFactory = default!;

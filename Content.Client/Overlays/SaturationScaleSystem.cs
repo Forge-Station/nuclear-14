@@ -6,7 +6,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Overlays;
 
-public sealed class SaturationScaleSystem : EntitySystem
+public sealed partial class SaturationScaleSystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private ISharedPlayerManager _playerMan = default!;

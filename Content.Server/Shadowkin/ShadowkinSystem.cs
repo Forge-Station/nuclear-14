@@ -15,7 +15,7 @@ using Content.Server.Abilities.Psionics;
 
 namespace Content.Server.Shadowkin;
 
-public sealed class ShadowkinSystem : EntitySystem
+public sealed partial class ShadowkinSystem : EntitySystem
 {
     [Dependency] private StaminaSystem _stamina = default!;
     [Dependency] private PsionicAbilitiesSystem _psionicAbilitiesSystem = default!;

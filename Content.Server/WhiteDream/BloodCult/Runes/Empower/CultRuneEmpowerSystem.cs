@@ -3,7 +3,7 @@ using Content.Server.WhiteDream.BloodCult.Empower;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Empower;
 
-public sealed class CultRuneEmpowerSystem : EntitySystem
+public sealed partial class CultRuneEmpowerSystem : EntitySystem
 {
     [Dependency] private IComponentFactory _factory = default!;
 

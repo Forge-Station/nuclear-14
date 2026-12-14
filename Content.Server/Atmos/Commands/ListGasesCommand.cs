@@ -1,4 +1,5 @@
-﻿using Content.Server.Administration;
+﻿using Robust.Shared.IoC;
+using Content.Server.Administration;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -14,7 +15,7 @@ namespace Content.Server.Atmos.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            var atmosSystem = EntitySystem.Get<AtmosphereSystem>();
+            var atmosSystem = IoCManager.Resolve<IEntityManager>().System<AtmosphereSystem>();
 
             foreach (var gasPrototype in atmosSystem.Gases)
             {

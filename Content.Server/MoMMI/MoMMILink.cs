@@ -12,7 +12,7 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.MoMMI
 {
-    internal sealed class MoMMILink : IMoMMILink, IPostInjectInit
+    internal sealed partial class MoMMILink : IMoMMILink, IPostInjectInit
     {
         [Dependency] private IConfigurationManager _configurationManager = default!;
         [Dependency] private IStatusHost _statusHost = default!;

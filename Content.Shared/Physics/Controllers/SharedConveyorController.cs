@@ -14,7 +14,7 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Physics.Controllers;
 
-public abstract class SharedConveyorController : VirtualController
+public abstract partial class SharedConveyorController : VirtualController
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] protected EntityLookupSystem Lookup = default!;

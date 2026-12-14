@@ -10,7 +10,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class ThiefRuleSystem : GameRuleSystem<ThiefRuleComponent>
+public sealed partial class ThiefRuleSystem : GameRuleSystem<ThiefRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MindSystem _mindSystem = default!;

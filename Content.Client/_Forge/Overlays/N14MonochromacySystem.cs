@@ -5,7 +5,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client._Forge.Overlays;
 
-public sealed class N14MonochromacySystem : EntitySystem
+public sealed partial class N14MonochromacySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private ISharedPlayerManager _playerMan = default!;

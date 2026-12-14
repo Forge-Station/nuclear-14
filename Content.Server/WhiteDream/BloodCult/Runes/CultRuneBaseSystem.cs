@@ -137,7 +137,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
         {
             _popup.PopupEntity(Loc.GetString("cult-rune-erased"), rune, args.User);
             _audio.PlayPvs(bible.HealSoundPath, args.User);
-            EntityManager.DeleteEntity(args.Target);
+            Del(args.Target);
             return;
         }
 
@@ -162,7 +162,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             return;
 
         _popup.PopupEntity(Loc.GetString("cult-rune-erased"), ent, args.User);
-        EntityManager.DeleteEntity(ent);
+        Del(ent);
     }
 
     private void EraseOnCollding(Entity<CultRuneBaseComponent> rune, ref StartCollideEvent args)
@@ -174,7 +174,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
 
         if (_solutionContainer.EnumerateSolutions((args.OtherEntity, solutionContainer))
             .Any(solution => solution.Solution.Comp.Solution.ContainsPrototype(rune.Comp.HolyWaterPrototype)))
-            EntityManager.DeleteEntity(rune);
+            Del(rune);
     }
 
     private void OnRuneActivate(Entity<CultRuneBaseComponent> rune, ref ActivateInWorldEvent args)
@@ -228,7 +228,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             MathF.Floor(transform.LocalPosition.X) + 0.5f,
             MathF.Floor(transform.LocalPosition.Y) + 0.5f);
         var spawnPosition = _transform.GetMapCoordinates(user);
-        var runeEntity = EntityManager.Spawn(rune, spawnPosition);
+        var runeEntity = Spawn(rune, spawnPosition);
         _transform.SetLocalPosition(runeEntity, snappedLocalPosition);
 
         return runeEntity;

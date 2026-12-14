@@ -12,7 +12,7 @@ using Content.Shared.Radio.EntitySystems;
 
 namespace Content.Server.Radio.EntitySystems;
 
-public sealed class JammerSystem : SharedJammerSystem
+public sealed partial class JammerSystem : SharedJammerSystem
 {
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private BatterySystem _battery = default!;
@@ -142,7 +142,7 @@ public sealed class JammerSystem : SharedJammerSystem
 
         while (query.MoveNext(out _, out _, out var jam, out var transform))
         {
-            if (source.InRange(EntityManager, _transform, transform.Coordinates, GetCurrentRange(jam)))
+            if (_transform.InRange(source, transform.Coordinates, GetCurrentRange(jam)))
             {
                 return true;
             }

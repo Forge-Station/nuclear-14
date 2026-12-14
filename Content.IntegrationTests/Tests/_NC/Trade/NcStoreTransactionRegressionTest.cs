@@ -194,8 +194,8 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
-            currency = entMan.SpawnEntity(TestCurrencyStack, MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
+            currency = entMan.Spawn(TestCurrencyStack, MapCoordinates.Nullspace);
             stack.SetCount(currency, 9);
 
             Assert.That(hands.TryPickupAnyHand(user, currency), Is.True);
@@ -227,12 +227,12 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
 
-            heldA = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
+            heldA = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, heldA), Is.True);
 
-            heldB = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
+            heldB = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, heldB), Is.True);
         });
 
@@ -285,12 +285,12 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
             machine = user;
             store = new NcStoreComponent();
             store.CurrencyWhitelist.Add(TestCurrency);
 
-            currency = entMan.SpawnEntity(TestCurrencyStack, MapCoordinates.Nullspace);
+            currency = entMan.Spawn(TestCurrencyStack, MapCoordinates.Nullspace);
             stack.SetCount(currency, 5);
             Assert.That(hands.TryPickupAnyHand(user, currency), Is.True);
 
@@ -336,16 +336,16 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
             machine = user;
             store = new NcStoreComponent();
             store.CurrencyWhitelist.Add(TestCurrency);
 
-            currency = entMan.SpawnEntity(TestCurrencyStack, MapCoordinates.Nullspace);
+            currency = entMan.Spawn(TestCurrencyStack, MapCoordinates.Nullspace);
             stack.SetCount(currency, 9);
             Assert.That(hands.TryPickupAnyHand(user, currency), Is.True);
 
-            soldItem = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
+            soldItem = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, soldItem), Is.True);
 
             listing = CreateSellListing("sell-fail", TestSaleItem, 2, remaining: 1);
@@ -385,17 +385,17 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
-            container = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
+            container = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
             machine = user;
             store = new NcStoreComponent();
             store.CurrencyWhitelist.Add(TestCurrency);
 
-            currency = entMan.SpawnEntity(TestCurrencyStack, MapCoordinates.Nullspace);
+            currency = entMan.Spawn(TestCurrencyStack, MapCoordinates.Nullspace);
             stack.SetCount(currency, 9);
             Assert.That(hands.TryPickupAnyHand(user, currency), Is.True);
 
-            soldItem = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
+            soldItem = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(container, soldItem), Is.True);
 
             listing = CreateSellListing("mass-sell-fail", TestSaleItem, 2, remaining: 1);
@@ -433,11 +433,11 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            storeUid = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
-            container = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            storeUid = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
+            container = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
             store = new NcStoreComponent();
 
-            stacked = entMan.SpawnEntity(TestAltStackedSaleItem, MapCoordinates.Nullspace);
+            stacked = entMan.Spawn(TestAltStackedSaleItem, MapCoordinates.Nullspace);
             stack.SetCount(stacked, 4);
             Assert.That(hands.TryPickupAnyHand(container, stacked), Is.True);
 
@@ -485,9 +485,9 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            store = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
-            proof = entMan.SpawnEntity(TestProofItem, MapCoordinates.Nullspace);
+            store = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
+            proof = entMan.Spawn(TestProofItem, MapCoordinates.Nullspace);
 
             var proofComp = entMan.EnsureComponent<NcContractProofComponent>(proof);
             proofComp.Store = store;
@@ -565,13 +565,13 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
 
-            stackItem = entMan.SpawnEntity(TestStackedSaleItem, MapCoordinates.Nullspace);
+            stackItem = entMan.Spawn(TestStackedSaleItem, MapCoordinates.Nullspace);
             stack.SetCount(stackItem, 5);
             Assert.That(hands.TryPickupAnyHand(user, stackItem), Is.True);
 
-            singleItem = entMan.SpawnEntity(TestSaleItem, MapCoordinates.Nullspace);
+            singleItem = entMan.Spawn(TestSaleItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, singleItem), Is.True);
         });
 
@@ -613,12 +613,12 @@ public sealed class NcStoreTransactionRegressionTest
 
         await server.WaitPost(() =>
         {
-            user = entMan.SpawnEntity("MobHumanDummy", MapCoordinates.Nullspace);
+            user = entMan.Spawn("MobHumanDummy", MapCoordinates.Nullspace);
 
-            staticTagged = entMan.SpawnEntity(TestStaticTaggedItem, MapCoordinates.Nullspace);
+            staticTagged = entMan.Spawn(TestStaticTaggedItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, staticTagged), Is.True);
 
-            runtimeTagged = entMan.SpawnEntity(TestRuntimeTaggedItem, MapCoordinates.Nullspace);
+            runtimeTagged = entMan.Spawn(TestRuntimeTaggedItem, MapCoordinates.Nullspace);
             Assert.That(hands.TryPickupAnyHand(user, runtimeTagged), Is.True);
             Assert.That(tags.AddTag(runtimeTagged, "NcTradeTestRuntimeTag"), Is.True);
             Assert.That(tags.HasTag(runtimeTagged, "NcTradeTestRuntimeTag"), Is.True);

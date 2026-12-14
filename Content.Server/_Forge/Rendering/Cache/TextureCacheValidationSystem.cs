@@ -11,7 +11,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Rendering.Cache;
 
-public sealed class TextureCacheValidationSystem : EntitySystem
+public sealed partial class TextureCacheValidationSystem : EntitySystem
 {
     private const string ClientExportPath = "/Exports/TextureCacheFrames";
     private const int MaxSizeBytes = 8 * 1024 * 1024;

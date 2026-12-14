@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Overlays.Switchable;
 
-public sealed class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
+public sealed partial class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private ILightManager _lightManager = default!;

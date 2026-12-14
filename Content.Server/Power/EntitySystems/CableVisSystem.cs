@@ -9,7 +9,7 @@ using Robust.Shared.Map.Components;
 namespace Content.Server.Power.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class CableVisSystem : EntitySystem
+    public sealed partial class CableVisSystem : EntitySystem
     {
         [Dependency] private SharedMapSystem _mapSystem = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;

@@ -14,7 +14,7 @@ namespace Content.Server._Forge.Language;
 ///     Серверная логика изучения языков по книгам: запуск этапов, проверка кулдаунов
 ///     и выдача знания языка игроку после достаточного числа этапов.
 /// </summary>
-public sealed class LanguageBookSystem : SharedLanguageBookSystem
+public sealed partial class LanguageBookSystem : SharedLanguageBookSystem
 {
     [Dependency] private DoAfterSystem _doAfter = default!;
     [Dependency] private IGameTiming _timing = default!;

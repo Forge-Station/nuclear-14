@@ -20,7 +20,7 @@ using Content.Shared._NC.Sponsor; // Forge-Change
 
 namespace Content.Shared.Station;
 
-public abstract class SharedStationSpawningSystem : EntitySystem
+public abstract partial class SharedStationSpawningSystem : EntitySystem
 {
     [Dependency] protected IPrototypeManager PrototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -101,7 +101,7 @@ public abstract class SharedStationSpawningSystem : EntitySystem
                 if (string.IsNullOrEmpty(equipmentStr))
                     continue;
 
-                var equipmentEntity = EntityManager.SpawnEntity(equipmentStr, xform.Coordinates);
+                var equipmentEntity = SpawnAttachedTo(equipmentStr, xform.Coordinates);
                 InventorySystem.TryEquip(entity, equipmentEntity, slot.Name, true, force:true);
             }
         }
@@ -112,7 +112,7 @@ public abstract class SharedStationSpawningSystem : EntitySystem
             var coords = xform.Coordinates;
             foreach (var prototype in inhand)
             {
-                var inhandEntity = EntityManager.SpawnEntity(prototype, coords);
+                var inhandEntity = SpawnAttachedTo(prototype, coords);
 
                 if (_handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
                 {

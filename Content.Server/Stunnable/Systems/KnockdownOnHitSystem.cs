@@ -6,7 +6,7 @@ using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Server.Stunnable.Systems;
 
-public sealed class KnockdownOnHitSystem : EntitySystem
+public sealed partial class KnockdownOnHitSystem : EntitySystem
 {
     [Dependency] private StunSystem _stun = default!;
 

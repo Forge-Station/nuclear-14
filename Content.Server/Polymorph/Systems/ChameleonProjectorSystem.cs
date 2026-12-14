@@ -13,7 +13,7 @@ using Robust.Shared.Physics.Components;
 
 namespace Content.Server.Polymorph.Systems;
 
-public sealed class ChameleonProjectorSystem : SharedChameleonProjectorSystem
+public sealed partial class ChameleonProjectorSystem : SharedChameleonProjectorSystem
 {
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;

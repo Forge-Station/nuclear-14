@@ -5,7 +5,7 @@ using Content.Shared.Actions.Events;
 
 namespace Content.Shared.Abilities.Psionics
 {
-    public sealed class MassSleepPowerSystem : EntitySystem
+    public sealed partial class MassSleepPowerSystem : EntitySystem
     {
         [Dependency] private EntityLookupSystem _lookup = default!;
         [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;

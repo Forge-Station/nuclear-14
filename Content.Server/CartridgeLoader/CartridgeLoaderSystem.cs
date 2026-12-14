@@ -12,7 +12,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.CartridgeLoader;
 
-public sealed class CartridgeLoaderSystem : SharedCartridgeLoaderSystem
+public sealed partial class CartridgeLoaderSystem : SharedCartridgeLoaderSystem
 {
     [Dependency] private ContainerSystem _containerSystem = default!;
     [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
@@ -198,7 +198,7 @@ public sealed class CartridgeLoaderSystem : SharedCartridgeLoaderSystem
         if (ev.Cancelled)
             return false;
 
-        var installedProgram = Spawn(prototype, new EntityCoordinates(loaderUid, 0, 0));
+        var installedProgram = SpawnAttachedTo(prototype, new EntityCoordinates(loaderUid, 0, 0));
         if (!TryComp(installedProgram, out CartridgeComponent? cartridge))
             return false;
 

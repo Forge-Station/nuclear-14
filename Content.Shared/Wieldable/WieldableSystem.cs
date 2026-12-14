@@ -24,7 +24,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Wieldable;
 
-public sealed class WieldableSystem : EntitySystem
+public sealed partial class WieldableSystem : EntitySystem
 {
     [Dependency] private SharedVirtualItemSystem _virtualItemSystem = default!;
     [Dependency] private SharedHandsSystem _handsSystem = default!;
@@ -175,7 +175,7 @@ public sealed class WieldableSystem : EntitySystem
     public bool CanWield(EntityUid uid, WieldableComponent component, EntityUid user, bool quiet = false)
     {
         // Do they have enough hands free?
-        if (!EntityManager.TryGetComponent<HandsComponent>(user, out var hands))
+        if (!TryComp<HandsComponent>(user, out var hands))
         {
             if (!quiet)
                 _popupSystem.PopupClient(Loc.GetString("wieldable-component-no-hands"), user, user);

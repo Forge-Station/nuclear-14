@@ -9,7 +9,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server._N14.PackBrahminCrate;
 
-public sealed class N14PackBrahminCrateSystem : EntitySystem
+public sealed partial class N14PackBrahminCrateSystem : EntitySystem
 {
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private PopupSystem _popup = default!;

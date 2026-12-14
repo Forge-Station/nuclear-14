@@ -34,7 +34,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Administration.Systems
 {
-    public sealed class AdminSystem : EntitySystem
+    public sealed partial class AdminSystem : EntitySystem
     {
         [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private IChatManager _chat = default!;
@@ -224,7 +224,7 @@ namespace Content.Server.Administration.Systems
 
             if (session?.AttachedEntity != null)
             {
-                entityName = EntityManager.GetComponent<MetaDataComponent>(session.AttachedEntity.Value).EntityName;
+                entityName = Comp<MetaDataComponent>(session.AttachedEntity.Value).EntityName;
                 identityName = Identity.Name(session.AttachedEntity.Value, EntityManager);
             }
 

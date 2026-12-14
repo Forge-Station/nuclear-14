@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._NF.Respawn;
 
-public sealed class RespawnSystem : EntitySystem
+public sealed partial class RespawnSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _timing = default!;

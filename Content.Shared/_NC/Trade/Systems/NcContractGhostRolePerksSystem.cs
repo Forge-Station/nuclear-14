@@ -14,7 +14,7 @@ using Robust.Shared.Timing;
 namespace Content.Shared._NC.Trade;
 
 
-public sealed class NcContractGhostRolePerksSystem : EntitySystem
+public sealed partial class NcContractGhostRolePerksSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedHandsSystem _hands = default!;

@@ -7,7 +7,7 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Forge.WorldTime;
 
 // Exposes the main map's day/night phase as a round-wide time of day.
-public sealed class WorldTimeSystem : EntitySystem
+public sealed partial class WorldTimeSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
 

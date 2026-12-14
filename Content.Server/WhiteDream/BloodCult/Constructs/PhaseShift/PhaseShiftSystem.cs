@@ -4,7 +4,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Constructs.PhaseShift;
 
-public sealed class PhaseShiftSystem : SharedPhaseShiftSystem
+public sealed partial class PhaseShiftSystem : SharedPhaseShiftSystem
 {
     [Dependency] private VisibilitySystem _visibilitySystem = default!;
 

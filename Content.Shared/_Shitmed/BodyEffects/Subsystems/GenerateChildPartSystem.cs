@@ -8,7 +8,7 @@ using System.Numerics;
 
 namespace Content.Shared._Shitmed.BodyEffects.Subsystems;
 
-public sealed class GenerateChildPartSystem : EntitySystem
+public sealed partial class GenerateChildPartSystem : EntitySystem
 {
     [Dependency] private SharedBodySystem _bodySystem = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -38,7 +38,7 @@ public sealed class GenerateChildPartSystem : EntitySystem
         // I pinky swear to also move this to the server side properly next update :)
         if (_net.IsServer)
         {
-            var childPart = Spawn(component.Id, new EntityCoordinates(partComp.Body.Value, Vector2.Zero));
+            var childPart = SpawnAttachedTo(component.Id, new EntityCoordinates(partComp.Body.Value, Vector2.Zero));
 
             if (!TryComp(childPart, out BodyPartComponent? childPartComp))
                 return;

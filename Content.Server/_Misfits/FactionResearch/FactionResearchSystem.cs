@@ -24,7 +24,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Misfits.FactionResearch;
 
-public sealed class FactionResearchSystem : EntitySystem
+public sealed partial class FactionResearchSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
@@ -188,13 +188,13 @@ public sealed class FactionResearchSystem : EntitySystem
         {
             if (_proto.TryIndex(sheetConfig, out RandomResearchSheetPrototype? pool) && pool.Sheet is { } sheet)
             {
-                Spawn(sheet, Transform(uid).Coordinates);
+                SpawnAttachedTo(sheet, Transform(uid).Coordinates);
                 _audio.PlayPvs(FaxSound, uid);
             }
         }
         else if (print.Item is { } item)
         {
-            Spawn(item, Transform(uid).Coordinates);
+            SpawnAttachedTo(item, Transform(uid).Coordinates);
             _audio.PlayPvs(FaxSound, uid);
             component.LearnedPrints.Add(print.ID);
         }
@@ -291,7 +291,7 @@ public sealed class FactionResearchSystem : EntitySystem
 
         component.Points[faction.Value] = points - args.Amount;
 
-        var disk = Spawn("N14FactionResearchDiskBase", Transform(uid).Coordinates);
+        var disk = SpawnAttachedTo("N14FactionResearchDiskBase", Transform(uid).Coordinates);
         var value = EnsureComp<FactionResearchValueComponent>(disk);
         value.PointsOverride = args.Amount;
         Dirty(disk, value);

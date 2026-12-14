@@ -25,7 +25,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Psionics.Glimmer;
 
-public sealed class GlimmerReactiveSystem : EntitySystem
+public sealed partial class GlimmerReactiveSystem : EntitySystem
 {
     [Dependency] private GlimmerSystem _glimmerSystem = default!;
     [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
@@ -189,7 +189,7 @@ public sealed class GlimmerReactiveSystem : EntitySystem
 
     private void OnDestroyed(EntityUid uid, SharedGlimmerReactiveComponent component, DestructionEventArgs args)
     {
-        Spawn("MaterialBluespace1", Transform(uid).Coordinates);
+        SpawnAttachedTo("MaterialBluespace1", Transform(uid).Coordinates);
 
         var tier = _glimmerSystem.GetGlimmerTier();
         if (tier < GlimmerTier.High)

@@ -9,7 +9,7 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles populating simple structures, simply using a loot table for each tile.
 /// </summary>
-public sealed class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
+public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -42,7 +42,7 @@ public sealed class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
                 if (proto is null)
                     continue;
 
-                Spawn(proto, coords);
+                SpawnAttachedTo(proto, coords);
             }
         }
     }

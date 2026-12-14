@@ -15,7 +15,7 @@ namespace Content.Server._N14.Support
     /// <summary>
     /// Handles simple timed artillery strikes.
     /// </summary>
-    public sealed class ArtilleryStrikeSystem : SharedArtilleryStrikeSystem
+    public sealed partial class ArtilleryStrikeSystem : SharedArtilleryStrikeSystem
     {
         [Dependency] private ExplosionSystem _explosions = default!;
         [Dependency] private IGameTiming _timing = default!;

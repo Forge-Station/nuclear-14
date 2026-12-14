@@ -21,7 +21,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Pylon;
 
-public sealed class PylonSystem : EntitySystem
+public sealed partial class PylonSystem : EntitySystem
 {
     [Dependency] private ITileDefinitionManager _tileDefinition = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -118,7 +118,7 @@ public sealed class PylonSystem : EntitySystem
             var tilePos = _turfs.GetTileCenter(tile);
             _audio.PlayPvs(pylon.Comp.CorruptTileSound, tilePos, AudioParams.Default.WithVolume(-5));
             _tile.ReplaceTile(tile, cultTileDefinition);
-            Spawn(pylon.Comp.TileCorruptEffect, tilePos);
+            SpawnAttachedTo(pylon.Comp.TileCorruptEffect, tilePos);
             return;
         }
     }

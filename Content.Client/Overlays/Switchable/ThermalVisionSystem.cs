@@ -6,7 +6,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Overlays.Switchable;
 
-public sealed class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionComponent>
+public sealed partial class ThermalVisionSystem : EquipmentHudSystem<ThermalVisionComponent>
 {
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private IGameTiming _timing = default!;

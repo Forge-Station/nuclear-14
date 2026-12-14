@@ -9,7 +9,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Spells.TwistedConstruction;
 
-public sealed class TwistedConstructionSystem : EntitySystem
+public sealed partial class TwistedConstructionSystem : EntitySystem
 {
     [Dependency] private DoAfterSystem _doAfter = default!;
     [Dependency] private MindSystem _mind = default!;

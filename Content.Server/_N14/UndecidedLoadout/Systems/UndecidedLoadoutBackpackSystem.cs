@@ -11,7 +11,7 @@ namespace Content.Server.UndecidedLoadout.Systems;
 /// <see cref="UndecidedLoadoutBackpackComponent"/>
 /// this system links the interface to the logic, and will output to the player a set of items selected by him in the interface
 /// </summary>
-public sealed class UndecidedLoadoutBackpackSystem : EntitySystem
+public sealed partial class UndecidedLoadoutBackpackSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IPrototypeManager _proto = default!;

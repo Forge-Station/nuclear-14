@@ -8,7 +8,7 @@ namespace Content.Server.Temperature.Systems;
 /// <summary>
 /// Handles <see cref="BonfireHeaterComponent"/> updating and events.
 /// </summary>
-public sealed class BonfireHeaterSystem : EntitySystem
+public sealed partial class BonfireHeaterSystem : EntitySystem
 {
     [Dependency] private TemperatureSystem _temperature = default!;
 

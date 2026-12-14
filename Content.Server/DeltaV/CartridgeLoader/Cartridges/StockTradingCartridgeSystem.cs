@@ -10,7 +10,7 @@ using Content.Shared.CartridgeLoader.Cartridges;
 
 namespace Content.Server.DeltaV.CartridgeLoader.Cartridges;
 
-public sealed class StockTradingCartridgeSystem : EntitySystem
+public sealed partial class StockTradingCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private StationSystem _station = default!;

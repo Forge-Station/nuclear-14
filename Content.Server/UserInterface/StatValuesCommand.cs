@@ -15,7 +15,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.UserInterface;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class StatValuesCommand : IConsoleCommand
+public sealed partial class StatValuesCommand : IConsoleCommand
 {
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private IComponentFactory _factory = default!;

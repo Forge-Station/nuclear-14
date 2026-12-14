@@ -7,7 +7,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.DeltaV.Hologram;
 
-public sealed class HologramSystem : SharedHologramSystem
+public sealed partial class HologramSystem : SharedHologramSystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
     public override void Initialize()

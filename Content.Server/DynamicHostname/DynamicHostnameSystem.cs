@@ -11,7 +11,7 @@ namespace Content.Server.DynamicHostname;
 /// <summary>
 /// This handles dynamically updating hostnames.
 /// </summary>
-public sealed class DynamicHostnameSystem : EntitySystem
+public sealed partial class DynamicHostnameSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private GameTicker _gameTicker = default!;

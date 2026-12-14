@@ -16,7 +16,7 @@ using static Robust.Client.UserInterface.Controls.BoxContainer;
 
 namespace Content.Client.ParticleAccelerator.UI
 {
-    public sealed class ParticleAcceleratorControlMenu : BaseWindow
+    public sealed partial class ParticleAcceleratorControlMenu : BaseWindow
     {
         [Dependency] private IPrototypeManager _protoManager = default!;
         [Dependency] private IResourceCache _cache = default!;

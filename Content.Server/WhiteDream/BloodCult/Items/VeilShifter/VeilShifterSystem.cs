@@ -13,7 +13,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.VeilShifter;
 
-public sealed class VeilShifterSystem : EntitySystem
+public sealed partial class VeilShifterSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
 
@@ -88,8 +88,8 @@ public sealed class VeilShifterSystem : EntitySystem
         _audio.PlayPvs(veil.Comp.TeleportInSound, coords);
         _audio.PlayPvs(veil.Comp.TeleportOutSound, oldCoords);
 
-        Spawn(veil.Comp.TeleportInEffect, coords);
-        Spawn(veil.Comp.TeleportOutEffect, oldCoords);
+        SpawnAttachedTo(veil.Comp.TeleportInEffect, coords);
+        SpawnAttachedTo(veil.Comp.TeleportOutEffect, oldCoords);
         return true;
     }
 }

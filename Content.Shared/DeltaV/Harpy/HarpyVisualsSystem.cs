@@ -4,7 +4,7 @@ using Content.Shared.Humanoid;
 
 namespace Content.Shared.DeltaV.Harpy;
 
-public sealed class HarpyVisualsSystem : EntitySystem
+public sealed partial class HarpyVisualsSystem : EntitySystem
 {
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoidSystem = default!;

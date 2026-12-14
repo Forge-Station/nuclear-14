@@ -6,7 +6,7 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.Chemistry.EntitySystems;
 
-public sealed class RehydratableSystem : EntitySystem
+public sealed partial class RehydratableSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -40,7 +40,7 @@ public sealed class RehydratableSystem : EntitySystem
 
         var randomMob = _random.Pick(comp.PossibleSpawns);
 
-        var target = Spawn(randomMob, Transform(uid).Coordinates);
+        var target = SpawnAttachedTo(randomMob, Transform(uid).Coordinates);
         _popup.PopupEntity(Loc.GetString("rehydratable-component-expands-message", ("owner", uid)), target);
 
         _xform.AttachToGridOrMap(target);

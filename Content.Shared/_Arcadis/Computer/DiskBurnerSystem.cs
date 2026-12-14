@@ -17,7 +17,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Arcadis.Computer;
 
-public sealed class DiskBurnerSystem : EntitySystem
+public sealed partial class DiskBurnerSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _protoMan = default!;
 

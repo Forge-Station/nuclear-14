@@ -12,7 +12,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Explosion.EntitySystems;
 
-public sealed class ClusterGrenadeSystem : EntitySystem
+public sealed partial class ClusterGrenadeSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedContainerSystem _container = default!;

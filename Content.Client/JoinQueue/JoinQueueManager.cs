@@ -4,7 +4,7 @@ using Robust.Shared.Network;
 
 namespace Content.Client.JoinQueue;
 
-public sealed class JoinQueueManager
+public sealed partial class JoinQueueManager
 {
     [Dependency] private IClientNetManager _net = default!;
     [Dependency] private IStateManager _state = default!;

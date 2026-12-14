@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Forge.Fire;
@@ -24,7 +25,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Fire;
 
-public sealed class SurfaceFireSystem : EntitySystem
+public sealed partial class SurfaceFireSystem : EntitySystem
 {
     private static readonly TimeSpan SurfaceFireUpdateInterval = TimeSpan.FromSeconds(0.5);
 
@@ -44,7 +45,7 @@ public sealed class SurfaceFireSystem : EntitySystem
     [Dependency] private PuddleSystem _puddle = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private SolutionContainerSystem _solution = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SurfaceVaporSystem _vapor = default!;
     [Dependency] private TagSystem _tags = default!;
 
@@ -294,7 +295,7 @@ public sealed class SurfaceFireSystem : EntitySystem
             return true;
         }
 
-        fireUid = Spawn(prototype, _map.ToCenterCoordinates(tileRef, grid));
+        fireUid = SpawnAttachedTo(prototype, _map.ToCenterCoordinates(tileRef, grid));
         var fire = Comp<SurfaceFireComponent>(fireUid);
         var spawnTime = _timing.CurTime;
         fire.FirePrototype = prototype;

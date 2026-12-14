@@ -9,7 +9,7 @@ using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class ImmovableRodRule : StationEventSystem<ImmovableRodRuleComponent>
+public sealed partial class ImmovableRodRule : StationEventSystem<ImmovableRodRuleComponent>
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private GunSystem _gun = default!;
@@ -28,7 +28,7 @@ public sealed class ImmovableRodRule : StationEventSystem<ImmovableRodRuleCompon
             var speed = RobustRandom.NextFloat(rod.MinSpeed, rod.MaxSpeed);
             var angle = RobustRandom.NextAngle();
             var direction = angle.ToVec();
-            var spawnCoords = targetCoords.ToMap(EntityManager, _transform).Offset(-direction * speed * despawn.Lifetime / 2);
+            var spawnCoords = _transform.ToMapCoordinates(targetCoords).Offset(-direction * speed * despawn.Lifetime / 2);
             var ent = Spawn(component.RodPrototype, spawnCoords);
             _gun.ShootProjectile(ent, direction, Vector2.Zero, uid, speed: speed);
         }

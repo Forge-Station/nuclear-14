@@ -22,7 +22,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Damage.Systems
 {
-    public sealed class DamageOtherOnHitSystem : SharedDamageOtherOnHitSystem
+    public sealed partial class DamageOtherOnHitSystem : SharedDamageOtherOnHitSystem
     {
         [Dependency] private DamageExamineSystem _damageExamine = default!;
         [Dependency] private SharedPopupSystem _popup = default!;

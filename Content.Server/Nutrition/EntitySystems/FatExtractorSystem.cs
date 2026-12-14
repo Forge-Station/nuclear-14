@@ -20,7 +20,7 @@ namespace Content.Server.Nutrition.EntitySystems;
 /// <summary>
 /// This handles logic and interactions relating to <see cref="FatExtractorComponent"/>
 /// </summary>
-public sealed class FatExtractorSystem : EntitySystem
+public sealed partial class FatExtractorSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private HungerSystem _hunger = default!;
@@ -154,7 +154,7 @@ public sealed class FatExtractorSystem : EntitySystem
             if (fat.NutrientAccumulator >= fat.NutrientPerMeat)
             {
                 fat.NutrientAccumulator -= fat.NutrientPerMeat;
-                Spawn(fat.MeatPrototype, Transform(uid).Coordinates);
+                SpawnAttachedTo(fat.MeatPrototype, Transform(uid).Coordinates);
             }
         }
     }

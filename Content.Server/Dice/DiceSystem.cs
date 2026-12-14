@@ -8,7 +8,7 @@ using Robust.Shared.Random;
 namespace Content.Server.Dice;
 
 [UsedImplicitly]
-public sealed class DiceSystem : SharedDiceSystem
+public sealed partial class DiceSystem : SharedDiceSystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

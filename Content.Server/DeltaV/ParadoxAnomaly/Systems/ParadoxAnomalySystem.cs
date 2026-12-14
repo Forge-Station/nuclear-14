@@ -25,7 +25,7 @@ namespace Content.Server.DeltaV.ParadoxAnomaly.Systems;
 /// 90% of the work is done by exterminator since its a reskin.
 /// All the logic here is spawning since thats tricky.
 /// </summary>
-public sealed class ParadoxAnomalySystem : EntitySystem
+public sealed partial class ParadoxAnomalySystem : EntitySystem
 {
     [Dependency] private GenericAntagSystem _genericAntag = default!;
     [Dependency] private GhostRoleSystem _ghostRole = default!;
@@ -120,7 +120,7 @@ public sealed class ParadoxAnomalySystem : EntitySystem
 
         // Spawn the twin.
         var destination = Transform(_random.Pick(latejoins)).Coordinates;
-        var spawned = Spawn(species.Prototype, destination);
+        var spawned = SpawnAttachedTo(species.Prototype, destination);
 
         // Set the kill target to the chosen player
         // _terminator.SetTarget(spawned, mindId);

@@ -16,7 +16,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Forge.Weapons.Ranged.Systems;
 
-public sealed class GunConditionSystem : SharedGunConditionSystem
+public sealed partial class GunConditionSystem : SharedGunConditionSystem
 {
     private static readonly SoundSpecifier UnjamFallbackSound = new SoundPathSpecifier("/Audio/Weapons/Guns/Cock/smg_cock.ogg");
 

@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._Forge.Fire;
@@ -15,7 +16,7 @@ namespace Content.Server._Forge.Fire;
 /// <summary>
 /// Owns persistent, mass-bounded chemical vapor clouds created by heated puddles.
 /// </summary>
-public sealed class SurfaceVaporSystem : EntitySystem
+public sealed partial class SurfaceVaporSystem : EntitySystem
 {
     private static readonly Vector2i[] CardinalOffsets =
     {
@@ -39,7 +40,7 @@ public sealed class SurfaceVaporSystem : EntitySystem
     [Dependency] private OccluderSystem _occluder = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SmokeSystem _smoke = default!;
-    [Dependency] private SolutionContainerSystem _solution = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -111,7 +112,7 @@ public sealed class SurfaceVaporSystem : EntitySystem
         Entity<SurfaceVaporComponent, SmokeComponent> vapor;
         if (!TryGetVapor(tileRef, out vapor))
         {
-            vaporUid = Spawn(prototype, _map.ToCenterCoordinates(tileRef));
+            vaporUid = SpawnAttachedTo(prototype, _map.ToCenterCoordinates(tileRef));
             vapor = (vaporUid, Comp<SurfaceVaporComponent>(vaporUid), Comp<SmokeComponent>(vaporUid));
         }
         else

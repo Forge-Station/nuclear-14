@@ -19,7 +19,7 @@ namespace Content.Server._N14.Support
     /// <summary>
     /// Manages scheduled vertibird fire support.
     /// </summary>
-    public sealed class VertibirdSupportSystem : SharedVertibirdSupportSystem
+    public sealed partial class VertibirdSupportSystem : SharedVertibirdSupportSystem
     {
         [Dependency] private ExplosionSystem _explosions = default!;
         [Dependency] private IGameTiming _timing = default!;

@@ -25,7 +25,7 @@ using System.Linq;
 
 namespace Content.Server.Weather;
 
-public sealed class WeatherSystem : SharedWeatherSystem
+public sealed partial class WeatherSystem : SharedWeatherSystem
 {
     /// Forge-Change-Start
     [Dependency] private GameTicker _gameTicker = default!;

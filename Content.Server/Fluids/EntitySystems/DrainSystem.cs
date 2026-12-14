@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.DoAfter;
 using Content.Server.Fluids.Components;
@@ -22,10 +23,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Fluids.EntitySystems;
 
-public sealed class DrainSystem : SharedDrainSystem
+public sealed partial class DrainSystem : SharedDrainSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private SharedAmbientSoundSystem _ambientSoundSystem = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
@@ -196,7 +197,7 @@ public sealed class DrainSystem : SharedDrainSystem
                 // but queuedelete should be pretty safe.
                 if (!_solutionContainerSystem.ResolveSolution(puddle.Owner, solution, ref puddle.Comp.Solution, out var puddleSolution))
                 {
-                    EntityManager.QueueDeleteEntity(puddle);
+                    QueueDel(puddle);
                     continue;
                 }
 

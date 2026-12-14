@@ -30,14 +30,13 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Shared.Throwing;
-using System.Numerics;
 
 namespace Content.Shared.Movement.Pulling.Systems;
 
 /// <summary>
 /// Allows one entity to pull another behind them via a physics distance joint.
 /// </summary>
-public sealed class PullingSystem : EntitySystem
+public sealed partial class PullingSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
@@ -134,7 +133,7 @@ public sealed class PullingSystem : EntitySystem
 
             // If pushing but the target position is invalid, or the push action has expired or finished, stop pushing
             if (pullerComp.NextPushStop < _timing.CurTime
-                || !(pullerComp.PushingTowards.Value.ToMap(EntityManager, _xformSys) is var pushCoordinates)
+                || !(_xformSys.ToMapCoordinates(pullerComp.PushingTowards.Value) is var pushCoordinates)
                 || pushCoordinates.MapId != pulledXForm.MapID)
             {
                 pullerComp.PushingTowards = null;
@@ -143,7 +142,7 @@ public sealed class PullingSystem : EntitySystem
             }
 
             // Actual force calculation. All the Vector2's below are in map coordinates.
-            var desiredDeltaPos = pushCoordinates.Position - Transform(pulled).Coordinates.ToMapPos(EntityManager, _xformSys);
+            var desiredDeltaPos = pushCoordinates.Position - _xformSys.ToMapCoordinates(Transform(pulled).Coordinates).Position;
             if (desiredDeltaPos.LengthSquared() < 0.1f)
             {
                 pullerComp.PushingTowards = null;
@@ -235,7 +234,7 @@ public sealed class PullingSystem : EntitySystem
         if (component.Pulling != args.BlockingEntity)
             return;
 
-        if (EntityManager.TryGetComponent(args.BlockingEntity, out PullableComponent? comp))
+        if (TryComp(args.BlockingEntity, out PullableComponent? comp))
         {
             TryStopPull(args.BlockingEntity, comp, uid);
         }
@@ -395,7 +394,7 @@ public sealed class PullingSystem : EntitySystem
         var fromUserCoords = coords.WithEntityId(player, EntityManager);
         var userCoords = new EntityCoordinates(player, Vector2.Zero);
 
-        if (!userCoords.InRange(EntityManager, _xformSys, fromUserCoords, range))
+        if (!_xformSys.InRange(userCoords, fromUserCoords, range))
         {
             var userDirection = fromUserCoords.Position - userCoords.Position;
             fromUserCoords = userCoords.Offset(userDirection.Normalized() * range);
@@ -457,7 +456,7 @@ public sealed class PullingSystem : EntitySystem
             return false;
         }
 
-        if (!EntityManager.TryGetComponent<PhysicsComponent>(pullableUid, out var physics))
+        if (!TryComp<PhysicsComponent>(pullableUid, out var physics))
         {
             return false;
         }

@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Server.Administration;
 using Content.Server.RoundEnd;
 using Content.Shared.Administration;
@@ -14,7 +15,7 @@ namespace Content.Server.GameTicking.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            var ticker = EntitySystem.Get<GameTicker>();
+            var ticker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
 
             if (ticker.RunLevel != GameRunLevel.InRound)
             {
@@ -22,7 +23,7 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
-            EntitySystem.Get<RoundEndSystem>().EndRound();
+            IoCManager.Resolve<IEntityManager>().System<RoundEndSystem>().EndRound();
         }
     }
 
@@ -35,7 +36,7 @@ namespace Content.Server.GameTicking.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            EntitySystem.Get<GameTicker>().RestartRound();
+            IoCManager.Resolve<IEntityManager>().System<GameTicker>().RestartRound();
         }
     }
 }

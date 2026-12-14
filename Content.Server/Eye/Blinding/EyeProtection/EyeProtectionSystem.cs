@@ -7,7 +7,7 @@ using Content.Shared.Item.ItemToggle.Components;
 
 namespace Content.Server.Eye.Blinding.EyeProtection
 {
-    public sealed class EyeProtectionSystem : EntitySystem
+    public sealed partial class EyeProtectionSystem : EntitySystem
     {
         [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!;
         [Dependency] private BlindableSystem _blindingSystem = default!;

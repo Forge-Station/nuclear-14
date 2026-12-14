@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Chemistry.Containers.EntitySystems;
@@ -9,12 +10,12 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.HeightAdjust;
 
-public sealed class BloodstreamAdjustSystem : EntitySystem
+public sealed partial class BloodstreamAdjustSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private ContestsSystem _contests = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {

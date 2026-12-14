@@ -16,7 +16,7 @@ namespace Content.Client._NC.CameraFollow;
 /// <summary>
 /// Use to make camera follow for player's mouse, uses Lerp() func. to follow player's mouse
 /// </summary>
-public sealed class CameraFollowSystem : EntitySystem
+public sealed partial class CameraFollowSystem : EntitySystem
 {
     [Dependency] private IInputManager _input = default!;
     [Dependency] private IPlayerManager _player = default!;

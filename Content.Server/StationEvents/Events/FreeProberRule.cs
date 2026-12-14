@@ -12,7 +12,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.StationEvents.Events;
 
-internal sealed class FreeProberRule : StationEventSystem<FreeProberRuleComponent>
+internal sealed partial class FreeProberRule : StationEventSystem<FreeProberRuleComponent>
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private SharedMapSystem _sharedMapSystem = default!;
@@ -78,7 +78,7 @@ internal sealed class FreeProberRule : StationEventSystem<FreeProberRuleComponen
                     if (!_anchorable.TileFree(grid, offsetIndices))
                         continue;
 
-                    Spawn(ProberPrototype, _sharedMapSystem.GridTileToLocal((EntityUid) gridUid, grid, offsetIndices));
+                    SpawnAttachedTo(ProberPrototype, _sharedMapSystem.GridTileToLocal((EntityUid) gridUid, grid, offsetIndices));
                     return;
                 }
             }

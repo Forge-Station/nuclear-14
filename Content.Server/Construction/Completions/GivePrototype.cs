@@ -26,7 +26,7 @@ namespace Content.Server.Construction.Completions
 
             if (EntityPrototypeHelpers.HasComponent<StackComponent>(Prototype))
             {
-                var stackEnt = entityManager.SpawnEntity(Prototype, coordinates);
+                var stackEnt = entityManager.SpawnAttachedTo(Prototype, coordinates);
                 var stack = entityManager.GetComponent<StackComponent>(stackEnt);
                 entityManager.EntitySysManager.GetEntitySystem<StackSystem>().SetCount(stackEnt, Amount, stack);
                 entityManager.EntitySysManager.GetEntitySystem<SharedHandsSystem>().PickupOrDrop(userUid, stackEnt);
@@ -35,7 +35,7 @@ namespace Content.Server.Construction.Completions
             {
                 for (var i = 0; i < Amount; i++)
                 {
-                    var item = entityManager.SpawnEntity(Prototype, coordinates);
+                    var item = entityManager.SpawnAttachedTo(Prototype, coordinates);
                     entityManager.EntitySysManager.GetEntitySystem<SharedHandsSystem>().PickupOrDrop(userUid, item);
                 }
             }

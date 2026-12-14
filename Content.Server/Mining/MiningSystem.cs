@@ -12,7 +12,7 @@ namespace Content.Server.Mining;
 /// <summary>
 /// This handles creating ores when the entity is destroyed.
 /// </summary>
-public sealed class MiningSystem : EntitySystem
+public sealed partial class MiningSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -46,7 +46,7 @@ public sealed class MiningSystem : EntitySystem
             var toSpawn = _random.Next(proto.MinOreYield, proto.MaxOreYield);
             for (var j = 0; j < toSpawn; j++)
             {
-                Spawn(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
+                SpawnAttachedTo(proto.OreEntity, coords.Offset(_random.NextVector2(0.2f)));
             }
         }
     }

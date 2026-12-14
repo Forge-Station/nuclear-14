@@ -15,7 +15,7 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Friction
 {
-    public sealed class TileFrictionController : VirtualController
+    public sealed partial class TileFrictionController : VirtualController
     {
         [Dependency] private SharedMapSystem _mapSystem = default!;
         [Dependency] private IConfigurationManager _configManager = default!;

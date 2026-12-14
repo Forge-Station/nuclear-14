@@ -14,7 +14,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.WhiteDream.BloodCult.Runes.UI;
 
 [UsedImplicitly]
-public sealed class RuneDrawerBUI : BoundUserInterface
+public sealed partial class RuneDrawerBUI : BoundUserInterface
 {
     [Dependency] private EntityManager _entManager = default!;
     [Dependency] private IClyde _displayManager = default!;

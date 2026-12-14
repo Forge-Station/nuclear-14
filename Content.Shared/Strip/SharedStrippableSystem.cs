@@ -12,7 +12,7 @@ using Content.Shared.Strip.Components;
 
 namespace Content.Shared.Strip;
 
-public abstract class SharedStrippableSystem : EntitySystem
+public abstract partial class SharedStrippableSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ThievingSystem _thieving = default!;

@@ -14,7 +14,7 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.WhiteDream.BloodCult.Items;
 
-public sealed class CultItemSystem : EntitySystem
+public sealed partial class CultItemSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;

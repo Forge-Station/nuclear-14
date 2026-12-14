@@ -7,7 +7,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Xenoarchaeology.XenoArtifacts.Effects.Systems;
 
-public sealed class TelepathicArtifactSystem : EntitySystem
+public sealed partial class TelepathicArtifactSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -25,7 +25,7 @@ public sealed class TelepathicArtifactSystem : EntitySystem
         var victims = _lookup.GetEntitiesInRange(uid, component.Range);
         foreach (var victimUid in victims)
         {
-            if (!EntityManager.HasComponent<ActorComponent>(victimUid))
+            if (!HasComp<ActorComponent>(victimUid))
                 continue;
 
             // roll if msg should be usual or drastic

@@ -4,7 +4,7 @@ using Content.Shared.Psionics.Glimmer;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class GlimmerEventSystem : StationEventSystem<GlimmerEventComponent>
+public sealed partial class GlimmerEventSystem : StationEventSystem<GlimmerEventComponent>
 {
     [Dependency] private GlimmerSystem _glimmerSystem = default!;
 

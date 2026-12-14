@@ -23,7 +23,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Atmos.Piping.Unary.EntitySystems;
 
-public sealed class GasCanisterSystem : EntitySystem
+public sealed partial class GasCanisterSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;

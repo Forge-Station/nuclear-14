@@ -6,7 +6,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Forge.Silicons.RandomLaws;
 
-public sealed class RandomSiliconLawsSystem : EntitySystem
+public sealed partial class RandomSiliconLawsSystem : EntitySystem
 {
     [Dependency] private SiliconLawSystem _laws = default!;
     [Dependency] private IPrototypeManager _proto = default!;

@@ -21,7 +21,7 @@ namespace Content.Server._Misfits.Holotape;
 /// Holotapes require a reader (terminal/Pip-Boy) to view their content.
 /// Terminals display randomized pre-war/post-war entries when clicked directly.
 /// </summary>
-public sealed class HolotapeSystem : EntitySystem
+public sealed partial class HolotapeSystem : EntitySystem
 {
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private IPrototypeManager _prototype = default!;

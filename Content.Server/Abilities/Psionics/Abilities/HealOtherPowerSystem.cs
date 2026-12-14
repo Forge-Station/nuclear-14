@@ -18,7 +18,7 @@ using Content.Shared.Psionics.Glimmer;
 
 namespace Content.Server.Abilities.Psionics;
 
-public sealed class RevivifyPowerSystem : EntitySystem
+public sealed partial class RevivifyPowerSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audioSystem = default!;
     [Dependency] private DoAfterSystem _doAfterSystem = default!;

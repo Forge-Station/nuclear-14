@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Materials;
 
-public sealed class MaterialSiloSystem : SharedMaterialSiloSystem
+public sealed partial class MaterialSiloSystem : SharedMaterialSiloSystem
 {
     [Dependency] private LatheSystem _lathe = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;

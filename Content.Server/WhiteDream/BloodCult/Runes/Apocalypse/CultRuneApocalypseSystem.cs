@@ -11,7 +11,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Apocalypse;
 
-public sealed class CultRuneApocalypseSystem : EntitySystem
+public sealed partial class CultRuneApocalypseSystem : EntitySystem
 {
     [Dependency] private ISharedPlayerManager _playerManager = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -48,7 +48,7 @@ public sealed class CultRuneApocalypseSystem : EntitySystem
 
     private void OnDoAfter(Entity<CultRuneApocalypseComponent> ent, ref ApocalypseRuneDoAfter args)
     {
-        if (args.Cancelled || EntityManager.EntityQuery<BloodCultRuleComponent>().FirstOrDefault() is not { } cultRule)
+        if (args.Cancelled || EntityQuery<BloodCultRuleComponent>().FirstOrDefault() is not { } cultRule)
             return;
 
         ent.Comp.Used = true;

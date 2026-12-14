@@ -47,7 +47,7 @@ public partial class GuideEntry
     [DataField] public bool HideInMenu = false;
 }
 
-[Prototype("guideEntry")]
+[Prototype]
 public sealed partial class GuideEntryPrototype : GuideEntry, IPrototype
 {
     public string ID => Id;

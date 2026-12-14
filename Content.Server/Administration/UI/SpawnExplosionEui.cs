@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Server.EUI;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Administration;
@@ -31,7 +32,7 @@ public sealed class SpawnExplosionEui : BaseEui
         if (request.TotalIntensity <= 0 || request.IntensitySlope <= 0)
             return;
 
-        var explosion = EntitySystem.Get<ExplosionSystem>().GenerateExplosionPreview(request);
+        var explosion = IoCManager.Resolve<IEntityManager>().System<ExplosionSystem>().GenerateExplosionPreview(request);
 
         if (explosion == null)
         {

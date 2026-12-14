@@ -7,7 +7,7 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.WhiteDream.BloodCult.Objectives;
 
-public sealed class KillTargetCultSystem : EntitySystem
+public sealed partial class KillTargetCultSystem : EntitySystem
 {
     [Dependency] private BloodCultRuleSystem _cultRule = default!;
     [Dependency] private JobSystem _job = default!;
@@ -23,7 +23,7 @@ public sealed class KillTargetCultSystem : EntitySystem
 
     private void OnObjectiveAssigned(Entity<KillTargetCultComponent> ent, ref ObjectiveAssignedEvent args)
     {
-        var cultistRule = EntityManager.EntityQuery<BloodCultRuleComponent>().FirstOrDefault();
+        var cultistRule = EntityQuery<BloodCultRuleComponent>().FirstOrDefault();
         if (cultistRule is null)
             return;
 

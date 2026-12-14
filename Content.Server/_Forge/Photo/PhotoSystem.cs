@@ -10,7 +10,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server._Forge.Photo;
 
-public sealed class PhotoSystem : SharedPhotoSystem
+public sealed partial class PhotoSystem : SharedPhotoSystem
 {
     private const int MaxSize = 1024 * 512;
 

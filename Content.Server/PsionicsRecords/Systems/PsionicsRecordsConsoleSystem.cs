@@ -23,7 +23,7 @@ namespace Content.Server.PsionicsRecords.Systems;
 /// <summary>
 /// Handles all UI for Psionics records console
 /// </summary>
-public sealed class PsionicsRecordsConsoleSystem : SharedPsionicsRecordsConsoleSystem
+public sealed partial class PsionicsRecordsConsoleSystem : SharedPsionicsRecordsConsoleSystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private PsionicsRecordsSystem _psionicsRecords = default!;

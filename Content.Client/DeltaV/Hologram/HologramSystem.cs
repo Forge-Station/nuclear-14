@@ -5,7 +5,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.DeltaV.Hologram;
 
-public sealed class HologramSystem : SharedHologramSystem
+public sealed partial class HologramSystem : SharedHologramSystem
 {
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private OccluderSystem _occluder = default!;

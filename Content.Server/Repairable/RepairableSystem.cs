@@ -8,7 +8,7 @@ using SharedToolSystem = Content.Shared.Tools.Systems.SharedToolSystem;
 
 namespace Content.Server.Repairable
 {
-    public sealed class RepairableSystem : SharedRepairableSystem
+    public sealed partial class RepairableSystem : SharedRepairableSystem
     {
         [Dependency] private SharedToolSystem _toolSystem = default!;
         [Dependency] private DamageableSystem _damageableSystem = default!;
@@ -26,7 +26,7 @@ namespace Content.Server.Repairable
             if (args.Cancelled)
                 return;
 
-            if (!EntityManager.TryGetComponent(uid, out DamageableComponent? damageable) || damageable.TotalDamage == 0)
+            if (!TryComp(uid, out DamageableComponent? damageable) || damageable.TotalDamage == 0)
                 return;
 
             if (component.Damage != null)

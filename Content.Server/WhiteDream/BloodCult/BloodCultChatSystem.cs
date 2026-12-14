@@ -13,7 +13,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.WhiteDream.BloodCult;
 
-public sealed class BloodCultChatSystem : EntitySystem
+public sealed partial class BloodCultChatSystem : EntitySystem
 {
     [Dependency] private IAdminManager _adminManager = default!;
     [Dependency] private IChatManager _chatManager = default!;

@@ -57,7 +57,7 @@ public sealed class NewspaperPage : Control
     {
         if (!ReferenceEquals(_edition, edition) || _blocks.Count != edition.Blocks.Count)
         {
-            DisposeAllChildren();
+            RemoveAllChildren();
             _blocks.Clear();
             _edition = edition;
             for (var i = 0; i < edition.Blocks.Count; i++)

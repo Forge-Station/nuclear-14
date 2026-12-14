@@ -5,7 +5,7 @@ using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Clothing;
 
-public sealed class ServerClothingSystem : ClothingSystem
+public sealed partial class ServerClothingSystem : ClothingSystem
 {
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private ISerializationManager _serializationManager = default!;

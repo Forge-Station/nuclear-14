@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Animals.Components;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Nutrition;
@@ -12,12 +13,12 @@ namespace Content.Server.Animals.Systems;
 ///     Gives ability to produce fiber reagents, produces endless if the 
 ///     owner has no HungerComponent
 /// </summary>
-public sealed class WoolySystem : EntitySystem
+public sealed partial class WoolySystem : EntitySystem
 {
     [Dependency] private HungerSystem _hunger = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MobStateSystem _mobState = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {
@@ -43,7 +44,7 @@ public sealed class WoolySystem : EntitySystem
                 continue;
 
             // Actually there is food digestion so no problem with instant reagent generation "OnFeed"
-            if (EntityManager.TryGetComponent(uid, out HungerComponent? hunger))
+            if (TryComp(uid, out HungerComponent? hunger))
             {
                 // Is there enough nutrition to produce reagent?
                 if (_hunger.GetHungerThreshold(hunger) < HungerThreshold.Okay)

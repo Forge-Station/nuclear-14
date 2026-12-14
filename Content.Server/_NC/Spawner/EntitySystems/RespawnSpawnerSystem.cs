@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._NC.Spawner.EntitySystems;
 
-public sealed class RespawnSpawnerSystem : EntitySystem
+public sealed partial class RespawnSpawnerSystem : EntitySystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -96,7 +96,7 @@ public sealed class RespawnSpawnerSystem : EntitySystem
             return;
         }
 
-        var runtimeUid = Spawn(marker.RuntimePrototype, xform.Coordinates);
+        var runtimeUid = SpawnAttachedTo(marker.RuntimePrototype, xform.Coordinates);
         var runtimeComp = EnsureComp<RespawnSpawnerComponent>(runtimeUid);
 
         runtimeComp.Prototype = cfg.Prototype;
@@ -182,7 +182,7 @@ public sealed class RespawnSpawnerSystem : EntitySystem
         if (!coords.IsValid(EntityManager))
             return;
 
-        var spawned = Spawn(comp.Prototype, coords);
+        var spawned = SpawnAttachedTo(comp.Prototype, coords);
 
         var marker = EnsureComp<SpawnedByRespawnSpawnerComponent>(spawned);
         marker.Spawner = spawner;

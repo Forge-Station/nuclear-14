@@ -46,7 +46,7 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.Mail.Systems
 {
-    public sealed class MailSystem : EntitySystem
+    public sealed partial class MailSystem : EntitySystem
     {
         [Dependency] private AccessReaderSystem _accessSystem = default!;
         [Dependency] private CargoSystem _cargoSystem = default!;
@@ -457,7 +457,7 @@ namespace Content.Server.Mail.Systems
             var mailComp = EnsureComp<MailComponent>(uid);
 
             var container = _containerSystem.EnsureContainer<Container>(uid, "contents");
-            foreach (var entity in EntitySpawnCollection.GetSpawns(mailComp.Contents, _random).Select(item => EntityManager.SpawnEntity(item, Transform(uid).Coordinates)))
+            foreach (var entity in EntitySpawnCollection.GetSpawns(mailComp.Contents, _random).Select(item => SpawnAttachedTo(item, Transform(uid).Coordinates)))
             {
                 if (!_containerSystem.Insert(entity, container))
                 {
@@ -705,7 +705,7 @@ namespace Content.Server.Mail.Systems
                 }
 
                 var coordinates = Transform(uid).Coordinates;
-                var mail = EntityManager.SpawnEntity(chosenParcel, coordinates);
+                var mail = SpawnAttachedTo(chosenParcel, coordinates);
                 SetupMail(mail, component, candidate);
 
                 _tagSystem.AddTag(mail, "Mail"); // Frontier

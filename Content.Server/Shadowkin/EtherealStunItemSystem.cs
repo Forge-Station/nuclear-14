@@ -7,7 +7,7 @@ using Content.Shared.Stacks;
 
 namespace Content.Server.Shadowkin;
 
-public sealed class EtherealStunItemSystem : EntitySystem
+public sealed partial class EtherealStunItemSystem : EntitySystem
 {
     [Dependency] private StaminaSystem _stamina = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;

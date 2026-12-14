@@ -15,7 +15,7 @@ namespace Content.Client.Paper;
 /// <summary>
 /// Obfuscates paper stretches written in languages the local player does not understand.
 /// </summary>
-public sealed class PaperLanguageVisualsSystem : EntitySystem
+public sealed partial class PaperLanguageVisualsSystem : EntitySystem
 {
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private IPlayerManager _player = default!;

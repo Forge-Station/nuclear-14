@@ -8,7 +8,7 @@ namespace Content.Server._Forge.Body;
 ///     Переименовывает отрубленную голову, добавляя к ней имя владельца тела,
 ///     чтобы игроки могли отличить головы своих напарников от вражеских.
 /// </summary>
-public sealed class SeveredPartNamingSystem : EntitySystem
+public sealed partial class SeveredPartNamingSystem : EntitySystem
 {
     [Dependency] private MetaDataSystem _meta = default!;
 

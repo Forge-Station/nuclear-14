@@ -2,7 +2,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.StationGoal
 {
-    [Serializable, Prototype("stationGoal")]
+    [Serializable, Prototype]
     public sealed partial class StationGoalPrototype : IPrototype
     {
         [IdDataFieldAttribute] public string ID { get; set; } = default!;

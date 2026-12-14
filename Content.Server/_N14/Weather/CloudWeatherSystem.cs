@@ -15,7 +15,7 @@ namespace Content.Server._N14.Weather;
 /// Only clouds this system triggered are stopped — auto-scheduled or
 /// manually-triggered clouds are never interrupted.
 /// </summary>
-public sealed class CloudWeatherSystem : EntitySystem
+public sealed partial class CloudWeatherSystem : EntitySystem
 {
     [Dependency] private NCCloudLayerSystem _cloudLayer = default!;
 

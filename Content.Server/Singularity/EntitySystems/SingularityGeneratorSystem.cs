@@ -5,7 +5,7 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Server.Singularity.EntitySystems;
 
-public sealed class SingularityGeneratorSystem : EntitySystem
+public sealed partial class SingularityGeneratorSystem : EntitySystem
 {
     #region Dependencies
     [Dependency] private IViewVariablesManager _vvm = default!;
@@ -44,7 +44,7 @@ public sealed class SingularityGeneratorSystem : EntitySystem
             return;
 
         SetPower(uid, 0, comp);
-        EntityManager.SpawnEntity(comp.SpawnPrototype, Transform(uid).Coordinates);
+        SpawnAttachedTo(comp.SpawnPrototype, Transform(uid).Coordinates);
     }
 
     #region Getters/Setters
@@ -100,7 +100,7 @@ public sealed class SingularityGeneratorSystem : EntitySystem
     /// <param name="args">The state of the beginning of the collision.</param>
     private void HandleParticleCollide(EntityUid uid, ParticleProjectileComponent component, ref StartCollideEvent args)
     {
-        if (EntityManager.TryGetComponent<SingularityGeneratorComponent>(args.OtherEntity, out var singularityGeneratorComponent))
+        if (TryComp<SingularityGeneratorComponent>(args.OtherEntity, out var singularityGeneratorComponent))
         {
             SetPower(
                 args.OtherEntity,
@@ -115,7 +115,7 @@ public sealed class SingularityGeneratorSystem : EntitySystem
                 },
                 singularityGeneratorComponent
             );
-            EntityManager.QueueDeleteEntity(uid);
+            QueueDel(uid);
         }
     }
     #endregion Event Handlers

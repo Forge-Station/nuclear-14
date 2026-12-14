@@ -28,7 +28,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.VendingMachines
 {
-    public sealed class VendingMachineSystem : SharedVendingMachineSystem
+    public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
     {
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private AccessReaderSystem _accessReader = default!;
@@ -384,7 +384,7 @@ namespace Content.Server.VendingMachines
                 return;
             }
 
-            var ent = Spawn(vendComponent.NextItemToEject, Transform(uid).Coordinates);
+            var ent = SpawnAttachedTo(vendComponent.NextItemToEject, Transform(uid).Coordinates);
             if (vendComponent.ThrowNextItem)
             {
                 var range = vendComponent.NonLimitedEjectRange;

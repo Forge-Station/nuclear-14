@@ -4,7 +4,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.SubFloor;
 
-public sealed class SubFloorHideSystem : SharedSubFloorHideSystem
+public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
 

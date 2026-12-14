@@ -18,7 +18,7 @@ namespace Content.Goobstation.Server.Plates;
 /// Allows eating food directly off a plate: via an "Eat" context menu verb,
 /// by activating the plate, or by using a utensil on it.
 /// </summary>
-public sealed class PlateFoodSystem : EntitySystem
+public sealed partial class PlateFoodSystem : EntitySystem
 {
     [Dependency] private FoodSystem _food = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;

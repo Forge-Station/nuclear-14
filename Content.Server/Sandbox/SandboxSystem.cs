@@ -18,7 +18,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Sandbox
 {
-    public sealed class SandboxSystem : SharedSandboxSystem
+    public sealed partial class SandboxSystem : SharedSandboxSystem
     {
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IPlacementManager _placementManager = default!;
@@ -162,7 +162,7 @@ namespace Content.Server.Sandbox
 
             EntityUid CreateFreshId()
             {
-                var card = Spawn("CaptainIDCard", Transform(attached).Coordinates);
+                var card = SpawnAttachedTo("CaptainIDCard", Transform(attached).Coordinates);
                 UpgradeId(card);
 
                 Comp<IdCardComponent>(card).FullName = MetaData(attached).EntityName;

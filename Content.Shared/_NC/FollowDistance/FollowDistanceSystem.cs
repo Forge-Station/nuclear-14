@@ -12,7 +12,7 @@ namespace Content.Shared._NC.FollowDistance;
 /// <summary>
 /// System to set new max distance and back strength for <see cref="CameraFollowComponent"/>
 /// </summary>
-public sealed class FollowDistanceSystem : EntitySystem
+public sealed partial class FollowDistanceSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedEyeSystem _eye = default!;

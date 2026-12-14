@@ -14,7 +14,7 @@ namespace Content.Shared._NC.Mountable;
 /// <summary>
 /// The system responsible for mount management
 /// </summary>
-public sealed class SharedMountSystem : EntitySystem
+public sealed partial class SharedMountSystem : EntitySystem
 {
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;

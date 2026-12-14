@@ -9,7 +9,7 @@ namespace Content.Server.Administration.Commands;
 
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class SetStationAiNameCommand : IConsoleCommand
+public sealed partial class SetStationAiNameCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;

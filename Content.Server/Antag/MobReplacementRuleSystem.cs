@@ -29,7 +29,7 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Antag;
 
-public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRuleComponent>
+public sealed partial class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private StationSystem _station = default!;
@@ -69,7 +69,7 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
 
         if (spawns == null)
             //WTF: THE STATION DOESN'T EXIST! WE MUST BE IN A TEST! QUICK, PUT A MIMIC AT 0,0!!!
-            Spawn(component.Proto, new EntityCoordinates(uid, new Vector2(0, 0)));
+            SpawnAttachedTo(component.Proto, new EntityCoordinates(uid, new Vector2(0, 0)));
         else
         {
             // This is intentionally not clamped. If a server host wants to replace every vending machine in the entire station with a mimic, who am I to stop them?
@@ -116,7 +116,7 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
         foreach (var name in mimicComponents.Except(vendorComponents))
         {
             var newComponent = _componentFactory.GetComponent(name.name);
-            EntityManager.AddComponent(uid, newComponent);
+            AddComp(uid, newComponent);
         }
 
         var xform = Transform(uid);

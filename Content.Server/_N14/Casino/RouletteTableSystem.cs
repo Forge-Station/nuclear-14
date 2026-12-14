@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._N14.Casino;
 
-public sealed class RouletteTableSystem : EntitySystem
+public sealed partial class RouletteTableSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;

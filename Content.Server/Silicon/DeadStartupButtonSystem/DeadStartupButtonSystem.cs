@@ -14,7 +14,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Silicon.DeadStartupButtonSystem;
 
-public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
+public sealed partial class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -51,7 +51,7 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
         {
             _audio.PlayPvs(comp.BuzzSound, uid, AudioHelpers.WithVariation(0.05f, _robustRandom));
             _popup.PopupEntity(Loc.GetString("dead-startup-system-reboot-failed", ("target", MetaData(uid).EntityName)), uid);
-            Spawn("EffectSparks", Transform(uid).Coordinates);
+            SpawnAttachedTo("EffectSparks", Transform(uid).Coordinates);
         }
     }
 

@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.MagicMirror;
 
-public abstract class SharedMagicMirrorSystem : EntitySystem
+public abstract partial class SharedMagicMirrorSystem : EntitySystem
 {
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] protected SharedUserInterfaceSystem UISystem = default!;

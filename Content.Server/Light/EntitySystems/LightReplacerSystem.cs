@@ -14,7 +14,7 @@ using Robust.Shared.Containers;
 namespace Content.Server.Light.EntitySystems;
 
 [UsedImplicitly]
-public sealed class LightReplacerSystem : SharedLightReplacerSystem
+public sealed partial class LightReplacerSystem : SharedLightReplacerSystem
 {
     [Dependency] private PoweredLightSystem _poweredLight = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -63,7 +63,7 @@ public sealed class LightReplacerSystem : SharedLightReplacerSystem
         var xform = Transform(uid);
         foreach (var spawn in EntitySpawnCollection.GetSpawns(component.Contents))
         {
-            var ent = Spawn(spawn, xform.Coordinates);
+            var ent = SpawnAttachedTo(spawn, xform.Coordinates);
             TryInsertBulb(uid, ent, replacer: component);
         }
     }

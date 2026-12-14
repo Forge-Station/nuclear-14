@@ -16,7 +16,7 @@ namespace Content.Server.Labels
     /// A system that lets players see the contents of a label on an object.
     /// </summary>
     [UsedImplicitly]
-    public sealed class LabelSystem : SharedLabelSystem
+    public sealed partial class LabelSystem : SharedLabelSystem
     {
         [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -98,7 +98,7 @@ namespace Content.Server.Labels
                     return;
                 }
 
-                if (!EntityManager.TryGetComponent(item, out PaperComponent? paper))
+                if (!TryComp(item, out PaperComponent? paper))
                     // Assuming yaml has the correct entity whitelist, this should not happen.
                     return;
 

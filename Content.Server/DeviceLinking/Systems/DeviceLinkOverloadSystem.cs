@@ -7,7 +7,7 @@ using Robust.Shared.Audio;
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed class DeviceLinkOverloadSystem : EntitySystem
+public sealed partial class DeviceLinkOverloadSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audioSystem = default!;
     public override void Initialize()
@@ -25,6 +25,6 @@ public sealed class DeviceLinkOverloadSystem : EntitySystem
 
     private void OnOverloadSpawn(EntityUid uid, SpawnOnOverloadComponent component, ref DeviceLinkOverloadedEvent args)
     {
-        Spawn(component.Prototype, Transform(uid).Coordinates);
+        SpawnAttachedTo(component.Prototype, Transform(uid).Coordinates);
     }
 }

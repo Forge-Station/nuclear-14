@@ -16,7 +16,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.BloodBoil;
 
-public sealed class CultRuneBloodBoilSystem : EntitySystem
+public sealed partial class CultRuneBloodBoilSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
 

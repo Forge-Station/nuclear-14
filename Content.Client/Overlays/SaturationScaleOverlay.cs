@@ -8,7 +8,7 @@ using Content.Shared.Overlays;
 
 namespace Content.Client.Overlays;
 
-public sealed class SaturationScaleOverlay : Overlay
+public sealed partial class SaturationScaleOverlay : Overlay
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;

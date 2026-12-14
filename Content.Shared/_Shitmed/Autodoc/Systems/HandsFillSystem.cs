@@ -4,7 +4,7 @@ using Content.Shared.Hands.EntitySystems;
 
 namespace Content.Shared._Shitmed.Autodoc.Systems;
 
-public sealed class HandsFillSystem : EntitySystem
+public sealed partial class HandsFillSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
 
@@ -28,7 +28,7 @@ public sealed class HandsFillSystem : EntitySystem
             if (fill is not {} id)
                 continue;
 
-            var uid = Spawn(id, coords);
+            var uid = SpawnAttachedTo(id, coords);
             if (!_hands.TryPickup(ent, uid, name, animate: false, handsComp: hands))
             {
                 Log.Error($"Entity {ToPrettyString(ent)} couldn't pick up item {id} into its '{name}' hand!");

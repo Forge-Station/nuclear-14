@@ -2,7 +2,7 @@
 
 namespace Content.Shared.Advertise;
 
-[Serializable, Prototype("messagePack")]
+[Serializable, Prototype]
 public sealed partial class MessagePackPrototype : IPrototype
 {
     [ViewVariables]

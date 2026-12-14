@@ -11,7 +11,7 @@ namespace Content.Server._Forge.FactionResearch;
 /// Rolls the recipe of a <see cref="RandomBlueprintComponent"/> blueprint on map init,
 /// then mirrors it into the workbench-facing <see cref="BlueprintComponent"/>.
 /// </summary>
-public sealed class RandomBlueprintSystem : EntitySystem
+public sealed partial class RandomBlueprintSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;

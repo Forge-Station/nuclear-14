@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.GameTicking;
@@ -19,7 +20,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.DeltaV.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class LoadCharacter : IConsoleCommand
+public sealed partial class LoadCharacter : IConsoleCommand
 {
     [Dependency] private IEntitySystemManager _entitySys = default!;
     [Dependency] private IEntityManager _entityManager = default!;
@@ -120,9 +121,9 @@ public sealed class LoadCharacter : IConsoleCommand
 
         var coordinates = player.AttachedEntity != null
             ? _entityManager.GetComponent<TransformComponent>(player.AttachedEntity.Value).Coordinates
-            : EntitySystem.Get<GameTicker>().GetObserverSpawnPoint();
+            : IoCManager.Resolve<IEntityManager>().System<GameTicker>().GetObserverSpawnPoint();
 
-        EntitySystem.Get<StationSpawningSystem>()
+        IoCManager.Resolve<IEntityManager>().System<StationSpawningSystem>()
             .SpawnPlayerMob(coordinates, profile: character, entity: target, job: null, station: null);
 
         shell.WriteLine(Loc.GetString("loadcharacter-command-complete"));

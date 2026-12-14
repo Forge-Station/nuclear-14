@@ -20,7 +20,7 @@ namespace Content.Client._Forge.Rendering.Cache;
 /// <summary>
 /// Handles texture cache validation requests from the server.
 /// </summary>
-public sealed class TextureCacheSystem : EntitySystem
+public sealed partial class TextureCacheSystem : EntitySystem
 {
     private static readonly ResPath ExportRoot = new("/Exports/TextureCacheFrames");
     private const int MaxSizeBytes = 8 * 1024 * 1024;

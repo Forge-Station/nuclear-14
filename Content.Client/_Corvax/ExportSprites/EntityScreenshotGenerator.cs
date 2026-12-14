@@ -144,7 +144,7 @@ public sealed partial class EntityScreenshotGenerator
                 {
                     if (proto.HasComponent<SpriteComponent>(_entityManager.ComponentFactory))
                     {
-                        entity = _entityManager.SpawnEntity(proto.ID, new EntityCoordinates(previewGrid.Owner, default));
+                        entity = _entityManager.SpawnAttachedTo(proto.ID, new EntityCoordinates(previewGrid.Owner, default));
 
                         await WaitForEntityAppearanceAsync(entity);
                         ApplyPrototypeAppearance(entity, proto);
@@ -233,7 +233,7 @@ public sealed partial class EntityScreenshotGenerator
         if (!_entityManager.TryGetComponent(entity, out AppearanceComponent? appearance))
             return;
 
-        if (!prototype.TryGetComponent<SolutionContainerManagerComponent>(out var manager, _entityManager.ComponentFactory) ||
+        if (!prototype.TryComp<SolutionContainerManagerComponent>(out var manager, _entityManager.ComponentFactory) ||
             manager.Solutions == null ||
             manager.Solutions.Count == 0)
         {
@@ -268,7 +268,7 @@ public sealed partial class EntityScreenshotGenerator
         if (!TryGetPrototypeIcon(prototype, out var icon) || icon == null)
             throw new InvalidOperationException($"Prototype {prototype.ID} has no exportable icon.");
 
-        var entity = _entityManager.SpawnEntity(null, MapCoordinates.Nullspace);
+        var entity = _entityManager.Spawn(null, MapCoordinates.Nullspace);
         var sprite = _entityManager.EnsureComponent<SpriteComponent>(entity);
         var spriteSystem = _entitySystemManager.GetEntitySystem<SpriteSystem>();
 

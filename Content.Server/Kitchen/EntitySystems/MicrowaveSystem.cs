@@ -35,7 +35,6 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
 using System.Linq;
-using Content.Server.Administration.Logs;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared.Stacks;
@@ -46,7 +45,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Kitchen.EntitySystems
 {
-    public sealed class MicrowaveSystem : EntitySystem
+    public sealed partial class MicrowaveSystem : EntitySystem
     {
         [Dependency] private BodySystem _bodySystem = default!;
         [Dependency] private DeviceLinkSystem _deviceLink = default!;
@@ -60,7 +59,7 @@ namespace Content.Server.Kitchen.EntitySystems
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private ExplosionSystem _explosion = default!;
         [Dependency] private SharedContainerSystem _container = default!;
-        [Dependency] private SolutionContainerSystem _solutionContainer = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
         [Dependency] private TagSystem _tag = default!;
         [Dependency] private TemperatureSystem _temperature = default!;
         [Dependency] private UserInterfaceSystem _userInterface = default!;
@@ -137,7 +136,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
         private void OnActiveMicrowaveRemove(Entity<ActiveMicrowaveComponent> ent, ref EntRemovedFromContainerMessage args)
         {
-            EntityManager.RemoveComponentDeferred<ActivelyMicrowavedComponent>(args.Entity);
+            RemCompDeferred<ActivelyMicrowavedComponent>(args.Entity);
         }
 
         private void OnConstructionTemp(Entity<ActivelyMicrowavedComponent> ent, ref OnConstructionTemperatureEvent args)
@@ -227,7 +226,7 @@ namespace Content.Server.Kitchen.EntitySystems
                         if (metaData.EntityPrototype.ID == recipeSolid.Key)
                         {
                             _container.Remove(item, component.Storage);
-                            EntityManager.DeleteEntity(item);
+                            Del(item);
                             break;
                         }
                     }
@@ -498,7 +497,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
                 if (_tag.HasTag(item, "Plastic"))
                 {
-                    var junk = Spawn(component.BadRecipeEntityId, Transform(uid).Coordinates);
+                    var junk = SpawnAttachedTo(component.BadRecipeEntityId, Transform(uid).Coordinates);
                     _container.Insert(junk, component.Storage);
                     Del(item);
                     continue;
@@ -634,7 +633,7 @@ namespace Content.Server.Kitchen.EntitySystems
                     for (var i = 0; i < active.PortionedRecipe.Item2; i++)
                     {
                         SubtractContents(microwave, active.PortionedRecipe.Item1);
-                        Spawn(active.PortionedRecipe.Item1.Result, coords);
+                        SpawnAttachedTo(active.PortionedRecipe.Item1.Result, coords);
                     }
                 }
 
@@ -677,7 +676,7 @@ namespace Content.Server.Kitchen.EntitySystems
             if (!HasContents(ent.Comp) || HasComp<ActiveMicrowaveComponent>(ent))
                 return;
 
-            _container.Remove(EntityManager.GetEntity(args.EntityID), ent.Comp.Storage);
+            _container.Remove(GetEntity(args.EntityID), ent.Comp.Storage);
             UpdateUserInterfaceState(ent, ent.Comp);
         }
 

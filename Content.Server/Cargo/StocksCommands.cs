@@ -8,7 +8,7 @@ using Robust.Shared.Console;
 namespace Content.Server.DeltaV.Cargo;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class ChangeStocksPriceCommand : IConsoleCommand
+public sealed partial class ChangeStocksPriceCommand : IConsoleCommand
 {
     public string Command => "changestocksprice";
     public string Description => Loc.GetString("cmd-changestocksprice-desc");
@@ -74,7 +74,7 @@ public sealed class ChangeStocksPriceCommand : IConsoleCommand
 }
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class AddStocksCompanyCommand : IConsoleCommand
+public sealed partial class AddStocksCompanyCommand : IConsoleCommand
 {
     public string Command => "addstockscompany";
     public string Description => Loc.GetString("cmd-addstockscompany-desc");

@@ -27,7 +27,7 @@ namespace Content.Client.Interaction;
 /// <summary>
 /// Handles clientside drag and drop logic
 /// </summary>
-public sealed class DragDropSystem : SharedDragDropSystem
+public sealed partial class DragDropSystem : SharedDragDropSystem
 {
     [Dependency] private IStateManager _stateManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
@@ -239,7 +239,7 @@ public sealed class DragDropSystem : SharedDragDropSystem
         {
             // pop up drag shadow under mouse
             var mousePos = _eyeManager.PixelToMap(_inputManager.MouseScreenPosition);
-            _dragShadow = EntityManager.SpawnEntity("dragshadow", mousePos);
+            _dragShadow = Spawn("dragshadow", mousePos);
             var dragSprite = Comp<SpriteComponent>(_dragShadow.Value);
             dragSprite.CopyFrom(draggedSprite);
             dragSprite.RenderOrder = EntityManager.CurrentTick.Value;

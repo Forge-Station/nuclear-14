@@ -4,7 +4,7 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class FactionRequirementSystem : EntitySystem
+public sealed partial class FactionRequirementSystem : EntitySystem
 {
     [Dependency] private MindSystem _mind = default!;
 

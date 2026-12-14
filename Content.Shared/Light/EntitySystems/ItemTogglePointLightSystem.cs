@@ -7,7 +7,7 @@ namespace Content.Shared.Light.EntitySystems;
 /// <summary>
 /// Handles ItemToggle for PointLight
 /// </summary>
-public sealed class ItemTogglePointLightSystem : EntitySystem
+public sealed partial class ItemTogglePointLightSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedPointLightSystem _light = default!;

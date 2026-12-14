@@ -14,7 +14,7 @@ namespace Content.Server.StationEvents.Events;
 /// <summary>
 /// Mutes everyone for a random amount of time.
 /// </summary>
-internal sealed class PsionicCatGotYourTongueRule : StationEventSystem<PsionicCatGotYourTongueRuleComponent>
+internal sealed partial class PsionicCatGotYourTongueRule : StationEventSystem<PsionicCatGotYourTongueRuleComponent>
 {
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!;

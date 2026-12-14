@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Server.VendingMachines;
 using Content.Shared.VendingMachines;
 
@@ -29,7 +30,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
                 !system.EntityManager.TryGetComponent<TransformComponent>(owner, out var xform))
                 return;
 
-            var vendingMachineSystem = EntitySystem.Get<VendingMachineSystem>();
+            var vendingMachineSystem = IoCManager.Resolve<IEntityManager>().System<VendingMachineSystem>();
             var inventory = vendingMachineSystem.GetAvailableInventory(owner, vendingcomp);
             if (inventory.Count <= 0)
                 return;

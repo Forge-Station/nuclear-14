@@ -37,7 +37,7 @@ using Robust.Shared.Timing;
 namespace Content.Server.Lathe
 {
     [UsedImplicitly]
-    public sealed class LatheSystem : SharedLatheSystem
+    public sealed partial class LatheSystem : SharedLatheSystem
     {
         [Dependency] private IGameTiming _timing = default!;
         [Dependency] private IPrototypeManager _proto = default!;
@@ -264,7 +264,7 @@ namespace Content.Server.Lathe
 
                 if (comp.CurrentRecipe.Result is { } resultProto)
                 {
-                    var result = Spawn(resultProto, Transform(uid).Coordinates);
+                    var result = SpawnAttachedTo(resultProto, Transform(uid).Coordinates);
                     StripCraftedWeaponAmmo(result);
                     Log.Info($"FinishProducing: spawned {resultProto} as {result}");
                     _stack.TryMergeToContacts(result);

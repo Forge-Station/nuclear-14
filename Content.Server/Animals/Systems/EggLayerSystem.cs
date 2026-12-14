@@ -17,7 +17,7 @@ namespace Content.Server.Animals.Systems;
 ///     Gives ability to produce eggs, produces endless if the 
 ///     owner has no HungerComponent
 /// </summary>
-public sealed class EggLayerSystem : EntitySystem
+public sealed partial class EggLayerSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ActionsSystem _actions = default!;
@@ -90,7 +90,7 @@ public sealed class EggLayerSystem : EntitySystem
 
         foreach (var ent in EntitySpawnCollection.GetSpawns(egglayer.EggSpawn, _random))
         {
-            Spawn(ent, Transform(uid).Coordinates);
+            SpawnAttachedTo(ent, Transform(uid).Coordinates);
         }
 
         // Sound + popups

@@ -7,7 +7,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server.Spider;
 
-public sealed class SpiderSystem : SharedSpiderSystem
+public sealed partial class SpiderSystem : SharedSpiderSystem
 {
     [Dependency] private PopupSystem _popup = default!;
 
@@ -38,7 +38,7 @@ public sealed class SpiderSystem : SharedSpiderSystem
         // Spawn web in center
         if (!IsTileBlockedByWeb(coords))
         {
-            Spawn(component.WebPrototype, coords);
+            SpawnAttachedTo(component.WebPrototype, coords);
             result = true;
         }
 
@@ -50,7 +50,7 @@ public sealed class SpiderSystem : SharedSpiderSystem
 
             if (!IsTileBlockedByWeb(coords))
             {
-                Spawn(component.WebPrototype, coords);
+                SpawnAttachedTo(component.WebPrototype, coords);
                 result = true;
             }
         }

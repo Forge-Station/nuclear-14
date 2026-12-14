@@ -12,7 +12,7 @@ namespace Content.Server.Physics.Controllers;
 /// <summary>
 /// A component which makes its entity periodically chaotic jumps arounds
 /// </summary>
-public sealed class ChaoticJumpSystem : VirtualController
+public sealed partial class ChaoticJumpSystem : VirtualController
 {
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -71,7 +71,7 @@ public sealed class ChaoticJumpSystem : VirtualController
             targetPos = new Vector2(startPos.X + range * (float) Math.Cos(direction), startPos.Y + range * (float) Math.Sin(direction));
         }
 
-        Spawn(component.Effect, transform.Coordinates);
+        SpawnAttachedTo(component.Effect, transform.Coordinates);
 
         _xform.SetWorldPosition(uid, targetPos);
     }

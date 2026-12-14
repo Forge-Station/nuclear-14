@@ -9,7 +9,7 @@ using PhaseShiftedComponent = Content.Shared.WhiteDream.BloodCult.Constructs.Pha
 
 namespace Content.Server.WhiteDream.BloodCult;
 
-public sealed class ConstructActionsSystem : EntitySystem
+public sealed partial class ConstructActionsSystem : EntitySystem
 {
     [Dependency] private ITileDefinitionManager _tileDef = default!;
 
@@ -32,7 +32,7 @@ public sealed class ConstructActionsSystem : EntitySystem
             return;
 
         if (args.Entity is { } entProtoId)
-            Spawn(entProtoId, args.Target);
+            SpawnAttachedTo(entProtoId, args.Target);
 
         if (args.TileId is { } tileId)
         {
@@ -43,7 +43,7 @@ public sealed class ConstructActionsSystem : EntitySystem
             var tile = new Tile(tileDef.TileId);
 
             _mapSystem.SetTile(grid, mapGrid, args.Target, tile);
-            Spawn(CultTileSpawnEffect, args.Target);
+            SpawnAttachedTo(CultTileSpawnEffect, args.Target);
         }
 
         if (args.Audio is { } audio)

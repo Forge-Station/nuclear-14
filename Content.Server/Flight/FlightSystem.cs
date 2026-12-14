@@ -13,7 +13,7 @@ using Content.Shared.Zombies;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Flight;
-public sealed class FlightSystem : SharedFlightSystem
+public sealed partial class FlightSystem : SharedFlightSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;

@@ -10,7 +10,7 @@ namespace Content.Server._NC.Trade;
 public sealed partial class NcStoreInventorySystem : EntitySystem
 {
     private const int UncachedRevision = int.MinValue;
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore-inventory");
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore-inventory"); // RT 298 disposes sawmills with their log manager
 
     [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private IEntityManager _ents = default!;

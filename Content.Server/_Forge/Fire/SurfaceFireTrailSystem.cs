@@ -11,7 +11,7 @@ namespace Content.Server._Forge.Fire;
 /// their previous and current positions. Surface-fire lifetime and effects are processed separately
 /// by <see cref="SurfaceFireSystem"/> at a fixed interval.
 /// </summary>
-public sealed class SurfaceFireTrailSystem : EntitySystem
+public sealed partial class SurfaceFireTrailSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SurfaceFireSystem _surfaceFire = default!;

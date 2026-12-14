@@ -10,7 +10,6 @@ using Content.Shared.Timing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
-using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Ninja.Systems;
@@ -18,7 +17,7 @@ namespace Content.Server.Ninja.Systems;
 /// <summary>
 /// Shocks clicked mobs using battery charge.
 /// </summary>
-public sealed class StunProviderSystem : SharedStunProviderSystem
+public sealed partial class StunProviderSystem : SharedStunProviderSystem
 {
     [Dependency] private BatterySystem _battery = default!;
     [Dependency] private DamageableSystem _damageable = default!;

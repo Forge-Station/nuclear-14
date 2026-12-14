@@ -7,7 +7,7 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.Chemistry;
 
-public sealed class NocturineNightVisionStatusEffectSystem : EntitySystem
+public sealed partial class NocturineNightVisionStatusEffectSystem : EntitySystem
 {
     public const string StatusKey = "NocturineNightVision";
 

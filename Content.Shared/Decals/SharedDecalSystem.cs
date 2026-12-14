@@ -10,7 +10,7 @@ using ChunkIndicesEnumerator = Robust.Shared.Map.Enumerators.ChunkIndicesEnumera
 
 namespace Content.Shared.Decals
 {
-    public abstract class SharedDecalSystem : EntitySystem
+    public abstract partial class SharedDecalSystem : EntitySystem
     {
         [Dependency] protected IPrototypeManager PrototypeManager = default!;
         [Dependency] private SharedMapSystem _mapSystem = default!;

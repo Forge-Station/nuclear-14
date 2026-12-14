@@ -2,7 +2,7 @@
 
 namespace Content.Shared.Psionics;
 
-[Prototype("psionicPowerPool")]
+[Prototype]
 public sealed partial class PsionicPowerPoolPrototype : IPrototype
 {
     [ViewVariables]

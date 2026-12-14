@@ -29,7 +29,7 @@ using Content.Shared.Roles.Jobs; // Corvax-Change
 using Content.Shared.Mind.Components; // Corvax-Change
 
 namespace Content.Shared.Crafting;
-public sealed class SharedCraftingSystem : EntitySystem
+public sealed partial class SharedCraftingSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedContainerSystem _container = default!;
@@ -457,7 +457,7 @@ public sealed class SharedCraftingSystem : EntitySystem
                 if (_random.NextFloat() <= proto.DisassembleChance)
                 {
                     var spawnPosition = Transform(user).Coordinates;
-                    var toInsert = Spawn(itemId, spawnPosition);
+                    var toInsert = SpawnAttachedTo(itemId, spawnPosition);
                     _sawmill.Debug($"Spawned {itemId} from disassembly");
                     toInsertList.Add(toInsert);
                 }
@@ -509,7 +509,7 @@ public sealed class SharedCraftingSystem : EntitySystem
             foreach (var item in proto.ResultProtos)
             {
                 var spawnPosition = Transform(user).Coordinates;
-                var toInsert = Spawn(item, spawnPosition);
+                var toInsert = SpawnAttachedTo(item, spawnPosition);
                 if (_container.CanInsert(toInsert, container))
                 {
                     _container.Insert(toInsert, container);

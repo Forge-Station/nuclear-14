@@ -378,15 +378,15 @@ public sealed partial class SupermatterSystem
         switch (sm.PreferredDelamType)
         {
             case DelamType.Cascade:
-                Spawn(sm.KudzuSpawnPrototype, xform.Coordinates);
+                SpawnAttachedTo(sm.KudzuSpawnPrototype, xform.Coordinates);
                 break;
 
             case DelamType.Singulo:
-                Spawn(sm.SingularitySpawnPrototype, xform.Coordinates);
+                SpawnAttachedTo(sm.SingularitySpawnPrototype, xform.Coordinates);
                 break;
 
             case DelamType.Tesla:
-                Spawn(sm.TeslaSpawnPrototype, xform.Coordinates);
+                SpawnAttachedTo(sm.TeslaSpawnPrototype, xform.Coordinates);
                 break;
 
             default:

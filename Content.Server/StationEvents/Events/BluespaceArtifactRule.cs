@@ -6,7 +6,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class BluespaceArtifactRule : StationEventSystem<BluespaceArtifactRuleComponent>
+public sealed partial class BluespaceArtifactRule : StationEventSystem<BluespaceArtifactRuleComponent>
 {
     [Dependency] private AnnouncerSystem _announcer = default!;
 
@@ -35,8 +35,8 @@ public sealed class BluespaceArtifactRule : StationEventSystem<BluespaceArtifact
             if (!TryFindRandomTile(out _, out _, out _, out var coords))
                 return;
 
-            Spawn(component.ArtifactSpawnerPrototype, coords);
-            Spawn(component.ArtifactFlashPrototype, coords);
+            SpawnAttachedTo(component.ArtifactSpawnerPrototype, coords);
+            SpawnAttachedTo(component.ArtifactFlashPrototype, coords);
 
             Sawmill.Info($"Spawning random artifact at {coords}");
         }

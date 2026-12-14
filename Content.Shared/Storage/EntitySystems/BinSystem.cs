@@ -16,7 +16,7 @@ namespace Content.Shared.Storage.EntitySystems;
 /// <summary>
 /// This handles <see cref="BinComponent"/>
 /// </summary>
-public sealed class BinSystem : EntitySystem
+public sealed partial class BinSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedAdminLogManager _admin = default!;
@@ -57,7 +57,7 @@ public sealed class BinSystem : EntitySystem
         var xform = Transform(uid);
         foreach (var id in component.InitialContents)
         {
-            var ent = Spawn(id, xform.Coordinates);
+            var ent = SpawnAttachedTo(id, xform.Coordinates);
             if (!TryInsertIntoBin(uid, ent, component))
             {
                 Log.Error($"Entity {ToPrettyString(ent)} was unable to be initialized into bin {ToPrettyString(uid)}");

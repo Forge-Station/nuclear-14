@@ -17,7 +17,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.RadialSelector;
 
 [UsedImplicitly]
-public sealed class RadialSelectorMenuBUI : BoundUserInterface
+public sealed partial class RadialSelectorMenuBUI : BoundUserInterface
 {
     [Dependency] private IClyde _displayManager = default!;
     [Dependency] private IInputManager _inputManager = default!;

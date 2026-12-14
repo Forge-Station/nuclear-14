@@ -12,7 +12,7 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.Implants;
 
-public abstract class SharedSubdermalImplantSystem : EntitySystem
+public abstract partial class SharedSubdermalImplantSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
@@ -112,7 +112,7 @@ public abstract class SharedSubdermalImplantSystem : EntitySystem
     public EntityUid? AddImplant(EntityUid uid, String implantId)
     {
         var coords = Transform(uid).Coordinates;
-        var ent = Spawn(implantId, coords);
+        var ent = SpawnAttachedTo(implantId, coords);
 
         if (TryComp<SubdermalImplantComponent>(ent, out var implant))
         {

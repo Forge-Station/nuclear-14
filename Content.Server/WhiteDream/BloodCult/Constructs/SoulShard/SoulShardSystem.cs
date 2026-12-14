@@ -13,7 +13,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.WhiteDream.BloodCult.Constructs.SoulShard;
 
-public sealed class SoulShardSystem : EntitySystem
+public sealed partial class SoulShardSystem : EntitySystem
 {
     [Dependency] private AppearanceSystem _appearanceSystem = default!;
     [Dependency] private AudioSystem _audio = default!;

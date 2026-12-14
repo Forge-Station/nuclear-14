@@ -11,7 +11,7 @@ using System.Linq;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Server)]
-public sealed class PersistenceSave : IConsoleCommand
+public sealed partial class PersistenceSave : IConsoleCommand
 {
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IEntitySystemManager _system = default!;

@@ -8,7 +8,7 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Forge.Roles;
 
-public sealed class RoleBonusSystem : EntitySystem
+public sealed partial class RoleBonusSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private MovementSpeedModifierSystem _speed = default!;

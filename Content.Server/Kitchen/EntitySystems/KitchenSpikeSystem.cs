@@ -26,7 +26,7 @@ using static Content.Shared.Kitchen.Components.KitchenSpikeComponent;
 
 namespace Content.Server.Kitchen.EntitySystems
 {
-    public sealed class KitchenSpikeSystem : SharedKitchenSpikeSystem
+    public sealed partial class KitchenSpikeSystem : SharedKitchenSpikeSystem
     {
         [Dependency] private PopupSystem _popupSystem = default!;
         [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -184,7 +184,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
             var item = _random.PickAndTake(component.PrototypesToSpawn);
 
-            var ent = Spawn(item, Transform(uid).Coordinates);
+            var ent = SpawnAttachedTo(item, Transform(uid).Coordinates);
             _metaData.SetEntityName(ent,
                 Loc.GetString("comp-kitchen-spike-meat-name", ("name", Name(ent)), ("victim", component.Victim)));
 

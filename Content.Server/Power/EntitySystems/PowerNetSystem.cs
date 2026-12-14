@@ -17,7 +17,7 @@ namespace Content.Server.Power.EntitySystems
     ///     Manages power networks, power state, and all power components.
     /// </summary>
     [UsedImplicitly]
-    public sealed class PowerNetSystem : EntitySystem
+    public sealed partial class PowerNetSystem : EntitySystem
     {
         [Dependency] private AppearanceSystem _appearance = default!;
         [Dependency] private PowerNetConnectorSystem _powerNetConnector = default!;

@@ -30,7 +30,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Ghost
 {
-    public sealed class GhostSystem : SharedGhostSystem
+    public sealed partial class GhostSystem : SharedGhostSystem
     {
         [Dependency] private SharedActionsSystem _actions = default!;
         [Dependency] private SharedEyeSystem _eye = default!;
@@ -453,15 +453,15 @@ namespace Content.Server.Ghost
                     // then fall back to the default skin tied to their level, then to the normal observer.
                     var chosenSkin = _preferencesManager.GetPreferencesOrNull(user.Value)?.SponsorGhostSkin;
                     if (!string.IsNullOrEmpty(chosenSkin) && SponsorData.IsGhostSkinAllowed(level, chosenSkin))
-                        ghost = Spawn(chosenSkin, spawnPosition.Value);
+                        ghost = SpawnAttachedTo(chosenSkin, spawnPosition.Value);
                     else if (_sponsors.TryGetSponsorGhost(level, out var sponsorGhost))
-                        ghost = Spawn(sponsorGhost, spawnPosition.Value);
+                        ghost = SpawnAttachedTo(sponsorGhost, spawnPosition.Value);
                     else
-                        ghost = Spawn(GameTicker.ObserverPrototypeName, spawnPosition.Value);
+                        ghost = SpawnAttachedTo(GameTicker.ObserverPrototypeName, spawnPosition.Value);
                 }
                 else
                 {
-                    ghost = Spawn(GameTicker.ObserverPrototypeName, spawnPosition.Value);
+                    ghost = SpawnAttachedTo(GameTicker.ObserverPrototypeName, spawnPosition.Value);
                 }
 
                 if (!HasComp<GhostComponent>(ghost))

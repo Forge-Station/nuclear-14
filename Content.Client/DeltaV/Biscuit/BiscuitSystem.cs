@@ -3,7 +3,7 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.DeltaV.Biscuit;
 
-public sealed class BiscuitSystem : VisualizerSystem<BiscuitVisualsComponent>
+public sealed partial class BiscuitSystem : VisualizerSystem<BiscuitVisualsComponent>
 {
     [Dependency] private AppearanceSystem _appearance = default!;
 

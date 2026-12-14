@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Shipyard.UI;
 
-public sealed class ShipyardConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IPlayerManager _player = default!;

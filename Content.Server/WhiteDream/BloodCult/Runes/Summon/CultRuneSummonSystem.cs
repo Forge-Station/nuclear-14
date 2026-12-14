@@ -9,7 +9,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Summon;
 
-public sealed class CultRuneSummonSystem : EntitySystem
+public sealed partial class CultRuneSummonSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private CultRuneBaseSystem _cultRune = default!;

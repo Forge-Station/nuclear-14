@@ -170,7 +170,7 @@ namespace Content.IntegrationTests.Tests
                 {
                     mapSys.CreateMap(out var mapId);
                     var grid = mapManager.CreateGridEntity(mapId);
-                    var ent = sEntMan.SpawnEntity(protoId, new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
+                    var ent = sEntMan.SpawnAttachedTo(protoId, new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
                     foreach (var (_, component) in sEntMan.GetNetComponents(ent))
                     {
                         sEntMan.Dirty(ent, component);
@@ -277,7 +277,7 @@ namespace Content.IntegrationTests.Tests
                 var count = server.EntMan.EntityCount;
                 var clientCount = client.EntMan.EntityCount;
                 EntityUid uid = default;
-                await server.WaitPost(() => uid = server.EntMan.SpawnEntity(protoId, coords));
+                await server.WaitPost(() => uid = server.EntMan.Spawn(protoId, coords));
                 await pair.RunTicksSync(3);
 
                 // If the entity deleted itself, check that it didn't spawn other entities
@@ -417,7 +417,7 @@ namespace Content.IntegrationTests.Tests
 
             try
             {
-                result = entityManager.SpawnEntity(protoName, coordinates);
+                result = entityManager.SpawnAttachedTo(protoName, coordinates);
             }
             catch (Exception e)
             {

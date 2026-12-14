@@ -26,7 +26,7 @@ using Content.Server.Announcements.Systems;
 
 namespace Content.Server.Nuke;
 
-public sealed class NukeSystem : EntitySystem
+public sealed partial class NukeSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private AlertLevelSystem _alertLevel = default!;

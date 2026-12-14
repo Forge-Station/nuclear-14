@@ -8,7 +8,7 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._NC.RandomAccessKey;
 
-public sealed class RandomAccessKeySystem : EntitySystem
+public sealed partial class RandomAccessKeySystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _transform = default!;

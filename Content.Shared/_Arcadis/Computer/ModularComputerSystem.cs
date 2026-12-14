@@ -15,7 +15,7 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared._Arcadis.Computer;
 
-public sealed class ModularComputerSystem : EntitySystem
+public sealed partial class ModularComputerSystem : EntitySystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
@@ -67,7 +67,7 @@ public sealed class ModularComputerSystem : EntitySystem
             return;
         }
 
-        args.PushMarkup(Loc.GetString("modular-computer-examine-has-program", ("program", EntityManager.GetComponent<MetaDataComponent>(diskComp.ProgramPrototypeEntity.Value).EntityName)));
+        args.PushMarkup(Loc.GetString("modular-computer-examine-has-program", ("program", Comp<MetaDataComponent>(diskComp.ProgramPrototypeEntity.Value).EntityName)));
     }
     private void OnActivate(EntityUid uid, ModularComputerComponent component, ActivateInWorldEvent args)
     {
@@ -133,7 +133,7 @@ public sealed class ModularComputerSystem : EntitySystem
             if (diskComp.ProgramPrototypeEntity != null)
                 QueueDel(diskComp.ProgramPrototypeEntity.Value);
 
-            magicComputerEntity = Spawn(diskComp.ProgramPrototype, computer.Owner.ToCoordinates());
+            magicComputerEntity = SpawnAttachedTo(diskComp.ProgramPrototype, computer.Owner.ToCoordinates());
             diskComp.ProgramPrototypeEntity = magicComputerEntity;
         }
         else

@@ -25,7 +25,7 @@ using Content.Server._NC.Sponsor; // Forge-Change
 
 namespace Content.Server.Traits;
 
-public sealed class TraitSystem : EntitySystem
+public sealed partial class TraitSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private ISerializationManager _serialization = default!;

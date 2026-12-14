@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Construction;
 using Content.Server.Kitchen.Components;
@@ -27,10 +28,10 @@ using Content.Shared.Power;
 namespace Content.Server.Kitchen.EntitySystems
 {
     [UsedImplicitly]
-    internal sealed class ReagentGrinderSystem : EntitySystem
+    internal sealed partial class ReagentGrinderSystem : EntitySystem
     {
         [Dependency] private IGameTiming _timing = default!;
-        [Dependency] private SolutionContainerSystem _solutionContainersSystem = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainersSystem = default!;
         [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
         [Dependency] private SharedPopupSystem _popupSystem = default!;
         [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;

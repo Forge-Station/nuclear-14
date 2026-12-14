@@ -3,7 +3,7 @@ using Content.Server.Speech.Components;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class SouthernAccentSystem : EntitySystem
+public sealed partial class SouthernAccentSystem : EntitySystem
 {
     private static readonly Regex RegexIng = new(@"ing\b");
     private static readonly Regex RegexAnd = new(@"\band\b");

@@ -8,7 +8,7 @@ using Content.Shared.StationRecords;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
-public sealed class SecWatchCartridgeSystem : EntitySystem
+public sealed partial class SecWatchCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private StationRecordsSystem _records = default!;

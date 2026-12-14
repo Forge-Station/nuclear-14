@@ -16,7 +16,7 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// Mobile entities never block a spawn tile; only anchored entities with hard
 /// fixtures do, preventing players from suppressing events by body-blocking.
 /// </summary>
-public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
+public sealed partial class ResourceExtractorSpawnEventSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -145,7 +145,7 @@ public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
                 }
 
                 reservedTiles.Add(tile);
-                var effect = Spawn(spawnEvent.Telegraph, coordinates);
+                var effect = SpawnAttachedTo(spawnEvent.Telegraph, coordinates);
                 var pending = EnsureComp<ResourceExtractorBurrowEffectComponent>(effect);
                 pending.SpawnPrototype = spawnEvent.Entity;
                 pending.SpawnCoordinates = coordinates;
@@ -171,7 +171,7 @@ public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
             remainingBudget--;
 
             if (IsAvailableSpawnTile(component.SpawnCoordinates))
-                Spawn(component.SpawnPrototype, component.SpawnCoordinates);
+                SpawnAttachedTo(component.SpawnPrototype, component.SpawnCoordinates);
 
             // No retry: if construction occupied the tile during the warning,
             // the event is resolved without spawning its entity.

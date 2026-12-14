@@ -9,7 +9,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Spells;
 
-public sealed class BloodCultTeleportSpellSystem : EntitySystem
+public sealed partial class BloodCultTeleportSpellSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private CultRuneBaseSystem _cultRune = default!;

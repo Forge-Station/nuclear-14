@@ -4,7 +4,7 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems
 {
-    public sealed class RaiseGlimmerConditionSystem : EntitySystem
+    public sealed partial class RaiseGlimmerConditionSystem : EntitySystem
     {
         [Dependency] private IEntitySystemManager _sysMan = default!;
         [Dependency] private MetaDataSystem _metaData = default!;

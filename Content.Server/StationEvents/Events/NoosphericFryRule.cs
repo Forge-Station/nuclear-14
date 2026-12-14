@@ -25,7 +25,7 @@ namespace Content.Server.StationEvents.Events;
 /// <summary>
 /// Fries tinfoil hats and cages
 /// </summary>
-internal sealed class NoosphericFryRule : StationEventSystem<NoosphericFryRuleComponent>
+internal sealed partial class NoosphericFryRule : StationEventSystem<NoosphericFryRuleComponent>
 {
     [Dependency] private SharedMapSystem _sharedMapSystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
@@ -66,7 +66,7 @@ internal sealed class NoosphericFryRule : StationEventSystem<NoosphericFryRuleCo
             if (pair.worn.DestroyOnFry)
             {
                 QueueDel(pair.worn.Owner);
-                Spawn("Ash", Transform(pair.wearer).Coordinates);
+                SpawnAttachedTo("Ash", Transform(pair.wearer).Coordinates);
                 _popupSystem.PopupEntity(Loc.GetString("psionic-burns-up", ("item", pair.worn.Owner)), pair.wearer, Filter.Pvs(pair.worn.Owner), true, Shared.Popups.PopupType.MediumCaution);
                 _audioSystem.PlayEntity("/Audio/Effects/lightburn.ogg", Filter.Pvs(pair.worn.Owner), pair.worn.Owner, true);
             } else

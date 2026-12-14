@@ -8,7 +8,7 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Traitor.Uplink.SurplusBundle;
 
-public sealed class SurplusBundleSystem : EntitySystem
+public sealed partial class SurplusBundleSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityStorageSystem _entityStorage = default!;
@@ -35,7 +35,7 @@ public sealed class SurplusBundleSystem : EntitySystem
         var content = GetRandomContent(ent);
         foreach (var item in content)
         {
-            var dode = Spawn(item.ProductEntity, cords);
+            var dode = SpawnAttachedTo(item.ProductEntity, cords);
             _entityStorage.Insert(dode, ent);
         }
     }

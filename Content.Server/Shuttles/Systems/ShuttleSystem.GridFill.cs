@@ -185,7 +185,7 @@ public sealed partial class ShuttleSystem
             return;
 
         if (!TryComp<DockingComponent>(uid, out var dock) ||
-            !TryComp<TransformComponent>(uid, out var xform) ||
+            !TryComp(uid, out TransformComponent? xform) ||
             xform.GridUid == null)
         {
             return;
@@ -196,7 +196,7 @@ public sealed partial class ShuttleSystem
         var valid = false;
 
         if (_loader.TryLoadGrid(mapId, component.Path, out var loadedGrid) &&
-            TryComp<TransformComponent>(loadedGrid.Value.Owner, out var shuttleXform))
+            TryComp(loadedGrid.Value.Owner, out TransformComponent? shuttleXform))
         {
             var gridUid = loadedGrid.Value.Owner;
             var escape = GetSingleDock(gridUid);

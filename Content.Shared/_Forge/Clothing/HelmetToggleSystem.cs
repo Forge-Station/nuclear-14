@@ -8,7 +8,7 @@ using Robust.Shared.IoC;
 
 namespace Content.Shared._N14.Clothing;
 
-public sealed class HelmetToggleSystem : EntitySystem
+public sealed partial class HelmetToggleSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
 

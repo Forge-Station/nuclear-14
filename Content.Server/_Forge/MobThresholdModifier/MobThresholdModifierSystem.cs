@@ -14,7 +14,7 @@ namespace Content.Server._Forge.MobThresholdModifier;
 ///     If Crit would meet or exceed Dead, Crit is clamped just below Dead so the two
 ///     states never share a SortedDictionary key (Psycho-style "skip crit").
 /// </summary>
-public sealed class MobThresholdModifierSystem : EntitySystem
+public sealed partial class MobThresholdModifierSystem : EntitySystem
 {
     /// <summary>
     ///     How long a source remains valid after its last metabolism tick.

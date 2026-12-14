@@ -29,7 +29,7 @@ using Content.Shared.Rounding;
 
 namespace Content.Server.Psionics;
 
-public sealed class PsionicsSystem : EntitySystem
+public sealed partial class PsionicsSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PsionicAbilitiesSystem _psionicAbilitiesSystem = default!;

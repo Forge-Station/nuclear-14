@@ -11,7 +11,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Clothing.Systems;
 
-public sealed class ChameleonClothingSystem : SharedChameleonClothingSystem
+public sealed partial class ChameleonClothingSystem : SharedChameleonClothingSystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;

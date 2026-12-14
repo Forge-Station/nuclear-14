@@ -19,7 +19,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server._Forge.Silicons.LawCard;
 
-public sealed class LawCardSystem : EntitySystem
+public sealed partial class LawCardSystem : EntitySystem
 {
     [Dependency] private SiliconLawSystem _laws = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;

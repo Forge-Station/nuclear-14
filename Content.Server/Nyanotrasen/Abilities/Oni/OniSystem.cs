@@ -10,7 +10,7 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.Abilities.Oni
 {
-    public sealed class OniSystem : SharedOniSystem
+    public sealed partial class OniSystem : SharedOniSystem
     {
         [Dependency] private ToolSystem _toolSystem = default!;
         [Dependency] private GunSystem _gunSystem = default!;

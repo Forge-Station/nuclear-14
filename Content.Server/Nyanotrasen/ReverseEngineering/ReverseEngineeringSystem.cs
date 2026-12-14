@@ -21,7 +21,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.ReverseEngineering;
 
-public sealed class ReverseEngineeringSystem : EntitySystem
+public sealed partial class ReverseEngineeringSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -198,7 +198,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
         var scanning = TryComp<ActiveReverseEngineeringMachineComponent>(uid, out var active);
         var canScan = item != null && !scanning;
         var remaining = active != null ? _timing.CurTime - active.StartTime : TimeSpan.Zero;
-        EntityManager.TryGetNetEntity(item, out var netItem);
+        TryGetNetEntity(item, out var netItem);
 
         var state = new ReverseEngineeringMachineScanUpdateState(netItem, canScan, component.CachedMessage, scanning, component.SafetyOn, component.AutoScan, component.Progress, remaining, component.AnalysisDuration);
 
@@ -318,7 +318,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
             } else
             {
                 _slots.SetLock(uid, TargetSlot, false);
-                Spawn(rev.NewItem, Transform(uid).Coordinates);
+                SpawnAttachedTo(rev.NewItem, Transform(uid).Coordinates);
                 if (component.CurrentItem != null)
                     Del(component.CurrentItem.Value);
             }
@@ -330,7 +330,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
     private void CreateDisk(EntityUid uid, string diskPrototype, List<ProtoId<LatheRecipePrototype>>? recipes)
     {
-        var disk = Spawn(diskPrototype, Transform(uid).Coordinates);
+        var disk = SpawnAttachedTo(diskPrototype, Transform(uid).Coordinates);
 
         if (!TryComp<TechnologyDiskComponent>(disk, out var diskComponent))
             return;
@@ -344,11 +344,11 @@ public sealed class ReverseEngineeringSystem : EntitySystem
 
         if (component.CurrentItem == null)
         {
-            msg.AddMarkup(Loc.GetString("reverse-engineering-status-ready"));
+            msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-status-ready"));
             return msg;
         }
 
-        msg.AddMarkup(Loc.GetString("reverse-engineering-current-item", ("item", component.CurrentItem.Value)));
+        msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-current-item", ("item", component.CurrentItem.Value)));
         msg.PushNewline();
         msg.PushNewline();
 
@@ -356,11 +356,11 @@ public sealed class ReverseEngineeringSystem : EntitySystem
         if (!component.SafetyOn)
             analysisScore += component.DangerBonus;
 
-        msg.AddMarkup(Loc.GetString("reverse-engineering-analysis-score", ("score", analysisScore)));
+        msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-analysis-score", ("score", analysisScore)));
         msg.PushNewline();
-        msg.AddMarkup(Loc.GetString("reverse-engineering-item-difficulty", ("difficulty", component.CurrentItemDifficulty)));
+        msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-item-difficulty", ("difficulty", component.CurrentItemDifficulty)));
         msg.PushNewline();
-        msg.AddMarkup(Loc.GetString("reverse-engineering-progress", ("progress", component.Progress)));
+        msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-progress", ("progress", component.Progress)));
         msg.PushNewline();
 
         if (component.LastResult != null)
@@ -389,7 +389,7 @@ public sealed class ReverseEngineeringSystem : EntitySystem
                     break;
             }
 
-            msg.AddMarkup(Loc.GetString("reverse-engineering-last-attempt-result", ("result", lastProbe)));
+            msg.AddMarkupOrThrow(Loc.GetString("reverse-engineering-last-attempt-result", ("result", lastProbe)));
         }
 
         return msg;

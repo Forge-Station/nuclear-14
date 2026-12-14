@@ -30,7 +30,7 @@ using Timer = Robust.Shared.Timing.Timer;
 namespace Content.Server.Singularity.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class EmitterSystem : SharedEmitterSystem
+    public sealed partial class EmitterSystem : SharedEmitterSystem
     {
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private IPrototypeManager _prototype = default!;
@@ -290,7 +290,7 @@ namespace Content.Server.Singularity.EntitySystems
                 return;
 
             var xform = Transform(uid);
-            var ent = Spawn(component.BoltType, xform.Coordinates);
+            var ent = SpawnAttachedTo(component.BoltType, xform.Coordinates);
             var proj = EnsureComp<ProjectileComponent>(ent);
             _projectile.SetShooter(ent, proj, uid);
 

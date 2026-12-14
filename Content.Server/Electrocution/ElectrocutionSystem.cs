@@ -35,7 +35,7 @@ using PullerComponent = Content.Shared.Movement.Pulling.Components.PullerCompone
 
 namespace Content.Server.Electrocution;
 
-public sealed class ElectrocutionSystem : SharedElectrocutionSystem
+public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 {
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
@@ -328,7 +328,7 @@ public sealed class ElectrocutionSystem : SharedElectrocutionSystem
         if (!Resolve(sourceUid, ref sourceTransform)) // This shouldn't really happen, but just in case...
             return true;
 
-        var electrocutionEntity = Spawn($"VirtualElectrocutionLoad{node.NodeGroupID}", sourceTransform.Coordinates);
+        var electrocutionEntity = SpawnAttachedTo($"VirtualElectrocutionLoad{node.NodeGroupID}", sourceTransform.Coordinates);
 
         var nodeContainer = Comp<NodeContainerComponent>(electrocutionEntity);
 

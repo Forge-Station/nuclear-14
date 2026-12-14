@@ -6,7 +6,7 @@ using Robust.Shared.Animations;
 
 namespace Content.Client._Nuclear14.Bosses;
 
-public sealed class MilitaryAimIndicatorSystem : EntitySystem
+public sealed partial class MilitaryAimIndicatorSystem : EntitySystem
 {
     [Dependency] private AnimationPlayerSystem _anim = default!;
 

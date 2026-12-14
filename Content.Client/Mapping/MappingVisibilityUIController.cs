@@ -12,7 +12,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Mapping;
 
-public sealed class MappingVisibilityUIController : UIController
+public sealed partial class MappingVisibilityUIController : UIController
 {
     [Dependency] private IEntitySystemManager _entitySystemManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;

@@ -13,7 +13,7 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace Content.Client.Flash
 {
-    public sealed class FlashOverlay : Overlay
+    public sealed partial class FlashOverlay : Overlay
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IClyde _displayManager = default!;

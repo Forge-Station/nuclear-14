@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Nuclear14.CartridgeLoader.Cartridges;
 
-public sealed class PipBoyRadioCartridgeSystem : EntitySystem
+public sealed partial class PipBoyRadioCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

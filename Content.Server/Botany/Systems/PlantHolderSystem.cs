@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Atmos;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Botany.Components;
@@ -29,7 +30,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Botany.Systems;
 
-public sealed class PlantHolderSystem : EntitySystem
+public sealed partial class PlantHolderSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private BotanySystem _botany = default!;
@@ -40,7 +41,7 @@ public sealed class PlantHolderSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedPointLightSystem _pointLight = default!;
-    [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private RandomHelperSystem _randomHelper = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -416,7 +417,7 @@ public sealed class PlantHolderSystem : EntitySystem
         if (component.Seed != null && component.Seed.TurnIntoKudzu
             && component.WeedLevel >= component.Seed.WeedHighLevelThreshold)
         {
-            Spawn(component.Seed.KudzuPrototype, Transform(uid).Coordinates.SnapToGrid(EntityManager));
+            SpawnAttachedTo(component.Seed.KudzuPrototype, Transform(uid).Coordinates.SnapToGrid(EntityManager));
             component.Seed.TurnIntoKudzu = false;
             component.Health = 0;
         }
