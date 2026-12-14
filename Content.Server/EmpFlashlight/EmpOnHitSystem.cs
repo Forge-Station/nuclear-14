@@ -8,9 +8,9 @@ namespace Content.Server.EmpFlashlight;
 public sealed class EmpOnHitSystem : EntitySystem
 {
 
-    [Dependency] private readonly EmpSystem _emp = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private EmpSystem _emp = default!;
+    [Dependency] private SharedChargesSystem _charges = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

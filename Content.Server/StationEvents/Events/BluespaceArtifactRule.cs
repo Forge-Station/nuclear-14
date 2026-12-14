@@ -8,7 +8,7 @@ namespace Content.Server.StationEvents.Events;
 
 public sealed class BluespaceArtifactRule : StationEventSystem<BluespaceArtifactRuleComponent>
 {
-    [Dependency] private readonly AnnouncerSystem _announcer = default!;
+    [Dependency] private AnnouncerSystem _announcer = default!;
 
     protected override void Added(EntityUid uid, BluespaceArtifactRuleComponent component, GameRuleComponent gameRule, GameRuleAddedEvent args)
     {

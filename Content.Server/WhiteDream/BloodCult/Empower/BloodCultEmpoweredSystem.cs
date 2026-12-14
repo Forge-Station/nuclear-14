@@ -11,10 +11,10 @@ namespace Content.Server.WhiteDream.BloodCult.Empower;
 
 public sealed class BloodCultEmpoweredSystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
 
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly MapSystem _map = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private MapSystem _map = default!;
 
     public override void Initialize()
     {

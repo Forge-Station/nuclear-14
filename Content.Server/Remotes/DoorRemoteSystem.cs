@@ -13,12 +13,12 @@ namespace Content.Shared.Remotes
 {
     public sealed class DoorRemoteSystem : SharedDoorRemoteSystem
     {
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly AirlockSystem _airlock = default!;
-        [Dependency] private readonly DoorSystem _doorSystem = default!;
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-        [Dependency] private readonly ExamineSystemShared _examine = default!;
-        // I'm so sorry [Dependency] private readonly SharedAirlockSystem _sharedAirlockSystem = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private AirlockSystem _airlock = default!;
+        [Dependency] private DoorSystem _doorSystem = default!;
+        [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] private ExamineSystemShared _examine = default!;
+        // I'm so sorry [Dependency] private SharedAirlockSystem _sharedAirlockSystem = default!;
         
         public override void Initialize()
         {

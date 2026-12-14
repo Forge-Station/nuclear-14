@@ -25,10 +25,10 @@ namespace Content.Server.Traits.Assorted;
 
 public sealed class SingerSystem : SharedSingerSystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly InstrumentSystem _instrument = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private InstrumentSystem _instrument = default!;
 
     public override void Initialize()
     {

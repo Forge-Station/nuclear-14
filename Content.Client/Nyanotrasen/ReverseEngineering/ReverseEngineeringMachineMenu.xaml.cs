@@ -12,7 +12,7 @@ namespace Content.Client.Nyanotrasen.ReverseEngineering;
 [GenerateTypedNameReferences]
 public sealed partial class ReverseEngineeringMachineMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
+    [Dependency] private IEntityManager _ent = default!;
     public event Action<BaseButton.ButtonEventArgs>? OnScanButtonPressed;
     public event Action<BaseButton.ButtonToggledEventArgs>? OnSafetyButtonToggled;
     public event Action<BaseButton.ButtonToggledEventArgs>? OnAutoScanButtonToggled;

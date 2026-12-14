@@ -7,8 +7,8 @@ namespace Content.Client._Forge.Overlays;
 
 public sealed class N14MonochromacySystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private ISharedPlayerManager _playerMan = default!;
 
     private N14MonochromacyOverlay _overlay = default!;
 

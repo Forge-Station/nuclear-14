@@ -5,7 +5,7 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCUtilitySystem
 {
-    [Dependency] private readonly NPCRetaliationSystem _retaliation = default!;
+    [Dependency] private NPCRetaliationSystem _retaliation = default!;
 
     // Forge-Change: another player's hit must not displace a valid current attacker.
     private bool TrySelectRetaliationTarget(NPCBlackboard blackboard, UtilityQueryPrototype query,

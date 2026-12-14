@@ -12,9 +12,9 @@ namespace Content.Shared.Beeper.Systems;
 /// </summary>
 public sealed class ProximityBeeperSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly ProximityDetectionSystem _proximity = default!;
-    [Dependency] private readonly BeeperSystem _beeper = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private ProximityDetectionSystem _proximity = default!;
+    [Dependency] private BeeperSystem _beeper = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

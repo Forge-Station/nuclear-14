@@ -26,13 +26,13 @@ namespace Content.Server._Misfits.FactionResearch;
 
 public sealed class FactionResearchSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IPlayerManager _player = default!;
     private static readonly SoundPathSpecifier FaxSound = new("/Audio/Machines/printer.ogg");
     private readonly Dictionary<EntityUid, EntityUid> _tabsUsers = new();
     private readonly Dictionary<EntityUid, ICommonSession> _tabsSessions = new();

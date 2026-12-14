@@ -10,8 +10,8 @@ namespace Content.Server.IgnitionSource;
 /// </summary>
 public sealed class IgnitionSourceSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     public override void Initialize()
     {

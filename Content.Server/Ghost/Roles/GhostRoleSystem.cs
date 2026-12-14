@@ -38,17 +38,17 @@ namespace Content.Server.Ghost.Roles
     [UsedImplicitly]
     public sealed partial class GhostRoleSystem : EntitySystem // Converted to partial to allow for DeltaV character ghost roles
     {
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly FollowerSystem _followerSystem = default!;
-        [Dependency] private readonly TransformSystem _transform = default!;
-        [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-        [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
+        [Dependency] private EuiManager _euiManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private FollowerSystem _followerSystem = default!;
+        [Dependency] private TransformSystem _transform = default!;
+        [Dependency] private SharedMindSystem _mindSystem = default!;
+        [Dependency] private SharedRoleSystem _roleSystem = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private IPrototypeManager _prototype = default!;
 
         private uint _nextRoleIdentifier;
         private bool _needsUpdateGhostRoleCount = true;

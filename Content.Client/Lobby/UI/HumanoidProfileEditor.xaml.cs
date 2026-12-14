@@ -108,13 +108,10 @@ namespace Content.Client.Lobby.UI
 
         public event Action<HumanoidCharacterProfile, int>? OnProfileChanged;
 
-        [ValidatePrototypeId<GuideEntryPrototype>]
         private const string DefaultSpeciesGuidebook = "Species";
 
-        [ValidatePrototypeId<LocalizedDatasetPrototype>]
         private const string StationAiNames = "NamesAI";
 
-        [ValidatePrototypeId<DatasetPrototype>]
         private const string CyborgNames = "names_borg";
 
         public HumanoidProfileEditor(

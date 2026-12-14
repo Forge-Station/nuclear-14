@@ -11,7 +11,7 @@ namespace Content.Server.AlertLevel.Commands
     [AdminCommand(AdminFlags.Admin)]
     public sealed class SetAlertLevelCommand : LocalizedCommands
     {
-        [Dependency] private readonly IEntitySystemManager _entitySystems = default!;
+        [Dependency] private IEntitySystemManager _entitySystems = default!;
 
         public override string Command => "setalertlevel";
 

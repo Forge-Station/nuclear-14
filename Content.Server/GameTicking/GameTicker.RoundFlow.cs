@@ -27,9 +27,9 @@ namespace Content.Server.GameTicking
 {
     public sealed partial class GameTicker
     {
-        [Dependency] private readonly DiscordWebhook _discord = default!;
-        [Dependency] private readonly ITaskManager _taskManager = default!;
-        [Dependency] private readonly AnnouncerSystem _announcer = default!;
+        [Dependency] private DiscordWebhook _discord = default!;
+        [Dependency] private ITaskManager _taskManager = default!;
+        [Dependency] private AnnouncerSystem _announcer = default!;
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -88,7 +88,7 @@ namespace Content.Server.GameTicking
         /// </remarks>
         private void LoadMaps()
         {
-            if (_mapManager.MapExists(DefaultMap))
+            if (_mapSystem.MapExists(DefaultMap))
                 return;
 
             AddGamePresetRules();
@@ -168,16 +168,16 @@ namespace Content.Server.GameTicking
 
             // Delete the pre-created empty map so TryLoadMapWithId can recreate it from the file.
             // TryMergeMap doesn't support grid-maps (entities that are both map and grid).
-            if (_mapManager.MapExists(targetMapId))
+            if (_mapSystem.MapExists(targetMapId))
             {
-                var existingMapUid = _mapManager.GetMapEntityId(targetMapId);
+                var existingMapUid = _mapSystem.GetMapOrInvalid(targetMapId);
                 EntityManager.DeleteEntity(existingMapUid);
             }
 
             _map.TryLoadMapWithId(targetMapId, ev.GameMap.MapPath, out _, out var grids,
                 offset: ev.Options.Offset, rot: ev.Options.Rotation);
 
-            _metaData.SetEntityName(_mapManager.GetMapEntityId(targetMapId), $"station map - {map.MapName}");
+            _metaData.SetEntityName(_mapSystem.GetMapOrInvalid(targetMapId), $"station map - {map.MapName}");
 
             var gridUids = grids?.Select(g => g.Owner).ToList() ?? new List<EntityUid>();
             RaiseLocalEvent(new PostGameMapLoad(map, targetMapId, gridUids, stationName));
@@ -281,7 +281,7 @@ namespace Content.Server.GameTicking
             }
 
             // MapInitialize *before* spawning players, our codebase is too shit to do it afterwards...
-            _mapManager.DoMapInitialize(DefaultMap);
+            _mapSystem.InitializeMap(DefaultMap);
 
             SpawnPlayers(readyPlayers, readyPlayerProfiles, force);
 
@@ -576,8 +576,6 @@ namespace Content.Server.GameTicking
             RaiseNetworkEvent(ev);
 
             EntityManager.FlushEntities();
-
-            _mapManager.Restart();
 
             _banManager.Restart();
 

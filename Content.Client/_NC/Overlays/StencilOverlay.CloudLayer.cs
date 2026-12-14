@@ -25,7 +25,7 @@ public sealed partial class StencilOverlay
         {
             var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
             _grids.Clear();
-            _mapManager.FindGridsIntersecting(mapId, worldAABB, ref _grids);
+            _entManager.System<SharedMapSystem>().FindGridsIntersecting(mapId, worldAABB, ref _grids);
 
             foreach (var grid in _grids)
             {
@@ -33,7 +33,7 @@ public sealed partial class StencilOverlay
                 worldHandle.SetTransform(worldMatrix);
                 _entManager.TryGetComponent(grid.Owner, out RoofComponent? roofComp);
 
-                foreach (var tile in grid.Comp.GetTilesIntersecting(worldAABB))
+                foreach (var tile in _entManager.System<SharedMapSystem>().GetTilesIntersecting(grid.Owner, grid.Comp, worldAABB))
                 {
                     if (component.RespectWeatherBlockers && _weather.CanWeatherAffect(grid.Owner, grid, tile, roofComp))
                         continue;

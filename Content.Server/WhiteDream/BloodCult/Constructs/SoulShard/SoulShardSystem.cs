@@ -15,13 +15,13 @@ namespace Content.Server.WhiteDream.BloodCult.Constructs.SoulShard;
 
 public sealed class SoulShardSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedPointLightSystem _lightSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private AppearanceSystem _appearanceSystem = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private SharedPointLightSystem _lightSystem = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private SharedRoleSystem _roleSystem = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

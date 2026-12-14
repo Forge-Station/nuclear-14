@@ -10,7 +10,7 @@ namespace Content.Shared._N14.Clothing;
 
 public sealed class HelmetToggleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     public override void Initialize()
     {

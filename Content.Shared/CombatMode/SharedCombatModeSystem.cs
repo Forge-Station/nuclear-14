@@ -9,10 +9,10 @@ namespace Content.Shared.CombatMode;
 
 public abstract class SharedCombatModeSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private   readonly INetManager _netMan = default!;
-    [Dependency] private   readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private   readonly SharedPopupSystem _popup = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private   INetManager _netMan = default!;
+    [Dependency] private   SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private   SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

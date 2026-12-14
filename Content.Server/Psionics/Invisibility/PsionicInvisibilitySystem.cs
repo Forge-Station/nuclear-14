@@ -12,10 +12,10 @@ namespace Content.Server.Psionics
 {
     public sealed class PsionicInvisibilitySystem : EntitySystem
     {
-        [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
-        [Dependency] private readonly PsionicInvisibilityPowerSystem _invisSystem = default!;
-        [Dependency] private readonly NpcFactionSystem _npcFactonSystem = default!;
-        [Dependency] private readonly SharedEyeSystem _eye = default!;
+        [Dependency] private VisibilitySystem _visibilitySystem = default!;
+        [Dependency] private PsionicInvisibilityPowerSystem _invisSystem = default!;
+        [Dependency] private NpcFactionSystem _npcFactonSystem = default!;
+        [Dependency] private SharedEyeSystem _eye = default!;
         public override void Initialize()
         {
             base.Initialize();

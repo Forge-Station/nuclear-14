@@ -16,12 +16,12 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCRetaliationSystem
 {
-    [Dependency] private readonly HTNSystem _htn = default!;
-    [Dependency] private readonly ProximityNPCSystem _proximity = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private ProximityNPCSystem _proximity = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     private float _allyAssistRange;
     private float _playerRetaliationDuration;

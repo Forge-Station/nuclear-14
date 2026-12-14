@@ -17,7 +17,7 @@ namespace Content.Server._N14.Weather;
 /// </summary>
 public sealed class CloudWeatherSystem : EntitySystem
 {
-    [Dependency] private readonly NCCloudLayerSystem _cloudLayer = default!;
+    [Dependency] private NCCloudLayerSystem _cloudLayer = default!;
 
     // Throttle: poll once per second rather than every tick.
     private float _accumulator;

@@ -13,7 +13,7 @@ namespace Content.Shared.Customization.Systems;
 
 public sealed class CharacterRequirementsSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
 
     public bool CheckRequirementValid(CharacterRequirement requirement, JobPrototype job,

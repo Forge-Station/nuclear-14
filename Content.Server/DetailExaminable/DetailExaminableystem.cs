@@ -7,7 +7,7 @@ namespace Content.Server.DetailExaminable
 {
     public sealed class DetailExaminableSystem : EntitySystem
     {
-        [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
+        [Dependency] private ExamineSystemShared _examineSystem = default!;
 
         public override void Initialize()
         {

@@ -10,7 +10,7 @@ namespace Content.Server._NF.NuclearMapFix
 {
     public sealed class NuclearMapFix : EntitySystem
     {
-        [Dependency] private readonly IServerConsoleHost _host = default!;
+        [Dependency] private IServerConsoleHost _host = default!;
 
         public override void Initialize()
         {

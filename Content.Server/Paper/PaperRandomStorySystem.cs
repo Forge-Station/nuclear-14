@@ -5,7 +5,7 @@ namespace Content.Server.Paper;
 public sealed class PaperRandomStorySystem : EntitySystem
 {
 
-    [Dependency] private readonly RandomMetadataSystem _randomMeta = default!;
+    [Dependency] private RandomMetadataSystem _randomMeta = default!;
 
     public override void Initialize()
     {

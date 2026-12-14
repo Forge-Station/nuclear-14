@@ -6,7 +6,7 @@ namespace Content.Server.DeltaV.VendingMachines;
 
 public sealed class ShopVendorSystem : SharedShopVendorSystem
 {
-    [Dependency] private readonly SpeakOnUIClosedSystem _speakOnUIClosed = default!;
+    [Dependency] private SpeakOnUIClosedSystem _speakOnUIClosed = default!;
 
     public override void Update(float frameTime)
     {

@@ -7,7 +7,7 @@ namespace Content.Server.TelescopicBaton;
 
 public sealed class TelescopicBatonSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

@@ -11,8 +11,8 @@ namespace Content.Server._N14.PackBrahminCrate;
 
 public sealed class N14PackBrahminCrateSystem : EntitySystem
 {
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

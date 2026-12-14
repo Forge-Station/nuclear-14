@@ -6,8 +6,8 @@ namespace Content.Server.Abilities.Borgs;
 
 public sealed partial class FabricateActionsSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
 
     public override void Initialize()

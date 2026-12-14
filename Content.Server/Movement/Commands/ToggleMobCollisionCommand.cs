@@ -12,7 +12,7 @@ namespace Content.Server.Movement.Commands;
 [AdminCommand(AdminFlags.VarEdit)]
 public sealed class ToggleMobCollisionCommand : IConsoleCommand
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
 
     public string Command => "toggle_mob_collision";
     public string Description => "Toggles mob collision";

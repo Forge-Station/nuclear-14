@@ -11,9 +11,9 @@ namespace Content.Server._NC.Spawner.EntitySystems;
 
 public sealed class RespawnSpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     private const int MaxSpawnsPerTick = 10;
     private const float SpawnCheckSize = 0.8f;
     private const double BlockedRetrySeconds = 10.0;

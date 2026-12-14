@@ -9,8 +9,8 @@ namespace Content.Client.Light;
 /// <inheritdoc/>
 public sealed class LightCycleSystem : SharedLightCycleSystem
 {
-    [Dependency] private readonly ClientGameTicker _ticker = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ClientGameTicker _ticker = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
     {

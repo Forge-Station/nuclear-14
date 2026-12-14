@@ -8,7 +8,7 @@ namespace Content.Server.Weapons.Ranged.Systems
 {
     public sealed class ChemicalAmmoSystem : EntitySystem
     {
-        [Dependency] private readonly SolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
 
         public override void Initialize()
         {

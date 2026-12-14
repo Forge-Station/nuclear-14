@@ -65,7 +65,7 @@ public sealed partial class ShuttleSystem
         if (targetGrid == null)
             return;
 
-        var mapId = _mapManager.CreateMap();
+        _maps.CreateMap(out var mapId);
 
         if (_loader.TryLoadGrid(mapId, component.Path, out var loadedGrid))
         {
@@ -77,7 +77,7 @@ public sealed partial class ShuttleSystem
             _station.AddGridToStation(uid, loadedGrid.Value.Owner);
         }
 
-        _mapManager.DeleteMap(mapId);
+        _maps.DeleteMap(mapId);
     }
 
     private void GridSpawns(EntityUid uid, GridSpawnComponent component)
@@ -96,7 +96,7 @@ public sealed partial class ShuttleSystem
             return;
 
         // Spawn on a dummy map and try to FTL if possible, otherwise dump it.
-        var mapId = _mapManager.CreateMap();
+        _maps.CreateMap(out var mapId);
         var valid = true;
         var paths = new List<ResPath>();
 
@@ -176,7 +176,7 @@ public sealed partial class ShuttleSystem
             }
         }
 
-        _mapManager.DeleteMap(mapId);
+        _maps.DeleteMap(mapId);
     }
 
     private void OnGridFillMapInit(EntityUid uid, GridFillComponent component, MapInitEvent args)
@@ -192,7 +192,7 @@ public sealed partial class ShuttleSystem
         }
 
         // Spawn on a dummy map and try to dock if possible, otherwise dump it.
-        var mapId = _mapManager.CreateMap();
+        _maps.CreateMap(out var mapId);
         var valid = false;
 
         if (_loader.TryLoadGrid(mapId, component.Path, out var loadedGrid) &&
@@ -235,7 +235,7 @@ public sealed partial class ShuttleSystem
             Log.Error($"Error loading gridfill dock for {ToPrettyString(uid)} / {component.Path}");
         }
 
-        _mapManager.DeleteMap(mapId);
+        _maps.DeleteMap(mapId);
     }
 
     private (EntityUid Entity, DockingComponent Component)? GetSingleDock(EntityUid uid)

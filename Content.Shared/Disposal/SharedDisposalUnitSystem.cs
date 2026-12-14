@@ -23,10 +23,10 @@ public sealed partial class DisposalDoAfterEvent : SimpleDoAfterEvent
 
 public abstract class SharedDisposalUnitSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming GameTiming = default!;
-    [Dependency] protected readonly MetaDataSystem Metadata = default!;
-    [Dependency] protected readonly SharedJointSystem Joints = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] protected IGameTiming GameTiming = default!;
+    [Dependency] protected MetaDataSystem Metadata = default!;
+    [Dependency] protected SharedJointSystem Joints = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
     protected static TimeSpan ExitAttemptDelay = TimeSpan.FromSeconds(0.5);
 

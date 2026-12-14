@@ -13,16 +13,16 @@ namespace Content.Server._Forge.ResourceExtractor;
 
 public sealed class ResourceExtractorSystem : SharedResourceExtractorSystem
 {
-    [Dependency] private readonly ResourceExtractorFuelSystem _fuel = default!;
-    [Dependency] private readonly ResourceExtractorOutputSystem _output = default!;
-    [Dependency] private readonly ResourceExtractorSpawnEventSystem _spawnEvents = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ResourceExtractorFuelSystem _fuel = default!;
+    [Dependency] private ResourceExtractorOutputSystem _output = default!;
+    [Dependency] private ResourceExtractorSpawnEventSystem _spawnEvents = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private AmbientSoundSystem _ambient = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private bool _invalidSettingsLogged;
     private int _maxOutputOperationsPerTick;

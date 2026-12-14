@@ -19,11 +19,11 @@ namespace Content.Client.RadialSelector;
 [UsedImplicitly]
 public sealed class RadialSelectorMenuBUI : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IResourceCache _resources = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IClyde _displayManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
+    [Dependency] private IResourceCache _resources = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     private readonly SpriteSystem _spriteSystem;
 

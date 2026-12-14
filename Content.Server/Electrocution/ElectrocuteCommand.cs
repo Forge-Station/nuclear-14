@@ -8,13 +8,12 @@ namespace Content.Server.Electrocution
     [AdminCommand(AdminFlags.Fun)]
     public sealed class ElectrocuteCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] private IEntityManager _entManager = default!;
 
         public string Command => "electrocute";
         public string Description => Loc.GetString("electrocute-command-description");
         public string Help => $"{Command} <uid> <seconds> <damage>";
 
-        [ValidatePrototypeId<StatusEffectPrototype>]
         public const string ElectrocutionStatusEffect = "Electrocution";
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)

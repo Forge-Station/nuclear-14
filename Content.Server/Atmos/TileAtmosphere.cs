@@ -93,7 +93,7 @@ namespace Content.Server.Atmos
         [Access(typeof(AtmosphereSystem), Other = AccessPermissions.ReadExecute)] // FIXME Friends
         public GasMixture? Air { get; set; }
 
-        [DataField("lastShare")]
+        [ViewVariables]
         public float LastShare;
 
         [ViewVariables]

@@ -10,7 +10,7 @@ namespace Content.Server._Forge.Body;
 /// </summary>
 public sealed class SeveredPartNamingSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override void Initialize()
     {

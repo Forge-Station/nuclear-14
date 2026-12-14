@@ -25,8 +25,8 @@ namespace Content.Server.Chemistry.EntitySystems;
 
 public sealed class HypospraySystem : SharedHypospraySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly InteractionSystem _interaction = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private InteractionSystem _interaction = default!;
 
     public override void Initialize()
     {

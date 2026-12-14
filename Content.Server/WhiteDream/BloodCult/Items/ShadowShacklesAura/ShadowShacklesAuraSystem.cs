@@ -8,7 +8,7 @@ namespace Content.Server.WhiteDream.BloodCult.Items.ShadowShacklesAura;
 
 public sealed class ShadowShacklesAuraSystem : BaseAuraSystem<ShadowShacklesAuraComponent>
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     public override void Initialize()
     {

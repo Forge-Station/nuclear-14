@@ -11,8 +11,8 @@ namespace Content.Server.Materials;
 
 public sealed class MaterialSiloSystem : SharedMaterialSiloSystem
 {
-    [Dependency] private readonly LatheSystem _lathe = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvs = default!;
+    [Dependency] private LatheSystem _lathe = default!;
+    [Dependency] private PvsOverrideSystem _pvs = default!;
 
     public override void Initialize()
     {

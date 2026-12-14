@@ -15,10 +15,10 @@ namespace Content.Server._Forge.Photo;
 /// </summary>
 public sealed class PhotoTransferSystem : EntitySystem
 {
-    [Dependency] private readonly PhotoBlobStoreSystem _photoBlobStore = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] private PhotoBlobStoreSystem _photoBlobStore = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
     private const int MaxImageRequestsPerWindow = 5;
     private const float RateLimitWindowSec = 2f;

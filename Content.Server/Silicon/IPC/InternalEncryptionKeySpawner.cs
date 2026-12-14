@@ -6,7 +6,7 @@ using Robust.Shared.Containers;
 namespace Content.Server.Silicon.IPC;
 public sealed partial class InternalEncryptionKeySpawner : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     public void TryInsertEncryptionKey(EntityUid target, StartingGearPrototype startingGear, IEntityManager entityManager)
     {
 #pragma warning disable CS8073

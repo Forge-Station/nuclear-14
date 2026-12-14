@@ -14,9 +14,9 @@ namespace Content.Server.Administration.Commands;
 [AdminCommand(AdminFlags.Whitelist)]
 public sealed class JobWhitelistsCommand : LocalizedCommands
 {
-    [Dependency] private readonly EuiManager _eui = default!;
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private EuiManager _eui = default!;
+    [Dependency] private IPlayerLocator _locator = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public override string Command => "jobwhitelists";
 

@@ -18,16 +18,16 @@ namespace Content.Shared.Clothing.Loadouts.Systems;
 
 public sealed class SharedLoadoutSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStationSpawningSystem _station = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly CharacterRequirementsSystem _characterRequirements = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedTransformSystem _sharedTransformSystem = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly ISharedSponsorManager _sponsorManager = default!; // Forge-Change
+    [Dependency] private SharedStationSpawningSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private CharacterRequirementsSystem _characterRequirements = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedTransformSystem _sharedTransformSystem = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private ISharedSponsorManager _sponsorManager = default!; // Forge-Change
 
     private ISawmill _sawmill = default!;
 

@@ -9,7 +9,7 @@ namespace Content.Client.Fluids;
 
 public sealed class PuddleSystem : SharedPuddleSystem
 {
-    [Dependency] private readonly IconSmoothSystem _smooth = default!;
+    [Dependency] private IconSmoothSystem _smooth = default!;
 
     public override void Initialize()
     {

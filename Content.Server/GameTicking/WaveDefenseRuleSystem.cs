@@ -26,13 +26,13 @@ namespace Content.Server.GameTicking.Rules;
 /// </summary>
 public sealed class WaveDefenseRuleSystem : GameRuleSystem<WaveDefenseRuleComponent>
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly CargoSystem _cargo = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private RoundEndSystem _roundEndSystem = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private CargoSystem _cargo = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public int WaveNumber = 0;
     public double HighScore = 0;

@@ -32,9 +32,9 @@ public sealed class FoodGuideDataSystem : SharedFoodGuideDataSystem
 
     public static readonly string[] SuffixBlacklist = ["debug", "do not map", "admeme",];
 
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private readonly Dictionary<string, List<FoodSourceData>> _sources = new();
 

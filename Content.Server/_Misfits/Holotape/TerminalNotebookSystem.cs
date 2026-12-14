@@ -22,8 +22,8 @@ namespace Content.Server._Misfits.Holotape;
 /// </summary>
 public sealed class TerminalNotebookSystem : EntitySystem
 {
-    [Dependency] private readonly TerminalNotesDataStore _dataStore = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private TerminalNotesDataStore _dataStore = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private readonly ISawmill _sawmill = Logger.GetSawmill("terminal.notebook");
 

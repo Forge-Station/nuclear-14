@@ -14,8 +14,8 @@ namespace Content.Shared.Construction
     /// </summary>
     public sealed class MachinePartSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
-        [Dependency] private readonly SharedLatheSystem _lathe = default!;
+        [Dependency] private IPrototypeManager _prototype = default!;
+        [Dependency] private SharedLatheSystem _lathe = default!;
 
         public override void Initialize()
         {

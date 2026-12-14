@@ -21,13 +21,13 @@ namespace Content.Server._N14.Support
     /// </summary>
     public sealed class VertibirdSupportSystem : SharedVertibirdSupportSystem
     {
-        [Dependency] private readonly ExplosionSystem _explosions = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly IMapManager _mapManager = default!;
-        [Dependency] private readonly SharedRoofSystem _roof = default!;
+        [Dependency] private ExplosionSystem _explosions = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private SharedMapSystem _mapSystem = default!;
+        [Dependency] private SharedRoofSystem _roof = default!;
 
         public override void Initialize()
         {
@@ -69,9 +69,9 @@ namespace Content.Server._N14.Support
                     if (comp.Target.MapId == MapId.Nullspace)
                         comp.Target = _transform.GetMapCoordinates(uid);
 
-                    if (_mapManager.TryFindGridAt(comp.Target, out var gridUid, out var grid))
+                    if (_mapSystem.TryFindGridAt(comp.Target, out var gridUid, out var grid))
                     {
-                        var tile = grid.WorldToTile(comp.Target.Position);
+                        var tile = _mapSystem.WorldToTile(gridUid, grid, comp.Target.Position);
                         RoofComponent? roof = null;
                         if (Resolve(gridUid, ref roof, false))
                         {
@@ -103,9 +103,9 @@ namespace Content.Server._N14.Support
                     continue;
                 }
 
-                if (_mapManager.TryFindGridAt(comp.Target, out var gridUid1, out var grid1))
+                if (_mapSystem.TryFindGridAt(comp.Target, out var gridUid1, out var grid1))
                 {
-                    var tile = grid1.WorldToTile(comp.Target.Position);
+                    var tile = _mapSystem.WorldToTile(gridUid1, grid1, comp.Target.Position);
                     RoofComponent? roof2 = null;
                     if (Resolve(gridUid1, ref roof2, false))
                     {

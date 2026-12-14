@@ -11,8 +11,8 @@ namespace Content.Server.DeltaV.Objectives.Systems;
 /// </summary>
 public sealed class TeachLessonConditionSystem : EntitySystem
 {
-    [Dependency] private readonly CodeConditionSystem _codeCondition = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private CodeConditionSystem _codeCondition = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

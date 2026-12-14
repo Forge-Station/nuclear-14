@@ -9,7 +9,7 @@ namespace Content.Shared._Forge.WorldTime;
 // Exposes the main map's day/night phase as a round-wide time of day.
 public sealed class WorldTimeSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private const int SecondsPerDay = 24 * 60 * 60;
 

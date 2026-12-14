@@ -14,8 +14,8 @@ namespace Content.Server.Power.EntitySystems;
 
 public sealed class ActivatableUIRequiresPowerSystem : EntitySystem
 {
-    [Dependency] private readonly ActivatableUISystem _activatableUI = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private ActivatableUISystem _activatableUI = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

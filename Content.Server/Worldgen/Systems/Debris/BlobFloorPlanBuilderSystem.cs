@@ -12,9 +12,9 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// </summary>
 public sealed class BlobFloorPlanBuilderSystem : BaseWorldSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private readonly TileSystem _tiles = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private TileSystem _tiles = default!;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -82,7 +82,7 @@ public sealed class BlobFloorPlanBuilderSystem : BaseWorldSystem
             }
         }
 
-        grid.SetTiles(taken.Select(x => (x.Key, x.Value)).ToList());
+        EntityManager.System<SharedMapSystem>().SetTiles(grid.Owner, grid, taken.Select(x => (x.Key, x.Value)).ToList());
     }
 }
 

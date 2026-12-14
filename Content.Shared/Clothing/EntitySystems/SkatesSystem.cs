@@ -10,8 +10,8 @@ namespace Content.Shared.Clothing;
 /// </summary>
 public sealed class SkatesSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _move = default!;
-    [Dependency] private readonly DamageOnHighSpeedImpactSystem _impact = default!;
+    [Dependency] private MovementSpeedModifierSystem _move = default!;
+    [Dependency] private DamageOnHighSpeedImpactSystem _impact = default!;
 
     public override void Initialize()
     {

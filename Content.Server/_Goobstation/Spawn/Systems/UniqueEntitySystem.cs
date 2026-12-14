@@ -6,7 +6,7 @@ namespace Content.Server._Goobstation.Spawn.Systems;
 
 public sealed partial class UniqueEntitySystem : EntitySystem
 {
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

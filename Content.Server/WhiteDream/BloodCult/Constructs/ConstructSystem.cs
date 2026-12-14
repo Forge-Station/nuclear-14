@@ -9,8 +9,8 @@ namespace Content.Server.WhiteDream.BloodCult.Constructs;
 
 public sealed class ConstructSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private AppearanceSystem _appearanceSystem = default!;
 
     public override void Initialize()
     {

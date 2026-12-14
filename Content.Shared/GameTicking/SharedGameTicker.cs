@@ -10,12 +10,11 @@ namespace Content.Shared.GameTicking
 {
     public abstract class SharedGameTicker : EntitySystem
     {
-        [Dependency] private readonly IReplayRecordingManager _replay = default!;
+        [Dependency] private IReplayRecordingManager _replay = default!;
 
         // See ideally these would be pulled from the job definition or something.
         // But this is easier, and at least it isn't hardcoded.
         //TODO: Move these, they really belong in StationJobsSystem or a cvar.
-        [ValidatePrototypeId<JobPrototype>]
         public const string FallbackOverflowJob = "Survivor";
 
         public const string FallbackOverflowJobName = "job-name-survivor";

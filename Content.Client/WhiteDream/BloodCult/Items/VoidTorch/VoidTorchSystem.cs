@@ -8,7 +8,7 @@ namespace Content.Client.WhiteDream.BloodCult.Items.VoidTorch;
 
 public sealed class VoidTorchSystem : VisualizerSystem<VoidTorchComponent>
 {
-    [Dependency] private readonly LightBehaviorSystem _lightBehavior = default!;
+    [Dependency] private LightBehaviorSystem _lightBehavior = default!;
 
     protected override void OnAppearanceChange(EntityUid uid,
         VoidTorchComponent component,

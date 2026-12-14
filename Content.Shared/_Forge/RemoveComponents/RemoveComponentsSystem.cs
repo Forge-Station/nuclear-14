@@ -2,7 +2,7 @@ namespace Content.Shared._Forge.RemoveComponents;
 
 public sealed class RemoveComponentsSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] private IComponentFactory _factory = default!;
 
     public override void Initialize()
     {

@@ -9,9 +9,9 @@ namespace Content.Shared.Plants
 {
     public sealed class PottedPlantHideSystem : EntitySystem
     {
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly SecretStashSystem _stashSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
+        [Dependency] private SharedPopupSystem _popupSystem = default!;
+        [Dependency] private SecretStashSystem _stashSystem = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
 
         public override void Initialize()
         {

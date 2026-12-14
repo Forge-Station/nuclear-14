@@ -18,17 +18,15 @@ namespace Content.Server.StationGoal;
 /// </summary>
 public sealed class StationGoalPaperSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly FaxSystem _fax = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private FaxSystem _fax = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private StationSystem _station = default!;
 
     private static readonly Regex StationIdRegex = new(@".*-(\d+)$");
 
-    [ValidatePrototypeId<WeightedRandomPrototype>]
     private const string RandomPrototype = "StationGoals";
-    [ValidatePrototypeId<DatasetPrototype>]
     private const string RandomSignature = "names_last";
 
     public override void Initialize()

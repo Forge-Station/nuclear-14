@@ -8,7 +8,7 @@ namespace Content.Server.Damage.Systems;
 
 public sealed class DamageOnHitSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
     private readonly Random _random = new Random();
 
     public override void Initialize()

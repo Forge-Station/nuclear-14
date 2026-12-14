@@ -6,9 +6,8 @@ namespace Content.Server.Implants;
 
 public sealed class SubdermalBionicSyrinxImplantSystem : EntitySystem
 {
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] private TagSystem _tag = default!;
 
-    [ValidatePrototypeId<TagPrototype>]
     private const string BionicSyrinxImplant = "BionicSyrinxImplant";
 
     public override void Initialize()

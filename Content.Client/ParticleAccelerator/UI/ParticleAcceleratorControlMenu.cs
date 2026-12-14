@@ -18,8 +18,8 @@ namespace Content.Client.ParticleAccelerator.UI
 {
     public sealed class ParticleAcceleratorControlMenu : BaseWindow
     {
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly IResourceCache _cache = default!;
+        [Dependency] private IPrototypeManager _protoManager = default!;
+        [Dependency] private IResourceCache _cache = default!;
 
         private readonly ShaderInstance _greyScaleShader;
 

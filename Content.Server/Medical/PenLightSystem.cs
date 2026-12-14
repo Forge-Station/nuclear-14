@@ -21,11 +21,11 @@ namespace Content.Server.Medical;
 /// </summary>
 public sealed class PenLightSystem : EntitySystem
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

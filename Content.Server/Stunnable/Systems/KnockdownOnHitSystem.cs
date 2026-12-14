@@ -8,7 +8,7 @@ namespace Content.Server.Stunnable.Systems;
 
 public sealed class KnockdownOnHitSystem : EntitySystem
 {
-    [Dependency] private readonly StunSystem _stun = default!;
+    [Dependency] private StunSystem _stun = default!;
 
     public override void Initialize()
     {

@@ -9,8 +9,8 @@ namespace Content.Server._Nuclear14.CartridgeLoader.Cartridges;
 
 public sealed class PipBoyReceiverCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem _loader = default!;
-    [Dependency] private readonly RadioDeviceSystem _radio = default!;
+    [Dependency] private CartridgeLoaderSystem _loader = default!;
+    [Dependency] private RadioDeviceSystem _radio = default!;
 
     public override void Initialize()
     {

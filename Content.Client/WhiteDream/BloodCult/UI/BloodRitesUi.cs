@@ -16,10 +16,10 @@ namespace Content.Client.WhiteDream.BloodCult.UI;
 [UsedImplicitly]
 public sealed class BloodRitesUi : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private IClyde _displayManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
 
     private readonly PopupSystem _popup;
     private readonly SpriteSystem _sprite;

@@ -16,8 +16,8 @@ public sealed class UniqueKeyDoorSystem : EntitySystem
     private const string PlaceholderEn = "set room name";
     private const string PlaceholderTemplate = "template";
 
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly SharedDoorSystem _doorSystem = default!;
+    [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private SharedDoorSystem _doorSystem = default!;
 
     public override void Initialize()
     {

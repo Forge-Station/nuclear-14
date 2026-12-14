@@ -10,7 +10,7 @@ namespace Content.Server.Power.EntitySystems;
 
 public sealed partial class CableSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
 
     private void InitializeCablePlacer()
     {
@@ -29,13 +29,13 @@ public sealed partial class CableSystem
         if(!TryComp<MapGridComponent>(args.ClickLocation.GetGridUid(EntityManager), out var grid))
             return;
 
-        var snapPos = grid.TileIndicesFor(args.ClickLocation);
-        var tileDef = (ContentTileDefinition) _tileManager[grid.GetTileRef(snapPos).Tile.TypeId];
+        var snapPos = EntityManager.System<SharedMapSystem>().TileIndicesFor(grid.Owner, grid, args.ClickLocation);
+        var tileDef = (ContentTileDefinition) _tileManager[EntityManager.System<SharedMapSystem>().GetTileRef(grid.Owner, grid, snapPos).Tile.TypeId];
 
         if (!tileDef.IsSubFloor || !tileDef.Sturdy)
             return;
 
-        foreach (var anchored in grid.GetAnchoredEntities(snapPos))
+        foreach (var anchored in EntityManager.System<SharedMapSystem>().GetAnchoredEntities(grid.Owner, grid, snapPos))
         {
             if (TryComp<CableComponent>(anchored, out var wire) && wire.CableType == component.BlockingCableType)
                 return;
@@ -44,7 +44,7 @@ public sealed partial class CableSystem
         if (TryComp<StackComponent>(placer, out var stack) && !_stack.Use(placer, 1, stack))
             return;
 
-        var newCable = EntityManager.SpawnEntity(component.CablePrototypeId, grid.GridTileToLocal(snapPos));
+        var newCable = EntityManager.SpawnEntity(component.CablePrototypeId, EntityManager.System<SharedMapSystem>().GridTileToLocal(grid.Owner, grid, snapPos));
         _adminLogger.Add(LogType.Construction, LogImpact.Low,
             $"{ToPrettyString(args.User):player} placed {ToPrettyString(newCable):cable} at {Transform(newCable).Coordinates}");
         args.Handled = true;

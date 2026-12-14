@@ -8,7 +8,7 @@ namespace Content.Shared.Movement.Systems;
 
 public abstract partial class SharedMoverController
 {
-    [Dependency] private readonly INetConfigurationManager _netConfig = default!;
+    [Dependency] private INetConfigurationManager _netConfig = default!;
 
     private void InitializeCVars()
     {

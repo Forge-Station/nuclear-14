@@ -17,7 +17,7 @@ public sealed class SlippingTest : MovementTest
 {
     public sealed class SlipTestSystem : EntitySystem
     {
-        [Dependency] public readonly IConfigurationManager Config = default!;
+        [Dependency] public IConfigurationManager Config = default!;
         public HashSet<EntityUid> Slipped = new();
         public override void Initialize()
         {

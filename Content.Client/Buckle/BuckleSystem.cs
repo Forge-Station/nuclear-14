@@ -10,7 +10,7 @@ namespace Content.Client.Buckle;
 
 internal sealed class BuckleSystem : SharedBuckleSystem
 {
-    [Dependency] private readonly RotationVisualizerSystem _rotationVisualizerSystem = default!;
+    [Dependency] private RotationVisualizerSystem _rotationVisualizerSystem = default!;
 
     public override void Initialize()
     {

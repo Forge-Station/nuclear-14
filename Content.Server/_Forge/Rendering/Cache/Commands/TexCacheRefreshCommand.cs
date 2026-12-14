@@ -13,8 +13,8 @@ namespace Content.Server._Forge.Rendering.Cache.Commands;
 [AdminCommand(AdminFlags.Host)]
 public sealed class TexCacheRefreshCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _players = default!;
 
     public string Command => "texcacherefresh";
     public string Description => "Requests texture cache validation from a connected client.";

@@ -10,7 +10,7 @@ namespace Content.Server.Temperature.Systems;
 /// </summary>
 public sealed class BonfireHeaterSystem : EntitySystem
 {
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
 
     public override void Initialize()
     {

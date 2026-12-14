@@ -30,8 +30,8 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     /// </summary>
     protected const float KickMagnitudeMax = 1f;
 
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!; // NC changes
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!; // NC changes
 
     /// <summary>
     ///     Applies explosion/recoil/etc kickback to the view of the entity.

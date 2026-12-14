@@ -14,11 +14,10 @@ public sealed class FirePropagationSystem : EntitySystem
 {
     private static readonly TimeSpan PropagationInterval = TimeSpan.FromSeconds(1);
 
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FireExposureSystem _fireExposure = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private FireExposureSystem _fireExposure = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     private TimeSpan _nextPropagation;
 
@@ -86,7 +85,7 @@ public sealed class FirePropagationSystem : EntitySystem
         float spreadFireStacks,
         Dictionary<EntityUid, PendingExposure> pending)
     {
-        var sourceTile = Transform(source).Coordinates.GetTileRef(EntityManager, _mapManager);
+        var sourceTile = Transform(source).Coordinates.GetTileRef(EntityManager);
         if (sourceTile is not { } tile || !TryComp<MapGridComponent>(tile.GridUid, out var grid))
             return;
 

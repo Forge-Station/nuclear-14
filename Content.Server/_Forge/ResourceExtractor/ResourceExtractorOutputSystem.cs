@@ -17,11 +17,11 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// </summary>
 public sealed class ResourceExtractorOutputSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTables = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StackSystem _stacks = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] private EntityTableSystem _entityTables = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StackSystem _stacks = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
 
     public bool ValidateProduction(
         ProtoId<ResourceExtractorProductionPrototype> productionId,

@@ -9,8 +9,8 @@ namespace Content.Client.Overlays;
 
 public sealed class EtherealOverlay : Overlay
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] IEntityManager _entityManager = default!;
 
     public override bool RequestScreenTexture => true;

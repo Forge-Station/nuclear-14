@@ -8,7 +8,7 @@ namespace Content.Client.Salvage.UI;
 
 public sealed class SalvageMagnetBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     private OfferingWindow? _window;
 

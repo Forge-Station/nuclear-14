@@ -26,10 +26,10 @@ public sealed class TextureCacheSystem : EntitySystem
     private const int MaxSizeBytes = 8 * 1024 * 1024;
     private const int MaxPendingSaves = 256;
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IResourceManager _resManager = default!;
-    [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly ITaskManager _taskManager = default!;
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IResourceManager _resManager = default!;
+    [Dependency] private IStateManager _state = default!;
+    [Dependency] private ITaskManager _taskManager = default!;
 
     private CancellationTokenSource _cts = new();
     private readonly ConcurrentQueue<PendingDelivery> _pendingSaves = new();

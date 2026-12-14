@@ -14,10 +14,10 @@ namespace Content.Client.Announcements.Systems;
 
 public sealed class AnnouncerSystem : SharedAnnouncerSystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly IAudioManager _audioManager = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private IAudioManager _audioManager = default!;
 
     public List<IAudioSource> AnnouncerSources { get; } = new();
     public float AnnouncerVolume { get; private set; }

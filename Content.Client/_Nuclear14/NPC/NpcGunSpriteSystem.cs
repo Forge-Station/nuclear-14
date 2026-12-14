@@ -9,7 +9,7 @@ namespace Content.Client._Nuclear14.NPC;
 /// </summary>
 public sealed class NpcGunSpriteSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private enum NpcGunSpriteKey : byte
     {

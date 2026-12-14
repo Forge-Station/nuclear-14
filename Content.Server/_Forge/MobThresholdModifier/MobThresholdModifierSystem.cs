@@ -21,8 +21,8 @@ public sealed class MobThresholdModifierSystem : EntitySystem
     /// </summary>
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!;
 
     public override void Update(float frameTime)
     {

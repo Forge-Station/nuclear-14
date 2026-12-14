@@ -9,9 +9,9 @@ namespace Content.Server.Popups
 {
     public sealed class PopupSystem : SharedPopupSystem
     {
-        [Dependency] private readonly IPlayerManager _player = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly TransformSystem _xform = default!;
+        [Dependency] private IPlayerManager _player = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private TransformSystem _xform = default!;
 
         public override void PopupCursor(string? message, PopupType type = PopupType.Small)
         {

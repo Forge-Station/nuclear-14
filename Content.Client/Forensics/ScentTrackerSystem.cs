@@ -7,10 +7,10 @@ namespace Content.Client.Forensics
 {
     public sealed class ScentTrackerSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
 
         public override void Update(float frameTime)
         {

@@ -8,8 +8,8 @@ namespace Content.Server.Chemistry.EntitySystems;
 
 public sealed partial class ReactionMixerSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SolutionContainerSystem _solutionContainers = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private SolutionContainerSystem _solutionContainers = default!;
 
     public override void Initialize()
     {

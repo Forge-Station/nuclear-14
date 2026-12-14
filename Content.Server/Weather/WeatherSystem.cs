@@ -28,14 +28,14 @@ namespace Content.Server.Weather;
 public sealed class WeatherSystem : SharedWeatherSystem
 {
     /// Forge-Change-Start
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IConsoleHost _console = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly RadiationSystem _radiation = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IConsoleHost _console = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private RadiationSystem _radiation = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private const float WeatherEffectInterval = 1f;
     private const string DefaultWeatherPrototype = "Default";
@@ -244,7 +244,7 @@ public sealed class WeatherSystem : SharedWeatherSystem
             return false;
 
         TryComp<RoofComponent>(gridUid, out var roof);
-        var tile = MapManager.GetTileRef(gridUid, grid, xform.Coordinates);
+        var tile = EntityManager.System<SharedMapSystem>().GetTileRef(gridUid, grid, xform.Coordinates);
         return CanWeatherAffect(gridUid, grid, tile, roof);
     }
 
@@ -285,10 +285,10 @@ public sealed class WeatherSystem : SharedWeatherSystem
 
         var mapId = new MapId(mapInt);
 
-        if (!MapManager.MapExists(mapId))
+        if (!EntityManager.System<SharedMapSystem>().MapExists(mapId))
             return;
 
-        if (!MapManager.TryGetMap(mapId, out var mapUid))
+        if (!EntityManager.System<SharedMapSystem>().TryGetMap(mapId, out var mapUid))
             return;
 
         var weatherComp = EnsureComp<WeatherComponent>(mapUid.Value);
@@ -447,10 +447,10 @@ public sealed class WeatherSystem : SharedWeatherSystem
     /// </summary>
     private MapId GetMainMap()
     {
-        if (_gameTicker.DefaultMap != MapId.Nullspace && MapManager.MapExists(_gameTicker.DefaultMap))
+        if (_gameTicker.DefaultMap != MapId.Nullspace && EntityManager.System<SharedMapSystem>().MapExists(_gameTicker.DefaultMap))
             return _gameTicker.DefaultMap;
 
-        foreach (var mapId in MapManager.GetAllMapIds().OrderBy(id => id.GetHashCode()))
+        foreach (var mapId in EntityManager.System<SharedMapSystem>().GetAllMapIds().OrderBy(id => id.GetHashCode()))
         {
             return mapId;
         }

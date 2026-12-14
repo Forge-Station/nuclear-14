@@ -6,7 +6,7 @@ namespace Content.Shared._Shitmed.Body.Organ;
 
 public sealed class HeartSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _speedModifier = default!;
+    [Dependency] private MovementSpeedModifierSystem _speedModifier = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<HeartComponent, ComponentStartup>(OnStartup);

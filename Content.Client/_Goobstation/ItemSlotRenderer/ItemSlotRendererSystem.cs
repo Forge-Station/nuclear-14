@@ -23,9 +23,9 @@ namespace Content.Goobstation.Client.ItemSlotRenderer;
 /// </summary>
 public sealed class ItemSlotRendererSystem : EntitySystem
 {
-    [Dependency] private readonly IReflectionManager _reflection = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private IReflectionManager _reflection = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private readonly ISawmill _log = Logger.GetSawmill("item_slot_renderer");
     private readonly Dictionary<string, (Texture Texture, Vector2 Scale)> _protoTextureCache = new();

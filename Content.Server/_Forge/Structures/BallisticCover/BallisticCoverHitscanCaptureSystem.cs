@@ -9,7 +9,7 @@ namespace Content.Server._Forge.Structures.BallisticCover;
 /// </summary>
 public sealed class BallisticCoverHitscanCaptureSystem : EntitySystem
 {
-    [Dependency] private readonly BallisticCoverSystem _cover = default!;
+    [Dependency] private BallisticCoverSystem _cover = default!;
 
     public override void Initialize()
     {

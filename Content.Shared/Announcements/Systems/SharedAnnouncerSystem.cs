@@ -9,8 +9,8 @@ namespace Content.Shared.Announcements.Systems;
 
 public abstract class SharedAnnouncerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
 
     /// <summary>

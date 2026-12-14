@@ -201,7 +201,7 @@ public sealed partial class DockingSystem
 
                    // Check if there's no intersecting grids (AKA oh god it's docking at cargo).
                    grids.Clear();
-                   _mapManager.FindGridsIntersecting(targetGridXform.MapID, dockedBounds, ref grids, includeMap: false);
+                   _mapSystem.FindGridsIntersecting(targetGridXform.MapID, dockedBounds, ref grids, includeMap: false);
                    if (grids.Any(o => o.Owner != targetGrid && o.Owner != targetGridXform.MapUid))
                    {
                        continue;
@@ -317,9 +317,9 @@ public sealed partial class DockingSystem
            // If it's a map check no hard collidable anchored entities overlap
            if (isMap)
            {
-               foreach (var tile in grid.GetLocalTilesIntersecting(aabb))
+               foreach (var tile in _mapSystem.GetLocalTilesIntersecting(grid.Owner, grid, aabb))
                {
-                   var anchoredEnumerator = grid.GetAnchoredEntitiesEnumerator(tile.GridIndices);
+                   var anchoredEnumerator = _mapSystem.GetAnchoredEntitiesEnumerator(grid.Owner, grid, tile.GridIndices);
 
                    while (anchoredEnumerator.MoveNext(out var anc))
                    {
@@ -337,7 +337,7 @@ public sealed partial class DockingSystem
            // If it's not a map check it doesn't overlap the grid.
            else
            {
-               if (grid.GetLocalTilesIntersecting(aabb).Any())
+               if (_mapSystem.GetLocalTilesIntersecting(grid.Owner, grid, aabb).Any())
                    return false;
            }
        }

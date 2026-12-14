@@ -13,7 +13,7 @@ namespace Content.Server._NC.Clouds;
 [AdminCommand(AdminFlags.Fun)]
 public sealed class NCCloudCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     public string Command => "nccloud";
 

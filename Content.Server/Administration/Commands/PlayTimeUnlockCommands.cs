@@ -13,9 +13,9 @@ namespace Content.Server.Administration.Commands;
 [AdminCommand(AdminFlags.Host)]
 public sealed class PlayTimeUnlockCommands : IConsoleCommand
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private PlayTimeTrackingManager _playTimeTracking = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public string Command => "playtime_unlock";
     public string Description => Loc.GetString("cmd-playtime_unlock-desc");

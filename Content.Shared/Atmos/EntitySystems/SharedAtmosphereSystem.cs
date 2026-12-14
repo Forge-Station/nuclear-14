@@ -6,7 +6,7 @@ namespace Content.Shared.Atmos.EntitySystems
 {
     public abstract class SharedAtmosphereSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
 
         protected readonly GasPrototype[] GasPrototypes = new GasPrototype[Atmospherics.TotalNumberOfGases];
 

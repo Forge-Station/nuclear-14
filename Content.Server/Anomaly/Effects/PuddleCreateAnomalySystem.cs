@@ -10,8 +10,8 @@ namespace Content.Server.Anomaly.Effects;
 /// </summary>
 public sealed class PuddleCreateAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly SolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private SolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {

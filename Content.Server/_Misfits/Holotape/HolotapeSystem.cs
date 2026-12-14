@@ -23,12 +23,12 @@ namespace Content.Server._Misfits.Holotape;
 /// </summary>
 public sealed class HolotapeSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
     // #Misfits Add - Notebook system dependency for notes integration on terminal UI open
-    [Dependency] private readonly TerminalNotebookSystem _notebook = default!;
-    [Dependency] private readonly TerminalNotesDataStore _notesData = default!;
+    [Dependency] private TerminalNotebookSystem _notebook = default!;
+    [Dependency] private TerminalNotesDataStore _notesData = default!;
 
     // Tracks which terminal entry keys have been assigned this round.
     // Ensures no two terminals display the same content.

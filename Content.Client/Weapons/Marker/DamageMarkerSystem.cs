@@ -6,7 +6,7 @@ namespace Content.Client.Weapons.Marker;
 
 public sealed class DamageMarkerSystem : SharedDamageMarkerSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {

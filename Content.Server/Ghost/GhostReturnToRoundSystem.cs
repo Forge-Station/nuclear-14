@@ -14,14 +14,14 @@ namespace Content.Server.Ghost;
 
 public sealed class GhostReturnToRoundSystem : EntitySystem
 {
-    [Dependency] private readonly MindSystem _mindSystem = default!; // WD EDIT
+    [Dependency] private MindSystem _mindSystem = default!; // WD EDIT
 
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private GameTicker _ticker = default!;
 
     public override void Initialize()
     {

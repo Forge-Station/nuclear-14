@@ -11,12 +11,12 @@ namespace Content.Server.WhiteDream.BloodCult;
 
 public sealed class ConstructActionsSystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
+    [Dependency] private ITileDefinitionManager _tileDef = default!;
 
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     private const string CultTileSpawnEffect = "CultTileSpawnEffect";
 

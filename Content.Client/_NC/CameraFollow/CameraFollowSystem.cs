@@ -18,11 +18,11 @@ namespace Content.Client._NC.CameraFollow;
 /// </summary>
 public sealed class CameraFollowSystem : EntitySystem
 {
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IEyeManager _manager = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private IInputManager _input = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IEyeManager _manager = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     public override void FrameUpdate(float frameTime)
     {

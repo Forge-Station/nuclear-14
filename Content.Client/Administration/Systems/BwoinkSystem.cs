@@ -12,9 +12,9 @@ namespace Content.Client.Administration.Systems
     [UsedImplicitly]
     public sealed class BwoinkSystem : SharedBwoinkSystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly AudioSystem _audio = default!;
-        [Dependency] private readonly AdminSystem _adminSystem = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private AudioSystem _audio = default!;
+        [Dependency] private AdminSystem _adminSystem = default!;
 
         public event EventHandler<BwoinkTextMessage>? OnBwoinkTextMessageRecieved;
         private (TimeSpan Timestamp, bool Typing) _lastTypingUpdateSent;

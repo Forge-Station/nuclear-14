@@ -12,7 +12,7 @@ namespace Content.Shared._Forge.Weapons.Ranged.Systems;
 
 public abstract class SharedGunConditionSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     public override void Initialize()
     {

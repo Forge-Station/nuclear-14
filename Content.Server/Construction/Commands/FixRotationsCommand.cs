@@ -11,7 +11,7 @@ namespace Content.Server.Construction.Commands
     [AdminCommand(AdminFlags.Mapping)]
     public sealed class FixRotationsCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] private IEntityManager _entManager = default!;
 
         // ReSharper disable once StringLiteralTypo
         public string Command => "fixrotations";

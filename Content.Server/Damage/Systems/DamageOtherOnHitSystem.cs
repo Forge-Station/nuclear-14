@@ -24,9 +24,9 @@ namespace Content.Server.Damage.Systems
 {
     public sealed class DamageOtherOnHitSystem : SharedDamageOtherOnHitSystem
     {
-        [Dependency] private readonly DamageExamineSystem _damageExamine = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly StaminaSystem _stamina = default!;
+        [Dependency] private DamageExamineSystem _damageExamine = default!;
+        [Dependency] private SharedPopupSystem _popup = default!;
+        [Dependency] private StaminaSystem _stamina = default!;
 
         public override void Initialize()
         {

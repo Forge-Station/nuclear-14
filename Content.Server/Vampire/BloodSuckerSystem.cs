@@ -23,18 +23,18 @@ namespace Content.Server.Vampiric
 {
     public sealed class BloodSuckerSystem : EntitySystem
     {
-        [Dependency] private readonly BodySystem _bodySystem = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionSystem = default!;
-        [Dependency] private readonly PopupSystem _popups = default!;
-        [Dependency] private readonly DoAfterSystem _doAfter = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly StomachSystem _stomachSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly InventorySystem _inventorySystem = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-        [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
+        [Dependency] private BodySystem _bodySystem = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionSystem = default!;
+        [Dependency] private PopupSystem _popups = default!;
+        [Dependency] private DoAfterSystem _doAfter = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private StomachSystem _stomachSystem = default!;
+        [Dependency] private DamageableSystem _damageableSystem = default!;
+        [Dependency] private InventorySystem _inventorySystem = default!;
+        [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
         public override void Initialize()
         {
             base.Initialize();

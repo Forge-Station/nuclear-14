@@ -11,10 +11,10 @@ namespace Content.Server.WhiteDream.BloodCult.Spells.TwistedConstruction;
 
 public sealed class TwistedConstructionSystem : EntitySystem
 {
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private StackSystem _stack = default!;
 
     public override void Initialize()
     {

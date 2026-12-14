@@ -18,7 +18,7 @@ public sealed class ComputerDiskSystem : EntitySystem
 {
     public string BlankDiskPrototype = "UnburnedDiskPrototype";
 
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
 
     public override void Initialize()
     {

@@ -23,8 +23,8 @@ namespace Content.Server.Crafting;
 /// </summary>
 public sealed class STSkinsKitSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ILogManager _logManager = default!;
 
     private ISawmill _sawmill = default!;
     private Dictionary<string, string> _descriptionsBySkinsKit = new();

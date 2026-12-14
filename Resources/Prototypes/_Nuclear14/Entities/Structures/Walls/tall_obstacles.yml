@@ -99,7 +99,7 @@
       fix2:
         shape:
           !type:PhysShapeAabb
-          bounds: "0.5,-0.6,0.15,-0.5"
+          bounds: "0.15,-0.6,0.5,-0.5"
         mask:
         - FullTileMask
         layer:
@@ -127,7 +127,7 @@
       fix2:
         shape:
           !type:PhysShapeAabb
-          bounds: "0.5,0.5,0.6,-0.5"
+          bounds: "0.5,-0.5,0.6,0.5"
         mask:
         - FullTileMask
         layer:

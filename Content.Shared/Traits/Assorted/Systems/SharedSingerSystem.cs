@@ -11,11 +11,11 @@ namespace Content.Shared.Traits.Assorted.Systems;
 
 public abstract class SharedSingerSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
+    [Dependency] protected IPrototypeManager ProtoMan = default!;
 
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedInstrumentSystem _instrument = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedInstrumentSystem _instrument = default!;
 
     public override void Initialize()
     {

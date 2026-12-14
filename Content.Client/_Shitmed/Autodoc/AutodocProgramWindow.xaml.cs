@@ -12,7 +12,7 @@ namespace Content.Client._Shitmed.Autodoc;
 [GenerateTypedNameReferences]
 public sealed partial class AutodocProgramWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
+    [Dependency] private IEntityManager _entMan = default!;
     private SharedAutodocSystem _autodoc = default!;
 
     public event Action? OnToggleSafety;

@@ -12,18 +12,16 @@ namespace Content.Server.Construction.Commands
     [AdminCommand(AdminFlags.Mapping)]
     sealed class TileWallsCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly ITileDefinitionManager _tileDefManager = default!;
+        [Dependency] private IEntityManager _entManager = default!;
+        [Dependency] private ITileDefinitionManager _tileDefManager = default!;
 
         // ReSharper disable once StringLiteralTypo
         public string Command => "tilewalls";
         public string Description => "Puts an underplating tile below every wall on a grid.";
         public string Help => $"Usage: {Command} <gridId> | {Command}";
 
-        [ValidatePrototypeId<ContentTileDefinition>]
         public const string TilePrototypeId = "Plating";
 
-        [ValidatePrototypeId<TagPrototype>]
         public const string WallTag = "Wall";
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
@@ -101,7 +99,7 @@ namespace Content.Server.Construction.Commands
                     continue;
                 }
 
-                grid.SetTile(childTransform.Coordinates, underplatingTile);
+                _entManager.System<SharedMapSystem>().SetTile(gridId.Value, grid, childTransform.Coordinates, underplatingTile);
                 changed++;
             }
 

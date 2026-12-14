@@ -9,8 +9,8 @@ namespace Content.Client.Sprite;
 
 public sealed class RandomSpriteSystem : SharedRandomSpriteSystem
 {
-    [Dependency] private readonly IReflectionManager _reflection = default!;
-    [Dependency] private readonly ClientClothingSystem _clothing = default!;
+    [Dependency] private IReflectionManager _reflection = default!;
+    [Dependency] private ClientClothingSystem _clothing = default!;
 
     public override void Initialize()
     {

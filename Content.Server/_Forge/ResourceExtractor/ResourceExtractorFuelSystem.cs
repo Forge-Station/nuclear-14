@@ -12,8 +12,8 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// </summary>
 public sealed class ResourceExtractorFuelSystem : EntitySystem
 {
-    [Dependency] private readonly GeneratorSystem _generator = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private GeneratorSystem _generator = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     public float GetFuel(EntityUid uid)
     {

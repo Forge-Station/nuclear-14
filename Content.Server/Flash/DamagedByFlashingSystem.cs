@@ -4,7 +4,7 @@ using Content.Shared.Damage;
 namespace Content.Server.Flash;
 public sealed class DamagedByFlashingSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
 
     public override void Initialize()
     {

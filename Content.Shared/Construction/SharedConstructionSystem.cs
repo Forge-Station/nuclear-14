@@ -6,7 +6,7 @@ namespace Content.Shared.Construction
 {
     public abstract class SharedConstructionSystem : EntitySystem
     {
-        [Dependency] private readonly IMapManager _mapManager = default!;
+        [Dependency] private SharedMapSystem _mapSystem = default!;
 
         /// <summary>
         ///     Get predicate for construction obstruction checks.
@@ -16,10 +16,10 @@ namespace Content.Shared.Construction
             if (!canBuildInImpassable)
                 return null;
 
-            if (!_mapManager.TryFindGridAt(coords, out _, out var grid))
+            if (!_mapSystem.TryFindGridAt(coords, out var gridUid, out var grid))
                 return null;
 
-            var ignored = grid.GetAnchoredEntities(coords).ToHashSet();
+            var ignored = _mapSystem.GetAnchoredEntities(gridUid, grid, coords).ToHashSet();
             return e => ignored.Contains(e);
         }
     }

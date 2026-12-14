@@ -18,9 +18,9 @@ namespace Content.Server.DeltaV.Administration.Commands;
 [AdminCommand(AdminFlags.Admin)]
 public sealed class SpawnCharacter : IConsoleCommand
 {
-    [Dependency] private readonly IEntitySystemManager _entitySys = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IServerPreferencesManager _prefs = default!;
+    [Dependency] private IEntitySystemManager _entitySys = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IServerPreferencesManager _prefs = default!;
 
     public string Command => "spawncharacter";
     public string Description => Loc.GetString("spawncharacter-command-description");

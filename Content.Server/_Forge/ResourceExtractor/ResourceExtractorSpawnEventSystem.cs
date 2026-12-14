@@ -18,10 +18,11 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// </summary>
 public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private int _maxEventsPerProduction;
     private int _maxEventSpawnsPerProduction;
@@ -210,14 +211,14 @@ public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
         foreach (var candidate in candidates)
         {
             if (reservedTiles.Contains(candidate) ||
-                !grid.TryGetTileRef(candidate, out var tile) ||
+                !_mapSystem.TryGetTileRef(origin.GridUid, grid, candidate, out var tile) ||
                 tile.Tile.IsEmpty ||
                 IsBlockedByConstruction(tile, grid))
             {
                 continue;
             }
 
-            coordinates = grid.GridTileToLocal(candidate);
+            coordinates = _mapSystem.GridTileToLocal(origin.GridUid, grid, candidate);
             selectedTile = candidate;
             return true;
         }
@@ -238,7 +239,7 @@ public sealed class ResourceExtractorSpawnEventSystem : EntitySystem
 
     private bool IsBlockedByConstruction(TileRef tile, MapGridComponent grid)
     {
-        foreach (var entity in grid.GetAnchoredEntities(tile.GridIndices))
+        foreach (var entity in _mapSystem.GetAnchoredEntities(tile.GridUid, grid, tile.GridIndices))
         {
             if (!TryComp<FixturesComponent>(entity, out var fixtures))
                 continue;

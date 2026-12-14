@@ -24,9 +24,9 @@ public readonly record struct FireExposure(
 /// </summary>
 public sealed class FireExposureSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public bool ExposeEntity(
         EntityUid target,

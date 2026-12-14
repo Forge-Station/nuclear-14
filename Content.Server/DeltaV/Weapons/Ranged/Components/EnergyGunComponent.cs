@@ -1,5 +1,4 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Content.Server.DeltaV.Weapons.Ranged.Systems;
 
 namespace Content.Server.DeltaV.Weapons.Ranged.Components;
@@ -34,7 +33,7 @@ public sealed partial class EnergyWeaponFireMode
     /// <summary>
     /// The projectile prototype associated with this firing mode
     /// </summary>
-    [DataField("proto", required: true, customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField("proto", required: true)]
     public string Prototype = default!;
 
     /// <summary>

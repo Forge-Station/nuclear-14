@@ -18,13 +18,13 @@ namespace Content.Server.Thief.Systems;
 /// </summary>
 public sealed class ThiefUndeterminedBackpackSystem : EntitySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly CharacterRequirementsSystem _characterRequirements = default!;
-    [Dependency] private readonly SponsorManager _sponsorMan = default!; // Forge-Change
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private CharacterRequirementsSystem _characterRequirements = default!;
+    [Dependency] private SponsorManager _sponsorMan = default!; // Forge-Change
 
     private const int MaxSelectedSets = 2;
     public override void Initialize()

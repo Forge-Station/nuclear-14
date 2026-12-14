@@ -8,9 +8,9 @@ namespace Content.Server.Spawners.EntitySystems;
 
 public sealed class TimedStorageFillSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
-    [Dependency] private readonly StorageSystem _storageSystem = default!;
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private EntityStorageSystem _entityStorage = default!;
+    [Dependency] private StorageSystem _storageSystem = default!;
 
     public override void Initialize()
     {

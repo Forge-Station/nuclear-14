@@ -24,14 +24,14 @@ public sealed class PhotoSystem : SharedPhotoSystem
     /// </summary>
     private const float MaxPhotoPositionOffset = 15f;
 
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly MaterialStorageSystem _material = default!;
-    [Dependency] private readonly PhotoBlobStoreSystem _photoBlobStore = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private UseDelaySystem _delay = default!;
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private MaterialStorageSystem _material = default!;
+    [Dependency] private PhotoBlobStoreSystem _photoBlobStore = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
     {

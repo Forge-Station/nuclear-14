@@ -6,8 +6,8 @@ namespace Content.Shared.Abilities.Psionics
 {
     public sealed class PsionicItemsSystem : EntitySystem
     {
-        [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-        [Dependency] private readonly IComponentFactory _componentFactory = default!;
+        [Dependency] private StatusEffectsSystem _statusEffects = default!;
+        [Dependency] private IComponentFactory _componentFactory = default!;
         public override void Initialize()
         {
             base.Initialize();

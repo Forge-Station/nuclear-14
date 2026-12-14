@@ -286,6 +286,5 @@ public enum PrototypeMatchMode : byte
 [Serializable]
 public sealed class ListingConditionPrototype
 {
-    [DataField("condition")]
     public object? Condition;
 }

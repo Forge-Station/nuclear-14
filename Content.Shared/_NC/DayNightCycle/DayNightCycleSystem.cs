@@ -6,7 +6,7 @@ namespace Content.Shared._NC14.DayNightCycle
 {
     public sealed class DayNightCycleSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
+        [Dependency] private IGameTiming _gameTiming = default!;
 
         private const float EARLY_MORNING_TIME = 0.2f; // This represents 20% into the cycle, which is early morning
 

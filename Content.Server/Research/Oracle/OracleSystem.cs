@@ -30,17 +30,17 @@ namespace Content.Server.Research.Oracle;
 
 public sealed class OracleSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly TelepathicChatSystem _tChat = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly PuddleSystem _puddles = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly SolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private TelepathicChatSystem _tChat = default!;
+    [Dependency] private IChatManager _chatMan = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private PuddleSystem _puddles = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private SolutionContainerSystem _solutions = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
     {

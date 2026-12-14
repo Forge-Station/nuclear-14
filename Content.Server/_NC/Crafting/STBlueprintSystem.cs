@@ -26,11 +26,11 @@ namespace Content.Server.Crafting;
 /// </summary>
 public sealed class STBlueprintSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
+    [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private ISawmill _sawmill = default!;
     private Dictionary<string, string> _descriptionsByBlueprint = new();

@@ -6,7 +6,7 @@ namespace Content.Server._Forge.WorldTime;
 // Emits a round-wide event whenever the displayed time reaches a new minute.
 public sealed class WorldTimeEventSystem : EntitySystem
 {
-    [Dependency] private readonly WorldTimeSystem _worldTime = default!;
+    [Dependency] private WorldTimeSystem _worldTime = default!;
 
     private const int MinutesPerDay = 24 * 60;
 

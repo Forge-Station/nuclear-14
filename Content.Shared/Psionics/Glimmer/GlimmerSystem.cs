@@ -11,7 +11,7 @@ namespace Content.Shared.Psionics.Glimmer;
 /// </summary>
 public sealed class GlimmerSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private float _glimmerInput = 0;
 

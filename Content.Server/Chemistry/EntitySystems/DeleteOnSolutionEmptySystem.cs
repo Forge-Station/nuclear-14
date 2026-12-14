@@ -7,7 +7,7 @@ namespace Content.Server.Chemistry.EntitySystems.DeleteOnSolutionEmptySystem
 {
     public sealed class DeleteOnSolutionEmptySystem : EntitySystem
     {
-        [Dependency] private readonly SolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private SolutionContainerSystem _solutionContainerSystem = default!;
 
         public override void Initialize()
         {

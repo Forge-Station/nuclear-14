@@ -9,10 +9,10 @@ namespace Content.Server.WhiteDream.BloodCult.Objectives;
 
 public sealed class KillTargetCultSystem : EntitySystem
 {
-    [Dependency] private readonly BloodCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly JobSystem _job = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private BloodCultRuleSystem _cultRule = default!;
+    [Dependency] private JobSystem _job = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {

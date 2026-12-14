@@ -8,9 +8,9 @@ namespace Content.Server._Forge.Silicons.RandomLaws;
 
 public sealed class RandomSiliconLawsSystem : EntitySystem
 {
-    [Dependency] private readonly SiliconLawSystem _laws = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SiliconLawSystem _laws = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private GlitchedLawGenerator _generator = default!;
 

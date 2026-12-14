@@ -6,7 +6,7 @@ namespace Content.Server._Forge.WorldTime;
 // Converts scheduled world-time notifications into standard entity triggers.
 public sealed class WorldTimeTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly TriggerSystem _trigger = default!;
+    [Dependency] private TriggerSystem _trigger = default!;
 
     public override void Initialize()
     {

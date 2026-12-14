@@ -13,14 +13,14 @@ namespace Content.Server.WhiteDream.BloodCult.Runes.Revive;
 
 public sealed class CultRuneReviveSystem : EntitySystem
 {
-    [Dependency] private readonly EuiManager _eui = default!;
+    [Dependency] private EuiManager _eui = default!;
 
-    [Dependency] private readonly CultRuneBaseSystem _cultRune = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private CultRuneBaseSystem _cultRune = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

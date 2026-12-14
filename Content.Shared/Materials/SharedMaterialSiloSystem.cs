@@ -11,12 +11,12 @@ namespace Content.Shared.Materials;
 
 public abstract class SharedMaterialSiloSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedDeviceLinkSystem DeviceLink = default!;
+    [Dependency] protected SharedDeviceLinkSystem DeviceLink = default!;
 
-    [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
-    [Dependency] private readonly SharedMaterialStorageSystem _materialStorage = default!;
+    [Dependency] private SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private SharedMaterialStorageSystem _materialStorage = default!;
 
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private bool _siloEnabled;
 

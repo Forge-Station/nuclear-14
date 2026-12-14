@@ -11,9 +11,9 @@ public sealed class NocturineNightVisionStatusEffectSystem : EntitySystem
 {
     public const string StatusKey = "NocturineNightVision";
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
 
     private static readonly string[] VisionSlots =
     {

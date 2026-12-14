@@ -14,20 +14,17 @@ namespace Content.Client.Mapping;
 
 public sealed class MappingVisibilityUIController : UIController
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly ILightManager _lightManager = default!;
+    [Dependency] private IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IEyeManager _eyeManager = default!;
+    [Dependency] private ILightManager _lightManager = default!;
 
     private MappingVisibilityWindow? _window;
 
-    [ValidatePrototypeId<TagPrototype>]
     private const string WallTag = "Wall";
 
-    [ValidatePrototypeId<TagPrototype>]
     private const string CableTag = "Cable";
 
-    [ValidatePrototypeId<TagPrototype>]
     private const string DisposalTag = "Disposal";
 
     public void ToggleWindow()

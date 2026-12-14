@@ -21,8 +21,8 @@ namespace Content.Server.PsionicsRecords.Systems;
 /// </summary>
 public sealed class PsionicsRecordsSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly StationRecordsSystem _stationRecords = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private StationRecordsSystem _stationRecords = default!;
 
     public override void Initialize()
     {

@@ -8,7 +8,7 @@ namespace Content.Server.StationEvents.Events;
 
 internal sealed class GlimmerRevenantRule : StationEventSystem<GlimmerRevenantRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     protected override void Started(EntityUid uid, GlimmerRevenantRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

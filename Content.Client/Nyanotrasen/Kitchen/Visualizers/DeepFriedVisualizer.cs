@@ -11,7 +11,7 @@ namespace Content.Client.Kitchen.Visualizers
 {
     public sealed class DeepFriedVisualizerSystem : VisualizerSystem<DeepFriedComponent>
     {
-        [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
         private readonly static string ShaderName = "Crispy";
 
         public override void Initialize()

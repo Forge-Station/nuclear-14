@@ -10,7 +10,7 @@ namespace Content.Server._Forge.Rendering.Cache.Commands;
 [AdminCommand(AdminFlags.Host)]
 public sealed class TexCacheRefreshAllCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     public string Command => "texcacherefreshall";
     public string Description => "Requests texture cache validation from all connected clients.";

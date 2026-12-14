@@ -15,11 +15,11 @@ namespace Content.Server.StationEvents.Events;
 [UsedImplicitly]
 public sealed class AirlockVirusRule : StationEventSystem<AirlockVirusRuleComponent>
 {
-    [Dependency] private readonly AnnouncerSystem _announcer = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private AnnouncerSystem _announcer = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StationSystem _station = default!;
 
     protected override void Started(EntityUid uid, AirlockVirusRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

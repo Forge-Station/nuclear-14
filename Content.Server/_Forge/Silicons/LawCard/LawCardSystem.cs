@@ -21,14 +21,14 @@ namespace Content.Server._Forge.Silicons.LawCard;
 
 public sealed class LawCardSystem : EntitySystem
 {
-    [Dependency] private readonly SiliconLawSystem _laws = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly EuiManager _euiManager = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly AccessSystem _access = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
+    [Dependency] private SiliconLawSystem _laws = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private EuiManager _euiManager = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private AccessSystem _access = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
 
     private readonly Dictionary<EntityUid, LawCardEui> _openEditors = new();
 

@@ -9,7 +9,7 @@ namespace Content.Server.Nutrition
     [AdminCommand(AdminFlags.Debug)]
     public sealed class Hungry : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entities = default!;
+        [Dependency] private IEntityManager _entities = default!;
 
         public string Command => "hungry";
         public string Description => "Makes you hungry.";

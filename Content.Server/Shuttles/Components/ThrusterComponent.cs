@@ -4,7 +4,6 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Shuttles.Components
 {
@@ -62,7 +61,7 @@ namespace Content.Server.Shuttles.Components
         [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
         public TimeSpan NextFire;
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartThrust = "Capacitor";
 
         [DataField]

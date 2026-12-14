@@ -8,8 +8,8 @@ namespace Content.Client.Camera;
 
 public sealed class CameraRecoilSystem : SharedCameraRecoilSystem
 {
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly ContestsSystem _contests = default!;
+    [Dependency] private IConfigurationManager _configManager = default!;
+    [Dependency] private ContestsSystem _contests = default!;
 
     private float _intensity;
 

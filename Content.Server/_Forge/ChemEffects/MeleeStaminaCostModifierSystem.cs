@@ -12,7 +12,7 @@ public sealed class MeleeStaminaCostModifierSystem : EntitySystem
 {
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
     {

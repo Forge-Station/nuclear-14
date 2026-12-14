@@ -17,14 +17,13 @@ namespace Content.Server.Shipyard;
 /// </summary>
 public sealed class ShipyardSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly MapDeleterShuttleSystem _mapDeleterShuttle = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private MapDeleterShuttleSystem _mapDeleterShuttle = default!;
+    [Dependency] private MapSystem _map = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private ShuttleSystem _shuttle = default!;
+    [Dependency] private StationSystem _station = default!;
 
-    [ValidatePrototypeId<TagPrototype>]
     public string DockTag = "DockShipyard";
 
     public bool Enabled;

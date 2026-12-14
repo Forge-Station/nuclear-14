@@ -10,8 +10,8 @@ namespace Content.Client.Flight;
 /// </summary>
 public sealed class FlyingVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private SpriteSystem _spriteSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

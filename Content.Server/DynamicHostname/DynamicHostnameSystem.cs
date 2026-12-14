@@ -13,9 +13,9 @@ namespace Content.Server.DynamicHostname;
 /// </summary>
 public sealed class DynamicHostnameSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IGameMapManager _mapManager = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private IGameMapManager _mapManager = default!;
 
     private string OriginalHostname { get; set; } = string.Empty;
 

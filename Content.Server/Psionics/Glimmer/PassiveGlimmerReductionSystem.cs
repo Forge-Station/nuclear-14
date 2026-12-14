@@ -10,9 +10,9 @@ namespace Content.Server.Psionics.Glimmer;
 /// </summary>
 public sealed class PassiveGlimmerReductionSystem : EntitySystem
 {
-    [Dependency] private readonly GlimmerSystem _glimmerSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private GlimmerSystem _glimmerSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     /// List of glimmer values spaced by minute.
     public List<int> GlimmerValues = new();

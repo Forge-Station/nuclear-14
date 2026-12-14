@@ -10,8 +10,8 @@ namespace Content.Server._Forge.WorldTime;
 // Additional maps never replace this source.
 public sealed class WorldTimeSourceSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
 
     public override void Initialize()
     {
@@ -27,13 +27,13 @@ public sealed class WorldTimeSourceSystem : EntitySystem
         var mapId = _gameTicker.DefaultMap;
 
         if (mapId == MapId.Nullspace
-            || !_mapManager.MapExists(mapId))
+            || !_mapSystem.MapExists(mapId))
         {
             Log.Warning("Unable to select the world time source: the default map does not exist.");
             return;
         }
 
-        var mapUid = _mapManager.GetMapEntityId(mapId);
+        var mapUid = _mapSystem.GetMapOrInvalid(mapId);
 
         if (!HasComp<DayNightCycleComponent>(mapUid)
             && !HasComp<LightCycleComponent>(mapUid))

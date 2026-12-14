@@ -5,7 +5,7 @@ namespace Content.Server.Movement;
 
 public sealed class StressTestMovementSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -36,8 +36,8 @@ public sealed class StressTestMovementSystem : EntitySystem
                 stressTest.Progress -= 1;
             }
 
-            var x = MathF.Sin(stressTest.Progress * MathHelper.TwoPi);
-            var y = MathF.Cos(stressTest.Progress * MathHelper.TwoPi);
+            var x = MathF.Sin(stressTest.Progress * MathF.Tau);
+            var y = MathF.Cos(stressTest.Progress * MathF.Tau);
 
             _transform.SetWorldPosition(transform, stressTest.Origin + new Vector2(x, y) * 5);
         }

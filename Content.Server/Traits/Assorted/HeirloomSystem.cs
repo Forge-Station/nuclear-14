@@ -8,7 +8,7 @@ namespace Content.Server.Traits.Assorted;
 
 public sealed class HeirloomSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private const long HeirloomRepeatDuration = 60;
     private TimeSpan _nextUpdate;

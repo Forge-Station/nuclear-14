@@ -11,8 +11,8 @@ namespace Content.Server.Singularity.EntitySystems;
 
 public sealed class ContainmentFieldSystem : EntitySystem
 {
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

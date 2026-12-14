@@ -1,6 +1,5 @@
 using Content.Shared.Atmos;
 using Content.Shared.Construction.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Atmos.Portable
 {
@@ -51,7 +50,7 @@ namespace Content.Server.Atmos.Portable
         /// <summary>
         ///     The machine part that modifies the maximum internal pressure
         /// </summary>
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartMaxPressure = "MatterBin";
 
         /// <summary>
@@ -76,7 +75,7 @@ namespace Content.Server.Atmos.Portable
         /// <summary>
         ///     The machine part which modifies the speed of <see cref="TransferRate"/>
         /// </summary>
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartTransferRate = "Manipulator";
 
         /// <summary>

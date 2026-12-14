@@ -13,8 +13,8 @@ public sealed class TimedStaminaModifierSystem : EntitySystem
 {
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StaminaSystem _stamina = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
 
     public override void Update(float frameTime)
     {

@@ -10,8 +10,8 @@ namespace Content.Server.Punpun;
 
 public sealed class PunpunSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly ServerMetaDataSystem _meta = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ServerMetaDataSystem _meta = default!;
 
     private (int, string, string, string) _punpunData = (1, string.Empty, string.Empty, string.Empty);
 

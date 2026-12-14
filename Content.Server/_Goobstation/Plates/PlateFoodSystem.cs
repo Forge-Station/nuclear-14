@@ -20,8 +20,8 @@ namespace Content.Goobstation.Server.Plates;
 /// </summary>
 public sealed class PlateFoodSystem : EntitySystem
 {
-    [Dependency] private readonly FoodSystem _food = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private FoodSystem _food = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
     public override void Initialize()
     {

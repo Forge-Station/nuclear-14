@@ -5,7 +5,7 @@ namespace Content.Client.DeltaV.Biscuit;
 
 public sealed class BiscuitSystem : VisualizerSystem<BiscuitVisualsComponent>
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
 
     protected override void OnAppearanceChange(EntityUid uid, BiscuitVisualsComponent component,
         ref AppearanceChangeEvent args)
