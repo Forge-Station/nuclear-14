@@ -24,6 +24,7 @@
   - type: Physics
     bodyType: Dynamic
     fixedRotation: false
+  - type: CEZPhysics # CrystallEdge
   - type: Fixtures
     fixtures:
       fix1:

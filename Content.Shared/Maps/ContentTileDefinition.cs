@@ -119,6 +119,12 @@ namespace Content.Shared.Maps
         [DataField("weather")] public bool Weather = false;
 
         /// <summary>
+        /// Whether this tile is see-through for Z-level rendering (CrystallEdge).
+        /// </summary>
+        [DataField]
+        public bool Transparent = false;
+
+        /// <summary>
         /// Is this tile immune to RCD deconstruct.
         /// </summary>
         [DataField("indestructible")] public bool Indestructible = false;

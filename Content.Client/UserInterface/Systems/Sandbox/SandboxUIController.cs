@@ -150,7 +150,12 @@ public sealed class SandboxUIController : UIController, IOnStateChanged<Gameplay
         _window.ShowMarkersButton.OnPressed += _ => _sandbox.ShowMarkers();
         _window.ShowBbButton.OnPressed += _ => _sandbox.ShowBb();
         _window.MachineLinkingButton.OnPressed += _ => _sandbox.MachineLinking();
+
+        WindowCreated?.Invoke(_window); // Forge-Secrets
     }
+
+    /// <summary>Forge-Secrets: lets other assemblies add their own buttons to a new sandbox window.</summary>
+    public event Action<SandboxWindow>? WindowCreated;
 
     private void CheckSandboxVisibility()
     {

@@ -35,7 +35,13 @@ public sealed class ParallaxOverlay : Overlay
         if (args.MapId == MapId.Nullspace || _entManager.HasComponent<BiomeComponent>(_mapManager.GetMapEntityId(args.MapId)))
             return false;
 
-        return true;
+        // Forge-Secrets: other systems (multi-level maps) may hide the parallax of a map.
+        if (!args.MapUid.IsValid())
+            return true;
+
+        var ev = new ParallaxDrawAttemptEvent(args.Viewport.Eye);
+        _entManager.EventBus.RaiseLocalEvent(args.MapUid, ref ev);
+        return !ev.Cancelled;
     }
 
     protected override void Draw(in OverlayDrawArgs args)

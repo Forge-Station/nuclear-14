@@ -39,6 +39,14 @@ namespace Content.Client.Viewport
 
         public int CurrentRenderScale => _curRenderScale;
 
+        // Forge-Secrets-Start: extension point for renderers living in other assemblies.
+        public static Func<ScalingViewport, IScalingViewportRenderer>? RendererFactory;
+        private IScalingViewportRenderer? _renderer;
+
+        /// <summary>The pixel box the viewport is drawn into.</summary>
+        public UIBox2i DrawBox => GetDrawBox();
+        // Forge-Secrets-End
+
         /// <summary>
         ///     The eye to render.
         /// </summary>
@@ -150,7 +158,12 @@ namespace Content.Client.Viewport
 
             DebugTools.AssertNotNull(_viewport);
 
-            _viewport!.Render();
+            // Forge-Secrets: an optional renderer (multi-level views) may replace the plain render.
+            _renderer ??= RendererFactory?.Invoke(this);
+            if (_renderer != null)
+                _renderer.Render(handle, _viewport!);
+            else
+                _viewport!.Render();
 
             if (_queuedScreenshots.Count != 0)
             {

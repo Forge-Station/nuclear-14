@@ -29,7 +29,7 @@ using System.Linq;
 namespace Content.Shared.RCD.Systems;
 
 [Virtual]
-public class RCDSystem : EntitySystem
+public partial class RCDSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;

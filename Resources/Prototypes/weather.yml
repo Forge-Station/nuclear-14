@@ -1,88 +1,11 @@
-#! Corvax-Change
-
-# - type: weather
-#   id: Ashfall
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: ashfall
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 330
-#   duration: 500
-#   message: weather-ashfall
-
-# - type: weather
-#   id: AshfallLight
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: ashfall_light
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 320
-#   duration: 500
-#   message: weather-ashfall-light
-
-# - type: weather
-#   id: AshfallHeavy
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: ashfall_heavy
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 340
-#   duration: 20
-#   chance: 0
-#   showMessage: true
-#   sender: weather-announcement
-#   message: weather-ashfall-heavy
+#! Corvax / N14 Fallout weather pool (classic WeatherSystem + AutoWeather).
+# Chance weights: higher = more often. Default clears the sky between events.
 
 - type: weather
   id: Default
-  duration: 2400 # Forvax-Change
-  chance: 100 # Forvax-Change
+  duration: 1800
+  chance: 45
   message: weather-default
-
-# - type: weather
-#   id: Fallout
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: fallout
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 340
-#   duration: 500
-#   chance: 0
-#   showMessage: true
-#   sender: weather-announcement
-#   message: weather-fallout
-#   radioactive: true
-
-# - type: weather
-#   id: Hail
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: hail
-#   sound:
-#     path:
-#       /Audio/Effects/Weather/rain.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 300
-#   duration: 500
-#   message: weather-hail
 
 - type: weather
   id: Rain
@@ -96,91 +19,14 @@
       volume: -6
   temperature: 300
   duration: 250
-  chance: 2
+  chance: 8
   message: weather-rain
 
 - type: soundCollection
   id: Rain
   files:
-    - /Audio/Effects/Weather/rain.ogg
-    - /Audio/Effects/Weather/rain2.ogg
-
-# - type: weather
-#   id: Sandstorm
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: sandstorm
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 320
-#   duration: 500
-#   chance: 0
-#   message: weather-sandstorm
-
-# - type: weather
-#   id: SandstormHeavy
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: sandstorm_heavy
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 330
-#   duration: 500
-#   chance: 0
-#   showMessage: true
-#   sender: weather-announcement
-#   message: weather-sandstorm-heavy
-
-# - type: weather
-#   id: SnowfallLight
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: snowfall_light
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 280
-#   duration: 500
-#   message: weather-snowfall-light
-
-# - type: weather
-#   id: SnowfallMedium
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: snowfall_med
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm_weak.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 270
-#   duration: 500
-#   message: weather-snowfall-medium
-
-# - type: weather
-#   id: SnowfallHeavy
-#   sprite:
-#     sprite: /Textures/Effects/weather.rsi
-#     state: snowfall_heavy
-#   sound:
-#     path: /Audio/Effects/Weather/snowstorm.ogg
-#     params:
-#       loop: true
-#       volume: -6
-#   temperature: 260
-#   duration: 500
-#   chance: 0
-#   showMessage: true
-#   sender: weather-announcement
-#   message: weather-snowfall-heavy
+  - /Audio/Effects/Weather/rain.ogg
+  - /Audio/Effects/Weather/rain2.ogg
 
 - type: weather
   id: Storm
@@ -195,6 +41,172 @@
   temperature: 310
   duration: 250
   showMessage: true
-  chance: 1
+  chance: 3
   sender: weather-announcement
   message: weather-storm
+
+- type: weather
+  id: Hail
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: hail
+  sound:
+    path: /Audio/Effects/Weather/rain.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 290
+  duration: 180
+  chance: 2
+  showMessage: true
+  sender: weather-announcement
+  message: weather-hail
+
+- type: weather
+  id: Ashfall
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: ashfall
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 330
+  duration: 300
+  chance: 4
+  showMessage: true
+  sender: weather-announcement
+  message: weather-ashfall
+
+- type: weather
+  id: AshfallLight
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: ashfall_light
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 320
+  duration: 360
+  chance: 5
+  message: weather-ashfall-light
+
+- type: weather
+  id: AshfallHeavy
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: ashfall_heavy
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 340
+  duration: 200
+  chance: 2
+  showMessage: true
+  sender: weather-announcement
+  message: weather-ashfall-heavy
+
+- type: weather
+  id: Fallout
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: fallout
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 340
+  duration: 280
+  chance: 3
+  showMessage: true
+  sender: weather-announcement
+  message: weather-fallout
+  radioactive: true
+  rads: 1.0
+
+- type: weather
+  id: Sandstorm
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: sandstorm
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 320
+  duration: 280
+  chance: 5
+  showMessage: true
+  sender: weather-announcement
+  message: weather-sandstorm
+
+- type: weather
+  id: SandstormHeavy
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: sandstorm_heavy
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 330
+  duration: 220
+  chance: 2
+  showMessage: true
+  sender: weather-announcement
+  message: weather-sandstorm-heavy
+
+- type: weather
+  id: SnowfallLight
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: snowfall_light
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 280
+  duration: 360
+  chance: 2
+  message: weather-snowfall-light
+
+- type: weather
+  id: SnowfallMedium
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: snowfall_med
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 270
+  duration: 300
+  chance: 2
+  message: weather-snowfall-medium
+
+- type: weather
+  id: SnowfallHeavy
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: snowfall_heavy
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 260
+  duration: 240
+  chance: 1
+  showMessage: true
+  sender: weather-announcement
+  message: weather-snowfall-heavy

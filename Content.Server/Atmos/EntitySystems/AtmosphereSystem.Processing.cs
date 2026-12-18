@@ -159,6 +159,27 @@ namespace Content.Server.Atmos.EntitySystems
                 {
                     RemoveActiveTile(atmos, tile);
                     atmos.Tiles.Remove(tile.GridIndices);
+
+                    // Forge-Change: unlink the trimmed tile from its neighbours. Left linked, a neighbour still in the
+                    // grid can reach it while equalizing, and a later revalidation of another tile next to it clears only
+                    // one side of their link, which trips the adjacency assert in EqualizePressureInZone. Happens when
+                    // a whole area of floor is removed over a few ticks (z-level collapse).
+                    for (var i = 0; i < Atmospherics.Directions; i++)
+                    {
+                        if (tile.AdjacentTiles[i] is { } adjacent)
+                        {
+                            var opposite = i.ToOppositeIndex();
+                            if (adjacent.AdjacentTiles[opposite] == tile)
+                            {
+                                adjacent.AdjacentTiles[opposite] = null;
+                                adjacent.AdjacentBits &= ~(AtmosDirection) (1 << opposite);
+                            }
+                        }
+
+                        tile.AdjacentTiles[i] = null;
+                    }
+
+                    tile.AdjacentBits = AtmosDirection.Invalid;
                 }
             }
 

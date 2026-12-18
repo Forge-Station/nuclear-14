@@ -14,7 +14,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.Physics.Controllers
 {
-    public sealed class MoverController : SharedMoverController
+    public sealed partial class MoverController : SharedMoverController
     {
         [Dependency] private readonly ThrusterSystem _thruster = default!;
         [Dependency] private readonly SharedTransformSystem _xformSystem = default!;

@@ -56,7 +56,10 @@ public sealed partial class StencilOverlay : Overlay
             _blep = _clyde.CreateRenderTarget(args.Viewport.Size, new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8Srgb), name: "overlay-stencil"); // #Forge-Change
         }
 
-        if (_entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
+        // Forge-Secrets: a map whose weather another system draws is left to it, never both.
+        var overridden = new WeatherOverriddenEvent();
+        _entManager.EventBus.RaiseLocalEvent(mapUid, ref overridden);
+        if (!overridden.Overridden && _entManager.TryGetComponent<WeatherComponent>(mapUid, out var comp))
         {
             var maskPrepared = false; // #Forge-Change: one mask preparation for all weather effects.
             foreach (var (proto, weather) in comp.Weather)

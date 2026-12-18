@@ -21,7 +21,8 @@
   - type: Tag
     tags:
     - Wall
-  - type: IsRoof
+  - type: CEZSupport # holds up the floor of the z-level above
+  # IsRoof removed: walls alone are not a roof. Place N14Roof* / RoofMarker / floor above (CE Z).
   - type: Sprite
     drawdepth: Walls
   - type: Icon

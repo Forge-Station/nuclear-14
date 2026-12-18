@@ -16,3 +16,9 @@ weather-storm = Storm is approaching.
 
 weather-sandstorm-extreme = Extreme sandstorm is approaching.
 weather-snowfall-extreme = Extreme snowfall is approaching.
+weather-dust-light = A dusty haze is rolling in.
+weather-dust-devil = A dust devil is kicking up.
+weather-rad-rain = Radioactive rain is approaching. [color=red]Seek shelter![/color]
+weather-wasteland-haze = A wasteland haze is settling in.
+
+tiles-zlevel-deck = open deck (no roof)
