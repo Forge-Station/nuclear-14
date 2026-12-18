@@ -19,5 +19,6 @@ weather-dust-light = Надвигается пыльная мгла.
 weather-dust-devil = Надвигается пыльный вихрь.
 weather-rad-rain = Надвигается радиоактивный дождь. [color=red]Найдите укрытие![/color]
 weather-wasteland-haze = Надвигается пустынная дымка.
+weather-fallout = Надвигаются радиоактивные осадки. [color=red]Найдите укрытие![/color]
 
 tiles-zlevel-deck = открытый настил (без крыши)
