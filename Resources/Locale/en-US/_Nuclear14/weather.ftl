@@ -23,7 +23,6 @@ weather-wasteland-haze = A wasteland haze is settling in.
 
 tiles-zlevel-deck = open deck (no roof)
 # Forge-Change-Start
-weather-snowfall-extreme = Extreme snowfall is approaching.
 weather-radioactive-particles = Radioactive fallout is approaching. Seek shelter immediately.
 weather-radioactive-rain = Radioactive rain is approaching. Seek shelter immediately.
 # Forge-Change-End
