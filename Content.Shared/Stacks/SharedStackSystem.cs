@@ -68,6 +68,7 @@ namespace Content.Shared.Stacks
                 return;
 
             args.Handled = true;
+            args.SuppressInteractionEffect = true; // #Forge-Change
 
             // interaction is done, the rest is just generating a pop-up
 

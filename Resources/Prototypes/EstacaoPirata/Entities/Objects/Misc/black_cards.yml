@@ -41,6 +41,11 @@
     - 0,0,0,1 #Modified for N14
   - type: CardStack
   - type: StripMenuHidden
+  #Forge-Change-Start
+  - type: Tag
+    tags:
+    - IgnoreInteractionParticle
+  #Forge-Change-End
   - type: ContainerContainer # Frontier
     containers: # Frontier
       cardstack-container: !type:Container # Frontier
@@ -188,6 +193,11 @@
       state: singlecard_down_black
     flipped: true
   - type: StripMenuHidden
+  #Forge-Change-Start
+  - type: Tag
+    tags:
+    - IgnoreInteractionParticle
+  #Forge-Change-End
 
 # region Black Cards
 

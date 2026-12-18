@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Forge.Interaction; // #Forge-Change
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -44,6 +45,7 @@ namespace Content.Shared.Storage.EntitySystems;
 public abstract partial class SharedStorageSystem : EntitySystem
 {
     [Dependency] private   IConfigurationManager _cfg = default!;
+    [Dependency] private   InteractionEffectSystem _effects = default!; // #Forge-Change
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private   IPrototypeManager _prototype = default!;
     [Dependency] protected IRobustRandom Random = default!;
@@ -381,7 +383,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (HasComp<PlaceableSurfaceComponent>(uid))
             return;
 
-        PlayerInsertHeldEntity(uid, args.User, storageComp);
+        args.SuppressInteractionEffect = !PlayerInsertHeldEntity(uid, args.User, storageComp); // #Forge-Change
         // Always handle it, even if insertion fails.
         // We don't want to trigger any AfterInteract logic here.
         // Example issue would be placing wires if item doesn't fit in backpack.
@@ -626,8 +628,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
     /// </summary>
     private void OnInteractWithItem(StorageInteractWithItemEvent msg, EntitySessionEventArgs args)
     {
+        // #Forge-Change-Start
+        var attempt = new InteractionEffectId(InteractionInput.Storage, msg.InteractionId, 0, msg.InteractedItemUid);
         if (!ValidateInput(args, msg.StorageUid, msg.InteractedItemUid, out var player, out var storage, out var item))
+        {
+            _effects.Reject(args.SenderSession, attempt);
             return;
+        }
+        // #Forge-Change-End
 
         // If the user's active hand is empty, try pick up the item.
         if (player.Comp.ActiveHandEntity == null)
@@ -637,8 +645,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
                 LogImpact.Low,
                 $"{ToPrettyString(player):player} is attempting to take {ToPrettyString(item):item} out of {ToPrettyString(storage):storage}");
 
-            if (_sharedHandsSystem.TryPickupAnyHand(player, item, handsComp: player.Comp)
-                && storage.Comp.StorageRemoveSound != null)
+            // #Forge-Change-Start
+            var pickedUp = _sharedHandsSystem.TryPickupAnyHand(player, item, handsComp: player.Comp);
+            _effects.Finish(args.SenderSession, attempt, player, item, pickedUp);
+            if (pickedUp && storage.Comp.StorageRemoveSound != null)
+            // #Forge-Change-End
             {
                 Audio.PlayPredicted(storage.Comp.StorageRemoveSound, storage, player, _audioParams);
             }
@@ -646,6 +657,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
             return;
         }
 
+        _effects.Reject(args.SenderSession, attempt); // #Forge-Change
         _adminLog.Add(
             LogType.Storage,
             LogImpact.Low,

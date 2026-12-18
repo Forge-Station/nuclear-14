@@ -13,7 +13,7 @@ using Content.Shared.CCVar;
 
 namespace Content.Client.DoAfter;
 
-public sealed class DoAfterOverlay : Overlay
+public sealed partial class DoAfterOverlay : Overlay // #Forge-Change
 {
     private readonly IEntityManager _entManager;
     private readonly IGameTiming _timing;
@@ -22,6 +22,7 @@ public sealed class DoAfterOverlay : Overlay
     private readonly SharedTransformSystem _transform;
     private readonly MetaDataSystem _meta;
     private readonly ProgressColorSystem _progressColor;
+    private readonly SpriteSystem _sprites; // #Forge-Change
 
     private readonly Texture _barTexture;
     private readonly ShaderInstance _unshadedShader;
@@ -49,7 +50,10 @@ public sealed class DoAfterOverlay : Overlay
         _meta = _entManager.EntitySysManager.GetEntitySystem<MetaDataSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
         var sprite = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/progress_bar.rsi"), "icon");
-        _barTexture = _entManager.EntitySysManager.GetEntitySystem<SpriteSystem>().Frame0(sprite);
+        // #Forge-Change-Start
+        _sprites = _entManager.System<SpriteSystem>();
+        _barTexture = _sprites.Frame0(sprite);
+        // #Forge-Change-End
 
         _unshadedShader = protoManager.Index<ShaderPrototype>("unshaded").Instance();
         _useModernHUD = _cfg.GetCVar(CCVars.ModernProgressBar);
@@ -122,7 +126,14 @@ public sealed class DoAfterOverlay : Overlay
 
                 // Use the sprite itself if we know its bounds. This means short or tall sprites don't get overlapped
                 // by the bar.
-                float yOffset = sprite.Bounds.Height / 2f + 0.05f;
+                // #Forge-Change-Start
+                var age = time - doAfter.StartTime;
+                alpha *= GetBarAlpha(age, doAfter.Args.Delay, doAfter.CancelledTime != null);
+                if (alpha <= 0f)
+                    continue;
+
+                var yOffset = GetBarOffset(age, _sprites.GetLocalBounds((uid, sprite)).Height);
+                // #Forge-Change-End
 
                 // Position above the entity (we've already applied the matrix transform to the entity itself)
                 // Offset by the texture size for every do_after we have.
@@ -130,7 +141,7 @@ public sealed class DoAfterOverlay : Overlay
                     yOffset / scale + offset / EyeManager.PixelsPerMeter * scale);
 
                 // Draw the underlying bar texture
-                handle.DrawTexture(_barTexture, position);
+                handle.DrawTexture(_barTexture, position, Color.White.WithAlpha(alpha)); // #Forge-Change
 
                 Color color;
                 float elapsedRatio;
@@ -173,7 +184,7 @@ public sealed class DoAfterOverlay : Overlay
                     boxInner = boxInner.Translated(position);
 
                     handle.DrawRect(box, color);
-                    handle.DrawRect(boxInner, Color.InterpolateBetween(color, Color.White, 0.5f));
+                    handle.DrawRect(boxInner, Color.InterpolateBetween(color, Color.White, 0.5f).WithAlpha(color.A)); // #Forge-Change
                 }
                 else
                 {
