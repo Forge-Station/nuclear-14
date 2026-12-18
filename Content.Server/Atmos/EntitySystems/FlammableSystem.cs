@@ -454,7 +454,8 @@ namespace Content.Server.Atmos.EntitySystems
                     _ignitionSourceSystem.SetIgnited((uid, source));
 
                     if (TryComp(uid, out TemperatureComponent? temp))
-                        _temperatureSystem.ChangeHeat(uid, 12500 * flammable.FireStacks, false, temp);
+                        _temperatureSystem.ChangeHeat(uid, 12500 * flammable.FireStacks, temperature: temp,
+                            maxTemperature: flammable.MaxBurnTemperature); // #Forge-Change
 
                     var multiplier = 1f;
                     if (!flammable.IgnoreFireProtection)
