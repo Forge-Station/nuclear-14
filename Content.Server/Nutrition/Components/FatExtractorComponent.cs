@@ -4,7 +4,6 @@ using Content.Shared.Nutrition.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Nutrition.Components;
 
@@ -36,7 +35,7 @@ public sealed partial class FatExtractorComponent : Component
     /// <summary>
     ///     Which machine part affects the nutrition rate
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+    [DataField]
     public string MachinePartNutritionRate = "Manipulator";
 
     /// <summary>
@@ -62,7 +61,7 @@ public sealed partial class FatExtractorComponent : Component
     /// <summary>
     ///     Meat spawned by the extractor.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField]
     public string MeatPrototype = "FoodMeat";
 
     /// <summary>

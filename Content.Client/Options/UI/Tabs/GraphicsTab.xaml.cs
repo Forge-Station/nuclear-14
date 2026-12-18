@@ -23,7 +23,7 @@ namespace Content.Client.Options.UI.Tabs
             2f
         };
 
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
 
         public GraphicsTab()
         {

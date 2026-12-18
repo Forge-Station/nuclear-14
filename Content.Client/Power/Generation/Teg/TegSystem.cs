@@ -15,7 +15,6 @@ namespace Content.Client.Power.Generation.Teg;
 /// <seealso cref="TegCirculatorComponent"/>
 public sealed class TegSystem : EntitySystem
 {
-    [ValidatePrototypeId<EntityPrototype>]
     private const string ArrowPrototype = "TegCirculatorArrow";
 
     public override void Initialize()
@@ -25,6 +24,6 @@ public sealed class TegSystem : EntitySystem
 
     private void CirculatorExamined(EntityUid uid, TegCirculatorComponent component, ClientExaminedEvent args)
     {
-        Spawn(ArrowPrototype, new EntityCoordinates(uid, 0, 0));
+        SpawnAttachedTo(ArrowPrototype, new EntityCoordinates(uid, 0, 0));
     }
 }

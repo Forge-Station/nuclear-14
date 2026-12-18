@@ -46,7 +46,7 @@ public sealed partial class DungeonJob
 
             if (biomeSystem.TryGetEntity(node, biomeComp, grid, out var entityProto))
             {
-                var ent = _entManager.SpawnEntity(entityProto, new EntityCoordinates(gridUid, node + grid.TileSizeHalfVector));
+                var ent = _entManager.SpawnAttachedTo(entityProto, new EntityCoordinates(gridUid, node + grid.TileSizeHalfVector));
                 var xform = xformQuery.Get(ent);
 
                 if (!xform.Comp.Anchored)

@@ -5,7 +5,7 @@ namespace Content.Server._Forge.Metabolism;
 
 public sealed partial class MetabolismModifierSystem : EntitySystem
 {
-    [Dependency] private readonly VomitSystem _vomit = default!;
+    [Dependency] private VomitSystem _vomit = default!;
 
     public override void Initialize()
     {

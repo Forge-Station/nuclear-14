@@ -7,9 +7,9 @@ namespace Content.Server._Forge.Structures.BallisticCover;
 /// Captures the original list before handlers that replace it entirely.
 /// A separate system allows ordering around LamiaSystem without cyclic dependencies.
 /// </summary>
-public sealed class BallisticCoverHitscanCaptureSystem : EntitySystem
+public sealed partial class BallisticCoverHitscanCaptureSystem : EntitySystem
 {
-    [Dependency] private readonly BallisticCoverSystem _cover = default!;
+    [Dependency] private BallisticCoverSystem _cover = default!;
 
     public override void Initialize()
     {

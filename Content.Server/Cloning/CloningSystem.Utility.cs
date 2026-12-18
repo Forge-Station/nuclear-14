@@ -34,7 +34,7 @@ public sealed partial class CloningSystem
     internal void TransferMindToClone(EntityUid mindId, MindComponent mind)
     {
         if (!ClonesWaitingForMind.TryGetValue(mind, out var entity)
-            || !EntityManager.EntityExists(entity)
+            || !Exists(entity)
             || !TryComp<MindContainerComponent>(entity, out var mindComp)
             || mindComp.Mind != null)
             return;
@@ -46,11 +46,11 @@ public sealed partial class CloningSystem
     private void HandleMindAdded(EntityUid uid, BeingClonedComponent clonedComponent, MindAddedMessage message)
     {
         if (clonedComponent.Parent == EntityUid.Invalid
-            || !EntityManager.EntityExists(clonedComponent.Parent)
+            || !Exists(clonedComponent.Parent)
             || !TryComp<CloningPodComponent>(clonedComponent.Parent, out var cloningPodComponent)
             || uid != cloningPodComponent.BodyContainer.ContainedEntity)
         {
-            EntityManager.RemoveComponent<BeingClonedComponent>(uid);
+            RemComp<BeingClonedComponent>(uid);
             return;
         }
         UpdateStatus(clonedComponent.Parent, CloningPodStatus.Cloning, cloningPodComponent);
@@ -155,7 +155,7 @@ public sealed partial class CloningSystem
             return;
 
         var entity = clonePod.BodyContainer.ContainedEntity.Value;
-        EntityManager.RemoveComponent<BeingClonedComponent>(entity);
+        RemComp<BeingClonedComponent>(entity);
         _containerSystem.Remove(entity, clonePod.BodyContainer);
         clonePod.CloningProgress = 0f;
         clonePod.UsedBiomass = 0;
@@ -186,7 +186,7 @@ public sealed partial class CloningSystem
         if (HasComp<EmaggedComponent>(uid))
         {
             _audio.PlayPvs(clonePod.ScreamSound, uid);
-            Spawn(clonePod.MobSpawnId, Transform(uid).Coordinates);
+            SpawnAttachedTo(clonePod.MobSpawnId, Transform(uid).Coordinates);
         }
 
         if (!HasComp<EmaggedComponent>(uid))

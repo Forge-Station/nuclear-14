@@ -8,12 +8,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.StatusEffect
 {
-    public sealed class StatusEffectsSystem : EntitySystem
+    public sealed partial class StatusEffectsSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IComponentFactory _componentFactory = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly AlertsSystem _alertsSystem = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IComponentFactory _componentFactory = default!;
+        [Dependency] private IGameTiming _gameTiming = default!;
+        [Dependency] private AlertsSystem _alertsSystem = default!;
 
         public override void Initialize()
         {
@@ -112,9 +112,9 @@ namespace Content.Shared.StatusEffect
             if (TryAddStatusEffect(uid, key, time, refresh, status))
             {
                 // If they already have the comp, we just won't bother updating anything.
-                if (!EntityManager.HasComponent<T>(uid))
+                if (!HasComp<T>(uid))
                 {
-                    var comp = EntityManager.AddComponent<T>(uid);
+                    var comp = AddComp<T>(uid);
                     status.ActiveEffects[key].RelevantComponent = _componentFactory.GetComponentName(comp.GetType());
                 }
                 return true;
@@ -141,9 +141,9 @@ namespace Content.Shared.StatusEffect
                 return false;
 
             // If they already have the comp, we just won't bother updating anything.
-            if (!EntityManager.HasComponent(uid, component.GetType()))
+            if (!HasComp(uid, component.GetType()))
             {
-                EntityManager.AddComponent(uid, component);
+                AddComp(uid, component);
                 status.ActiveEffects[key].RelevantComponent = _componentFactory.GetComponentName(component.GetType());
             }
 
@@ -159,10 +159,10 @@ namespace Content.Shared.StatusEffect
             if (TryAddStatusEffect(uid, key, time, refresh, status))
             {
                 // If they already have the comp, we just won't bother updating anything.
-                if (!EntityManager.HasComponent(uid, _componentFactory.GetRegistration(component).Type))
+                if (!HasComp(uid, _componentFactory.GetRegistration(component).Type))
                 {
                     var newComponent = (Component) _componentFactory.GetComponent(component);
-                    EntityManager.AddComponent(uid, newComponent);
+                    AddComp(uid, newComponent);
                     status.ActiveEffects[key].RelevantComponent = component;
                 }
                 return true;
@@ -296,7 +296,7 @@ namespace Content.Shared.StatusEffect
                 && _componentFactory.TryGetRegistration(state.RelevantComponent, out var registration))
             {
                 var type = registration.Type;
-                EntityManager.RemoveComponent(uid, type);
+                RemComp(uid, type);
             }
 
             if (proto.Alert != null)

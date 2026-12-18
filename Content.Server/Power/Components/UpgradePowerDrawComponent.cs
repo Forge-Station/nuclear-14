@@ -1,6 +1,5 @@
 ﻿using Content.Server.Construction.Components;
 using Content.Shared.Construction.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Power.Components;
 
@@ -22,7 +21,7 @@ public sealed partial class UpgradePowerDrawComponent : Component
     /// <summary>
     ///     The machine part that affects the power draw.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>)), ViewVariables(VVAccess.ReadWrite)]
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
     public string MachinePartPowerDraw = "Capacitor";
 
     /// <summary>

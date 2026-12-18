@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using System.Linq;
 using System.Numerics;
 using Content.Shared._Forge.Fire;
@@ -24,7 +25,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Fire;
 
-public sealed class SurfaceFireSystem : EntitySystem
+public sealed partial class SurfaceFireSystem : EntitySystem
 {
     private static readonly TimeSpan SurfaceFireUpdateInterval = TimeSpan.FromSeconds(0.5);
 
@@ -37,17 +38,16 @@ public sealed class SurfaceFireSystem : EntitySystem
 
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
-    [Dependency] private readonly FireExposureSystem _fireExposure = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SurfaceVaporSystem _vapor = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private FireExposureSystem _fireExposure = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SurfaceVaporSystem _vapor = default!;
+    [Dependency] private TagSystem _tags = default!;
 
     private TimeSpan _nextSurfaceFireUpdate;
 
@@ -92,7 +92,7 @@ public sealed class SurfaceFireSystem : EntitySystem
         SurfaceFireOnTriggerComponent pattern,
         EntityUid? source = null)
     {
-        var originTile = origin.GetTileRef(EntityManager, _mapManager);
+        var originTile = origin.GetTileRef(EntityManager);
         if (originTile is not { } center ||
             !TryComp<MapGridComponent>(center.GridUid, out var grid))
         {
@@ -216,7 +216,7 @@ public sealed class SurfaceFireSystem : EntitySystem
         var fireQuery = EntityQueryEnumerator<SurfaceFireComponent>();
         while (fireQuery.MoveNext(out var uid, out var fire))
         {
-            var tile = Transform(uid).Coordinates.GetTileRef(EntityManager, _mapManager);
+            var tile = Transform(uid).Coordinates.GetTileRef(EntityManager);
             if (tile is not { } tileRef || tileRef.Tile.IsEmpty || TileBlocksFire(tileRef))
             {
                 QueueDel(uid);
@@ -274,7 +274,7 @@ public sealed class SurfaceFireSystem : EntitySystem
         out EntityUid fireUid)
     {
         fireUid = EntityUid.Invalid;
-        var tile = coordinates.GetTileRef(EntityManager, _mapManager);
+        var tile = coordinates.GetTileRef(EntityManager);
         if (tile is not { } tileRef || tileRef.Tile.IsEmpty || !TryComp<MapGridComponent>(tileRef.GridUid, out var grid))
             return false;
 
@@ -295,7 +295,7 @@ public sealed class SurfaceFireSystem : EntitySystem
             return true;
         }
 
-        fireUid = Spawn(prototype, _map.ToCenterCoordinates(tileRef, grid));
+        fireUid = SpawnAttachedTo(prototype, _map.ToCenterCoordinates(tileRef, grid));
         var fire = Comp<SurfaceFireComponent>(fireUid);
         var spawnTime = _timing.CurTime;
         fire.FirePrototype = prototype;

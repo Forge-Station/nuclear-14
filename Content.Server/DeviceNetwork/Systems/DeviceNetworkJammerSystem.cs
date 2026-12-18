@@ -4,7 +4,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.DeviceNetwork.Systems;
 
-public sealed class DeviceNetworkJammerSystem : EntitySystem
+public sealed partial class DeviceNetworkJammerSystem : EntitySystem
 {
     [Dependency] private TransformSystem _transform = default!;
     public override void Initialize()
@@ -26,8 +26,8 @@ public sealed class DeviceNetworkJammerSystem : EntitySystem
             if (!jammerComp.JammableNetworks.Contains(ev.NetworkId))
                 continue;
 
-            if (jammerXform.Coordinates.InRange(EntityManager, _transform, ev.SenderTransform.Coordinates, jammerComp.Range)
-                || jammerXform.Coordinates.InRange(EntityManager, _transform, xform.Coordinates, jammerComp.Range))
+            if (_transform.InRange(jammerXform.Coordinates, ev.SenderTransform.Coordinates, jammerComp.Range)
+                || _transform.InRange(jammerXform.Coordinates, xform.Coordinates, jammerComp.Range))
             {
                 ev.Cancel();
                 return;

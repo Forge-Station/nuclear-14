@@ -9,8 +9,8 @@ namespace Content.Server._NC.SpawnWhenOpened;
 
 public sealed partial class SpawnWhenOpenedSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

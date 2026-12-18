@@ -1,3 +1,4 @@
+using Content.Shared.Maps;
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Administration;
@@ -15,6 +16,7 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem : EntitySystem
 {
+
     /// <summary>
     ///     This is the main explosion generating function.
     /// </summary>
@@ -47,8 +49,8 @@ public sealed partial class ExplosionSystem : EntitySystem
         var (localGrids, referenceGrid, maxDistance) = GetLocalGrids(epicenter, totalIntensity, slope, maxIntensity);
 
         // get the epicenter tile indices
-        if (_mapManager.TryFindGridAt(epicenter, out var gridUid, out var candidateGrid) &&
-            candidateGrid.TryGetTileRef(candidateGrid.WorldToTile(epicenter.Position), out var tileRef) &&
+        if (_mapSystem.TryFindGridAt(epicenter, out var gridUid, out var candidateGrid) &&
+            _mapSystem.TryGetTileRef(gridUid, candidateGrid, _mapSystem.WorldToTile(gridUid, candidateGrid, epicenter.Position), out var tileRef) &&
             !tileRef.Tile.IsEmpty)
         {
             epicentreGrid = gridUid;
@@ -57,7 +59,7 @@ public sealed partial class ExplosionSystem : EntitySystem
         else if (referenceGrid != null)
         {
             // reference grid defines coordinate system that the explosion in space will use
-            initialTile = Comp<MapGridComponent>(referenceGrid.Value).WorldToTile(epicenter.Position);
+            initialTile = _mapSystem.WorldToTile(referenceGrid.Value, Comp<MapGridComponent>(referenceGrid.Value), epicenter.Position);
         }
         else
         {
@@ -277,7 +279,7 @@ public sealed partial class ExplosionSystem : EntitySystem
         // diameter x diameter sized box, use a smaller box with radius sized sides:
         var box = Box2.CenteredAround(epicenter.Position, new Vector2(radius, radius));
 
-        foreach (var grid in _mapManager.FindGridsIntersecting(epicenter.MapId, box))
+        foreach (var grid in _mapSystem.FindGridsIntersecting(epicenter.MapId, box))
         {
             if (TryComp(grid.Owner, out PhysicsComponent? physics) && physics.Mass > mass)
             {
@@ -297,7 +299,7 @@ public sealed partial class ExplosionSystem : EntitySystem
 
         radius *= 4;
         box = Box2.CenteredAround(epicenter.Position, new Vector2(radius, radius));
-        var mapGrids = _mapManager.FindGridsIntersecting(epicenter.MapId, box).ToList();
+        var mapGrids = _mapSystem.FindGridsIntersecting(epicenter.MapId, box).ToList();
         var grids = mapGrids.Select(x => x.Owner).ToList();
 
         if (referenceGrid != null)

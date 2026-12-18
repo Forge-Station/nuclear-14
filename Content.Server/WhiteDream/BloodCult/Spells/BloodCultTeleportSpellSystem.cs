@@ -9,14 +9,14 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Spells;
 
-public sealed class BloodCultTeleportSpellSystem : EntitySystem
+public sealed partial class BloodCultTeleportSpellSystem : EntitySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly CultRuneBaseSystem _cultRune = default!;
-    [Dependency] private readonly CultRuneTeleportSystem _runeTeleport = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private CultRuneBaseSystem _cultRune = default!;
+    [Dependency] private CultRuneTeleportSystem _runeTeleport = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

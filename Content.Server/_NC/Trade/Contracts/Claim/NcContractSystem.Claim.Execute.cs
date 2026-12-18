@@ -7,7 +7,7 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class NcContractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
 
     private bool TryExecuteClaimTakePlan(
         ClaimContext ctx,

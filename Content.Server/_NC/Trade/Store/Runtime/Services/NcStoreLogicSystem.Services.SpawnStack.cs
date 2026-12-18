@@ -202,7 +202,7 @@ public sealed partial class NcStoreLogicSystem
 
             try
             {
-                spawned = _sys._ents.SpawnEntity(productEntity, userCoords);
+                spawned = _sys._ents.SpawnAttachedTo(productEntity, userCoords);
                 return true;
             }
             catch (Exception e)

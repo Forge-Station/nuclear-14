@@ -109,7 +109,7 @@ public sealed partial class LoadoutPreferenceSelector : Control
         if (!entities.TryGetValue(loadout.ID + 0, out var dummyLoadoutItem))
         {
             // Get the first item in the loadout to be the preview
-            dummyLoadoutItem = entityManager.SpawnEntity(loadout.Items.First(), MapCoordinates.Nullspace);
+            dummyLoadoutItem = entityManager.Spawn(loadout.Items.First(), MapCoordinates.Nullspace);
             entities.Add(loadout.ID + 0, dummyLoadoutItem);
 
             // Create a sprite preview of the loadout item

@@ -4,9 +4,9 @@ using Robust.Shared.Random;
 namespace Content.Server._Forge.Paper;
 
 /// <summary>Assign a persistent sheet identity once, including copies spawned outside a printer.</summary>
-public sealed class PaperSurfaceSystem : EntitySystem
+public sealed partial class PaperSurfaceSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
     public override void Initialize()
     {
         base.Initialize();

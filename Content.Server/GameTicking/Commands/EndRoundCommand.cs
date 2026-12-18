@@ -1,4 +1,5 @@
-﻿using Content.Server.Administration;
+﻿using Robust.Shared.IoC;
+using Content.Server.Administration;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 
@@ -13,7 +14,7 @@ namespace Content.Server.GameTicking.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            var ticker = EntitySystem.Get<GameTicker>();
+            var ticker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
 
             if (ticker.RunLevel != GameRunLevel.InRound)
             {

@@ -13,10 +13,11 @@ namespace Content.Shared.Parallax.Biomes;
 
 public abstract partial class SharedBiomeSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager ProtoManager = default!;
-    [Dependency] private readonly ISerializationManager _serManager = default!;
-    [Dependency] protected readonly ITileDefinitionManager TileDefManager = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] protected IPrototypeManager ProtoManager = default!;
+    [Dependency] private ISerializationManager _serManager = default!;
+    [Dependency] protected ITileDefinitionManager TileDefManager = default!;
+    [Dependency] private TileSystem _tile = default!;
 
     protected const byte ChunkSize = 8;
 
@@ -69,7 +70,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
 
     public bool TryGetBiomeTile(EntityUid uid, MapGridComponent grid, Vector2i indices, [NotNullWhen(true)] out Tile? tile)
     {
-        if (grid.TryGetTileRef(indices, out var tileRef) && !tileRef.Tile.IsEmpty)
+        if (_mapSystem.TryGetTileRef(uid, grid, indices, out var tileRef) && !tileRef.Tile.IsEmpty)
         {
             tile = tileRef.Tile;
             return true;
@@ -89,7 +90,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     /// </summary>
     public bool TryGetBiomeTile(Vector2i indices, List<IBiomeLayer> layers, int seed, MapGridComponent? grid, [NotNullWhen(true)] out Tile? tile)
     {
-        if (grid?.TryGetTileRef(indices, out var tileRef) == true && !tileRef.Tile.IsEmpty)
+        if (grid != null && _mapSystem.TryGetTileRef(grid.Owner, grid, indices, out var tileRef) && !tileRef.Tile.IsEmpty)
         {
             tile = tileRef.Tile;
             return true;

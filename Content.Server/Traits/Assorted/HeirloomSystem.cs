@@ -6,9 +6,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Traits.Assorted;
 
-public sealed class HeirloomSystem : EntitySystem
+public sealed partial class HeirloomSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private const long HeirloomRepeatDuration = 60;
     private TimeSpan _nextUpdate;
@@ -28,7 +28,7 @@ public sealed class HeirloomSystem : EntitySystem
         if (_nextUpdate > _gameTiming.CurTime)
             return;
 
-        var query = EntityManager.EntityQueryEnumerator<HeirloomHaverComponent>();
+        var query = EntityQueryEnumerator<HeirloomHaverComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
             var children = RecursiveGetAllChildren(uid);

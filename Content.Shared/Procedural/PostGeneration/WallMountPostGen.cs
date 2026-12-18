@@ -1,6 +1,5 @@
 using Content.Shared.Maps;
 using Content.Shared.Storage;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Procedural.PostGeneration;
 
@@ -9,7 +8,7 @@ namespace Content.Shared.Procedural.PostGeneration;
 /// </summary>
 public sealed partial class WallMountPostGen : IPostDunGen
 {
-    [DataField("tile", customTypeSerializer:typeof(PrototypeIdSerializer<ContentTileDefinition>))]
+    [DataField("tile")]
     public string Tile = "FloorSteel";
 
     [DataField("spawns")]

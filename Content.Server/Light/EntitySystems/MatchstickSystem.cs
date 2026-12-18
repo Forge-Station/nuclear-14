@@ -14,14 +14,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Light.EntitySystems
 {
-    public sealed class MatchstickSystem : SharedMatchstickSystem
+    public sealed partial class MatchstickSystem : SharedMatchstickSystem
     {
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedItemSystem _item = default!;
-        [Dependency] private readonly SharedPointLightSystem _lights = default!;
-        [Dependency] private readonly TransformSystem _transformSystem = default!;
+        [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedItemSystem _item = default!;
+        [Dependency] private SharedPointLightSystem _lights = default!;
+        [Dependency] private TransformSystem _transformSystem = default!;
 
         private readonly HashSet<Entity<MatchstickComponent>> _litMatches = new();
 
@@ -107,7 +107,7 @@ namespace Content.Server.Light.EntitySystems
                 _lights.SetEnabled(uid, component.CurrentState == SmokableState.Lit, pointLightComponent);
             }
 
-            if (EntityManager.TryGetComponent(uid, out ItemComponent? item))
+            if (TryComp(uid, out ItemComponent? item))
             {
                 switch (component.CurrentState)
                 {
@@ -120,7 +120,7 @@ namespace Content.Server.Light.EntitySystems
                 }
             }
 
-            if (EntityManager.TryGetComponent(uid, out AppearanceComponent? appearance))
+            if (TryComp(uid, out AppearanceComponent? appearance))
             {
                 _appearance.SetData(uid, SmokingVisuals.Smoking, component.CurrentState, appearance);
             }

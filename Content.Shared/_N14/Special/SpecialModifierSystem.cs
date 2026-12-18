@@ -14,9 +14,9 @@ namespace Content.Shared._N14.Special
 {
     public sealed class SpecialModifierSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-        [Dependency] private readonly ExamineSystemShared _examine = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private SharedDoAfterSystem _doAfter = default!;
+        [Dependency] private ExamineSystemShared _examine = default!;
 
         public override void Initialize()
         {

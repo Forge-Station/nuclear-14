@@ -16,18 +16,18 @@ using Content.Shared.GameTicking;
 
 namespace Content.Server._Forge.Newspapers;
 
-public sealed class NewspaperSystem : EntitySystem
+public sealed partial class NewspaperSystem : EntitySystem
 {
     private const int MaxPrintCount = 10;
     private const int MaxPhotoBytes = 4 * 1024 * 1024;
     private readonly Dictionary<EntityUid, (TimeSpan Start, int Count)> _imageRequests = new();
     private readonly Dictionary<EntityUid, (TimeSpan Start, int Count)> _draftRequests = new();
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MaterialStorageSystem _materials = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MaterialStorageSystem _materials = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
 
     public override void Initialize()
     {
@@ -519,7 +519,7 @@ public sealed class NewspaperSystem : EntitySystem
         ent.Comp.NextPrint = _timing.RealTime + ent.Comp.PrintCooldown;
         for (var i = 0; i < msg.Count; i++)
         {
-            var copy = Spawn(ent.Comp.PrintedPrototype, Transform(ent).Coordinates);
+            var copy = SpawnAttachedTo(ent.Comp.PrintedPrototype, Transform(ent).Coordinates);
             var component = Comp<NewspaperCopyComponent>(copy);
             component.Edition = edition;
             if (TryComp<PaperSurfaceComponent>(copy, out var surface))

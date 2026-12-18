@@ -56,7 +56,7 @@ public partial class SiliconLaw : IComparable<SiliconLaw>
 /// <summary>
 /// This is a prototype for a law governing the behavior of silicons.
 /// </summary>
-[Prototype("siliconLaw")]
+[Prototype]
 [Serializable, NetSerializable]
 public sealed partial class SiliconLawPrototype : SiliconLaw, IPrototype
 {

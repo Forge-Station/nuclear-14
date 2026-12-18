@@ -15,13 +15,14 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Friction
 {
-    public sealed class TileFrictionController : VirtualController
+    public sealed partial class TileFrictionController : VirtualController
     {
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-        [Dependency] private readonly SharedGravitySystem _gravity = default!;
-        [Dependency] private readonly SharedMoverController _mover = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+        [Dependency] private SharedMapSystem _mapSystem = default!;
+        [Dependency] private IConfigurationManager _configManager = default!;
+        [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
+        [Dependency] private SharedGravitySystem _gravity = default!;
+        [Dependency] private SharedMoverController _mover = default!;
+        [Dependency] private SharedPhysicsSystem _physics = default!;
 
         private EntityQuery<TileFrictionModifierComponent> _frictionQuery;
         private EntityQuery<PullerComponent> _pullerQuery;
@@ -179,7 +180,7 @@ namespace Content.Shared.Friction
                     : DefaultFriction;
             }
 
-            var tile = grid.GetTileRef(xform.Coordinates);
+            var tile = _mapSystem.GetTileRef(xform.GridUid.Value, grid, xform.Coordinates);
 
             // If it's a map but on an empty tile then just assume it has gravity.
             if (tile.Tile.IsEmpty &&
@@ -190,7 +191,7 @@ namespace Content.Shared.Friction
             }
 
             // If there's an anchored ent that modifies friction then fallback to that instead.
-            var anc = grid.GetAnchoredEntitiesEnumerator(tile.GridIndices);
+            var anc = _mapSystem.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, tile.GridIndices);
 
             while (anc.MoveNext(out var tileEnt))
             {

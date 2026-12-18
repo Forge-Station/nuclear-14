@@ -10,11 +10,11 @@ namespace Content.Server.Psionics
     /// <summary>
     /// Allows an entity to become psionically invisible when touching certain entities.
     /// </summary>
-    public sealed class PsionicInvisibleContactsSystem : EntitySystem
+    public sealed partial class PsionicInvisibleContactsSystem : EntitySystem
     {
-        [Dependency] private readonly SharedStealthSystem _stealth = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+        [Dependency] private SharedStealthSystem _stealth = default!;
+        [Dependency] private IGameTiming _gameTiming = default!;
+        [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
         public override void Initialize()
         {

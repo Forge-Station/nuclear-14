@@ -6,10 +6,10 @@ using Content.Shared.Chat;
 
 namespace Content.Server.Speech.Systems;
 
-public sealed class RandomBarkSystem : EntitySystem
+public sealed partial class RandomBarkSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     private static readonly string[] AddedPunctuation = [".", "...", "!", "..!", "!!"];
 

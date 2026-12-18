@@ -12,7 +12,6 @@ namespace Content.Shared.Cloning;
 [RegisterComponent]
 public sealed partial class CloningPodComponent : Component
 {
-    [ValidatePrototypeId<SinkPortPrototype>]
     public const string PodPort = "CloningPodReceiver";
 
     [ViewVariables]
@@ -158,14 +157,12 @@ public sealed partial class CloningPodComponent : Component
     /// <summary>
     ///     The proto that the Metem Machine picks a random Humanoid from
     /// </summary>
-    [ValidatePrototypeId<WeightedRandomPrototype>]
     [DataField]
     public string MetempsychoticHumanoidPool = "MetempsychoticHumanoidPool";
 
     /// <summary>
     ///     The proto that the Metem Machine picks a random Non-Humanoid from
     /// </summary>
-    [ValidatePrototypeId<WeightedRandomPrototype>]
     [DataField]
     public string MetempsychoticNonHumanoidPool = "MetempsychoticNonhumanoidPool";
 

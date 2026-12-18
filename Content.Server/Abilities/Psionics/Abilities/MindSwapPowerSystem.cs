@@ -15,14 +15,14 @@ using Content.Shared.Actions.Events;
 
 namespace Content.Server.Abilities.Psionics
 {
-    public sealed class MindSwapPowerSystem : EntitySystem
+    public sealed partial class MindSwapPowerSystem : EntitySystem
     {
-        [Dependency] private readonly SharedActionsSystem _actions = default!;
-        [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-        [Dependency] private readonly SharedPsionicAbilitiesSystem _psionics = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly MindSystem _mindSystem = default!;
-        [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
+        [Dependency] private SharedActionsSystem _actions = default!;
+        [Dependency] private MobStateSystem _mobStateSystem = default!;
+        [Dependency] private SharedPsionicAbilitiesSystem _psionics = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private MindSystem _mindSystem = default!;
+        [Dependency] private MetaDataSystem _metaDataSystem = default!;
 
         public override void Initialize()
         {
@@ -156,8 +156,8 @@ namespace Content.Server.Abilities.Psionics
 
             if (end)
             {
-                var performerMindPowerComp = EntityManager.GetComponent<MindSwappedComponent>(performer);
-                var targetMindPowerComp = EntityManager.GetComponent<MindSwappedComponent>(target);
+                var performerMindPowerComp = Comp<MindSwappedComponent>(performer);
+                var targetMindPowerComp = Comp<MindSwappedComponent>(target);
                 _actions.RemoveAction(performer, performerMindPowerComp.MindSwapReturnActionEntity);
                 _actions.RemoveAction(target, targetMindPowerComp.MindSwapReturnActionEntity);
 

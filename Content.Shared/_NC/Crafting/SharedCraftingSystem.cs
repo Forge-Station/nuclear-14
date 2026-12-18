@@ -29,17 +29,17 @@ using Content.Shared.Roles.Jobs; // Corvax-Change
 using Content.Shared.Mind.Components; // Corvax-Change
 
 namespace Content.Shared.Crafting;
-public sealed class SharedCraftingSystem : EntitySystem
+public sealed partial class SharedCraftingSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!; // Corvax-Change
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private SharedJobSystem _jobs = default!; // Corvax-Change
 
     private List<LightCraftingPrototype> _lightPrototypes = default!;
     private List<string> _tags = new();
@@ -457,7 +457,7 @@ public sealed class SharedCraftingSystem : EntitySystem
                 if (_random.NextFloat() <= proto.DisassembleChance)
                 {
                     var spawnPosition = Transform(user).Coordinates;
-                    var toInsert = Spawn(itemId, spawnPosition);
+                    var toInsert = SpawnAttachedTo(itemId, spawnPosition);
                     _sawmill.Debug($"Spawned {itemId} from disassembly");
                     toInsertList.Add(toInsert);
                 }
@@ -509,7 +509,7 @@ public sealed class SharedCraftingSystem : EntitySystem
             foreach (var item in proto.ResultProtos)
             {
                 var spawnPosition = Transform(user).Coordinates;
-                var toInsert = Spawn(item, spawnPosition);
+                var toInsert = SpawnAttachedTo(item, spawnPosition);
                 if (_container.CanInsert(toInsert, container))
                 {
                     _container.Insert(toInsert, container);

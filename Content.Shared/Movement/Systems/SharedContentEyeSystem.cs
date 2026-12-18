@@ -15,10 +15,10 @@ namespace Content.Shared.Movement.Systems;
 /// <summary>
 /// Lets specific sessions scroll and set their zoom directly.
 /// </summary>
-public abstract class SharedContentEyeSystem : EntitySystem
+public abstract partial class SharedContentEyeSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminManager _admin = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] private ISharedAdminManager _admin = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     // Will be overridden according to config.
     public readonly Vector2 DefaultZoom = Vector2.One;
@@ -26,7 +26,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
     public int ZoomLevels { get; private set; } = 1;
     public Vector2 MinZoom { get; private set; } = Vector2.One;
 
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
 
     public override void Initialize()
     {

@@ -4,9 +4,9 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class FactionRequirementSystem : EntitySystem
+public sealed partial class FactionRequirementSystem : EntitySystem
 {
-    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private MindSystem _mind = default!;
 
     public override void Initialize()
     {

@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 
@@ -23,7 +24,7 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
-            var ticker = EntitySystem.Get<GameTicker>();
+            var ticker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
             ticker.ToggleReady(player, bool.Parse(args[0]));
         }
     }

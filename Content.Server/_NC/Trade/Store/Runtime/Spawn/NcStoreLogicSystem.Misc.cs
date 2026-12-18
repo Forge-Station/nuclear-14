@@ -26,7 +26,7 @@ public sealed partial class NcStoreLogicSystem
 
         try
         {
-            var spawned = _ents.SpawnEntity(protoId, xform.Coordinates);
+            var spawned = _ents.SpawnAttachedTo(protoId, xform.Coordinates);
 
             QueuePickupToHandsOrCrateNextTick(user, spawned);
 
@@ -57,7 +57,7 @@ public sealed partial class NcStoreLogicSystem
         stackTypeId = null;
         maxCount = 1;
 
-        if (!proto.TryGetComponent<StackComponent>(out var stackComp, _compFactory))
+        if (!proto.TryComp<StackComponent>(out var stackComp, _compFactory))
             return false;
 
         stackTypeId = stackComp.StackTypeId;
@@ -113,7 +113,7 @@ public sealed partial class NcStoreLogicSystem
             var chunkSize = Math.Min(remaining, maxCount);
             try
             {
-                var spawned = _ents.SpawnEntity(protoId, coords);
+                var spawned = _ents.SpawnAttachedTo(protoId, coords);
                 if (TryComp(spawned, out StackComponent? stack))
                     _stacks.SetCount(spawned, chunkSize, stack);
 

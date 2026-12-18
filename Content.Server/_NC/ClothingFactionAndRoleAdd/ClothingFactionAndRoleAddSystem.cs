@@ -10,9 +10,9 @@ namespace Content.Server._NC.ClothingFactionAndRoleAdd;
 
 public sealed partial class ClothingFactionAndRoleAddSystem : EntitySystem
 {
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
+    [Dependency] private SharedJobSystem _job = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
     private Dictionary<EntityUid, List<string>> _removedFactions = new();
     private Dictionary<EntityUid, string> _removedJobs = new();
 

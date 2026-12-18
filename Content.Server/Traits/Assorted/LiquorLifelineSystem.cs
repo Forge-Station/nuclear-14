@@ -4,9 +4,9 @@ using Content.Shared.Body.Components;
 
 namespace Content.Server.Traits.Assorted;
 
-public sealed class LiquorLifelineSystem : EntitySystem
+public sealed partial class LiquorLifelineSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _bodySystem = default!;
+    [Dependency] private BodySystem _bodySystem = default!;
 
     public override void Initialize()
     {

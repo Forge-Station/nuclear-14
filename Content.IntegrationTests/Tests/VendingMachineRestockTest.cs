@@ -134,7 +134,7 @@ namespace Content.IntegrationTests.Tests
                 // Collect all the prototypes with StorageFills referencing those entities.
                 foreach (var proto in prototypeManager.EnumeratePrototypes<EntityPrototype>())
                 {
-                    if (!proto.TryGetComponent<StorageFillComponent>(out var storage, compFact))
+                    if (!proto.TryComp<StorageFillComponent>(out var storage, compFact))
                         continue;
 
                     List<string> restockStore = new();
@@ -182,7 +182,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 
@@ -202,10 +202,10 @@ namespace Content.IntegrationTests.Tests
                 var coordinates = testMap.GridCoords;
 
                 // Spawn the entities.
-                user = entityManager.SpawnEntity("HumanVendingDummy", coordinates);
-                machine = entityManager.SpawnEntity("VendingMachineTest", coordinates);
-                packageRight = entityManager.SpawnEntity("TestRestockCorrect", coordinates);
-                packageWrong = entityManager.SpawnEntity("TestRestockWrong", coordinates);
+                user = entityManager.SpawnAttachedTo("HumanVendingDummy", coordinates);
+                machine = entityManager.SpawnAttachedTo("VendingMachineTest", coordinates);
+                packageRight = entityManager.SpawnAttachedTo("TestRestockCorrect", coordinates);
+                packageWrong = entityManager.SpawnAttachedTo("TestRestockWrong", coordinates);
 
                 // Sanity test for components existing.
                 Assert.Multiple(() =>
@@ -269,7 +269,7 @@ namespace Content.IntegrationTests.Tests
             await server.WaitIdleAsync();
 
             var prototypeManager = server.ResolveDependency<IPrototypeManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 
@@ -292,7 +292,7 @@ namespace Content.IntegrationTests.Tests
                 Assert.That(totalStartingRamen, Is.EqualTo(0),
                     "Did not start with zero ramen.");
 
-                restock = entityManager.SpawnEntity("TestRestockExplode", coordinates);
+                restock = entityManager.SpawnAttachedTo("TestRestockExplode", coordinates);
                 var damageSpec = new DamageSpecifier(prototypeManager.Index<DamageTypePrototype>("Blunt"), 100);
                 var damageResult = damageableSystem.TryChangeDamage(restock, damageSpec);
 
@@ -332,7 +332,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 
@@ -344,7 +344,7 @@ namespace Content.IntegrationTests.Tests
             {
                 var coordinates = testMap.GridCoords;
 
-                var machine = entityManager.SpawnEntity("VendingMachineTest", coordinates);
+                var machine = entityManager.SpawnAttachedTo("VendingMachineTest", coordinates);
 
                 Assert.That(vendingMachineSystem.GetAvailableInventory(machine), Has.Count.EqualTo(1),
                     "Machine's available inventory did not contain one entry.");

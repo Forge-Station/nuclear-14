@@ -7,10 +7,10 @@ using Robust.Shared.Random;
 
 namespace Content.Client.Orbit;
 
-public sealed class OrbitVisualsSystem : EntitySystem
+public sealed partial class OrbitVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animations = default!;
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private AnimationPlayerSystem _animations = default!;
 
     private readonly string _orbitAnimationKey = "orbiting";
     private readonly string _orbitStopKey = "orbiting_stop";
@@ -72,7 +72,7 @@ public sealed class OrbitVisualsSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        foreach (var (orbit, sprite) in EntityManager.EntityQuery<OrbitVisualsComponent, SpriteComponent>())
+        foreach (var (orbit, sprite) in EntityQuery<OrbitVisualsComponent, SpriteComponent>())
         {
             var angle = new Angle(Math.PI * 2 * orbit.Orbit);
             var vec = angle.RotateVec(new Vector2(orbit.OrbitDistance, 0));

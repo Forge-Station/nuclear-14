@@ -21,10 +21,10 @@ public sealed partial class ShuttleSystem
 
     private void OnSetInertiaDampening(EntityUid uid, ShuttleConsoleComponent component, SetInertiaDampeningRequest args)
     {
-        if (!EntityManager.TryGetComponent(GetEntity(args.ShuttleEntityUid), out TransformComponent? transform) ||
+        if (!TryComp(GetEntity(args.ShuttleEntityUid), out TransformComponent? transform) ||
             !transform.GridUid.HasValue ||
-            !EntityManager.TryGetComponent(transform.GridUid, out PhysicsComponent? physicsComponent) ||
-            !EntityManager.TryGetComponent(transform.GridUid, out ShuttleComponent? shuttleComponent))
+            !TryComp(transform.GridUid, out PhysicsComponent? physicsComponent) ||
+            !TryComp(transform.GridUid, out ShuttleComponent? shuttleComponent))
         {
             return;
         }
@@ -53,8 +53,8 @@ public sealed partial class ShuttleSystem
 
     public InertiaDampeningMode NfGetInertiaDampeningMode(EntityUid entity)
     {
-        if (!EntityManager.TryGetComponent<TransformComponent>(entity, out var xform) ||
-            !EntityManager.TryGetComponent(xform.GridUid, out PhysicsComponent? physicsComponent))
+        if (!TryComp<TransformComponent>(entity, out var xform) ||
+            !TryComp(xform.GridUid, out PhysicsComponent? physicsComponent))
             return InertiaDampeningMode.Dampened;
 
         if (physicsComponent.LinearDamping == _anchorDampeningStrength)

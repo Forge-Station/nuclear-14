@@ -5,9 +5,9 @@ using Content.Shared.Silicons.Borgs.Components;
 
 namespace Content.Server._Forge.Silicons.BorgHandModule;
 
-public sealed class BorgHandModuleSystem : EntitySystem
+public sealed partial class BorgHandModuleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

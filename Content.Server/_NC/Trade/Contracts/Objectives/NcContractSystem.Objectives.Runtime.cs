@@ -19,13 +19,13 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class NcContractSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _contractMeta = default!;
-    [Dependency] private readonly MindSystem _contractMind = default!;
-    [Dependency] private readonly GhostRoleSystem _ghostRoles = default!;
-    [Dependency] private readonly PinpointerSystem _pinpointer = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private MetaDataSystem _contractMeta = default!;
+    [Dependency] private MindSystem _contractMind = default!;
+    [Dependency] private GhostRoleSystem _ghostRoles = default!;
+    [Dependency] private PinpointerSystem _pinpointer = default!;
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     private TimeSpan _nextGhostRoleTimeoutCheck = TimeSpan.Zero;
     private TimeSpan _nextHuntPinpointerCheck = TimeSpan.Zero;

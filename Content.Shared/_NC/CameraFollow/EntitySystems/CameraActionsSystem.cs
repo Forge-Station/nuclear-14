@@ -9,9 +9,9 @@ using Content.Shared.Stunnable;
 
 namespace Content.Shared._NC.CameraFollow.EntitySystems;
 
-public sealed class CameraActionsSystem : EntitySystem
+public sealed partial class CameraActionsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
 
     public override void Initialize()
     {

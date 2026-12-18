@@ -7,7 +7,7 @@ namespace Content.Shared.GameTicking.Prototypes;
 /// <summary>
 /// Prototype for a lobby background the game can choose.
 /// </summary>
-[Prototype("lobbyBackground")]
+[Prototype]
 [NetSerializable, Serializable]
 public sealed partial class LobbyBackgroundPrototype : IPrototype
 {

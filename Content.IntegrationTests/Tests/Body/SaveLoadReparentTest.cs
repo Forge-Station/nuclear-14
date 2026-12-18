@@ -30,7 +30,7 @@ public sealed class SaveLoadReparentTest
         var server = pair.Server;
 
         var entities = server.ResolveDependency<IEntityManager>();
-        var maps = server.ResolveDependency<IMapManager>();
+        var maps = server.System<SharedMapSystem>();
         var mapLoader = entities.System<MapLoaderSystem>();
         var bodySystem = entities.System<SharedBodySystem>();
         var containerSystem = entities.System<SharedContainerSystem>();
@@ -39,8 +39,8 @@ public sealed class SaveLoadReparentTest
         await server.WaitAssertion(() =>
         {
             mapSys.CreateMap(out var mapId);
-            maps.CreateGrid(mapId);
-            var human = entities.SpawnEntity("HumanBodyDummy", new MapCoordinates(0, 0, mapId));
+            maps.CreateGridEntity(mapId);
+            var human = entities.Spawn("HumanBodyDummy", new MapCoordinates(0, 0, mapId));
 
             Assert.That(entities.HasComponent<BodyComponent>(human), Is.True);
 
@@ -114,12 +114,10 @@ public sealed class SaveLoadReparentTest
 
             const string mapPath = $"/{nameof(SaveLoadReparentTest)}{nameof(Test)}map.yml";
 
-            mapLoader.TrySaveMap(mapId, new ResPath(mapPath));
+            Assert.That(mapLoader.TrySaveMap(mapId, new ResPath(mapPath)));
             maps.DeleteMap(mapId);
 
-            maps.DeleteMap(mapId);
-            mapSys.CreateMap(out mapId);
-            Assert.That(mapLoader.TryLoadMapWithId(mapId, new ResPath(mapPath), out _, out _), Is.True);
+            Assert.That(mapLoader.TryLoadMap(new ResPath(mapPath), out _, out _), Is.True);
 
             var query = EnumerateQueryEnumerator(
                     entities.EntityQueryEnumerator<BodyComponent>()

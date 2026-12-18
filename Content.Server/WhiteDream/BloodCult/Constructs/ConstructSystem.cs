@@ -7,10 +7,10 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Constructs;
 
-public sealed class ConstructSystem : EntitySystem
+public sealed partial class ConstructSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private AppearanceSystem _appearanceSystem = default!;
 
     public override void Initialize()
     {
@@ -51,7 +51,7 @@ public sealed class ConstructSystem : EntitySystem
 
         _appearanceSystem.SetData(construct, ConstructVisualsState.Transforming, true);
         construct.Comp.Transforming = true;
-        var cultistRule = EntityManager.EntityQueryEnumerator<BloodCultRuleComponent>();
+        var cultistRule = EntityQueryEnumerator<BloodCultRuleComponent>();
         while (cultistRule.MoveNext(out _, out var rule))
             rule.Constructs.Add(construct);
     }
@@ -61,7 +61,7 @@ public sealed class ConstructSystem : EntitySystem
         foreach (var actionEntity in construct.Comp.ActionEntities)
             _actions.RemoveAction(actionEntity);
 
-        var cultistRule = EntityManager.EntityQueryEnumerator<BloodCultRuleComponent>();
+        var cultistRule = EntityQueryEnumerator<BloodCultRuleComponent>();
         while (cultistRule.MoveNext(out _, out var rule))
             rule.Constructs.Remove(construct);
     }
@@ -72,7 +72,7 @@ public sealed class ConstructSystem : EntitySystem
             return;
 
         var xform = Transform(uid);
-        Spawn(component.SpawnOnDeathPrototype, xform.Coordinates);
+        SpawnAttachedTo(component.SpawnOnDeathPrototype, xform.Coordinates);
 
         QueueDel(uid);
     }

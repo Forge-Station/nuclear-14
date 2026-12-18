@@ -3,7 +3,6 @@ namespace Content.Shared._NC.Trade;
 
 public sealed class ContractServerData
 {
-    [DataField("match")]
     public PrototypeMatchMode MatchMode = PrototypeMatchMode.Exact;
 
     public List<ContractTargetServerData> Targets { get; set; } = new();

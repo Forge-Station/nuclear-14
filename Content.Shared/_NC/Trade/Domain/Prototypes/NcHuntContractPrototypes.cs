@@ -49,7 +49,7 @@ public sealed partial class NcHuntSpawnData
     public ContractPointSelectorPrototype Point { get; set; } = new();
 }
 
-[Prototype("ncHuntGroup")]
+[Prototype]
 public sealed partial class NcHuntGroupPrototype : IPrototype
 {
     [DataField("name", required: true)]
@@ -67,7 +67,7 @@ public sealed partial class NcHuntGroupPrototype : IPrototype
     [IdDataField] public string ID { get; private set; } = default!;
 }
 
-[Prototype("ncHuntContract")]
+[Prototype]
 public sealed partial class NcHuntContractPrototype : IPrototype
 {
     [DataField("name", required: true)]

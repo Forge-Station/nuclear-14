@@ -70,7 +70,7 @@ public sealed partial class NcContractSystem : EntitySystem
     {
         try
         {
-            var guard = Spawn(guardPrototype, guardCoords);
+            var guard = SpawnAttachedTo(guardPrototype, guardCoords);
             state.GuardEntities.Add(guard);
             _objectiveRuntime.ByGuard[guard] = key;
             return true;

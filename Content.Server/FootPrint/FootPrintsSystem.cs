@@ -14,16 +14,16 @@ using Robust.Shared.Random;
 namespace Content.Server.FootPrint;
 
 
-public sealed class FootPrintsSystem : EntitySystem
+public sealed partial class FootPrintsSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
 
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
 
     private EntityQuery<AppearanceComponent> _appearanceQuery;
     private EntityQuery<StandingStateComponent> _standingStateQuery;
@@ -65,12 +65,12 @@ public sealed class FootPrintsSystem : EntitySystem
             return;
 
         // Spawn the footprint
-        var footprintUid = Spawn(component.StepProtoId, CalcCoords(gridUid, component, args.Component, dragging));
+        var footprintUid = SpawnAttachedTo(component.StepProtoId, CalcCoords(gridUid, component, args.Component, dragging));
         var stepTransform = Transform(footprintUid);
         var footPrintComponent = EnsureComp<FootPrintComponent>(footprintUid);
 
         // transfer owner DNA into the footsteps
-        var forensics = EntityManager.EnsureComponent<ForensicsComponent>(footprintUid);
+        var forensics = EnsureComp<ForensicsComponent>(footprintUid);
         if (TryComp<ForensicsComponent>(uid, out var ownerForensics))
             forensics.DNAs.UnionWith(ownerForensics.DNAs);
 

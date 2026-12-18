@@ -10,12 +10,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Roles;
 
-public abstract class SharedRoleSystem : EntitySystem
+public abstract partial class SharedRoleSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _minds = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
 
     // TODO please lord make role entities
     private readonly HashSet<Type> _antagTypes = new();
@@ -92,7 +92,7 @@ public abstract class SharedRoleSystem : EntitySystem
         }
 
         _adminLogger.Add(LogType.Mind, LogImpact.Low,
-            $"Role components {string.Join(components.Keys.ToString(), ", ")} added to mind of {_minds.MindOwnerLoggingString(mind)}");
+            $"Role components {string.Join(", ", components.Keys)} added to mind of {_minds.MindOwnerLoggingString(mind)}");
     }
 
     public void MindAddRole(EntityUid mindId, Component component, MindComponent? mind = null, bool silent = false)
@@ -105,7 +105,7 @@ public abstract class SharedRoleSystem : EntitySystem
             throw new ArgumentException($"We already have this role: {component}");
         }
 
-        EntityManager.AddComponent(mindId, component);
+        AddComp(mindId, component);
         var antagonist = IsAntagonistRole(component.GetType());
 
         var mindEv = new MindRoleAddedEvent(silent);

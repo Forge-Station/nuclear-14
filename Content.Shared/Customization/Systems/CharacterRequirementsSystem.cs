@@ -11,9 +11,9 @@ using Robust.Shared.Utility;
 namespace Content.Shared.Customization.Systems;
 
 
-public sealed class CharacterRequirementsSystem : EntitySystem
+public sealed partial class CharacterRequirementsSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
 
     public bool CheckRequirementValid(CharacterRequirement requirement, JobPrototype job,
@@ -69,7 +69,7 @@ public sealed class CharacterRequirementsSystem : EntitySystem
     /// </summary>
     public FormattedMessage GetRequirementsText(List<string> reasons)
     {
-        return FormattedMessage.FromMarkup(GetRequirementsMarkup(reasons));
+        return FormattedMessage.FromMarkupOrThrow(GetRequirementsMarkup(reasons));
     }
 
     /// <summary>

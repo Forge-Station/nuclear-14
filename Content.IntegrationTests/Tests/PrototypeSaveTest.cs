@@ -35,7 +35,7 @@ public sealed class PrototypeSaveTest
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
 
-        var mapManager = server.ResolveDependency<IMapManager>();
+        var mapManager = server.System<SharedMapSystem>();
         var entityMan = server.ResolveDependency<IEntityManager>();
         var prototypeMan = server.ResolveDependency<IPrototypeManager>();
         var seriMan = server.ResolveDependency<ISerializationManager>();
@@ -74,7 +74,7 @@ public sealed class PrototypeSaveTest
             prototypes.Add(prototype);
         }
 
-        var context = new TestEntityUidContext();
+        var context = new TestEntityUidContext(seriMan);
 
         await server.WaitAssertion(() =>
         {
@@ -86,7 +86,7 @@ public sealed class PrototypeSaveTest
                 //Iterate list of prototypes to spawn
                 foreach (var prototype in prototypes)
                 {
-                    uid = entityMan.SpawnEntity(prototype.ID, testLocation);
+                    uid = entityMan.SpawnAttachedTo(prototype.ID, testLocation);
                     context.Prototype = prototype;
 
                     // get default prototype data
@@ -169,9 +169,9 @@ public sealed class PrototypeSaveTest
         public string WritingComponent = string.Empty;
         public EntityPrototype? Prototype;
 
-        public TestEntityUidContext()
+        public TestEntityUidContext(ISerializationManager ser)
         {
-            SerializerProvider = new();
+            SerializerProvider = new(ser);
             SerializerProvider.RegisterSerializer(this);
         }
 

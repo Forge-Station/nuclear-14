@@ -127,7 +127,7 @@ public sealed partial class NcContractSystem : EntitySystem
     {
         try
         {
-            var spawned = Spawn(spawnProtoId, spawnCoords);
+            var spawned = SpawnAttachedTo(spawnProtoId, spawnCoords);
             spawnedEntities.Add(spawned);
             return true;
         }
@@ -158,7 +158,7 @@ public sealed partial class NcContractSystem : EntitySystem
             var protoId = queue[i];
             try
             {
-                var spawned = Spawn(protoId, spawnCoords);
+                var spawned = SpawnAttachedTo(protoId, spawnCoords);
                 spawnedEntities.Add(spawned);
             }
             catch (Exception e)

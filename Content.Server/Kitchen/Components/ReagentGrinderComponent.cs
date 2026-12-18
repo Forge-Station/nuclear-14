@@ -2,7 +2,6 @@ using Content.Shared.Kitchen;
 using Content.Server.Kitchen.EntitySystems;
 using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Audio;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Kitchen.Components
 {
@@ -21,7 +20,7 @@ namespace Content.Server.Kitchen.Components
         [DataField]
         public int BaseStorageMaxEntities = 4;
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartStorageMax = "MatterBin";
 
         [DataField]
@@ -33,7 +32,7 @@ namespace Content.Server.Kitchen.Components
         [ViewVariables(VVAccess.ReadWrite)]
         public float WorkTimeMultiplier = 1;
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartWorkTime = "Manipulator";
 
         [DataField]

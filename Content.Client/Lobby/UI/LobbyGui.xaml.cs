@@ -21,10 +21,10 @@ namespace Content.Client.Lobby.UI
     [GenerateTypedNameReferences]
     public sealed partial class LobbyGui : UIScreen
     {
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
+        [Dependency] private IClientConsoleHost _consoleHost = default!;
 
         /// Forge-Change-Start
-        [Dependency] private readonly IConfigurationManager _configuration = default!;
+        [Dependency] private IConfigurationManager _configuration = default!;
 
         /// Forge-Change-End
         private SponsorWindow? _sponsorWindow; // Forge-Change

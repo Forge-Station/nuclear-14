@@ -2,7 +2,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.BarSign
 {
-    [Prototype("barSign")]
+    [Prototype]
     public sealed partial class BarSignPrototype : IPrototype
     {
         [ViewVariables]

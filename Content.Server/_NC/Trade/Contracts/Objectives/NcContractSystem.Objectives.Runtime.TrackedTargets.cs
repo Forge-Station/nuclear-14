@@ -220,7 +220,7 @@ public sealed partial class NcContractSystem : EntitySystem
 
         try
         {
-            target = Spawn(targetProtoId, spawnCoords);
+            target = SpawnAttachedTo(targetProtoId, spawnCoords);
             return true;
         }
         catch (Exception e)
@@ -310,7 +310,7 @@ public sealed partial class NcContractSystem : EntitySystem
         EntityUid dropoffMarker;
         try
         {
-            dropoffMarker = Spawn(NcContractTuning.DefaultTrackedDeliveryDropoffSignPrototypeId, dropoffCoords);
+            dropoffMarker = SpawnAttachedTo(NcContractTuning.DefaultTrackedDeliveryDropoffSignPrototypeId, dropoffCoords);
         }
         catch (Exception e)
         {

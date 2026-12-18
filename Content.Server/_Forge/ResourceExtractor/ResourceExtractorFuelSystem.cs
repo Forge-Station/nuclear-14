@@ -10,10 +10,10 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// Adapts the existing generator fuel contract for Forge machines that consume
 /// fuel without producing electrical power.
 /// </summary>
-public sealed class ResourceExtractorFuelSystem : EntitySystem
+public sealed partial class ResourceExtractorFuelSystem : EntitySystem
 {
-    [Dependency] private readonly GeneratorSystem _generator = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private GeneratorSystem _generator = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
 
     public float GetFuel(EntityUid uid)
     {

@@ -8,11 +8,11 @@ using Robust.Shared.Player;
 
 namespace Content.Server.OfferItem;
 
-public sealed class OfferItemSystem : SharedOfferItemSystem
+public sealed partial class OfferItemSystem : SharedOfferItemSystem
 {
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Update(float frameTime)
     {

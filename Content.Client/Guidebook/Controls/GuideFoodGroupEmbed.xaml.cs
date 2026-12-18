@@ -14,8 +14,8 @@ namespace Content.Client.Guidebook.Controls;
 [UsedImplicitly, GenerateTypedNameReferences]
 public sealed partial class GuideFoodGroupEmbed : BoxContainer, IDocumentTag
 {
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IEntitySystemManager _sysMan = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public GuideFoodGroupEmbed()
     {

@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.ShortConstruction;
 
-public sealed class ShortConstructionSystem : EntitySystem
+public sealed partial class ShortConstructionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private IPlacementManager _placement = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
-    [Dependency] private readonly ConstructionSystem _construction = default!;
+    [Dependency] private ConstructionSystem _construction = default!;
 
     public override void Initialize()
     {
