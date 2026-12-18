@@ -18,13 +18,13 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.ShortConstruction.UI;
 
 [UsedImplicitly]
-public sealed class ShortConstructionMenuBUI : BoundUserInterface
+public sealed partial class ShortConstructionMenuBUI : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IPlacementManager _placementManager = default!;
+    [Dependency] private IClyde _displayManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
+    [Dependency] private EntityManager _entManager = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private IPlacementManager _placementManager = default!;
 
     private readonly ConstructionSystem _construction;
     private readonly SpriteSystem _spriteSystem;

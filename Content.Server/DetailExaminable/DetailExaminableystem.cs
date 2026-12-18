@@ -5,9 +5,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.DetailExaminable
 {
-    public sealed class DetailExaminableSystem : EntitySystem
+    public sealed partial class DetailExaminableSystem : EntitySystem
     {
-        [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
+        [Dependency] private ExamineSystemShared _examineSystem = default!;
 
         public override void Initialize()
         {
@@ -28,7 +28,7 @@ namespace Content.Server.DetailExaminable
                 Act = () =>
                 {
                     var markup = new FormattedMessage();
-                    markup.AddMarkup(component.Content);
+                    markup.AddMarkupOrThrow(component.Content);
                     _examineSystem.SendExamineTooltip(args.User, uid, markup, false, false);
                 },
                 Text = Loc.GetString("detail-examinable-verb-text"),

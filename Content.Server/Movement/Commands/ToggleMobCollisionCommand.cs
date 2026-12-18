@@ -10,9 +10,9 @@ namespace Content.Server.Movement.Commands;
 /// Temporary command to enable admins to toggle the mob collision cvar.
 /// </summary>
 [AdminCommand(AdminFlags.VarEdit)]
-public sealed class ToggleMobCollisionCommand : IConsoleCommand
+public sealed partial class ToggleMobCollisionCommand : IConsoleCommand
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
 
     public string Command => "toggle_mob_collision";
     public string Description => "Toggles mob collision";

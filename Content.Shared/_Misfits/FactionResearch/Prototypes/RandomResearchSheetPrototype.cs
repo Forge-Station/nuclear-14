@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Misfits.FactionResearch.Prototypes;
 
-[Prototype("randomResearchSheet")]
+[Prototype]
 public sealed partial class RandomResearchSheetPrototype : IPrototype
 {
     [IdDataField]

@@ -15,10 +15,10 @@ namespace Content.Server.Chat;
 
 public sealed partial class EmpathyChatSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IChatManager _chatManager = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {

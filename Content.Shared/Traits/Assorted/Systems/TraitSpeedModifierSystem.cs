@@ -4,9 +4,9 @@ using Content.Shared.Traits.Assorted.Components;
 
 namespace Content.Shared.Traits.Assorted.Systems;
 
-public sealed class TraitSpeedModifierSystem : EntitySystem
+public sealed partial class TraitSpeedModifierSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     public override void Initialize()
     {

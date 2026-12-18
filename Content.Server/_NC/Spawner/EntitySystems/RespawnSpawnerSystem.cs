@@ -9,11 +9,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._NC.Spawner.EntitySystems;
 
-public sealed class RespawnSpawnerSystem : EntitySystem
+public sealed partial class RespawnSpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     private const int MaxSpawnsPerTick = 10;
     private const float SpawnCheckSize = 0.8f;
     private const double BlockedRetrySeconds = 10.0;
@@ -96,7 +96,7 @@ public sealed class RespawnSpawnerSystem : EntitySystem
             return;
         }
 
-        var runtimeUid = Spawn(marker.RuntimePrototype, xform.Coordinates);
+        var runtimeUid = SpawnAttachedTo(marker.RuntimePrototype, xform.Coordinates);
         var runtimeComp = EnsureComp<RespawnSpawnerComponent>(runtimeUid);
 
         runtimeComp.Prototype = cfg.Prototype;
@@ -182,7 +182,7 @@ public sealed class RespawnSpawnerSystem : EntitySystem
         if (!coords.IsValid(EntityManager))
             return;
 
-        var spawned = Spawn(comp.Prototype, coords);
+        var spawned = SpawnAttachedTo(comp.Prototype, coords);
 
         var marker = EnsureComp<SpawnedByRespawnSpawnerComponent>(spawned);
         marker.Spawner = spawner;

@@ -12,14 +12,14 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.BloodSpear;
 
-public sealed class BloodSpearSystem : EntitySystem
+public sealed partial class BloodSpearSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly ProjectileSystem _projectile = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private StunSystem _stun = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private ProjectileSystem _projectile = default!;
 
     public override void Initialize()
     {

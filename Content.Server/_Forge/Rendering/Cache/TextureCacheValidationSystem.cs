@@ -11,14 +11,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Rendering.Cache;
 
-public sealed class TextureCacheValidationSystem : EntitySystem
+public sealed partial class TextureCacheValidationSystem : EntitySystem
 {
     private const string ClientExportPath = "/Exports/TextureCacheFrames";
     private const int MaxSizeBytes = 8 * 1024 * 1024;
     private const float PendingTimeoutSeconds = 45f;
 
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private readonly Dictionary<int, PendingRequest> _pendingRequests = new();
     private int _nextBatchSerial;

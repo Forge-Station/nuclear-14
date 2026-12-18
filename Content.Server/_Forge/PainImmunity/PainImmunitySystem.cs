@@ -17,8 +17,8 @@ public sealed partial class PainImmunitySystem : EntitySystem
     /// </summary>
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     public override void Initialize()
     {

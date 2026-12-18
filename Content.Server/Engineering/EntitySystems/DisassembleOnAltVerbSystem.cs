@@ -7,9 +7,9 @@ using JetBrains.Annotations;
 namespace Content.Server.Engineering.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class DisassembleOnAltVerbSystem : EntitySystem
+    public sealed partial class DisassembleOnAltVerbSystem : EntitySystem
     {
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+        [Dependency] private SharedHandsSystem _handsSystem = default!;
 
         public override void Initialize()
         {
@@ -56,14 +56,14 @@ namespace Content.Server.Engineering.EntitySystems
             if (component.Deleted || Deleted(uid))
                 return;
 
-            if (!TryComp<TransformComponent>(uid, out var transformComp))
+            if (!TryComp(uid, out TransformComponent? transformComp))
                 return;
 
-            var entity = EntityManager.SpawnEntity(component.Prototype, transformComp.Coordinates);
+            var entity = SpawnAttachedTo(component.Prototype, transformComp.Coordinates);
 
             _handsSystem.TryPickup(user, entity);
 
-            EntityManager.DeleteEntity(uid);
+            Del(uid);
         }
     }
 }

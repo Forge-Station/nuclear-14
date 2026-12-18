@@ -6,7 +6,6 @@ using JetBrains.Annotations;
 using Robust.Server.Containers;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Construction.Completions;
 
@@ -17,7 +16,7 @@ namespace Content.Server.Construction.Completions;
 [UsedImplicitly, DataDefinition]
 public sealed partial class BuildMech : IGraphAction
 {
-    [DataField("mechPrototype", required: true, customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField("mechPrototype", required: true)]
     public string MechPrototype = string.Empty;
 
     [DataField("container")]
@@ -57,7 +56,7 @@ public sealed partial class BuildMech : IGraphAction
         containerSystem.Remove(cell, container);
 
         var transform = entityManager.GetComponent<TransformComponent>(uid);
-        var mech = entityManager.SpawnEntity(MechPrototype, transform.Coordinates);
+        var mech = entityManager.SpawnAttachedTo(MechPrototype, transform.Coordinates);
 
         if (entityManager.TryGetComponent<MechComponent>(mech, out var mechComp) && mechComp.BatterySlot.ContainedEntity == null)
         {

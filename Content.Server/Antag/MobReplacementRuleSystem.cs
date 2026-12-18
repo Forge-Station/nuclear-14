@@ -29,19 +29,19 @@ using Content.Shared.NPC.Systems;
 
 namespace Content.Server.Antag;
 
-public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRuleComponent>
+public sealed partial class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRuleComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly AdvertiseSystem _advertise = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private AdvertiseSystem _advertise = default!;
 
 
     protected override void Started(EntityUid uid, MobReplacementRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
@@ -69,7 +69,7 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
 
         if (spawns == null)
             //WTF: THE STATION DOESN'T EXIST! WE MUST BE IN A TEST! QUICK, PUT A MIMIC AT 0,0!!!
-            Spawn(component.Proto, new EntityCoordinates(uid, new Vector2(0, 0)));
+            SpawnAttachedTo(component.Proto, new EntityCoordinates(uid, new Vector2(0, 0)));
         else
         {
             // This is intentionally not clamped. If a server host wants to replace every vending machine in the entire station with a mimic, who am I to stop them?
@@ -116,7 +116,7 @@ public sealed class MobReplacementRuleSystem : GameRuleSystem<MobReplacementRule
         foreach (var name in mimicComponents.Except(vendorComponents))
         {
             var newComponent = _componentFactory.GetComponent(name.name);
-            EntityManager.AddComponent(uid, newComponent);
+            AddComp(uid, newComponent);
         }
 
         var xform = Transform(uid);

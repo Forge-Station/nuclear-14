@@ -7,9 +7,9 @@ namespace Content.Server._Forge.Photo.Commands;
 
 [UsedImplicitly]
 [AdminCommand(AdminFlags.Host)]
-public sealed class PhotoStatsCommand : IConsoleCommand
+public sealed partial class PhotoStatsCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     public string Command => "photostats";
     public string Description => "Shows current photo memory usage on the server.";

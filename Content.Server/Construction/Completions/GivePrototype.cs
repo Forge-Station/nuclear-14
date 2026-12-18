@@ -5,7 +5,6 @@ using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Construction.Completions
 {
@@ -13,7 +12,7 @@ namespace Content.Server.Construction.Completions
     [DataDefinition]
     public sealed partial class GivePrototype : IGraphAction
     {
-        [DataField("prototype", customTypeSerializer:typeof(PrototypeIdSerializer<EntityPrototype>))]
+        [DataField("prototype")]
         public string Prototype { get; private set; } = string.Empty;
         [DataField("amount")]
         public int Amount { get; private set; } = 1;
@@ -27,7 +26,7 @@ namespace Content.Server.Construction.Completions
 
             if (EntityPrototypeHelpers.HasComponent<StackComponent>(Prototype))
             {
-                var stackEnt = entityManager.SpawnEntity(Prototype, coordinates);
+                var stackEnt = entityManager.SpawnAttachedTo(Prototype, coordinates);
                 var stack = entityManager.GetComponent<StackComponent>(stackEnt);
                 entityManager.EntitySysManager.GetEntitySystem<StackSystem>().SetCount(stackEnt, Amount, stack);
                 entityManager.EntitySysManager.GetEntitySystem<SharedHandsSystem>().PickupOrDrop(userUid, stackEnt);
@@ -36,7 +35,7 @@ namespace Content.Server.Construction.Completions
             {
                 for (var i = 0; i < Amount; i++)
                 {
-                    var item = entityManager.SpawnEntity(Prototype, coordinates);
+                    var item = entityManager.SpawnAttachedTo(Prototype, coordinates);
                     entityManager.EntitySysManager.GetEntitySystem<SharedHandsSystem>().PickupOrDrop(userUid, item);
                 }
             }

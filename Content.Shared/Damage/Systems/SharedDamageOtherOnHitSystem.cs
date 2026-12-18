@@ -25,15 +25,15 @@ namespace Content.Shared.Damage.Systems
 {
     public abstract partial class SharedDamageOtherOnHitSystem : EntitySystem
     {
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly DamageableSystem _damageable = default!;
-        [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoil = default!;
-        [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-        [Dependency] private readonly ThrownItemSystem _thrownItem = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly MeleeSoundSystem _meleeSound = default!;
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly ContestsSystem _contests = default!;
+        [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private DamageableSystem _damageable = default!;
+        [Dependency] private SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+        [Dependency] private SharedColorFlashEffectSystem _color = default!;
+        [Dependency] private ThrownItemSystem _thrownItem = default!;
+        [Dependency] private SharedPhysicsSystem _physics = default!;
+        [Dependency] private MeleeSoundSystem _meleeSound = default!;
+        [Dependency] private IPrototypeManager _protoManager = default!;
+        [Dependency] private ContestsSystem _contests = default!;
 
         public override void Initialize()
         {

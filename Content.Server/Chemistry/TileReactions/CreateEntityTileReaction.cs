@@ -6,7 +6,6 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using System.Numerics;
 
 namespace Content.Server.Chemistry.TileReactions;
@@ -14,7 +13,7 @@ namespace Content.Server.Chemistry.TileReactions;
 [DataDefinition]
 public sealed partial class CreateEntityTileReaction : ITileReaction
 {
-    [DataField(required: true, customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField(required: true)]
     public string Entity = default!;
 
     [DataField]
@@ -62,7 +61,7 @@ public sealed partial class CreateEntityTileReaction : ITileReaction
 
             var center = entMan.System<TurfSystem>().GetTileCenter(tile);
             var pos = center.Offset(new Vector2(xoffs, yoffs));
-            entMan.SpawnEntity(Entity, pos);
+            entMan.SpawnAttachedTo(Entity, pos);
 
             return Usage;
         }

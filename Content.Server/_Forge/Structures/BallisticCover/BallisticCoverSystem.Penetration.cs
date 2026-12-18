@@ -12,7 +12,7 @@ namespace Content.Server._Forge.Structures.BallisticCover;
 
 public sealed partial class BallisticCoverSystem
 {
-    [Dependency] private readonly IRobustRandom _penetrationRandom = default!;
+    [Dependency] private IRobustRandom _penetrationRandom = default!;
     // After penetration, end movement at the contact point. Otherwise, taking a full solver
     // step from the advanced position could skip the next barricade.
     private readonly Dictionary<EntityUid, Vector2> _penetrationVelocities = new();

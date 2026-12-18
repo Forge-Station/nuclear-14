@@ -41,7 +41,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.56,-0.84,0.56,-1.79"
+          bounds: "-0.56,-1.79,0.56,-0.84"
         density: 1000
         mask:
         - TableMask

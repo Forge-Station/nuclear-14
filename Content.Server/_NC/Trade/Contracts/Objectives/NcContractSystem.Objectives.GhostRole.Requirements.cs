@@ -16,12 +16,12 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class NcContractSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _contractGhostRoleConfig = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _contractGhostRolePlayTime = default!;
-    [Dependency] private readonly PopupSystem _contractGhostRolePopups = default!;
-    [Dependency] private readonly IServerPreferencesManager _contractGhostRolePrefs = default!;
-    [Dependency] private readonly CharacterRequirementsSystem _contractGhostRoleRequirements = default!;
-    [Dependency] private readonly SponsorManager _contractGhostRoleSponsor = default!;
+    [Dependency] private IConfigurationManager _contractGhostRoleConfig = default!;
+    [Dependency] private PlayTimeTrackingManager _contractGhostRolePlayTime = default!;
+    [Dependency] private PopupSystem _contractGhostRolePopups = default!;
+    [Dependency] private IServerPreferencesManager _contractGhostRolePrefs = default!;
+    [Dependency] private CharacterRequirementsSystem _contractGhostRoleRequirements = default!;
+    [Dependency] private SponsorManager _contractGhostRoleSponsor = default!;
 
     private void OnContractGhostRoleGetRequirements(
         EntityUid uid,

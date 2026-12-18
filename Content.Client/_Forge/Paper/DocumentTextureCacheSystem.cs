@@ -23,7 +23,7 @@ internal sealed class DocumentTextures(Texture background, Texture? overlay = nu
     }
 }
 
-public sealed class DocumentTextureCacheSystem : EntitySystem
+public sealed partial class DocumentTextureCacheSystem : EntitySystem
 {
     internal readonly DocumentResourceCache<DocumentTextures> Cache = new(64L * 1024 * 1024);
     private sealed class PendingSurface(Task<(Image<Rgba32> Background, Image<Rgba32> Overlay)> task, TimeSpan lastUsed)
@@ -39,7 +39,7 @@ public sealed class DocumentTextureCacheSystem : EntitySystem
     }
     private readonly Dictionary<string, PendingPhoto> _photos = new();
     private int _activeWorkers;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
     private TimeSpan _nextSweep;
     public override void Update(float frameTime)
     {

@@ -609,13 +609,13 @@ public sealed partial class EntityScreenshotRenderService
 
     private readonly record struct PixelRect(int Left, int Top, int Width, int Height);
 
-    private sealed class EntityScreenshotRenderControl : Control
+    private sealed partial class EntityScreenshotRenderControl : Control
     {
         private static readonly Color ExportBackgroundColor = new(128, 128, 128, 0);
 
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
-        [Dependency] private readonly IResourceManager _resourceManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private ILogManager _logManager = default!;
+        [Dependency] private IResourceManager _resourceManager = default!;
 
         internal readonly Queue<(
             IRenderTexture Texture,

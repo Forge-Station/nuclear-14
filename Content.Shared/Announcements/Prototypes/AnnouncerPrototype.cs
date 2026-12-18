@@ -6,7 +6,7 @@ namespace Content.Shared.Announcements.Prototypes;
 /// <summary>
 ///     Defines an announcer and their announcement file paths
 /// </summary>
-[Prototype("announcer")]
+[Prototype]
 public sealed partial class AnnouncerPrototype : IPrototype
 {
     [IdDataField]
@@ -53,7 +53,7 @@ public sealed partial class AnnouncementData
     /// <summary>
     ///    Use a soundCollection instead of a single sound
     /// </summary>
-    [DataField("collection"), ValidatePrototypeId<SoundCollectionPrototype>]
+    [DataField("collection")]
     public string? Collection;
 
     /// <summary>

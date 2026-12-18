@@ -16,8 +16,8 @@ namespace Content.Server.Radiation.Systems;
 // main algorithm that fire radiation rays to target
 public partial class RadiationSystem
 {
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     private EntityQuery<RadiationBlockingContainerComponent> _radiationBlockingContainers;
 
@@ -156,7 +156,7 @@ public partial class RadiationSystem
         // it's not very precise, but really cheap
         var box = Box2.FromTwoPoints(sourceWorld, destWorld);
         var grids = new List<Entity<MapGridComponent>>();
-        _mapManager.FindGridsIntersecting(mapId, box, ref grids, true);
+        _mapSystem.FindGridsIntersecting(mapId, box, ref grids, true);
 
         // gridcast through each grid and try to hit some radiation blockers
         // the ray will be updated with each grid that has some blockers

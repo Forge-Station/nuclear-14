@@ -12,11 +12,11 @@ namespace Content.Server._NC.Clouds;
 /// <summary>
 ///     Ensures the cloud layer drifts with a consistent direction for everyone on the server.
 /// </summary>
-public sealed class NCCloudLayerSystem : EntitySystem
+public sealed partial class NCCloudLayerSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
 
     private readonly HashSet<EntityUid> _trackedLayers = new();
 

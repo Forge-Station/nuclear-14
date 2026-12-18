@@ -78,7 +78,7 @@ public sealed partial class NcContractSystem : EntitySystem
     {
         try
         {
-            spawner = Spawn(null, spawnCoords);
+            spawner = SpawnAttachedTo(null, spawnCoords);
             return true;
         }
         catch (Exception e)

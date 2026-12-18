@@ -19,7 +19,7 @@ public sealed class RoboisseurTest
         // Per RobustIntegrationTest.cs, wait until state is settled to access it.
         await server.WaitIdleAsync();
 
-        var mapManager = server.ResolveDependency<IMapManager>();
+        var mapManager = server.System<SharedMapSystem>();
         var prototypeManager = server.ResolveDependency<IPrototypeManager>();
         var entityManager = server.ResolveDependency<IEntityManager>();
         var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
@@ -44,7 +44,7 @@ public sealed class RoboisseurTest
                 Assert.That(prototypeManager.TryIndex(proto, out var _),
                     $"Roboisseur has invalid prototype {proto}!");
 
-                var spawned = entityManager.SpawnEntity(proto, coordinates);
+                var spawned = entityManager.SpawnAttachedTo(proto, coordinates);
 
                 Assert.That(entityManager.HasComponent<ItemComponent>(spawned),
                     $"Roboisseur can request non-item  {proto}");

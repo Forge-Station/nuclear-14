@@ -28,18 +28,17 @@ namespace Content.Client.Gameplay
     // Ok actually it's fine.
     // Instantiated dynamically through the StateManager, Dependencies will be resolved.
     [Virtual]
-    public class GameplayStateBase : State, IEntityEventSubscriber
+    public partial class GameplayStateBase : State, IEntityEventSubscriber
     {
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IMapManager _mapManager = default!;
-        [Dependency] protected readonly IUserInterfaceManager UserInterfaceManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IViewVariablesManager _vvm = default!;
-        [Dependency] private readonly IConsoleHost _conHost = default!;
+        [Dependency] private IEyeManager _eyeManager = default!;
+        [Dependency] private IInputManager _inputManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IEntitySystemManager _entitySystemManager = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] protected IUserInterfaceManager UserInterfaceManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IViewVariablesManager _vvm = default!;
+        [Dependency] private IConsoleHost _conHost = default!;
 
         private ClickableEntityComparer _comparer = default!;
 
@@ -115,7 +114,7 @@ namespace Content.Client.Gameplay
 
         public IEnumerable<EntityUid> GetClickableEntities(EntityCoordinates coordinates)
         {
-            return GetClickableEntities(coordinates.ToMap(_entityManager, _entitySystemManager.GetEntitySystem<SharedTransformSystem>()));
+            return GetClickableEntities(_entitySystemManager.GetEntitySystem<SharedTransformSystem>().ToMapCoordinates(coordinates));
         }
 
         public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates)
@@ -219,9 +218,9 @@ namespace Content.Client.Gameplay
                     entityToClick = GetClickedEntity(mousePosWorld);
                 }
 
-                coordinates = _mapManager.TryFindGridAt(mousePosWorld, out _, out var grid) ?
-                    grid.MapToGrid(mousePosWorld) :
-                    EntityCoordinates.FromMap(_mapManager, mousePosWorld);
+                coordinates = _entityManager.System<SharedMapSystem>().TryFindGridAt(mousePosWorld, out var gridUid, out var grid) ?
+                    _entityManager.System<SharedMapSystem>().MapToGrid(gridUid, mousePosWorld) :
+                    _entityManager.System<SharedTransformSystem>().ToCoordinates(mousePosWorld);
             }
 
             var message = new ClientFullInputCmdMessage(_timing.CurTick, _timing.TickFraction, funcId)

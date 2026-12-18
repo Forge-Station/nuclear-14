@@ -4,10 +4,10 @@ using Content.Server.Objectives;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class N14RuleSystem : GameRuleSystem<N14RuleComponent>
+public sealed partial class N14RuleSystem : GameRuleSystem<N14RuleComponent>
 {
-    [Dependency] private readonly MindSystem _mindSystem = default!;
-    [Dependency] private readonly ObjectivesSystem _objectives = default!;
+    [Dependency] private MindSystem _mindSystem = default!;
+    [Dependency] private ObjectivesSystem _objectives = default!;
 
     public override void Initialize()
     {

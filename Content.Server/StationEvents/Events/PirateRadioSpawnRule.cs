@@ -18,16 +18,16 @@ using System.Linq;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class PirateRadioSpawnRule : StationEventSystem<PirateRadioSpawnRuleComponent>
+public sealed partial class PirateRadioSpawnRule : StationEventSystem<PirateRadioSpawnRuleComponent>
 {
-    [Dependency] private readonly MapLoaderSystem _map = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _confMan = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private MapLoaderSystem _map = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _confMan = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private TransformSystem _xform = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private StationSystem _station = default!;
 
     protected override void Started(EntityUid uid, PirateRadioSpawnRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

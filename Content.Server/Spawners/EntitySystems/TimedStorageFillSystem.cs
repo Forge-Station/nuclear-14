@@ -6,11 +6,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Spawners.EntitySystems;
 
-public sealed class TimedStorageFillSystem : EntitySystem
+public sealed partial class TimedStorageFillSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
-    [Dependency] private readonly StorageSystem _storageSystem = default!;
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private EntityStorageSystem _entityStorage = default!;
+    [Dependency] private StorageSystem _storageSystem = default!;
 
     public override void Initialize()
     {
@@ -63,7 +63,7 @@ public sealed class TimedStorageFillSystem : EntitySystem
         var spawnItems = EntitySpawnCollection.GetSpawns(component.Contents, _robustRandom);
         foreach (var item in spawnItems)
         {
-            var ent = EntityManager.SpawnEntity(item, coordinates);
+            var ent = SpawnAttachedTo(item, coordinates);
 
             // handle depending on storage component, again this should be unified after ECS
             if (entityStorageComp != null && _entityStorage.Insert(ent, uid, entityStorageComp))
@@ -73,7 +73,7 @@ public sealed class TimedStorageFillSystem : EntitySystem
                 continue;
 
             Logger.ErrorS("storage", $"Tried to StorageFill {item} inside {ToPrettyString(uid)} but can't.");
-            EntityManager.DeleteEntity(ent);
+            Del(ent);
         }
     }
 

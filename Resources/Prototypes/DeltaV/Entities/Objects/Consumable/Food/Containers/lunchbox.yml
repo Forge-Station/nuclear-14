@@ -19,7 +19,6 @@
     maxItemSize: Normal
     grid:
     - 0,0,1,2
-    - 3,0,1,2
     - 4,0,4,2
   - type: PhysicalComposition
     materialComposition:

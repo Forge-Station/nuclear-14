@@ -7,9 +7,9 @@ namespace Content.Client._Nuclear14.NPC;
 /// <summary>
 /// Applies <see cref="NpcGunSpriteComponent"/> as an extra sprite layer on the client.
 /// </summary>
-public sealed class NpcGunSpriteSystem : EntitySystem
+public sealed partial class NpcGunSpriteSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private enum NpcGunSpriteKey : byte
     {

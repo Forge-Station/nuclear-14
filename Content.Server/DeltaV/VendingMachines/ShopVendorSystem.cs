@@ -4,9 +4,9 @@ using Content.Shared.DeltaV.VendingMachines;
 
 namespace Content.Server.DeltaV.VendingMachines;
 
-public sealed class ShopVendorSystem : SharedShopVendorSystem
+public sealed partial class ShopVendorSystem : SharedShopVendorSystem
 {
-    [Dependency] private readonly SpeakOnUIClosedSystem _speakOnUIClosed = default!;
+    [Dependency] private SpeakOnUIClosedSystem _speakOnUIClosed = default!;
 
     public override void Update(float frameTime)
     {
@@ -20,7 +20,7 @@ public sealed class ShopVendorSystem : SharedShopVendorSystem
             var dirty = false;
             if (comp.Ejecting is {} ejecting && now > comp.NextEject)
             {
-                Spawn(ejecting, xform.Coordinates);
+                SpawnAttachedTo(ejecting, xform.Coordinates);
                 comp.Ejecting = null;
                 dirty = true;
             }

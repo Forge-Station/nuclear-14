@@ -13,8 +13,8 @@ namespace Content.Server._Forge.Structures.BallisticCover;
 
 public sealed partial class BallisticCoverSystem
 {
-    [Dependency] private readonly RayCastSystem _casts = default!;
-    [Dependency] private readonly EntityLookupSystem _coverLookup = default!;
+    [Dependency] private RayCastSystem _casts = default!;
+    [Dependency] private EntityLookupSystem _coverLookup = default!;
     private readonly HashSet<EntityUid> _coverCandidates = new();
 
     private void OnBeforePhysicsSolve(ref PhysicsUpdateBeforeSolveEvent args)

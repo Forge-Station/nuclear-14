@@ -11,9 +11,9 @@ using static Content.Shared.Paper.SharedPaperComponent;
 
 namespace Content.Server.Paper;
 
-public sealed class PaperLanguageSystem : EntitySystem
+public sealed partial class PaperLanguageSystem : EntitySystem
 {
-    [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private LanguageSystem _language = default!;
 
     public override void Initialize()
     {

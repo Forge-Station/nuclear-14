@@ -12,7 +12,7 @@ namespace Content.Client.Nyanotrasen.ReverseEngineering;
 [GenerateTypedNameReferences]
 public sealed partial class ReverseEngineeringMachineMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
+    [Dependency] private IEntityManager _ent = default!;
     public event Action<BaseButton.ButtonEventArgs>? OnScanButtonPressed;
     public event Action<BaseButton.ButtonToggledEventArgs>? OnSafetyButtonToggled;
     public event Action<BaseButton.ButtonToggledEventArgs>? OnAutoScanButtonToggled;
@@ -63,9 +63,9 @@ public sealed partial class ReverseEngineeringMachineMenu : FancyWindow
         if (state.ScanReport == null)
         {
             if (!state.CanScan) //no item
-                message.AddMarkup(Loc.GetString("analysis-console-info-no-artifact"));
+                message.AddMarkupOrThrow(Loc.GetString("analysis-console-info-no-artifact"));
             else if (state.Target == null) //ready to go
-                message.AddMarkup(Loc.GetString("analysis-console-info-ready"));
+                message.AddMarkupOrThrow(Loc.GetString("analysis-console-info-ready"));
         }
         else
         {

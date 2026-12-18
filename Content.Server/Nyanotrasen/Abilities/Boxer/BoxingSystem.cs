@@ -7,7 +7,7 @@ namespace Content.Server.Abilities.Boxer;
 
 public sealed partial class BoxingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
 
     public override void Initialize()
     {

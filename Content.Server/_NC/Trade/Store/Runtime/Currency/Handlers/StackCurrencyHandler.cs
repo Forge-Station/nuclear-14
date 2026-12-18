@@ -12,7 +12,7 @@ namespace Content.Server._NC.Trade;
 /// </summary>
 public sealed partial class StackCurrencyHandler : ICurrencyHandler
 {
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore-logic");
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore-logic"); // RT 298 disposes sawmills with their log manager
     private readonly IEntityManager _ents;
     private readonly SharedHandsSystem _hands;
     private readonly NcStoreInventorySystem _inventory;

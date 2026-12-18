@@ -6,11 +6,11 @@ using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.Server.Station.Systems;
 
-public sealed class StationSurfaceSystem : EntitySystem
+public sealed partial class StationSurfaceSystem : EntitySystem
 {
-    [Dependency] private readonly BiomeSystem _biome = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] private BiomeSystem _biome = default!;
+    [Dependency] private MapSystem _map = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
 
     public override void Initialize()
     {

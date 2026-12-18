@@ -1,4 +1,5 @@
-﻿using Content.Server.GameTicking;
+﻿using Robust.Shared.IoC;
+using Content.Server.GameTicking;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 
@@ -20,6 +21,6 @@ public sealed class ThrowScoreboardCommand : IConsoleCommand
             shell.WriteLine(Help);
             return;
         }
-        EntitySystem.Get<GameTicker>().ShowRoundEndScoreboard();
+        IoCManager.Resolve<IEntityManager>().System<GameTicker>().ShowRoundEndScoreboard();
     }
 }

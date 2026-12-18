@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Shared.Nutrition.EntitySystems;
 
 namespace Content.Server.Destructible.Thresholds.Behaviors;
@@ -11,7 +12,7 @@ public sealed partial class OpenBehavior : IThresholdBehavior
 {
     public void Execute(EntityUid uid, DestructibleSystem system, EntityUid? cause = null)
     {
-        var openable = EntitySystem.Get<OpenableSystem>();
+        var openable = IoCManager.Resolve<IEntityManager>().System<OpenableSystem>();
         openable.TryOpen(uid);
     }
 }

@@ -14,12 +14,12 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Physics.Controllers;
 
-public abstract class SharedConveyorController : VirtualController
+public abstract partial class SharedConveyorController : VirtualController
 {
-    [Dependency] protected readonly IMapManager MapManager = default!;
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly SharedPhysicsSystem Physics = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] protected EntityLookupSystem Lookup = default!;
+    [Dependency] protected SharedPhysicsSystem Physics = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
 
     protected const string ConveyorFixture = "conveyor";
 
@@ -150,7 +150,7 @@ public abstract class SharedConveyorController : VirtualController
     {
         // Check if the thing's centre overlaps the grid tile.
         var grid = Comp<MapGridComponent>(xform.GridUid!.Value);
-        var tile = grid.GetTileRef(xform.Coordinates);
+        var tile = _mapSystem.GetTileRef(xform.GridUid!.Value, grid, xform.Coordinates);
         var conveyorBounds = Lookup.GetLocalBounds(tile, grid.TileSize);
 
         foreach (var entity in comp.Intersecting)

@@ -10,7 +10,7 @@ namespace Content.Shared.Gravity;
 // #Forge-Change: optional levitation and death handling live in a Forge partial adapter.
 public abstract partial class SharedFloatingVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGravitySystem GravitySystem = default!;
+    [Dependency] private SharedGravitySystem GravitySystem = default!;
 
     public override void Initialize()
     {

@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._Forge.Fire; // Forge-Change: surface fire uses tile extinguishing reactions.
 using Content.Shared.Atmos;
@@ -20,9 +21,9 @@ namespace Content.Server.Chemistry.TileReactions
             if (reactVolume <= FixedPoint2.Zero || tile.Tile.IsEmpty)
                 return FixedPoint2.Zero;
 
-            var atmosphereSystem = EntitySystem.Get<AtmosphereSystem>();
+            var atmosphereSystem = IoCManager.Resolve<IEntityManager>().System<AtmosphereSystem>();
             // Forge-Add-Start
-            var surfaceFireSystem = EntitySystem.Get<SurfaceFireSystem>();
+            var surfaceFireSystem = IoCManager.Resolve<IEntityManager>().System<SurfaceFireSystem>();
 
             // Surface fire is independent from atmospheric hotspots, so always try to extinguish it.
             surfaceFireSystem.ExtinguishAt(tile, reactVolume);

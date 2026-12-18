@@ -8,7 +8,7 @@ namespace Content.Server.WhiteDream.BloodCult.Runes;
 
 public sealed partial class CultRuneBaseSystem
 {
-    [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private PullingSystem _pulling = default!;
 
     /// <summary>
     ///     Gets all cultists/constructs near rune.

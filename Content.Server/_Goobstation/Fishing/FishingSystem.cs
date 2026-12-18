@@ -24,14 +24,14 @@ using Robust.Shared.Random;
 
 namespace Content.Goobstation.Server.Fishing;
 
-public sealed class FishingSystem : SharedFishingSystem
+public sealed partial class FishingSystem : SharedFishingSystem
 {
     // Here we calculate the start of fishing, because apparently StartCollideEvent
     // works janky on clientside so we can't predict when fishing starts.
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
+    [Dependency] private IComponentFactory _compFactory = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private PhysicsSystem _physics = default!;
 
     public override void Initialize()
     {
@@ -69,7 +69,7 @@ public sealed class FishingSystem : SharedFishingSystem
         var fish = spotComp.FishList.GetSpawns(sysRandom, EntityManager, _proto).First();
 
         // Get fish difficulty
-        _proto.Index(fish).TryGetComponent(out FishComponent? fishComp, _compFactory);
+        _proto.Index(fish).TryComp(out FishComponent? fishComp, _compFactory);
 
         // Assign things that depend on the fish
         var activeFishSpot = EnsureComp<ActiveFishingSpotComponent>(attachedEnt);
@@ -145,7 +145,7 @@ public sealed class FishingSystem : SharedFishingSystem
     protected override void ThrowFishReward(EntProtoId fishId, EntityUid fishSpot, EntityUid target)
     {
         var position = Transform(fishSpot).Coordinates;
-        var fish = Spawn(fishId, position);
+        var fish = SpawnAttachedTo(fishId, position);
         // Throw da fish back to the player because it looks funny
         var direction = Xform.GetWorldPosition(target) - Xform.GetWorldPosition(fish);
         var length = direction.Length();

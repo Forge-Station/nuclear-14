@@ -38,7 +38,7 @@ namespace Content.IntegrationTests.Tests
             var testMap = await pair.CreateTestMap();
 
             var entityMan = server.EntMan;
-            var mapMan = server.MapMan;
+            var mapMan = server.System<SharedMapSystem>();
             var mapSys = entityMan.System<SharedMapSystem>();
 
             EntityUid generator = default;
@@ -55,7 +55,7 @@ namespace Content.IntegrationTests.Tests
                 mapSys.SetTile(grid1, grid1, Vector2i.Zero, new Tile(1));
                 mapSys.SetTile(grid2, grid2, Vector2i.Zero, new Tile(1));
 
-                generator = entityMan.SpawnEntity("GridGravityGeneratorDummy", new EntityCoordinates(grid1, 0.5f, 0.5f));
+                generator = entityMan.SpawnAttachedTo("GridGravityGeneratorDummy", new EntityCoordinates(grid1, 0.5f, 0.5f));
                 Assert.Multiple(() =>
                 {
                     Assert.That(entityMan.HasComponent<GravityGeneratorComponent>(generator));

@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._Forge.Fire;
@@ -15,7 +16,7 @@ namespace Content.Server._Forge.Fire;
 /// <summary>
 /// Owns persistent, mass-bounded chemical vapor clouds created by heated puddles.
 /// </summary>
-public sealed class SurfaceVaporSystem : EntitySystem
+public sealed partial class SurfaceVaporSystem : EntitySystem
 {
     private static readonly Vector2i[] CardinalOffsets =
     {
@@ -33,14 +34,13 @@ public sealed class SurfaceVaporSystem : EntitySystem
         new(-1, -1),
     };
 
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly OccluderSystem _occluder = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly SolutionContainerSystem _solution = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private OccluderSystem _occluder = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SmokeSystem _smoke = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -105,14 +105,14 @@ public sealed class SurfaceVaporSystem : EntitySystem
         if (contents.Volume <= FixedPoint2.Zero)
             return false;
 
-        var tile = coordinates.GetTileRef(EntityManager, _mapManager);
+        var tile = coordinates.GetTileRef(EntityManager);
         if (tile is not { } tileRef || tileRef.Tile.IsEmpty)
             return false;
 
         Entity<SurfaceVaporComponent, SmokeComponent> vapor;
         if (!TryGetVapor(tileRef, out vapor))
         {
-            vaporUid = Spawn(prototype, _map.ToCenterCoordinates(tileRef));
+            vaporUid = SpawnAttachedTo(prototype, _map.ToCenterCoordinates(tileRef));
             vapor = (vaporUid, Comp<SurfaceVaporComponent>(vaporUid), Comp<SmokeComponent>(vaporUid));
         }
         else
@@ -203,7 +203,7 @@ public sealed class SurfaceVaporSystem : EntitySystem
 
     private float CalculateEffectiveDensity(Entity<SurfaceVaporComponent> vapor, float localVolume)
     {
-        var tile = Transform(vapor).Coordinates.GetTileRef(EntityManager, _mapManager);
+        var tile = Transform(vapor).Coordinates.GetTileRef(EntityManager);
         if (tile is not { } tileRef || !TryComp<MapGridComponent>(tileRef.GridUid, out var grid))
             return localVolume;
 

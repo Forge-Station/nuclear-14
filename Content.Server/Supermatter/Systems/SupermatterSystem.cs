@@ -26,20 +26,20 @@ namespace Content.Server.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly LightningSystem _lightning = default!;
-    [Dependency] private readonly AlertLevelSystem _alert = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private TransformSystem _xform = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambient = default!;
+    [Dependency] private LightningSystem _lightning = default!;
+    [Dependency] private AlertLevelSystem _alert = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
 
     public override void Initialize()
@@ -60,7 +60,7 @@ public sealed partial class SupermatterSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        foreach (var sm in EntityManager.EntityQuery<SupermatterComponent>())
+        foreach (var sm in EntityQuery<SupermatterComponent>())
         {
             if (!sm.Activated)
                 return;
@@ -127,12 +127,12 @@ public sealed partial class SupermatterSystem : EntitySystem
 
         if (!HasComp<ProjectileComponent>(target))
         {
-            EntityManager.SpawnEntity(sm.CollisionResultPrototype, Transform(target).Coordinates);
+            SpawnAttachedTo(sm.CollisionResultPrototype, Transform(target).Coordinates);
             _audio.PlayPvs(sm.DustSound, uid);
             sm.Power += args.OtherBody.Mass;
         }
 
-        EntityManager.QueueDeleteEntity(target);
+        QueueDel(target);
 
         if (TryComp<SupermatterFoodComponent>(target, out var food))
             sm.Power += food.Energy;
@@ -156,9 +156,9 @@ public sealed partial class SupermatterSystem : EntitySystem
 
         sm.MatterPower += 200;
 
-        EntityManager.SpawnEntity(sm.CollisionResultPrototype, Transform(target).Coordinates);
+        SpawnAttachedTo(sm.CollisionResultPrototype, Transform(target).Coordinates);
         _audio.PlayPvs(sm.DustSound, uid);
-        EntityManager.QueueDeleteEntity(target);
+        QueueDel(target);
     }
 
     private void OnItemInteract(EntityUid uid, SupermatterComponent sm, ref InteractUsingEvent args)

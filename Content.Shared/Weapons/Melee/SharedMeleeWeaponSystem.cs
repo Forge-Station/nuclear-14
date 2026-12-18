@@ -35,23 +35,23 @@ using ItemToggleMeleeWeaponComponent = Content.Shared.Item.ItemToggle.Components
 
 namespace Content.Shared.Weapons.Melee;
 
-public abstract class SharedMeleeWeaponSystem : EntitySystem
+public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 {
-    [Dependency] protected readonly ISharedAdminLogManager   AdminLogger     = default!;
-    [Dependency] protected readonly ActionBlockerSystem      Blocker         = default!;
-    [Dependency] protected readonly SharedCombatModeSystem   CombatMode      = default!;
-    [Dependency] protected readonly DamageableSystem         Damageable      = default!;
-    [Dependency] protected readonly SharedInteractionSystem  Interaction     = default!;
-    [Dependency] protected readonly IMapManager              MapManager      = default!;
-    [Dependency] protected readonly SharedPopupSystem        PopupSystem     = default!;
-    [Dependency] protected readonly IGameTiming              Timing          = default!;
-    [Dependency] protected readonly SharedTransformSystem    TransformSystem = default!;
-    [Dependency] private   readonly InventorySystem         _inventory       = default!;
-    [Dependency] private   readonly MeleeSoundSystem        _meleeSound      = default!;
-    [Dependency] private   readonly SharedPhysicsSystem     _physics         = default!;
-    [Dependency] private   readonly IPrototypeManager       _protoManager    = default!;
-    [Dependency] private   readonly StaminaSystem           _stamina         = default!;
-    [Dependency] private   readonly ContestsSystem          _contests        = default!;
+    [Dependency] protected ISharedAdminLogManager   AdminLogger     = default!;
+    [Dependency] protected ActionBlockerSystem      Blocker         = default!;
+    [Dependency] protected SharedCombatModeSystem   CombatMode      = default!;
+    [Dependency] protected DamageableSystem         Damageable      = default!;
+    [Dependency] protected SharedInteractionSystem  Interaction     = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] protected SharedPopupSystem        PopupSystem     = default!;
+    [Dependency] protected IGameTiming              Timing          = default!;
+    [Dependency] protected SharedTransformSystem    TransformSystem = default!;
+    [Dependency] private   InventorySystem         _inventory       = default!;
+    [Dependency] private   MeleeSoundSystem        _meleeSound      = default!;
+    [Dependency] private   SharedPhysicsSystem     _physics         = default!;
+    [Dependency] private   IPrototypeManager       _protoManager    = default!;
+    [Dependency] private   StaminaSystem           _stamina         = default!;
+    [Dependency] private   ContestsSystem          _contests        = default!;
 
     private const int AttackMask = (int) (CollisionGroup.MobMask | CollisionGroup.Opaque);
 
@@ -257,12 +257,12 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         }
 
         // Use inhands entity if we got one.
-        if (EntityManager.TryGetComponent(entity, out HandsComponent? hands) &&
+        if (TryComp(entity, out HandsComponent? hands) &&
             hands.ActiveHandEntity is { } held)
         {
             // Make sure the entity is a weapon AND it doesn't need
             // to be equipped to be used (E.g boxing gloves).
-            if (EntityManager.TryGetComponent(held, out melee) &&
+            if (TryComp(held, out melee) &&
                 !melee.MustBeEquippedToUse)
             {
                 weaponUid = held;

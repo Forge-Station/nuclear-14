@@ -17,13 +17,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Arcadis.Computer;
 
-public sealed class DiskBurnerSystem : EntitySystem
+public sealed partial class DiskBurnerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
 
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

@@ -23,22 +23,22 @@ using Content.Shared.Roles.Jobs; // Einstein Engines - use JobComponent
 
 namespace Content.Server._Goobstation.Ghostbar;
 
-public sealed class GhostBarSystem : EntitySystem
+public sealed partial class GhostBarSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly StationSpawningSystem _spawningSystem = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private StationSpawningSystem _spawningSystem = default!;
+    [Dependency] private MindSystem _mindSystem = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
     // Einstein Engines start
-    [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
-    [Dependency] private readonly LoadoutSystem _loadout = default!;
-    [Dependency] private readonly TraitSystem _trait = default!;
+    [Dependency] private PlayTimeTrackingManager _playTimeTracking = default!;
+    [Dependency] private LoadoutSystem _loadout = default!;
+    [Dependency] private TraitSystem _trait = default!;
     // Einstein Engines end
 
-    [ValidatePrototypeId<JobPrototype>] // Einstein Engines - validate job prototypes
+    // Einstein Engines - validate job prototypes
     private static readonly List<ProtoId<JobPrototype>> _jobComponents = new()
     {
         "Passenger", "Bartender", "Botanist", "Chef", "Janitor"

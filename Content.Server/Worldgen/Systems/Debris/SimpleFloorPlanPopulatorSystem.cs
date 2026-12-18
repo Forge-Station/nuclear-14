@@ -9,10 +9,11 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles populating simple structures, simply using a loot table for each tile.
 /// </summary>
-public sealed class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
+public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -25,10 +26,10 @@ public sealed class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
     {
         var placeables = new List<string?>(4);
         var grid = Comp<MapGridComponent>(uid);
-        var enumerator = grid.GetAllTilesEnumerator();
+        var enumerator = _mapSystem.GetAllTilesEnumerator(uid, grid);
         while (enumerator.MoveNext(out var tile))
         {
-            var coords = grid.GridTileToLocal(tile.Value.GridIndices);
+            var coords = _mapSystem.GridTileToLocal(uid, grid, tile.Value.GridIndices);
             var selector = tile.Value.Tile.GetContentTileDefinition(_tileDefinition).ID;
             if (!component.Caches.TryGetValue(selector, out var cache))
                 continue;
@@ -41,7 +42,7 @@ public sealed class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
                 if (proto is null)
                     continue;
 
-                Spawn(proto, coords);
+                SpawnAttachedTo(proto, coords);
             }
         }
     }

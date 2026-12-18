@@ -23,26 +23,25 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using InventoryComponent = Content.Shared.Inventory.InventoryComponent;
 using Content.Shared.Traits.Assorted.Components;
-using Robust.Shared.Random;
 using Content.Shared.Eye.Blinding.Systems;
 
 namespace Content.Server.Flash
 {
-    internal sealed class FlashSystem : SharedFlashSystem
+    internal sealed partial class FlashSystem : SharedFlashSystem
     {
-        [Dependency] private readonly AppearanceSystem _appearance = default!;
-        [Dependency] private readonly AudioSystem _audio = default!;
-        [Dependency] private readonly SharedChargesSystem _charges = default!;
-        [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
-        [Dependency] private readonly StunSystem _stun = default!;
-        [Dependency] private readonly TagSystem _tag = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly BlindableSystem _blindingSystem = default!;
+        [Dependency] private AppearanceSystem _appearance = default!;
+        [Dependency] private AudioSystem _audio = default!;
+        [Dependency] private SharedChargesSystem _charges = default!;
+        [Dependency] private EntityLookupSystem _entityLookup = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private SharedInteractionSystem _interaction = default!;
+        [Dependency] private InventorySystem _inventory = default!;
+        [Dependency] private PopupSystem _popup = default!;
+        [Dependency] private StunSystem _stun = default!;
+        [Dependency] private TagSystem _tag = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private BlindableSystem _blindingSystem = default!;
 
         public override void Initialize()
         {

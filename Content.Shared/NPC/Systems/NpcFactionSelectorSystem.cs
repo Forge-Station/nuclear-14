@@ -10,10 +10,10 @@ namespace Content.Shared.NPC.Systems;
 public sealed partial class NpcFactionSelectorSystem : EntitySystem
 {
 
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly NpcFactionSystem _factionSystem = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private NpcFactionSystem _factionSystem = default!;
+    [Dependency] private EntityManager _entityManager = default!;
 
     public override void Initialize()
     {

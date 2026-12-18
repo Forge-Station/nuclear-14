@@ -1,5 +1,4 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Speech.Components
 {
@@ -30,7 +29,7 @@ namespace Content.Server.Speech.Components
     [RegisterComponent]
     public sealed partial class ReplacementAccentComponent : Component
     {
-        [DataField("accent", customTypeSerializer: typeof(PrototypeIdSerializer<ReplacementAccentPrototype>), required: true)]
+        [DataField("accent", required: true)]
         public string Accent = default!;
 
         /// <summary>

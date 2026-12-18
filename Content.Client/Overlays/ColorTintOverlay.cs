@@ -10,10 +10,10 @@ namespace Content.Client.Overlays;
 /// <summary>
 ///     A simple overlay that applies a colored tint to the screen.
 /// </summary>
-public sealed class ColorTintOverlay : Overlay
+public sealed partial class ColorTintOverlay : Overlay
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] IEntityManager _entityManager = default!;
 
     public override bool RequestScreenTexture => true;

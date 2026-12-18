@@ -13,12 +13,12 @@ namespace Content.Shared._Forge.ResourceExtractor;
 /// Shared interaction logic. It must run before generic storage interaction so
 /// activating the machine opens its controls rather than the output hopper.
 /// </summary>
-public abstract class SharedResourceExtractorSystem : EntitySystem
+public abstract partial class SharedResourceExtractorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SolutionTransferSystem _solutionTransfer = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SolutionTransferSystem _solutionTransfer = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

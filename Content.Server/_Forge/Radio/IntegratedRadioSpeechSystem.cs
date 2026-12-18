@@ -10,11 +10,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Forge.Radio;
 
-public sealed class IntegratedRadioSpeechSystem : EntitySystem
+public sealed partial class IntegratedRadioSpeechSystem : EntitySystem
 {
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     // Entities currently mid-broadcast, to stop a speaker's own radio message from
     // recursively re-triggering its broadcast. Tracked per-entity so one speaker never

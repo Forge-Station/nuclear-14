@@ -12,10 +12,10 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Disposal.Mailing;
 
-public sealed class MailingUnitSystem : EntitySystem
+public sealed partial class MailingUnitSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
 
     private const string MailTag = "mail";
 
@@ -155,7 +155,7 @@ public sealed class MailingUnitSystem : EntitySystem
         if (args.Handled || !args.Complex)
             return;
 
-        if (!EntityManager.TryGetComponent(args.User, out ActorComponent? actor))
+        if (!TryComp(args.User, out ActorComponent? actor))
         {
             return;
         }

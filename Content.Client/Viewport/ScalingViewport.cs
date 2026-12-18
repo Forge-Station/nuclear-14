@@ -19,11 +19,11 @@ namespace Content.Client.Viewport
     /// <summary>
     ///     Viewport control that has a fixed viewport size and scales it appropriately.
     /// </summary>
-    public sealed class ScalingViewport : Control, IViewportControl
+    public sealed partial class ScalingViewport : Control, IViewportControl
     {
-        [Dependency] private readonly IClyde _clyde = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
+        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IInputManager _inputManager = default!;
 
         // Internal viewport creation is deferred.
         private IClydeViewport? _viewport;
@@ -38,6 +38,14 @@ namespace Content.Client.Viewport
         private readonly List<CopyPixelsDelegate<Rgba32>> _queuedScreenshots = new();
 
         public int CurrentRenderScale => _curRenderScale;
+
+        // Forge-Secrets-Start: extension point for renderers living in other assemblies.
+        public static Func<ScalingViewport, IScalingViewportRenderer>? RendererFactory;
+        private IScalingViewportRenderer? _renderer;
+
+        /// <summary>The pixel box the viewport is drawn into.</summary>
+        public UIBox2i DrawBox => GetDrawBox();
+        // Forge-Secrets-End
 
         /// <summary>
         ///     The eye to render.
@@ -150,7 +158,12 @@ namespace Content.Client.Viewport
 
             DebugTools.AssertNotNull(_viewport);
 
-            _viewport!.Render();
+            // Forge-Secrets: an optional renderer (multi-level views) may replace the plain render.
+            _renderer ??= RendererFactory?.Invoke(this);
+            if (_renderer != null)
+                _renderer.Render(handle, _viewport!);
+            else
+                _viewport!.Render();
 
             if (_queuedScreenshots.Count != 0)
             {

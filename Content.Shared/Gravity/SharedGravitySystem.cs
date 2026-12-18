@@ -12,10 +12,9 @@ namespace Content.Shared.Gravity
 {
     public abstract partial class SharedGravitySystem : EntitySystem
     {
-        [Dependency] protected readonly IGameTiming Timing = default!;
-        [Dependency] private readonly AlertsSystem _alerts = default!;
+        [Dependency] protected IGameTiming Timing = default!;
+        [Dependency] private AlertsSystem _alerts = default!;
 
-        [ValidatePrototypeId<AlertPrototype>]
         public const string WeightlessAlert = "Weightless";
 
         private EntityQuery<GravityComponent> _gravityQuery;
@@ -49,6 +48,16 @@ namespace Content.Shared.Gravity
                 return false;
 
             return true;
+        }
+
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid)
+        {
+        }
+
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid, bool weightless)
+        {
         }
 
         /// <summary>
@@ -154,7 +163,7 @@ namespace Content.Shared.Gravity
 
         private void OnGridInit(GridInitializeEvent ev)
         {
-            EntityManager.EnsureComponent<GravityComponent>(ev.EntityUid);
+            EnsureComp<GravityComponent>(ev.EntityUid);
         }
 
         [Serializable, NetSerializable]

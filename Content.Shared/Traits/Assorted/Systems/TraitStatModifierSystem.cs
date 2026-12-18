@@ -10,8 +10,8 @@ namespace Content.Shared.Traits.Assorted.Systems;
 
 public sealed partial class TraitStatModifierSystem : EntitySystem
 {
-    [Dependency] private readonly ContestsSystem _contests = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
+    [Dependency] private ContestsSystem _contests = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!;
     public override void Initialize()
     {
         base.Initialize();

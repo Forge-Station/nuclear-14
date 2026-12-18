@@ -12,10 +12,10 @@ namespace Content.Server.Stack
     ///     This is a good example for learning how to code in an ECS manner.
     /// </summary>
     [UsedImplicitly]
-    public sealed class StackSystem : SharedStackSystem
+    public sealed partial class StackSystem : SharedStackSystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedUserInterfaceSystem _ui = default!; // Cherry-picked from space-station-14#32938 courtesy of Ilya246
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private SharedUserInterfaceSystem _ui = default!; // Cherry-picked from space-station-14#32938 courtesy of Ilya246
 
         public static readonly int[] DefaultSplitAmounts = { 1, 5, 10, 20, 30, 50 };
 
@@ -56,7 +56,7 @@ namespace Content.Server.Stack
                 : Prototype(uid)?.ID;
 
             // Set the output parameter in the event instance to the newly split stack.
-            var entity = Spawn(prototype, spawnPosition);
+            var entity = SpawnAttachedTo(prototype, spawnPosition);
 
             if (TryComp(entity, out StackComponent? stackComp))
             {
@@ -78,7 +78,7 @@ namespace Content.Server.Stack
         public EntityUid Spawn(int amount, StackPrototype prototype, EntityCoordinates spawnPosition)
         {
             // Set the output result parameter to the new stack entity...
-            var entity = Spawn(prototype.Spawn, spawnPosition);
+            var entity = SpawnAttachedTo(prototype.Spawn, spawnPosition);
             var stack = Comp<StackComponent>(entity);
 
             // And finally, set the correct amount!
@@ -98,7 +98,7 @@ namespace Content.Server.Stack
             var spawnedEnts = new List<EntityUid>();
             while (amount > 0)
             {
-                var entity = Spawn(entityPrototype, spawnPosition);
+                var entity = SpawnAttachedTo(entityPrototype, spawnPosition);
                 spawnedEnts.Add(entity);
                 var countAmount = Math.Min(maxCountPerStack, amount);
                 SetCount(entity, countAmount);

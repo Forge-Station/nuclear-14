@@ -507,10 +507,10 @@ namespace Content.Server.Cargo.Systems
         private bool FulfillOrder(CargoOrderData order, EntityCoordinates spawn, string? paperProto)
         {
             // Create the item itself
-            var item = Spawn(order.ProductId, spawn);
+            var item = SpawnAttachedTo(order.ProductId, spawn);
 
             // Create a sheet of paper to write the order details on
-            var printed = EntityManager.SpawnEntity(paperProto, spawn);
+            var printed = SpawnAttachedTo(paperProto, spawn);
             if (TryComp<PaperComponent>(printed, out var paper))
             {
                 // fill in the order data

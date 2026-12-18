@@ -3,11 +3,11 @@ using Content.Server.WhiteDream.BloodCult.Empower;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Empower;
 
-public sealed class CultRuneEmpowerSystem : EntitySystem
+public sealed partial class CultRuneEmpowerSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] private IComponentFactory _factory = default!;
 
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

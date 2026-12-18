@@ -10,10 +10,10 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.Abilities.Oni
 {
-    public sealed class OniSystem : SharedOniSystem
+    public sealed partial class OniSystem : SharedOniSystem
     {
-        [Dependency] private readonly ToolSystem _toolSystem = default!;
-        [Dependency] private readonly GunSystem _gunSystem = default!;
+        [Dependency] private ToolSystem _toolSystem = default!;
+        [Dependency] private GunSystem _gunSystem = default!;
 
         public override void Initialize()
         {

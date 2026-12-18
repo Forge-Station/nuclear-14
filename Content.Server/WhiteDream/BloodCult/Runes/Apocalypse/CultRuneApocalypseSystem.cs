@@ -11,16 +11,16 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Apocalypse;
 
-public sealed class CultRuneApocalypseSystem : EntitySystem
+public sealed partial class CultRuneApocalypseSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly EmpSystem _emp = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private EmpSystem _emp = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -48,7 +48,7 @@ public sealed class CultRuneApocalypseSystem : EntitySystem
 
     private void OnDoAfter(Entity<CultRuneApocalypseComponent> ent, ref ApocalypseRuneDoAfter args)
     {
-        if (args.Cancelled || EntityManager.EntityQuery<BloodCultRuleComponent>().FirstOrDefault() is not { } cultRule)
+        if (args.Cancelled || EntityQuery<BloodCultRuleComponent>().FirstOrDefault() is not { } cultRule)
             return;
 
         ent.Comp.Used = true;

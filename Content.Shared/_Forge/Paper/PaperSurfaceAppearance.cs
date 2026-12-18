@@ -17,7 +17,7 @@ public sealed partial class PaperSurfaceAppearance
     public PaperSurfaceAppearance Clone() => (PaperSurfaceAppearance)MemberwiseClone();
 }
 
-[Prototype("paperSurface")]
+[Prototype]
 public sealed partial class PaperSurfacePrototype : IPrototype
 {
     [IdDataField] public string ID { get; private set; } = default!;

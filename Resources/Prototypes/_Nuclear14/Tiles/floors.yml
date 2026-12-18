@@ -1829,6 +1829,8 @@
   placementVariants: [0, 1, 2, 3]
   baseTurf: space
   isSubfloor: true
+  # Use map atmosphere (surface air) — otherwise dug tiles get an empty sealed mixture (no O2).
+  isSpace: true
   footstepSounds:
     collection: N14FootstepDirt
   friction: 0.30

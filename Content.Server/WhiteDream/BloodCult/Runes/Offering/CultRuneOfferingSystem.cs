@@ -15,18 +15,18 @@ using Content.Shared.WhiteDream.BloodCult.BloodCultist;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Offering;
 
-public sealed class CultRuneOfferingSystem : EntitySystem
+public sealed partial class CultRuneOfferingSystem : EntitySystem
 {
-    [Dependency] private readonly BloodCultRuleSystem _bloodCultRule = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly CuffableSystem _cuffable = default!;
-    [Dependency] private readonly CultRuneBaseSystem _cultRune = default!;
-    [Dependency] private readonly CultRuneReviveSystem _cultRuneRevive = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
+    [Dependency] private BloodCultRuleSystem _bloodCultRule = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private CuffableSystem _cuffable = default!;
+    [Dependency] private CultRuneBaseSystem _cultRune = default!;
+    [Dependency] private CultRuneReviveSystem _cultRuneRevive = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StunSystem _stun = default!;
 
     public override void Initialize()
     {
@@ -93,10 +93,10 @@ public sealed class CultRuneOfferingSystem : EntitySystem
         var transform = Transform(target);
 
         if (!_mind.TryGetMind(target, out var mindId, out _))
-            Spawn(rune.Comp.SoulShardGhostProto, transform.Coordinates);
+            SpawnAttachedTo(rune.Comp.SoulShardGhostProto, transform.Coordinates);
         else
         {
-            var shard = Spawn(rune.Comp.SoulShardProto, transform.Coordinates);
+            var shard = SpawnAttachedTo(rune.Comp.SoulShardProto, transform.Coordinates);
             _mind.TransferTo(mindId, shard);
             _mind.UnVisit(mindId);
         }

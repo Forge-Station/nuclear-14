@@ -9,8 +9,8 @@ using Content.Shared._N14.Special.ChemistryModifiers;
 namespace Content.Shared._N14.Special.ChemistryModifiers;
 public sealed partial class MetabolismLuckModifierSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SpecialModifierSystem _specialModifiers = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SpecialModifierSystem _specialModifiers = default!;
 
     private readonly List<LuckModifierMetabolismComponent> _components = new();
 

@@ -1,5 +1,4 @@
 ﻿using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Chat.TypingIndicator;
 
@@ -8,6 +7,6 @@ namespace Content.Shared.Chat.TypingIndicator;
 public sealed partial class TypingIndicatorClothingComponent : Component
 {
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("proto", required: true, customTypeSerializer: typeof(PrototypeIdSerializer<TypingIndicatorPrototype>))]
+    [DataField("proto", required: true)]
     public string Prototype = default!;
 }
