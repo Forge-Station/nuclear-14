@@ -5,9 +5,9 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.ShortConstruction;
 
-public sealed class ShortConstructionSystem : EntitySystem
+public sealed partial class ShortConstructionSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

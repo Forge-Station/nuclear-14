@@ -13,5 +13,12 @@ weather-snowfall-heavy = Надвигается сильный снегопад.
 weather-storm = Надвигается шторм.
 weather-sandstorm-extreme = Надвигается экстремальная песчаная буря.
 weather-snowfall-extreme = Надвигается экстремальный снегопад.
-weather-radioactive-particles = Надвигаются радиоактивные осадки. Внимание! Немедленно найдите укрытие!
-weather-radioactive-rain = Надвигается радиоактивный дождь. Внимание! Немедленно найдите укрытие!
+weather-radioactive-particles = Надвигаются радиоактивные осадки. [color=red]Внимание найдите укрытие![/color]
+weather-radioactive-rain = Надвигается радиоактивный дождь. [color=red]Внимание найдите укрытие![/color]
+weather-dust-light = Надвигается пыльная мгла.
+weather-dust-devil = Надвигается пыльный вихрь.
+weather-rad-rain = Надвигается радиоактивный дождь. [color=red]Найдите укрытие![/color]
+weather-wasteland-haze = Надвигается пустынная дымка.
+weather-fallout = Надвигаются радиоактивные осадки. [color=red]Найдите укрытие![/color]
+
+tiles-zlevel-deck = открытый настил (без крыши)

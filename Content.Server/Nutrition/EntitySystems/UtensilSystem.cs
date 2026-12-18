@@ -13,13 +13,13 @@ namespace Content.Server.Nutrition.EntitySystems
     /// <summary>
     /// Handles usage of the utensils on the food items
     /// </summary>
-    internal sealed class UtensilSystem : SharedUtensilSystem
+    internal sealed partial class UtensilSystem : SharedUtensilSystem
     {
-        [Dependency] private readonly IRobustRandom _robustRandom = default!;
-        [Dependency] private readonly FoodSystem _foodSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] private IRobustRandom _robustRandom = default!;
+        [Dependency] private FoodSystem _foodSystem = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SharedInteractionSystem _interactionSystem = default!;
 
         public override void Initialize()
         {
@@ -42,7 +42,7 @@ namespace Content.Server.Nutrition.EntitySystems
 
         public (bool Success, bool Handled) TryUseUtensil(EntityUid user, EntityUid target, UtensilComponent component)
         {
-            if (!EntityManager.TryGetComponent(target, out FoodComponent? food))
+            if (!TryComp(target, out FoodComponent? food))
                 return (false, false);
 
             //Prevents food usage with a wrong utensil
@@ -71,7 +71,7 @@ namespace Content.Server.Nutrition.EntitySystems
             if (_robustRandom.Prob(component.BreakChance))
             {
                 _audio.PlayPvs(component.BreakSound, userUid, AudioParams.Default.WithVolume(-2f));
-                EntityManager.DeleteEntity(uid);
+                Del(uid);
             }
         }
     }

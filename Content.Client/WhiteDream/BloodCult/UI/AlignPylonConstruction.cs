@@ -6,9 +6,9 @@ using Robust.Shared.Map;
 
 namespace Content.Client.WhiteDream.BloodCult.UI;
 
-public sealed class AlignPylonConstruction : SnapgridCenter
+public sealed partial class AlignPylonConstruction : SnapgridCenter
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] private IEntityManager _entityManager = default!;
 
     private readonly EntityLookupSystem _lookup;
 

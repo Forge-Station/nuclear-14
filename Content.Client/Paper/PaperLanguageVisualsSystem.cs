@@ -15,11 +15,11 @@ namespace Content.Client.Paper;
 /// <summary>
 /// Obfuscates paper stretches written in languages the local player does not understand.
 /// </summary>
-public sealed class PaperLanguageVisualsSystem : EntitySystem
+public sealed partial class PaperLanguageVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public bool TryFormatForReader(EntityUid paper, PaperBoundUserInterfaceState state, out PaperBoundUserInterfaceState filtered)
     {

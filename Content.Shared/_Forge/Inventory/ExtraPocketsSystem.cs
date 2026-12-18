@@ -11,8 +11,8 @@ public sealed partial class ExtraPocketsSystem : EntitySystem
 {
     private const string ExtraPocketsTemplate = "human_extra_pockets";
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {

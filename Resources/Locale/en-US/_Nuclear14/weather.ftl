@@ -15,8 +15,15 @@ weather-storm = Storm is approaching.
 
 
 weather-sandstorm-extreme = Extreme sandstorm is approaching.
-# Forge-Change-Start
 weather-snowfall-extreme = Extreme snowfall is approaching.
+weather-dust-light = A dusty haze is rolling in.
+weather-dust-devil = A dust devil is kicking up.
+weather-rad-rain = Radioactive rain is approaching. [color=red]Seek shelter![/color]
+weather-wasteland-haze = A wasteland haze is settling in.
+weather-fallout = Radioactive fallout is approaching. [color=red]Seek shelter![/color]
+
+tiles-zlevel-deck = open deck (no roof)
+# Forge-Change-Start
 weather-radioactive-particles = Radioactive fallout is approaching. Seek shelter immediately.
 weather-radioactive-rain = Radioactive rain is approaching. Seek shelter immediately.
 # Forge-Change-End

@@ -11,11 +11,10 @@ namespace Content.Server._Forge.Fire;
 /// their previous and current positions. Surface-fire lifetime and effects are processed separately
 /// by <see cref="SurfaceFireSystem"/> at a fixed interval.
 /// </summary>
-public sealed class SurfaceFireTrailSystem : EntitySystem
+public sealed partial class SurfaceFireTrailSystem : EntitySystem
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SurfaceFireSystem _surfaceFire = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SurfaceFireSystem _surfaceFire = default!;
 
     public override void Initialize()
     {
@@ -63,7 +62,7 @@ public sealed class SurfaceFireTrailSystem : EntitySystem
             return;
 
         var coordinates = Transform(trail).Coordinates;
-        var tile = coordinates.GetTileRef(EntityManager, _mapManager);
+        var tile = coordinates.GetTileRef(EntityManager);
         if (tile is not { } current || current.Tile.IsEmpty)
             return;
 
@@ -71,7 +70,7 @@ public sealed class SurfaceFireTrailSystem : EntitySystem
         if (!trail.Comp.HasLastTile)
         {
             var sourceTile = source is { } shooter && Exists(shooter)
-                ? Transform(shooter).Coordinates.GetTileRef(EntityManager, _mapManager)
+                ? Transform(shooter).Coordinates.GetTileRef(EntityManager)
                 : null;
 
             trail.Comp.LastGrid = sourceTile?.GridUid ?? current.GridUid;
@@ -137,8 +136,8 @@ public sealed class SurfaceFireTrailSystem : EntitySystem
         if (tilesToSkip <= 0 || source is not { } shooter || !Exists(shooter))
             return true;
 
-        var sourceTile = Transform(shooter).Coordinates.GetTileRef(EntityManager, _mapManager);
-        var targetTile = target.GetTileRef(EntityManager, _mapManager);
+        var sourceTile = Transform(shooter).Coordinates.GetTileRef(EntityManager);
+        var targetTile = target.GetTileRef(EntityManager);
         if (sourceTile is not { } from || targetTile is not { } to || from.GridUid != to.GridUid)
             return true;
 
@@ -153,8 +152,8 @@ public sealed class SurfaceFireTrailSystem : EntitySystem
         if (maxTiles <= 0 || source is not { } shooter || !Exists(shooter))
             return true;
 
-        var sourceTile = Transform(shooter).Coordinates.GetTileRef(EntityManager, _mapManager);
-        var targetTile = target.GetTileRef(EntityManager, _mapManager);
+        var sourceTile = Transform(shooter).Coordinates.GetTileRef(EntityManager);
+        var targetTile = target.GetTileRef(EntityManager);
         if (sourceTile is not { } from || targetTile is not { } to || from.GridUid != to.GridUid)
             return true;
 

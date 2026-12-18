@@ -68,7 +68,7 @@ public sealed partial class DocumentParsingManager
         // THANK YOU RICHTEXT VERY COOL
         // (text doesn't default to white).
         msg.PushColor(Color.White);
-        msg.AddMarkup(text);
+        msg.AddMarkupOrThrow(text);
         msg.Pop();
         rt.SetMessage(msg);
         return rt;

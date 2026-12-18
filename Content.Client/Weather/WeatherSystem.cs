@@ -15,16 +15,16 @@ using AudioComponent = Robust.Shared.Audio.Components.AudioComponent;
 
 namespace Content.Client.Weather;
 
-public sealed class WeatherSystem : SharedWeatherSystem
+public sealed partial class WeatherSystem : SharedWeatherSystem
 {
     private static readonly TimeSpan AudioOcclusionInterval = TimeSpan.FromSeconds(0.25); // #Forge-Change
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     // #Forge-Change-Start
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     private float _ambienceGain;
     // #Forge-Change-End
 
@@ -47,8 +47,12 @@ public sealed class WeatherSystem : SharedWeatherSystem
         var mapUid = Transform(uid).MapUid;
         var entXform = Transform(ent.Value);
 
+        // Forge-Secrets: a map whose weather another system plays is left to it, never both.
+        var overridden = new WeatherOverriddenEvent();
+        RaiseLocalEvent(uid, ref overridden);
+
         // Maybe have the viewports manage this?
-        if (mapUid == null || entXform.MapUid != mapUid)
+        if (mapUid == null || entXform.MapUid != mapUid || overridden.Overridden)
         {
             weather.Stream = _audio.Stop(weather.Stream);
             return;

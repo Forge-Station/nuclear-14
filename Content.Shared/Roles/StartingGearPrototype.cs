@@ -5,7 +5,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototy
 
 namespace Content.Shared.Roles;
 
-[Prototype("startingGear")]
+[Prototype]
 public sealed partial class StartingGearPrototype : IPrototype, IInheritingPrototype
 {
     [DataField]

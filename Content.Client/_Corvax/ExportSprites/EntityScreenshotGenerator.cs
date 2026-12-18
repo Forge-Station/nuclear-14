@@ -32,7 +32,6 @@ public sealed partial class EntityScreenshotGenerator
     [Dependency] private IGameController _gameController = default!;
     [Dependency] private IClientGameTiming _gameTiming = default!;
     [Dependency] private ILogManager _logManager = default!;
-    [Dependency] private IMapManager _mapManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceManager _resourceManager = default!;
     [Dependency] private ISerializationManager _serialization = default!;
@@ -132,7 +131,7 @@ public sealed partial class EntityScreenshotGenerator
                 .OrderBy(proto => proto.ID)
                 .ToList();
             var previewMap = mapSystem.CreateMap(out var mapId);
-            var previewGrid = _mapManager.CreateGridEntity(mapId);
+            var previewGrid = _entityManager.System<SharedMapSystem>().CreateGridEntity(mapId);
 
             if (!_resourceManager.UserData.IsDir(outputDir))
                 _resourceManager.UserData.CreateDir(outputDir);
@@ -145,7 +144,7 @@ public sealed partial class EntityScreenshotGenerator
                 {
                     if (proto.HasComponent<SpriteComponent>(_entityManager.ComponentFactory))
                     {
-                        entity = _entityManager.SpawnEntity(proto.ID, new EntityCoordinates(previewGrid.Owner, default));
+                        entity = _entityManager.SpawnAttachedTo(proto.ID, new EntityCoordinates(previewGrid.Owner, default));
 
                         await WaitForEntityAppearanceAsync(entity);
                         ApplyPrototypeAppearance(entity, proto);
@@ -234,7 +233,7 @@ public sealed partial class EntityScreenshotGenerator
         if (!_entityManager.TryGetComponent(entity, out AppearanceComponent? appearance))
             return;
 
-        if (!prototype.TryGetComponent<SolutionContainerManagerComponent>(out var manager, _entityManager.ComponentFactory) ||
+        if (!prototype.TryComp<SolutionContainerManagerComponent>(out var manager, _entityManager.ComponentFactory) ||
             manager.Solutions == null ||
             manager.Solutions.Count == 0)
         {
@@ -269,7 +268,7 @@ public sealed partial class EntityScreenshotGenerator
         if (!TryGetPrototypeIcon(prototype, out var icon) || icon == null)
             throw new InvalidOperationException($"Prototype {prototype.ID} has no exportable icon.");
 
-        var entity = _entityManager.SpawnEntity(null, MapCoordinates.Nullspace);
+        var entity = _entityManager.Spawn(null, MapCoordinates.Nullspace);
         var sprite = _entityManager.EnsureComponent<SpriteComponent>(entity);
         var spriteSystem = _entitySystemManager.GetEntitySystem<SpriteSystem>();
 
@@ -290,7 +289,8 @@ public sealed partial class EntityScreenshotGenerator
 
         foreach (var (_, entry) in prototype.Components)
         {
-            if (TryExtractSpriteSpecifier(entry.Component.GetType(), entry.Mapping, out icon))
+            var node = _serialization.WriteValueAs<DataNode>(entry.Component.GetType(), entry.Component, alwaysWrite: true);
+            if (TryExtractSpriteSpecifier(entry.Component.GetType(), node, out icon))
                 return true;
         }
 

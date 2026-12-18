@@ -5,7 +5,7 @@ namespace Content.Shared.Examine
 {
     public abstract partial class ExamineSystemShared : EntitySystem
     {
-        [Dependency] private readonly IComponentFactory _componentFactory = default!;
+        [Dependency] private IComponentFactory _componentFactory = default!;
 
         public const string DefaultIconTexture = "/Textures/Interface/examine-star.png";
 
@@ -72,7 +72,7 @@ namespace Content.Shared.Examine
 
             if (group.Title != null)
             {
-                message.AddMarkup(Loc.GetString(group.Title));
+                message.AddMarkupOrThrow(Loc.GetString(group.Title));
                 message.PushNewline();
             }
             message.AddMessage(GetFormattedMessageFromExamineEntries(group.Entries));

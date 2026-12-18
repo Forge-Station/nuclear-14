@@ -11,13 +11,13 @@ namespace Content.Shared.Shipyard;
 /// Handles shipyard console interaction.
 /// <c>ShipyardSystem</c> does the heavy lifting serverside.
 /// </summary>
-public abstract class SharedShipyardConsoleSystem : EntitySystem
+public abstract partial class SharedShipyardConsoleSystem : EntitySystem
 {
-    [Dependency] protected readonly AccessReaderSystem _access = default!;
-    [Dependency] protected readonly IPrototypeManager _proto = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] protected AccessReaderSystem _access = default!;
+    [Dependency] protected IPrototypeManager _proto = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

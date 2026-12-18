@@ -24,7 +24,7 @@ namespace Content.IntegrationTests.Tests.Materials
             var server = pair.Server;
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var prototypeManager = server.ResolveDependency<IPrototypeManager>();
             var entityManager = server.ResolveDependency<IEntityManager>();
 
@@ -42,7 +42,7 @@ namespace Content.IntegrationTests.Tests.Materials
                         if (proto.StackEntity == null)
                             continue;
 
-                        var spawned = entityManager.SpawnEntity(proto.StackEntity, coords);
+                        var spawned = entityManager.SpawnAttachedTo(proto.StackEntity, coords);
 
                         Assert.That(entityManager.TryGetComponent<StackComponent>(spawned, out var stack),
                             $"{proto.ID} 'stack entity' {proto.StackEntity} does not have the stack component");

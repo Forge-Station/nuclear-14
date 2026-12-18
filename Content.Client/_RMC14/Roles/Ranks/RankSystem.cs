@@ -4,9 +4,9 @@ using Robust.Client;
 
 namespace Content.Client._RMC14.Roles.Ranks;
 
-public sealed class RankSystem : SharedRankSystem
+public sealed partial class RankSystem : SharedRankSystem
 {
-    [Dependency] private readonly IBaseClient _client = default!;
+    [Dependency] private IBaseClient _client = default!;
     private readonly Dictionary<string, string> _preferences = new();
     private bool _requested;
 

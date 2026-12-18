@@ -2,16 +2,15 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Stacks;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
 
 namespace Content.Shared.Construction.Components
 {
     [RegisterComponent, NetworkedComponent]
     public sealed partial class MachineBoardComponent : Component
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
 
-        [DataField("requirements", customTypeSerializer: typeof(PrototypeIdDictionarySerializer<int, MachinePartPrototype>))]
+        [DataField("requirements")]
         public Dictionary<string, int> Requirements = new();
 
         [DataField("materialRequirements")]

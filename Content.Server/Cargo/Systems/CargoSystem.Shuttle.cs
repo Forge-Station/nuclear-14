@@ -30,7 +30,7 @@ public sealed partial class CargoSystem
     /*
      * Handles cargo shuttle / trade mechanics.
      */
-    [Dependency] private readonly IConfigurationManager _confMan = default!;
+    [Dependency] private IConfigurationManager _confMan = default!;
     public MapId? CargoMap { get; private set; }
 
     private static readonly SoundPathSpecifier ApproveSound = new("/Audio/Effects/Cargo/ping.ogg");
@@ -368,7 +368,7 @@ public sealed partial class CargoSystem
             return;
         }
 
-        _mapManager.DeleteMap(CargoMap.Value);
+        _sharedMapSystem.DeleteMap(CargoMap.Value);
         CargoMap = null;
     }
 

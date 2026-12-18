@@ -15,12 +15,12 @@ namespace Content.Server._EstacaoPirata.OpenTriggeredStorageFill;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class OpenTriggeredStorageFillSystem : EntitySystem
+public sealed partial class OpenTriggeredStorageFillSystem : EntitySystem
 {
 
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -46,7 +46,7 @@ public sealed class OpenTriggeredStorageFillSystem : EntitySystem
         {
             DebugTools.Assert(!_prototype.Index<EntityPrototype>(item)
                 .HasComponent(typeof(RandomSpawnerComponent)));
-            var ent = Spawn(item, coordinates);
+            var ent = SpawnAttachedTo(item, coordinates);
 
             if (!TryComp<ItemComponent>(ent, out var itemComp))
             {

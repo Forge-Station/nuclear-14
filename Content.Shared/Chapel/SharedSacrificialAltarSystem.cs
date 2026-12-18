@@ -8,7 +8,7 @@ namespace Content.Shared.Chapel;
 
 public abstract partial class SharedSacrificialAltarSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
 
     public override void Initialize()
     {

@@ -3,6 +3,7 @@ using Content.Server.GameTicking;
 using Content.Server.Paint;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Server.Station.Systems;
+using Content.Shared._Forge.Silicons.Chassis; // #Forge-Change
 using Content.Shared.CCVar;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.Loadouts.Prototypes;
@@ -25,22 +26,22 @@ using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Clothing.Systems;
 
-public sealed class LoadoutSystem : EntitySystem
+public sealed partial class LoadoutSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly SharedLoadoutSystem _loadout = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
-    [Dependency] private readonly PaintSystem _paint = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private SharedLoadoutSystem _loadout = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private PlayTimeTrackingManager _playTimeTracking = default!;
+    [Dependency] private PaintSystem _paint = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private SharedJobSystem _job = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -61,13 +62,22 @@ public sealed class LoadoutSystem : EntitySystem
             || !_configurationManager.GetCVar(CCVars.GameLoadoutsEnabled))
             return;
 
-        ApplyCharacterLoadout(
-            ev.Mob,
-            ev.JobId,
-            ev.Profile,
-            _playTimeTracking.GetTrackerTimes(ev.Player),
-            ev.Player.ContentData()?.Whitelisted ?? false,
-            jobProto: job);
+        // #Forge-Change-Start: issue the roundstart borg loadout once its chassis is selected.
+        var playTimes = _playTimeTracking.GetTrackerTimes(ev.Player);
+        var whitelisted = ev.Player.ContentData()?.Whitelisted ?? false;
+
+        if (job.SpawnLoadout && TryComp<BorgChassisSelectionComponent>(ev.Mob, out var chassis) &&
+            chassis.SelectedProfile == null)
+        {
+            var profile = ev.Profile.Clone();
+            profile.LoadoutPreferences.RemoveWhere(preference => !preference.Selected);
+            _loadout.TrimLoadoutsToBudget(profile);
+            chassis.PendingLoadout = (job.ID, profile, playTimes, whitelisted);
+            return;
+        }
+
+        ApplyCharacterLoadout(ev.Mob, ev.JobId, ev.Profile, playTimes, whitelisted, jobProto: job);
+        // #Forge-Change-End
     }
 
 
@@ -81,20 +91,23 @@ public sealed class LoadoutSystem : EntitySystem
         bool deleteFailed = false,
         JobPrototype? jobProto = null)
     {
+        // #Forge-Change-Start: reuse the resolved job for loadout issuance and its special hooks.
+        jobProto ??= _protoMan.Index(job);
         // Spawn the loadout, get a list of items that failed to equip
         var (failedLoadouts, allLoadouts) =
-            _loadout.ApplyCharacterLoadout(uid, job, profile, playTimes, whitelisted, out var heirlooms);
+            _loadout.ApplyCharacterLoadout(uid, jobProto, profile, playTimes, whitelisted, out var heirlooms);
+        // #Forge-Change-End
 
         // Try to find back-mounted storage apparatus
         if (_inventory.TryGetSlotEntity(uid, "back", out var item) &&
-            EntityManager.TryGetComponent<StorageComponent>(item, out var inventory))
+            TryComp<StorageComponent>(item, out var inventory))
             // Try inserting the entity into the storage, if it can't, it leaves the loadout item on the ground
             foreach (var loadout in failedLoadouts)
-                if ((!EntityManager.TryGetComponent<ItemComponent>(loadout, out var itemComp)
+                if ((!TryComp<ItemComponent>(loadout, out var itemComp)
                         || !_storage.CanInsert(item.Value, loadout, out _, inventory, itemComp)
                         || !_storage.Insert(item.Value, loadout, out _, playSound: false))
                     && deleteFailed)
-                    EntityManager.QueueDeleteEntity(loadout);
+                    QueueDel(loadout);
 
         foreach (var loadout in allLoadouts)
         {
@@ -103,7 +116,7 @@ public sealed class LoadoutSystem : EntitySystem
                 || Deleted(loadout.Item1))
             {
                 _sawmill.Warning($"Loadout {loadout.Item2.LoadoutName} failed to load properly, deleting.");
-                EntityManager.QueueDeleteEntity(loadout.Item1);
+                QueueDel(loadout.Item1);
 
                 continue;
             }
@@ -123,7 +136,7 @@ public sealed class LoadoutSystem : EntitySystem
 
                 var comp = (Component) _serialization.CreateCopy(component.Component, notNullableOverride: true);
                 comp.Owner = loadout.Item1;
-                EntityManager.AddComponent(loadout.Item1, comp);
+                AddComp(loadout.Item1, comp);
             }
 
             foreach (var function in loadoutProto.Functions)
@@ -142,10 +155,10 @@ public sealed class LoadoutSystem : EntitySystem
             Dirty(heirloom.Item1, comp);
         }
 
-        if (jobProto != null ||
-            _protoMan.TryIndex(job, out jobProto))
-            foreach (var special in jobProto.AfterLoadoutSpecial)
-                special.AfterEquip(uid);
+        // #Forge-Change-Start: the job has already been resolved above.
+        foreach (var special in jobProto.AfterLoadoutSpecial)
+            special.AfterEquip(uid);
+        // #Forge-Change-End
     }
 
     // Corvax-Change-Start
@@ -206,7 +219,7 @@ public sealed class LoadoutSystem : EntitySystem
             return;
         }    
 
-        EntityManager.DeleteEntity(helmet);
+        Del(helmet);
     }
     // Corvax-Change-End
 }

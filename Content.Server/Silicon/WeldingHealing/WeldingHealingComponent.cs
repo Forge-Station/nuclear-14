@@ -1,6 +1,5 @@
 using Content.Shared.Damage;
 using Content.Shared.Tools;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Silicon.WeldingHealing;
 
@@ -18,7 +17,7 @@ public sealed partial class WeldingHealingComponent : Component
     [DataField(required: true)]
     public DamageSpecifier Damage;
 
-    [DataField(customTypeSerializer:typeof(PrototypeIdSerializer<ToolQualityPrototype>))]
+    [DataField]
     public string QualityNeeded = "Welding";
 
     /// <summary>

@@ -13,7 +13,7 @@ namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class AtmosphereSystem
     {
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
+        [Dependency] private IGameTiming _gameTiming = default!;
 
         private readonly Stopwatch _simulationStopwatch = new();
 
@@ -159,6 +159,27 @@ namespace Content.Server.Atmos.EntitySystems
                 {
                     RemoveActiveTile(atmos, tile);
                     atmos.Tiles.Remove(tile.GridIndices);
+
+                    // Forge-Change: unlink the trimmed tile from its neighbours. Left linked, a neighbour still in the
+                    // grid can reach it while equalizing, and a later revalidation of another tile next to it clears only
+                    // one side of their link, which trips the adjacency assert in EqualizePressureInZone. Happens when
+                    // a whole area of floor is removed over a few ticks (z-level collapse).
+                    for (var i = 0; i < Atmospherics.Directions; i++)
+                    {
+                        if (tile.AdjacentTiles[i] is { } adjacent)
+                        {
+                            var opposite = i.ToOppositeIndex();
+                            if (adjacent.AdjacentTiles[opposite] == tile)
+                            {
+                                adjacent.AdjacentTiles[opposite] = null;
+                                adjacent.AdjacentBits &= ~(AtmosDirection) (1 << opposite);
+                            }
+                        }
+
+                        tile.AdjacentTiles[i] = null;
+                    }
+
+                    tile.AdjacentBits = AtmosDirection.Invalid;
                 }
             }
 
@@ -390,10 +411,10 @@ namespace Content.Server.Atmos.EntitySystems
             // Note: This is still processed even if space wind is turned off since this handles playing the sounds.
 
             var number = 0;
-            var bodies = EntityManager.GetEntityQuery<PhysicsComponent>();
-            var xforms = EntityManager.GetEntityQuery<TransformComponent>();
-            var metas = EntityManager.GetEntityQuery<MetaDataComponent>();
-            var pressureQuery = EntityManager.GetEntityQuery<MovedByPressureComponent>();
+            var bodies = GetEntityQuery<PhysicsComponent>();
+            var xforms = GetEntityQuery<TransformComponent>();
+            var metas = GetEntityQuery<MetaDataComponent>();
+            var pressureQuery = GetEntityQuery<MovedByPressureComponent>();
 
             while (atmosphere.CurrentRunTiles.TryDequeue(out var tile))
             {

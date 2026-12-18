@@ -195,9 +195,7 @@ entities:
       name: Sunnyvale
     - type: Transform
     - type: Map
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: NCCloudLayer
       opacity: 1
       scale: 6

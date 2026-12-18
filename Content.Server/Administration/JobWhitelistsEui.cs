@@ -4,7 +4,6 @@ using Content.Server.Database;
 using Content.Server.EUI;
 using Content.Server.Players.JobWhitelist;
 using Content.Shared.Administration;
-using Content.Shared.Administration;
 using Content.Shared.Eui;
 using Content.Shared.Roles;
 using Robust.Shared.Log;
@@ -13,13 +12,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Administration;
 
-public sealed class JobWhitelistsEui : BaseEui
+public sealed partial class JobWhitelistsEui : BaseEui
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly JobWhitelistManager _jobWhitelist = default!;
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private JobWhitelistManager _jobWhitelist = default!;
 
     private readonly ISawmill _sawmill;
 

@@ -32,7 +32,7 @@ public sealed partial class NcContractSystem : EntitySystem
             return;
         }
 
-        var mob = Spawn(comp.TargetPrototype, Transform(uid).Coordinates);
+        var mob = SpawnAttachedTo(comp.TargetPrototype, Transform(uid).Coordinates);
         _xform.AttachToGridOrMap(mob);
 
         if (!TryActivateGhostRoleContractTarget(uid, mob))

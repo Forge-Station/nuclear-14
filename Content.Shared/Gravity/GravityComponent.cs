@@ -20,7 +20,8 @@ namespace Content.Shared.Gravity
                 if (Enabled == value) return;
                 Enabled = value;
                 var ev = new GravityChangedEvent(Owner, value);
-                IoCManager.Resolve<IEntityManager>().EventBus.RaiseLocalEvent(Owner, ref ev);
+                // #Forge-Change: notify global gravity consumers as well as the affected map/grid.
+                IoCManager.Resolve<IEntityManager>().EventBus.RaiseLocalEvent(Owner, ref ev, broadcast: true);
                 Dirty();
             }
         }

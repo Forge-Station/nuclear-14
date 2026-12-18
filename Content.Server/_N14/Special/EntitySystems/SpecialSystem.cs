@@ -18,7 +18,7 @@ namespace Content.Server._N14.Special.EntitySystems;
 
 public sealed class SpecialSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {

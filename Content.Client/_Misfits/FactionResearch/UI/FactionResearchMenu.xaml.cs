@@ -34,10 +34,10 @@ public sealed partial class FactionResearchMenu : FancyWindow
     private static readonly Color Muted = Color.FromHex("#AAA7A4");
     private static readonly Color NeutralOutline = Color.FromHex("#535156");
 
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IResourceCache _resources = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IResourceCache _resources = default!;
 
     private readonly Dictionary<SpriteSpecifier, Texture> _iconCache = new();
     private readonly Queue<(TextureRect Target, SpriteSpecifier Sprite)> _pendingIcons = new();

@@ -8,11 +8,11 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Forge.Roles;
 
-public sealed class RoleBonusSystem : EntitySystem
+public sealed partial class RoleBonusSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private MovementSpeedModifierSystem _speed = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!;
 
     public override void Initialize()
     {

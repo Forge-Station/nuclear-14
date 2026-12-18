@@ -41,6 +41,7 @@
   - type: RadiationBlocker
     resistance: 1
   - type: BlockWeather
+  - type: IsRoof # Tent fabric counts as its own roof.
   - type: Construction # Forge-Change
     graph: N14TentLeatherWallGraph
     node: N14TentLeatherWallNode

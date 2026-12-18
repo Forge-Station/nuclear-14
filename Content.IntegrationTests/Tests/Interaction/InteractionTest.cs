@@ -94,7 +94,7 @@ public abstract partial class InteractionTest
     // SERVER dependencies
     protected IEntityManager SEntMan = default!;
     protected ITileDefinitionManager TileMan = default!;
-    protected IMapManager MapMan = default!;
+    protected SharedMapSystem MapMan = default!;
     protected IPrototypeManager ProtoMan = default!;
     protected IGameTiming STiming = default!;
     protected IComponentFactory Factory = default!;
@@ -158,7 +158,7 @@ public abstract partial class InteractionTest
         // server dependencies
         SEntMan = Server.ResolveDependency<IEntityManager>();
         TileMan = Server.ResolveDependency<ITileDefinitionManager>();
-        MapMan = Server.ResolveDependency<IMapManager>();
+        MapMan = Server.System<SharedMapSystem>();
         ProtoMan = Server.ResolveDependency<IPrototypeManager>();
         Factory = Server.ResolveDependency<IComponentFactory>();
         STiming = Server.ResolveDependency<IGameTiming>();
@@ -211,7 +211,7 @@ public abstract partial class InteractionTest
             SEntMan.System<SharedMindSystem>().WipeMind(ServerSession.ContentData()?.Mind);
 
             old = cPlayerMan.LocalEntity;
-            SPlayer = SEntMan.SpawnEntity(PlayerPrototype, SEntMan.GetCoordinates(PlayerCoords));
+            SPlayer = SEntMan.SpawnAttachedTo(PlayerPrototype, SEntMan.GetCoordinates(PlayerCoords));
             Player = SEntMan.GetNetEntity(SPlayer);
             Server.PlayerMan.SetAttachedEntity(ServerSession, SPlayer);
             Hands = SEntMan.GetComponent<HandsComponent>(SPlayer);

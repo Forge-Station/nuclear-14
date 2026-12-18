@@ -41,6 +41,11 @@
                       ToolTip="{Loc 'ui-options-vp-vertical-fit-tooltip'}" />
             <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
             <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
+            <BoxContainer Name="WeatherQualityRow" Orientation="Horizontal" Visible="False">
+                <Label Name="WeatherQualityLabel" />
+                <Control MinSize="4 0" />
+                <OptionButton Name="DropDownWeatherQuality" MinSize="120 0" />
+            </BoxContainer>
             <CheckBox Name="FpsCounterCheckBox" Text="{Loc 'ui-options-fps-counter'}" />
         </BoxContainer>
         <controls:StripeBack HasBottomEdge="False" HasMargins="False">

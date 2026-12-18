@@ -7,11 +7,11 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Plants
 {
-    public sealed class PottedPlantHideSystem : EntitySystem
+    public sealed partial class PottedPlantHideSystem : EntitySystem
     {
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly SecretStashSystem _stashSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
+        [Dependency] private SharedPopupSystem _popupSystem = default!;
+        [Dependency] private SecretStashSystem _stashSystem = default!;
+        [Dependency] private SharedAudioSystem _audio = default!;
 
         public override void Initialize()
         {
@@ -23,7 +23,7 @@ namespace Content.Shared.Plants
 
         private void OnInit(EntityUid uid, PottedPlantHideComponent component, ComponentInit args)
         {
-            EntityManager.EnsureComponent<SecretStashComponent>(uid);
+            EnsureComp<SecretStashComponent>(uid);
         }
 
         private void OnInteractUsing(EntityUid uid, PottedPlantHideComponent component, InteractUsingEvent args)

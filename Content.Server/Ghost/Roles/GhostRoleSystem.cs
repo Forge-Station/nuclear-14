@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server._NC.Trade; // Forge-Change
@@ -38,17 +39,17 @@ namespace Content.Server.Ghost.Roles
     [UsedImplicitly]
     public sealed partial class GhostRoleSystem : EntitySystem // Converted to partial to allow for DeltaV character ghost roles
     {
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly FollowerSystem _followerSystem = default!;
-        [Dependency] private readonly TransformSystem _transform = default!;
-        [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-        [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
+        [Dependency] private EuiManager _euiManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private FollowerSystem _followerSystem = default!;
+        [Dependency] private TransformSystem _transform = default!;
+        [Dependency] private SharedMindSystem _mindSystem = default!;
+        [Dependency] private SharedRoleSystem _roleSystem = default!;
+        [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private IPrototypeManager _prototype = default!;
 
         private uint _nextRoleIdentifier;
         private bool _needsUpdateGhostRoleCount = true;
@@ -120,7 +121,7 @@ namespace Content.Server.Ghost.Roles
         public void OpenEui(ICommonSession session)
         {
             if (session.AttachedEntity is not { Valid: true } attached ||
-                !EntityManager.HasComponent<GhostComponent>(attached))
+                !HasComp<GhostComponent>(attached))
                 return;
 
             if (_openUis.ContainsKey(session))
@@ -504,7 +505,7 @@ namespace Content.Server.Ghost.Roles
             DebugTools.AssertNotNull(player.ContentData());
 
             var newMind = _mindSystem.CreateMind(player.UserId,
-                EntityManager.GetComponent<MetaDataComponent>(mob).EntityName);
+                Comp<MetaDataComponent>(mob).EntityName);
             _roleSystem.MindAddRole(newMind, new GhostRoleMarkerRoleComponent { Name = role.RoleName });
 
             _mindSystem.SetUserId(newMind, player.UserId);
@@ -673,7 +674,7 @@ namespace Content.Server.Ghost.Roles
             if (string.IsNullOrEmpty(component.Prototype))
                 throw new NullReferenceException("Prototype string cannot be null or empty!");
 
-            var mob = Spawn(component.Prototype, Transform(uid).Coordinates);
+            var mob = SpawnAttachedTo(component.Prototype, Transform(uid).Coordinates);
             _transform.AttachToGridOrMap(mob);
 
             var spawnedEvent = new GhostRoleSpawnerUsedEvent(uid, mob);
@@ -803,7 +804,7 @@ namespace Content.Server.Ghost.Roles
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
             if (shell.Player != null)
-                EntitySystem.Get<GhostRoleSystem>().OpenEui(shell.Player);
+                IoCManager.Resolve<IEntityManager>().System<GhostRoleSystem>().OpenEui(shell.Player);
             else
                 shell.WriteLine("You can only open the ghost roles UI on a client.");
         }

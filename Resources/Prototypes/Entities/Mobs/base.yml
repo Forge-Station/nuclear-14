@@ -11,6 +11,7 @@
   - type: MobCollision
   - type: Physics
     bodyType: KinematicController
+  - type: CEZPhysics # CrystallEdge
   - type: Fixtures
     fixtures:
       fix1:

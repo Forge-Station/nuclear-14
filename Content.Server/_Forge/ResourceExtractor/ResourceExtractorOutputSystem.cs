@@ -15,13 +15,13 @@ namespace Content.Server._Forge.ResourceExtractor;
 /// Resolves production tables and commits complete item batches into the
 /// extractor storage. No progress, fuel, UI, or motor state lives here.
 /// </summary>
-public sealed class ResourceExtractorOutputSystem : EntitySystem
+public sealed partial class ResourceExtractorOutputSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTables = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StackSystem _stacks = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] private EntityTableSystem _entityTables = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private StackSystem _stacks = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
 
     public bool ValidateProduction(
         ProtoId<ResourceExtractorProductionPrototype> productionId,
@@ -113,7 +113,7 @@ public sealed class ResourceExtractorOutputSystem : EntitySystem
         var spawned = new List<EntityUid>(newStacks.Count + newItems.Count);
         foreach (var planned in newStacks)
         {
-            var entity = Spawn(planned.Prototype, Transform(uid).Coordinates);
+            var entity = SpawnAttachedTo(planned.Prototype, Transform(uid).Coordinates);
             if (!TryComp<StackComponent>(entity, out var stack))
             {
                 QueueDel(entity);
@@ -129,7 +129,7 @@ public sealed class ResourceExtractorOutputSystem : EntitySystem
 
         foreach (var prototype in newItems)
         {
-            var entity = Spawn(prototype, Transform(uid).Coordinates);
+            var entity = SpawnAttachedTo(prototype, Transform(uid).Coordinates);
             var result = TryInsertSpawned(uid, entity, storage, spawned);
             if (result != ResourceExtractorCommitResult.Committed)
                 return result;

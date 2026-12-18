@@ -22,10 +22,10 @@ namespace Content.Client.Lathe.UI;
 [GenerateTypedNameReferences]
 public sealed partial class LatheMenu : DefaultWindow
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!; // DeltaV
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!; // #Forge-Change
+    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IPlayerManager _player = default!; // DeltaV
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IGameTiming _timing = default!; // #Forge-Change
 
     private readonly SpriteSystem _spriteSystem;
     private readonly LatheSystem _lathe;
@@ -309,9 +309,9 @@ public sealed partial class LatheMenu : DefaultWindow
     /// <param name="queue"></param>
     public void PopulateQueueList(List<LatheRecipePrototype> queue)
     {
-        QueueList.DisposeAllChildren();
+        QueueList.RemoveAllChildren();
 
-        QueueList.DisposeAllChildren();
+        QueueList.RemoveAllChildren();
 
         var idx = 1;
         foreach (var recipe in queue)
@@ -341,7 +341,7 @@ public sealed partial class LatheMenu : DefaultWindow
         if (recipe == null)
             return;
 
-        FabricatingDisplayContainer.DisposeAllChildren();
+        FabricatingDisplayContainer.RemoveAllChildren();
         FabricatingDisplayContainer.AddChild(GetRecipeDisplayControl(recipe));
         NameLabel.Text = _lathe.GetRecipeName(recipe);
         FabricatingContainer.ToolTip = NameLabel.Text;

@@ -22,16 +22,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Cocoon
 {
-    public sealed class CocooningSystem : EntitySystem
+    public sealed partial class CocooningSystem : EntitySystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly DoAfterSystem _doAfter = default!;
-        [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-        [Dependency] private readonly BlindableSystem _blindableSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedDestructibleSystem _destructibleSystem = default!;
-        [Dependency] private readonly IRobustRandom _robustRandom = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private DoAfterSystem _doAfter = default!;
+        [Dependency] private ItemSlotsSystem _itemSlots = default!;
+        [Dependency] private BlindableSystem _blindableSystem = default!;
+        [Dependency] private DamageableSystem _damageableSystem = default!;
+        [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private SharedDestructibleSystem _destructibleSystem = default!;
+        [Dependency] private IRobustRandom _robustRandom = default!;
 
         private const string BodySlot = "body_slot";
 
@@ -163,7 +163,7 @@ namespace Content.Server.Cocoon
 
             var spawnProto = HasComp<HumanoidAppearanceComponent>(args.Args.Target) ? "CocoonedHumanoid" : "CocoonSmall";
             Transform(args.Args.Target.Value).AttachToGridOrMap();
-            var cocoon = Spawn(spawnProto, Transform(args.Args.Target.Value).Coordinates);
+            var cocoon = SpawnAttachedTo(spawnProto, Transform(args.Args.Target.Value).Coordinates);
 
             if (!TryComp<ItemSlotsComponent>(cocoon, out var slots))
                 return;

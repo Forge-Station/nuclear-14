@@ -12,10 +12,10 @@ namespace Content.Shared._N14.Special;
 
 public sealed partial class ClothingSpecialModifierSystem : EntitySystem
 {
-    [Dependency] private readonly SpecialModifierSystem _specialModifiers = default!;
+    [Dependency] private SpecialModifierSystem _specialModifiers = default!;
 
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
 
     public override void Initialize()
     {

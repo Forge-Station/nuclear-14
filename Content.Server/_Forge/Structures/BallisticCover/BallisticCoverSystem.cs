@@ -24,9 +24,9 @@ public sealed partial class BallisticCoverSystem : EntitySystem
     // A dedicated layer keeps low cover separate from visibility and other laser collisions.
     public const int CoverLayer = (int) CollisionGroup.LowCoverImpassable;
 
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
 
     public override void Initialize()
     {

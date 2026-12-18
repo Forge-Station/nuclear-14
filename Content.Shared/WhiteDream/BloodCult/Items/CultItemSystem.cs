@@ -14,12 +14,12 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.WhiteDream.BloodCult.Items;
 
-public sealed class CultItemSystem : EntitySystem
+public sealed partial class CultItemSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {

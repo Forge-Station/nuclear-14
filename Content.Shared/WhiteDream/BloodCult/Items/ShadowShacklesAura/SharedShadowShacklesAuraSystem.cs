@@ -8,11 +8,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.WhiteDream.BloodCult.Items.ShadowShacklesAura;
 
-public sealed class SharedShadowShacklesAuraSystem : EntitySystem
+public sealed partial class SharedShadowShacklesAuraSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedCuffableSystem _cuffable = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedCuffableSystem _cuffable = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

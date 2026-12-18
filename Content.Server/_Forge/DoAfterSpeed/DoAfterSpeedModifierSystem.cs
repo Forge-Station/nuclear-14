@@ -19,8 +19,8 @@ public sealed partial class DoAfterSpeedModifierSystem : EntitySystem
     /// </summary>
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     public override void Update(float frameTime)
     {

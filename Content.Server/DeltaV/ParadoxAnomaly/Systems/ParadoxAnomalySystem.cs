@@ -25,20 +25,20 @@ namespace Content.Server.DeltaV.ParadoxAnomaly.Systems;
 /// 90% of the work is done by exterminator since its a reskin.
 /// All the logic here is spawning since thats tricky.
 /// </summary>
-public sealed class ParadoxAnomalySystem : EntitySystem
+public sealed partial class ParadoxAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly GenericAntagSystem _genericAntag = default!;
-    [Dependency] private readonly GhostRoleSystem _ghostRole = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly PsionicsSystem _psionics = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-    [Dependency] private readonly LoadoutSystem _loadout = default!;
+    [Dependency] private GenericAntagSystem _genericAntag = default!;
+    [Dependency] private GhostRoleSystem _ghostRole = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private PsionicsSystem _psionics = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedRoleSystem _role = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private StationSpawningSystem _stationSpawning = default!;
+    [Dependency] private LoadoutSystem _loadout = default!;
 
     public override void Initialize()
     {
@@ -120,7 +120,7 @@ public sealed class ParadoxAnomalySystem : EntitySystem
 
         // Spawn the twin.
         var destination = Transform(_random.Pick(latejoins)).Coordinates;
-        var spawned = Spawn(species.Prototype, destination);
+        var spawned = SpawnAttachedTo(species.Prototype, destination);
 
         // Set the kill target to the chosen player
         // _terminator.SetTarget(spawned, mindId);

@@ -8,7 +8,7 @@ namespace Content.Client._Forge.Photo;
 
 public sealed partial class PhotoSystem : SharedPhotoSystem
 {
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
 
     private static readonly ResPath[] PreloadTextures =
     {

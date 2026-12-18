@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Shared.Body.Systems;
+using Content.Shared.CCVar; // #Forge-Change
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.Loadouts.Prototypes;
 using Content.Shared.Customization.Systems;
@@ -16,18 +17,18 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Clothing.Loadouts.Systems;
 
-public sealed class SharedLoadoutSystem : EntitySystem
+public sealed partial class SharedLoadoutSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStationSpawningSystem _station = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly CharacterRequirementsSystem _characterRequirements = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedTransformSystem _sharedTransformSystem = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly ISharedSponsorManager _sponsorManager = default!; // Forge-Change
+    [Dependency] private SharedStationSpawningSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private CharacterRequirementsSystem _characterRequirements = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedTransformSystem _sharedTransformSystem = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private ISharedSponsorManager _sponsorManager = default!; // Forge-Change
 
     private ISawmill _sawmill = default!;
 
@@ -51,17 +52,25 @@ public sealed class SharedLoadoutSystem : EntitySystem
         _station.EquipStartingGear(uid, proto);
     }
 
-    public (List<EntityUid>, List<(EntityUid, LoadoutPreference, int)>) ApplyCharacterLoadout(
-        EntityUid uid,
-        ProtoId<JobPrototype> job,
-        HumanoidCharacterProfile profile,
-        Dictionary<string, TimeSpan> playTimes,
-        bool whitelisted,
-        out List<(EntityUid, LoadoutPreference)> heirlooms)
+    // #Forge-Change-Start: apply the editor's budget rule before issuing a deferred loadout.
+    public void TrimLoadoutsToBudget(HumanoidCharacterProfile profile)
     {
-        var jobPrototype = _prototype.Index(job);
-        return ApplyCharacterLoadout(uid, jobPrototype, profile, playTimes, whitelisted, out heirlooms);
+        var points = _configuration.GetCVar(CCVars.GameLoadoutsPoints);
+        var purchases = profile.LoadoutPreferences
+            .Where(preference => preference.Selected)
+            .Select(preference => (Preference: preference,
+                Cost: _prototype.TryIndex<LoadoutPrototype>(preference.LoadoutName, out var loadout) ? loadout.Cost : 0))
+            .OrderByDescending(purchase => purchase.Cost);
+
+        foreach (var (preference, cost) in purchases)
+        {
+            if (cost <= points)
+                points -= cost;
+            else
+                profile.LoadoutPreferences.Remove(preference);
+        }
     }
+    // #Forge-Change-End
 
     /// <summary>
     ///     Equips entities from a <see cref="HumanoidCharacterProfile"/>'s loadout preferences to a given entity
@@ -120,7 +129,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                     heirlooms.Add((item, loadout));
 
                 // Equip it
-                if (EntityManager.TryGetComponent<ClothingComponent>(item, out var clothingComp)
+                if (TryComp<ClothingComponent>(item, out var clothingComp)
                     && _characterRequirements.CanEntityWearItem(uid, item, true)
                     && _inventory.TryGetSlots(uid, out var slotDefinitions))
                 {
@@ -131,6 +140,12 @@ public sealed class SharedLoadoutSystem : EntitySystem
                         if (!clothingComp.Slots.HasFlag(curSlot.SlotFlags) || deleted)
                             continue;
 
+                        // #Forge-Change-Start: borg slots share PREVENTEQUIP and distinguish equipment by whitelist.
+                        if (curSlot.SlotFlags == SlotFlags.PREVENTEQUIP &&
+                            !_inventory.CanEquip(uid, item, curSlot.Name, out _, onSpawn: true, bypassAccessCheck: true))
+                            continue;
+                        // #Forge-Change-End
+
                         slot = curSlot.Name;
 
                         // If the loadout is exclusive delete the equipped item
@@ -140,7 +155,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                             if (!_inventory.TryGetSlotEntity(uid, curSlot.Name, out var slotItem))
                                 continue;
 
-                            EntityManager.DeleteEntity(slotItem.Value);
+                            Del(slotItem.Value);
                             deleted = true;
                         }
                     }

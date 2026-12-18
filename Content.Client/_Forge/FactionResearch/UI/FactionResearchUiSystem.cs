@@ -2,9 +2,9 @@ using Content.Shared._Misfits.FactionResearch;
 
 namespace Content.Client._Misfits.FactionResearch.UI;
 
-public sealed class FactionResearchUiSystem : EntitySystem
+public sealed partial class FactionResearchUiSystem : EntitySystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,5 @@
-﻿using Content.Server.Administration;
+﻿using Robust.Shared.IoC;
+using Content.Server.Administration;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -18,7 +19,7 @@ namespace Content.Server.GameTicking.Commands
             GamePresetPrototype? preset = null;
             var presetName = string.Join(" ", args);
 
-            var ticker = EntitySystem.Get<GameTicker>();
+            var ticker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
 
             if (args.Length > 0)
             {

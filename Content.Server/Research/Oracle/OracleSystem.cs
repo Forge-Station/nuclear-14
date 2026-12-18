@@ -1,3 +1,4 @@
+using Content.Shared.Chemistry.EntitySystems;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Botany;
@@ -28,19 +29,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Research.Oracle;
 
-public sealed class OracleSystem : EntitySystem
+public sealed partial class OracleSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly TelepathicChatSystem _tChat = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly PuddleSystem _puddles = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly SolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private TelepathicChatSystem _tChat = default!;
+    [Dependency] private IChatManager _chatMan = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
+    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private PuddleSystem _puddles = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
     {
@@ -165,7 +166,7 @@ public sealed class OracleSystem : EntitySystem
         {
             // Spawn each reward next to oracle and throw towards the target
             var rewardProto = _protoMan.Index(rewardRandom).Pick(_random);
-            var reward = EntityManager.SpawnNextToOrDrop(rewardProto, oracle);
+            var reward = SpawnNextToOrDrop(rewardProto, oracle);
             _throwing.TryThrow(reward, throwTarget, recoil: false);
         }
 

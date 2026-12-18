@@ -10,10 +10,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Parallax.Managers;
 
-public sealed class ParallaxManager : IParallaxManager
+public sealed partial class ParallaxManager : IParallaxManager
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
 
     private ISawmill _sawmill = Logger.GetSawmill("parallax");
 
@@ -81,10 +81,13 @@ public sealed class ParallaxManager : IParallaxManager
             }
             else
             {
-                layers = await Task.WhenAll(
+                // Explicit array: the params ReadOnlySpan overload picked by C# 13+ emits InlineArray IL that fails sandbox ILVerify.
+                var tasks = new[]
+                {
                     LoadParallaxLayers(parallaxPrototype.Layers, cancel),
-                    LoadParallaxLayers(parallaxPrototype.LayersLQ, cancel)
-                );
+                    LoadParallaxLayers(parallaxPrototype.LayersLQ, cancel),
+                };
+                layers = await Task.WhenAll(tasks);
             }
 
             _loadingParallaxes.Remove(name, out _);

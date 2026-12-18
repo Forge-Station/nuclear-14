@@ -7,8 +7,8 @@ namespace Content.Server.Anomaly;
 
 public sealed partial class AnomalySystem
 {
-    [Dependency] private readonly SharedAnomalySystem _sharedAnomaly = default!;
-    [Dependency] private readonly DispelPowerSystem _dispel = default!;
+    [Dependency] private SharedAnomalySystem _sharedAnomaly = default!;
+    [Dependency] private DispelPowerSystem _dispel = default!;
 
 
     private void InitializePsionics()

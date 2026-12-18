@@ -19,13 +19,13 @@ namespace Content.Server._Forge.NPC;
 /// <summary>
 /// Checks map NPCs in small batches and sleeps those far from every player.
 /// </summary>
-public sealed class ProximityNPCSystem : EntitySystem
+public sealed partial class ProximityNPCSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private readonly List<EntityUid> _pending = new();
     private readonly HashSet<EntityUid> _proximitySleeping = new();

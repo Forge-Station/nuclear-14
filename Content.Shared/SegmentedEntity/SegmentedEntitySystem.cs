@@ -19,11 +19,11 @@ namespace Content.Shared.SegmentedEntity;
 
 public sealed partial class LamiaSystem : EntitySystem
 {
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedJointSystem _jointSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedJointSystem _jointSystem = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     private Queue<(SegmentedEntitySegmentComponent segment, EntityUid lamia)> _segments = new();
 
@@ -177,7 +177,7 @@ public sealed partial class LamiaSystem : EntitySystem
     private EntityUid AddSegment(EntityUid segmentuid, EntityUid parentuid, SegmentedEntityComponent segmentedComponent, int segmentNumber)
     {
         float taperConstant = segmentedComponent.NumberOfSegments - segmentedComponent.TaperOffset;
-        EntityUid segment = EntityManager.SpawnEntity(segmentNumber == 1
+        EntityUid segment = SpawnAttachedTo(segmentNumber == 1
             ? segmentedComponent.InitialSegmentId
             : segmentedComponent.SegmentId, Transform(segmentuid).Coordinates);
 

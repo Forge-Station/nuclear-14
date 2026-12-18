@@ -1,5 +1,4 @@
 ﻿using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Construction.Prototypes;
 
@@ -7,7 +6,7 @@ namespace Content.Shared.Construction.Prototypes;
 /// This is a prototype for categorizing
 /// different types of machine parts.
 /// </summary>
-[Prototype("machinePart")]
+[Prototype]
 public sealed partial class MachinePartPrototype : IPrototype
 {
     /// <inheritdoc/>
@@ -23,6 +22,6 @@ public sealed partial class MachinePartPrototype : IPrototype
     /// <summary>
     /// A stock part entity based on the machine part.
     /// </summary>
-    [DataField("stockPartPrototype", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>), required: true)]
+    [DataField("stockPartPrototype", required: true)]
     public string StockPartPrototype = string.Empty;
 }

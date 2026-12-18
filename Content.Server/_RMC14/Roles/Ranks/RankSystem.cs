@@ -15,14 +15,14 @@ using Robust.Shared.Player;
 
 namespace Content.Server._RMC14.Roles.Ranks;
 
-public sealed class RankSystem : SharedRankSystem
+public sealed partial class RankSystem : SharedRankSystem
 {
-    [Dependency] private readonly CharacterRequirementsSystem _requirements = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTime = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SponsorManager _sponsor = default!;
-    [Dependency] private readonly IServerPreferencesManager _preferences = default!;
+    [Dependency] private CharacterRequirementsSystem _requirements = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+    [Dependency] private PlayTimeTrackingManager _playTime = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SponsorManager _sponsor = default!;
+    [Dependency] private IServerPreferencesManager _preferences = default!;
 
     // Deliberately retained across disconnects and round restarts, but never persisted to disk.
     private readonly Dictionary<NetUserId, Dictionary<string, string>> _rankPreferences = new();

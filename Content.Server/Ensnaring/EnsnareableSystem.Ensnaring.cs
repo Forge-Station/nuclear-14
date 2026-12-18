@@ -17,11 +17,11 @@ namespace Content.Server.Ensnaring;
 
 public sealed partial class EnsnareableSystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly StaminaSystem _stamina = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
 
     public void InitializeEnsnaring()
     {

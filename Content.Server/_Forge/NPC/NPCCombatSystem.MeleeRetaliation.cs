@@ -3,7 +3,7 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCCombatSystem
 {
-    [Dependency] private readonly NPCRetaliationSystem _retaliation = default!;
+    [Dependency] private NPCRetaliationSystem _retaliation = default!;
 
     private bool IsRememberedMeleeAttacker(EntityUid uid, EntityUid target)
     {

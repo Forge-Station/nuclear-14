@@ -15,9 +15,9 @@ namespace Content.Server._N14.Weather;
 /// Only clouds this system triggered are stopped — auto-scheduled or
 /// manually-triggered clouds are never interrupted.
 /// </summary>
-public sealed class CloudWeatherSystem : EntitySystem
+public sealed partial class CloudWeatherSystem : EntitySystem
 {
-    [Dependency] private readonly NCCloudLayerSystem _cloudLayer = default!;
+    [Dependency] private NCCloudLayerSystem _cloudLayer = default!;
 
     // Throttle: poll once per second rather than every tick.
     private float _accumulator;

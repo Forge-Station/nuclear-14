@@ -12,10 +12,9 @@ namespace Content.Shared.Gravity
 {
     public abstract partial class SharedGravitySystem : EntitySystem
     {
-        [Dependency] protected readonly IGameTiming Timing = default!;
-        [Dependency] private readonly AlertsSystem _alerts = default!;
+        [Dependency] protected IGameTiming Timing = default!;
+        [Dependency] private AlertsSystem _alerts = default!;
 
-        [ValidatePrototypeId<AlertPrototype>]
         public const string WeightlessAlert = "Weightless";
 
         private EntityQuery<GravityComponent> _gravityQuery;
@@ -27,11 +26,14 @@ namespace Content.Shared.Gravity
             if ((body?.BodyType & (BodyType.Static | BodyType.Kinematic)) != 0)
                 return false;
 
-            if (TryComp<FlightComponent>(uid, out var flying) && flying.On)
+            // #Forge-Change-Start: grounded mobs use environmental gravity instead of their innate flight overrides.
+            var grounded = IsGroundedByMobState(uid);
+            if (!grounded && TryComp<FlightComponent>(uid, out var flying) && flying.On)
                 return true;
 
-            if (TryComp<MovementIgnoreGravityComponent>(uid, out var ignoreGravityComponent))
+            if (!grounded && TryComp<MovementIgnoreGravityComponent>(uid, out var ignoreGravityComponent))
                 return ignoreGravityComponent.Weightless;
+            // #Forge-Change-End
 
             var ev = new IsWeightlessEvent(uid);
             RaiseLocalEvent(uid, ref ev);
@@ -46,6 +48,16 @@ namespace Content.Shared.Gravity
                 return false;
 
             return true;
+        }
+
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid)
+        {
+        }
+
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid, bool weightless)
+        {
         }
 
         /// <summary>
@@ -97,9 +109,7 @@ namespace Content.Shared.Gravity
 
             if (component.EnabledVV == state.Enabled)
                 return;
-            component.EnabledVV = state.Enabled;
-            var ev = new GravityChangedEvent(uid, component.EnabledVV);
-            RaiseLocalEvent(uid, ref ev, true);
+            component.EnabledVV = state.Enabled; // #Forge-Change: the setter broadcasts this change once.
         }
 
         private void OnGetState(EntityUid uid, GravityComponent component, ref ComponentGetState args)
@@ -112,10 +122,11 @@ namespace Content.Shared.Gravity
             var alerts = AllEntityQuery<AlertsComponent, TransformComponent>();
             while(alerts.MoveNext(out var uid, out _, out var xform))
             {
-                if (xform.GridUid != ev.ChangedGridIndex)
+                // #Forge-Change: map gravity affects occupants of child grids too.
+                if (xform.GridUid != ev.ChangedGridIndex && xform.MapUid != ev.ChangedGridIndex)
                     continue;
 
-                if (!ev.HasGravity)
+                if (IsWeightless(uid, xform: xform)) // #Forge-Change: account for innate flight and grid/map gravity.
                 {
                     _alerts.ShowAlert(uid, WeightlessAlert);
                 }
@@ -152,7 +163,7 @@ namespace Content.Shared.Gravity
 
         private void OnGridInit(GridInitializeEvent ev)
         {
-            EntityManager.EnsureComponent<GravityComponent>(ev.EntityUid);
+            EnsureComp<GravityComponent>(ev.EntityUid);
         }
 
         [Serializable, NetSerializable]

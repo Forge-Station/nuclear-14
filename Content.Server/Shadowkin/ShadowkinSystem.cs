@@ -15,13 +15,13 @@ using Content.Server.Abilities.Psionics;
 
 namespace Content.Server.Shadowkin;
 
-public sealed class ShadowkinSystem : EntitySystem
+public sealed partial class ShadowkinSystem : EntitySystem
 {
-    [Dependency] private readonly StaminaSystem _stamina = default!;
-    [Dependency] private readonly PsionicAbilitiesSystem _psionicAbilitiesSystem = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
+    [Dependency] private PsionicAbilitiesSystem _psionicAbilitiesSystem = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedActionsSystem _actionsSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public const string ShadowkinSleepActionId = "ShadowkinActionSleep";
     public override void Initialize()

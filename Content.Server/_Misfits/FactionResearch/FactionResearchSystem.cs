@@ -22,16 +22,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Misfits.FactionResearch;
 
-public sealed class FactionResearchSystem : EntitySystem
+public sealed partial class FactionResearchSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     // #Forge-Change-Start
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
     private static readonly SoundPathSpecifier FaxSound = new("/Audio/Machines/printer.ogg");
     private readonly HashSet<EntityUid> _uiUpdates = new();
     // #Forge-Change-End
@@ -236,13 +236,13 @@ public sealed class FactionResearchSystem : EntitySystem
         {
             if (_proto.TryIndex(sheetConfig, out RandomResearchSheetPrototype? pool) && pool.Sheet is { } sheet)
             {
-                Spawn(sheet, Transform(uid).Coordinates);
+                SpawnAttachedTo(sheet, Transform(uid).Coordinates);
                 _audio.PlayPvs(FaxSound, uid);
             }
         }
         else if (print.Item is { } item)
         {
-            Spawn(item, Transform(uid).Coordinates);
+            SpawnAttachedTo(item, Transform(uid).Coordinates);
             _audio.PlayPvs(FaxSound, uid);
             component.LearnedPrints.Add(print.ID);
         }
@@ -341,7 +341,7 @@ public sealed class FactionResearchSystem : EntitySystem
 
         component.Points[faction.Value] = points - args.Amount;
 
-        var disk = Spawn("N14FactionResearchDiskBase", Transform(uid).Coordinates);
+        var disk = SpawnAttachedTo("N14FactionResearchDiskBase", Transform(uid).Coordinates);
         var value = EnsureComp<FactionResearchValueComponent>(disk);
         value.PointsOverride = args.Amount;
 

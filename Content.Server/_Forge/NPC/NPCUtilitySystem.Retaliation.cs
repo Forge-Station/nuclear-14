@@ -5,7 +5,7 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCUtilitySystem
 {
-    [Dependency] private readonly NPCRetaliationSystem _retaliation = default!;
+    [Dependency] private NPCRetaliationSystem _retaliation = default!;
 
     // Forge-Change: another player's hit must not displace a valid current attacker.
     private bool TrySelectRetaliationTarget(NPCBlackboard blackboard, UtilityQueryPrototype query,
@@ -32,8 +32,8 @@ public sealed partial class NPCUtilitySystem
     private bool CanSelectRetaliationTarget(NPCBlackboard blackboard, EntityUid target, UtilityQueryPrototype query)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        if (!TryComp<TransformComponent>(owner, out var xform) ||
-            !TryComp<TransformComponent>(target, out var targetXform) ||
+        if (!TryComp(owner, out TransformComponent? xform) ||
+            !TryComp(target, out TransformComponent? targetXform) ||
             !xform.Coordinates.TryDistance(EntityManager, _transform, targetXform.Coordinates, out var distance))
             return false;
 

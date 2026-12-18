@@ -5,9 +5,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Movement.Systems
 {
-    public sealed class MovementSpeedModifierSystem : EntitySystem
+    public sealed partial class MovementSpeedModifierSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private IGameTiming _timing = default!;
 
         public void RefreshMovementSpeedModifiers(EntityUid uid, MovementSpeedModifierComponent? move = null)
         {
@@ -55,6 +55,33 @@ namespace Content.Shared.Movement.Systems
             move.Acceleration = acceleration;
             Dirty(uid, move);
         }
+
+        /// <summary>Refresh weightless movement modifiers (CrystallEdge flight).</summary>
+        public void RefreshWeightlessModifiers(EntityUid uid, MovementSpeedModifierComponent? move = null)
+        {
+            if (!Resolve(uid, ref move, false))
+                return;
+
+            if (_timing.ApplyingState)
+                return;
+
+            var ev = new RefreshWeightlessModifiersEvent
+            {
+                WeightlessAcceleration = move.WeightlessAcceleration,
+                WeightlessAccelerationMod = 1.0f,
+                WeightlessModifier = 1.0f,
+                WeightlessFriction = move.WeightlessFriction,
+                WeightlessFrictionMod = 1.0f,
+                WeightlessFrictionNoInput = move.WeightlessFriction,
+                WeightlessFrictionNoInputMod = 1.0f,
+            };
+
+            RaiseLocalEvent(uid, ref ev);
+
+            move.WeightlessAcceleration = ev.WeightlessAcceleration * ev.WeightlessAccelerationMod;
+            move.WeightlessFriction = ev.WeightlessFriction * ev.WeightlessFrictionMod;
+            Dirty(uid, move);
+        }
     }
 
     /// <summary>
@@ -93,5 +120,45 @@ namespace Content.Shared.Movement.Systems
         {
             ModifySpeed(mod, mod);
         }
+    }
+
+    /// <summary>Raised to refresh weightless movement modifiers (Mono / CrystallEdge flight).</summary>
+    [ByRefEvent]
+    public record struct RefreshWeightlessModifiersEvent : IInventoryRelayEvent
+    {
+        public float WeightlessAcceleration;
+        public float WeightlessAccelerationMod;
+
+        public float WeightlessModifier;
+
+        public float WeightlessFriction;
+        public float WeightlessFrictionMod;
+
+        public float WeightlessFrictionNoInput;
+        public float WeightlessFrictionNoInputMod;
+
+        public void ModifyFriction(float friction, float noInput)
+        {
+            WeightlessFrictionMod *= friction;
+            WeightlessFrictionNoInput *= noInput;
+        }
+
+        public void ModifyFriction(float friction)
+        {
+            ModifyFriction(friction, friction);
+        }
+
+        public void ModifyAcceleration(float acceleration, float modifier)
+        {
+            WeightlessAcceleration *= acceleration;
+            WeightlessModifier *= modifier;
+        }
+
+        public void ModifyAcceleration(float modifier)
+        {
+            ModifyAcceleration(modifier, modifier);
+        }
+
+        SlotFlags IInventoryRelayEvent.TargetSlots => ~SlotFlags.POCKET;
     }
 }

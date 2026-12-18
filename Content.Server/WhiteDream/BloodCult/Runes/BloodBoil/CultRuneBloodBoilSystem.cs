@@ -16,17 +16,17 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.BloodBoil;
 
-public sealed class CultRuneBloodBoilSystem : EntitySystem
+public sealed partial class CultRuneBloodBoilSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly CultRuneBaseSystem _cultRune = default!;
-    [Dependency] private readonly ExamineSystem _examine = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private CultRuneBaseSystem _cultRune = default!;
+    [Dependency] private ExamineSystem _examine = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private GunSystem _gun = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

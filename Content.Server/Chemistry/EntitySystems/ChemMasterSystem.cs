@@ -29,22 +29,20 @@ namespace Content.Server.Chemistry.EntitySystems
     /// <seealso cref="ChemMasterComponent"/>
     /// </summary>
     [UsedImplicitly]
-    public sealed class ChemMasterSystem : EntitySystem
+    public sealed partial class ChemMasterSystem : EntitySystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly AudioSystem _audioSystem = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-        [Dependency] private readonly StorageSystem _storageSystem = default!;
-        [Dependency] private readonly LabelSystem _labelSystem = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private AudioSystem _audioSystem = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
+        [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
+        [Dependency] private StorageSystem _storageSystem = default!;
+        [Dependency] private LabelSystem _labelSystem = default!;
+        [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
 
-        [ValidatePrototypeId<EntityPrototype>]
         private const string PillPrototypeId = "Pill";
 
-        [ValidatePrototypeId<EntityPrototype>]
         private const string PillCanisterPrototypeId = "PillCanister";
 
         public override void Initialize()
@@ -204,7 +202,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             if (maybeContainer == null)
             {
-                var canister = _entityManager.SpawnEntity(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
+                var canister = _entityManager.SpawnAttachedTo(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
                 _itemSlotsSystem.TryInsert(chemMaster.Owner, SharedChemMaster.OutputSlotName, canister, null);
                 maybeContainer = canister;
             }
@@ -235,7 +233,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             for (var i = 0; i < message.Number; i++)
             {
-                var item = Spawn(PillPrototypeId, Transform(container).Coordinates);
+                var item = SpawnAttachedTo(PillPrototypeId, Transform(container).Coordinates);
                 _storageSystem.Insert(container, item, out _, user: user, storage);
                 _labelSystem.Label(item, message.Label);
 
@@ -272,7 +270,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
             if (maybeContainer == null)
             {
-                var canister = _entityManager.SpawnEntity(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
+                var canister = _entityManager.SpawnAttachedTo(PillCanisterPrototypeId, Transform(chemMaster.Owner).Coordinates);
                 _itemSlotsSystem.TryInsert(chemMaster.Owner, SharedChemMaster.OutputSlotName, canister, null);
                 maybeContainer = canister;
             }

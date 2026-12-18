@@ -20,18 +20,18 @@ using Content.Shared._NC.Sponsor; // Forge-Change
 
 namespace Content.Shared.Station;
 
-public abstract class SharedStationSpawningSystem : EntitySystem
+public abstract partial class SharedStationSpawningSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] protected readonly InventorySystem InventorySystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly CharacterRequirementsSystem _characterRequirements = default!;
-    [Dependency] private readonly ISharedSponsorManager _sponsorManager = default!; // Forge-Change
+    [Dependency] protected IPrototypeManager PrototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] protected InventorySystem InventorySystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedTransformSystem _xformSystem = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!;
+    [Dependency] private CharacterRequirementsSystem _characterRequirements = default!;
+    [Dependency] private ISharedSponsorManager _sponsorManager = default!; // Forge-Change
 
     private EntityQuery<HandsComponent> _handsQuery;
     private EntityQuery<InventoryComponent> _inventoryQuery;
@@ -101,7 +101,7 @@ public abstract class SharedStationSpawningSystem : EntitySystem
                 if (string.IsNullOrEmpty(equipmentStr))
                     continue;
 
-                var equipmentEntity = EntityManager.SpawnEntity(equipmentStr, xform.Coordinates);
+                var equipmentEntity = SpawnAttachedTo(equipmentStr, xform.Coordinates);
                 InventorySystem.TryEquip(entity, equipmentEntity, slot.Name, true, force:true);
             }
         }
@@ -112,7 +112,7 @@ public abstract class SharedStationSpawningSystem : EntitySystem
             var coords = xform.Coordinates;
             foreach (var prototype in inhand)
             {
-                var inhandEntity = EntityManager.SpawnEntity(prototype, coords);
+                var inhandEntity = SpawnAttachedTo(prototype, coords);
 
                 if (_handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
                 {

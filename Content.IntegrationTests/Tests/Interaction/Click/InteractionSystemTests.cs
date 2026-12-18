@@ -44,7 +44,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             var server = pair.Server;
 
             var sEntities = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var sysMan = server.ResolveDependency<IEntitySystemManager>();
             var handSys = sysMan.GetEntitySystem<SharedHandsSystem>();
 
@@ -59,12 +59,12 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 
             await server.WaitAssertion(() =>
             {
-                user = sEntities.SpawnEntity(null, coords);
+                user = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<HandsComponent>(user);
                 sEntities.EnsureComponent<ComplexInteractionComponent>(user);
                 handSys.AddHand(user, "hand", HandLocation.Left);
-                target = sEntities.SpawnEntity(null, coords);
-                item = sEntities.SpawnEntity(null, coords);
+                target = sEntities.Spawn(null, coords);
+                item = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<ItemComponent>(item);
             });
 
@@ -111,7 +111,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             var server = pair.Server;
 
             var sEntities = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var sysMan = server.ResolveDependency<IEntitySystemManager>();
             var handSys = sysMan.GetEntitySystem<SharedHandsSystem>();
 
@@ -127,13 +127,13 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 
             await server.WaitAssertion(() =>
             {
-                user = sEntities.SpawnEntity(null, coords);
+                user = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<HandsComponent>(user);
                 handSys.AddHand(user, "hand", HandLocation.Left);
-                target = sEntities.SpawnEntity(null, new MapCoordinates(new Vector2(1.9f, 0), mapId));
-                item = sEntities.SpawnEntity(null, coords);
+                target = sEntities.Spawn(null, new MapCoordinates(new Vector2(1.9f, 0), mapId));
+                item = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<ItemComponent>(item);
-                wall = sEntities.SpawnEntity("DummyDebugWall", new MapCoordinates(new Vector2(1, 0), sEntities.GetComponent<TransformComponent>(user).MapID));
+                wall = sEntities.Spawn("DummyDebugWall", new MapCoordinates(new Vector2(1, 0), sEntities.GetComponent<TransformComponent>(user).MapID));
             });
 
             await server.WaitRunTicks(1);
@@ -178,7 +178,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             var server = pair.Server;
 
             var sEntities = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var sysMan = server.ResolveDependency<IEntitySystemManager>();
             var handSys = sysMan.GetEntitySystem<SharedHandsSystem>();
 
@@ -193,12 +193,12 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 
             await server.WaitAssertion(() =>
             {
-                user = sEntities.SpawnEntity(null, coords);
+                user = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<HandsComponent>(user);
                 sEntities.EnsureComponent<ComplexInteractionComponent>(user);
                 handSys.AddHand(user, "hand", HandLocation.Left);
-                target = sEntities.SpawnEntity(null, new MapCoordinates(new Vector2(SharedInteractionSystem.InteractionRange - 0.1f, 0), mapId));
-                item = sEntities.SpawnEntity(null, coords);
+                target = sEntities.Spawn(null, new MapCoordinates(new Vector2(SharedInteractionSystem.InteractionRange - 0.1f, 0), mapId));
+                item = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<ItemComponent>(item);
             });
 
@@ -245,7 +245,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             var server = pair.Server;
 
             var sEntities = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var sysMan = server.ResolveDependency<IEntitySystemManager>();
             var handSys = sysMan.GetEntitySystem<SharedHandsSystem>();
 
@@ -260,11 +260,11 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 
             await server.WaitAssertion(() =>
             {
-                user = sEntities.SpawnEntity(null, coords);
+                user = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<HandsComponent>(user);
                 handSys.AddHand(user, "hand", HandLocation.Left);
-                target = sEntities.SpawnEntity(null, new MapCoordinates(new Vector2(SharedInteractionSystem.InteractionRange + 0.01f, 0), mapId));
-                item = sEntities.SpawnEntity(null, coords);
+                target = sEntities.Spawn(null, new MapCoordinates(new Vector2(SharedInteractionSystem.InteractionRange + 0.01f, 0), mapId));
+                item = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<ItemComponent>(item);
             });
 
@@ -310,7 +310,7 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
             var server = pair.Server;
 
             var sEntities = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<IMapManager>();
+            var mapManager = server.System<SharedMapSystem>();
             var sysMan = server.ResolveDependency<IEntitySystemManager>();
             var handSys = sysMan.GetEntitySystem<SharedHandsSystem>();
             var conSystem = sysMan.GetEntitySystem<SharedContainerSystem>();
@@ -328,14 +328,14 @@ namespace Content.IntegrationTests.Tests.Interaction.Click
 
             await server.WaitAssertion(() =>
             {
-                user = sEntities.SpawnEntity(null, coords);
+                user = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<HandsComponent>(user);
                 sEntities.EnsureComponent<ComplexInteractionComponent>(user);
                 handSys.AddHand(user, "hand", HandLocation.Left);
-                target = sEntities.SpawnEntity(null, coords);
-                item = sEntities.SpawnEntity(null, coords);
+                target = sEntities.Spawn(null, coords);
+                item = sEntities.Spawn(null, coords);
                 sEntities.EnsureComponent<ItemComponent>(item);
-                containerEntity = sEntities.SpawnEntity(null, coords);
+                containerEntity = sEntities.Spawn(null, coords);
                 container = conSystem.EnsureContainer<Container>(containerEntity, "InteractionTestContainer");
             });
 

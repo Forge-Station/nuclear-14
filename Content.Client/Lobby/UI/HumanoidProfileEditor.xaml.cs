@@ -108,13 +108,10 @@ namespace Content.Client.Lobby.UI
 
         public event Action<HumanoidCharacterProfile, int>? OnProfileChanged;
 
-        [ValidatePrototypeId<GuideEntryPrototype>]
         private const string DefaultSpeciesGuidebook = "Species";
 
-        [ValidatePrototypeId<LocalizedDatasetPrototype>]
         private const string StationAiNames = "NamesAI";
 
-        [ValidatePrototypeId<DatasetPrototype>]
         private const string CyborgNames = "names_borg";
 
         public HumanoidProfileEditor(
@@ -696,7 +693,7 @@ namespace Content.Client.Lobby.UI
 
         public void RefreshAntags()
         {
-            AntagList.DisposeAllChildren();
+            AntagList.RemoveAllChildren();
             var items = new[]
             {
                 ("humanoid-profile-editor-antag-preference-yes-button", 0),
@@ -895,7 +892,7 @@ namespace Content.Client.Lobby.UI
 
         public void RefreshJobs()
         {
-            JobList.DisposeAllChildren();
+            JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
             _rankSelectors.Clear(); // #Forge-Change
@@ -1036,7 +1033,7 @@ namespace Content.Client.Lobby.UI
 
         private void UpdateRoleRequirements()
         {
-            JobList.DisposeAllChildren();
+            JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
             var firstCategory = true;
@@ -1316,7 +1313,9 @@ namespace Content.Client.Lobby.UI
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
             _gameTicker.JobRestrictionsUpdated -= RefreshJobs;
-            _entManager.System<Content.Client._RMC14.Roles.Ranks.RankSystem>().PreferencesUpdated -= RefreshJobs; // #Forge-Change
+            // #Forge-Change: systems may already be shut down when the UI is disposed on client shutdown
+            if (_entManager.EntitySysManager.TryGetEntitySystem<Content.Client._RMC14.Roles.Ranks.RankSystem>(out var rankSystem))
+                rankSystem.PreferencesUpdated -= RefreshJobs;
         }
 
         private void SetAge(int newAge)
@@ -2543,7 +2542,7 @@ namespace Content.Client.Lobby.UI
                         continue;
                     }
 
-                    entity = _entManager.SpawnEntity(item, MapCoordinates.Nullspace);
+                    entity = _entManager.Spawn(item, MapCoordinates.Nullspace);
                     _dummyLoadouts[selector.Loadout.ID + selector.Loadout.Items.IndexOf(item)] = entity;
 
                     if (!_entManager.HasComponent<ClothingComponent>(entity))
@@ -2725,28 +2724,6 @@ namespace Content.Client.Lobby.UI
         }
 
         // Forge-Change-Start
-        private void RemoveSuperfluousLoadouts()
-        {
-            if (Profile?.LoadoutPreferences == null)
-                return;
-
-            var points = _cfgManager.GetCVar(CCVars.GameLoadoutsPoints);
-            foreach (var pref in Profile.LoadoutPreferences
-                .Where(l => l.Selected)
-                .OrderByDescending(l => _prototypeManager.Index<LoadoutPrototype>(l.LoadoutName)?.Cost))
-            {
-                var cost = _prototypeManager.Index<LoadoutPrototype>(pref.LoadoutName)!.Cost;
-                if (points - cost < 0)
-                {
-                    Profile.LoadoutPreferences.Remove(pref);
-                }
-                else
-                {
-                    points -= cost;
-                }
-            }
-        }
-
         private void RemoveSponsorLoadouts()
         {
             if (Profile?.LoadoutPreferences == null)
@@ -2780,7 +2757,10 @@ namespace Content.Client.Lobby.UI
         {
             // Removes unnecessary items if they exceed the limit /ᐠ˵- ⩊ -˵マ
             RemoveSuperfluousTraits(); // Forge-Change
-            RemoveSuperfluousLoadouts(); // Forge-Change
+            // #Forge-Change-Start: share the budget check with deferred loadout issuance.
+            if (Profile != null)
+                _entManager.System<SharedLoadoutSystem>().TrimLoadoutsToBudget(Profile);
+            // #Forge-Change-End
             RemoveSponsorLoadouts(); // Forge-Change
 
             RefreshJobs(); // #Forge-Change

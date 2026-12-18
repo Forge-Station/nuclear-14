@@ -13,12 +13,12 @@ using Content.Shared.Zombies;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Flight;
-public sealed class FlightSystem : SharedFlightSystem
+public sealed partial class FlightSystem : SharedFlightSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     public override void Initialize()
     {

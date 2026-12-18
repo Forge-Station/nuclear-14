@@ -304,3 +304,16 @@ Entries:
   id: 26
   time: '2026-11-30T13:28:02.0000000+00:00'
   url: https://github.com/Forge-Station/nuclear-14/pull/484
+- author: yanus42
+  changes:
+    - type: Add
+      message: Раундстарт роль хламоборга получила окно выбора корпуса и модулей. :D
+    - type: Add
+      message: Была добавлена вкладка лодаута для раундстарт ролей боргов. :D
+    - type: Add
+      message: Добавлена возможность саморемонта сваркой у боргов. ^_^
+    - type: Add
+      message: Множество мелких QoL улучшений киборгов. T_T
+  id: 27
+  time: '2026-12-18T12:43:47.0000000+00:00'
+  url: https://github.com/Forge-Station/nuclear-14/pull/585

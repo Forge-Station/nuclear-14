@@ -10,8 +10,8 @@ namespace Content.Server._N14.Radiation;
 
 public sealed partial class RadiationHealingSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     private static readonly string[] HealableTypes = { "Blunt", "Slash", "Piercing", "Heat" };
 

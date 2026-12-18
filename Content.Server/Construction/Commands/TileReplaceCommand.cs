@@ -7,10 +7,10 @@ using Robust.Shared.Map.Components;
 namespace Content.Server.Construction.Commands;
 
 [AdminCommand(AdminFlags.Mapping)]
-sealed class TileReplaceCommand : IConsoleCommand
+sealed partial class TileReplaceCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
+    [Dependency] private IEntityManager _entManager = default!;
+    [Dependency] private ITileDefinitionManager _tileDef = default!;
 
     // ReSharper disable once StringLiteralTypo
     public string Command => "tilereplace";
@@ -70,12 +70,12 @@ sealed class TileReplaceCommand : IConsoleCommand
         }
 
         var changed = 0;
-        foreach (var tile in grid.GetAllTiles())
+        foreach (var tile in _entManager.System<SharedMapSystem>().GetAllTiles(gridId.Value, grid))
         {
             var tileContent = tile.Tile;
             if (tileContent.TypeId == tileA.TileId)
             {
-                grid.SetTile(tile.GridIndices, new Tile(tileB.TileId));
+                _entManager.System<SharedMapSystem>().SetTile(gridId.Value, grid, tile.GridIndices, new Tile(tileB.TileId));
                 changed++;
             }
         }

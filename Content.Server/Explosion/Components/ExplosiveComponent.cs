@@ -1,6 +1,5 @@
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Explosion;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Explosion.Components;
 
@@ -21,7 +20,7 @@ public sealed partial class ExplosiveComponent : Component
     ///     information (e.g., the light that the explosion gives off).
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("explosionType", required: true, customTypeSerializer: typeof(PrototypeIdSerializer<ExplosionPrototype>))]
+    [DataField("explosionType", required: true)]
     public string ExplosionType = default!;
 
     /// <summary>

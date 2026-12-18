@@ -63,6 +63,7 @@ public sealed partial class BorgSystem
         {
             action.EntityIcon = uid;
             Dirty(component.ModuleSwapActionEntity.Value, action);
+            UpdateModuleTooltip(uid, component.ModuleSwapActionEntity.Value); // #Forge-Change: Wizden #38750.
         }
 
         if (!TryComp(chassis, out BorgChassisComponent? chassisComp))
@@ -192,7 +193,7 @@ public sealed partial class BorgSystem
 
             if (!component.ItemsCreated)
             {
-                item = Spawn(itemProto, xform.Coordinates);
+                item = SpawnAttachedTo(itemProto, xform.Coordinates);
                 if (TryComp<BorgJetpackComponent>(uid, out var module))
                 {
                     module.JetpackUid = item;

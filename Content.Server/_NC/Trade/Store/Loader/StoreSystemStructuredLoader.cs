@@ -7,14 +7,14 @@ namespace Content.Server._NC.Trade;
 
 public sealed partial class StoreSystemStructuredLoader : EntitySystem
 {
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore-loader"); // RT 298 disposes sawmills with their log manager
     private const int MaxRewardPoolTraversalDepth = 6;
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore-loader");
 
-    [Dependency] private readonly NcContractSystem _contracts = default!;
+    [Dependency] private NcContractSystem _contracts = default!;
 
     private readonly HashSet<EntityUid> _contractsInitialized = new();
     private readonly HashSet<EntityUid> _loadedStores = new();
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {

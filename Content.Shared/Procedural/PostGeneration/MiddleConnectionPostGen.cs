@@ -1,7 +1,5 @@
 using Content.Shared.Maps;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
 
 namespace Content.Shared.Procedural.PostGeneration;
 
@@ -22,10 +20,10 @@ public sealed partial class MiddleConnectionPostGen : IPostDunGen
     [DataField("count")]
     public int Count = 1;
 
-    [DataField("tile", customTypeSerializer:typeof(PrototypeIdSerializer<ContentTileDefinition>))]
+    [DataField("tile")]
     public string Tile = "FloorSteel";
 
-    [DataField("entities", customTypeSerializer: typeof(PrototypeIdListSerializer<EntityPrototype>))]
+    [DataField("entities")]
     public List<string?> Entities = new()
     {
         "CableApcExtension",

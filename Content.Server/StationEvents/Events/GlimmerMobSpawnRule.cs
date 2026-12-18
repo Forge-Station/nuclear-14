@@ -13,11 +13,11 @@ using Robust.Shared.Map;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class GlimmerMobRule : StationEventSystem<GlimmerMobRuleComponent>
+public sealed partial class GlimmerMobRule : StationEventSystem<GlimmerMobRuleComponent>
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly GlimmerSystem _glimmer = default!;
-    [Dependency] private readonly StationSystem _stations = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private GlimmerSystem _glimmer = default!;
+    [Dependency] private StationSystem _stations = default!;
 
     protected override void Started(EntityUid uid, GlimmerMobRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -72,7 +72,7 @@ public sealed class GlimmerMobRule : StationEventSystem<GlimmerMobRuleComponent>
             return false;
 
         var coords = RobustRandom.Pick(spawns);
-        Spawn(comp.MobPrototype, coords);
+        SpawnAttachedTo(comp.MobPrototype, coords);
         return true;
     }
 }

@@ -64,7 +64,7 @@ public sealed partial class NcContractSystem : EntitySystem
         EntityUid proof;
         try
         {
-            proof = Spawn(proofPrototype, spawnCoords);
+            proof = SpawnAttachedTo(proofPrototype, spawnCoords);
         }
         catch (Exception e)
         {

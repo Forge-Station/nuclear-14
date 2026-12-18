@@ -18,7 +18,7 @@ using static Robust.Client.GameObjects.SpriteComponent;
 
 namespace Content.Client.Clothing;
 
-public sealed class ClientClothingSystem : ClothingSystem
+public sealed partial class ClientClothingSystem : ClothingSystem
 {
     public const string Jumpsuit = "jumpsuit";
 
@@ -47,9 +47,9 @@ public sealed class ClientClothingSystem : ClothingSystem
         {"bandage", "BANDAGE"},
     };
 
-    [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
+    [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private InventorySystem _inventorySystem = default!;
 
     public override void Initialize()
     {

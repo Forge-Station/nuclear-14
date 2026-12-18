@@ -23,15 +23,15 @@ public sealed partial class PathfindingSystem
         if (maxDetour < 0f)
             return false;
 
-        var startMap = start.ToMap(EntityManager, _transform);
-        var targetMap = target.ToMap(EntityManager, _transform);
+        var startMap = _transform.ToMapCoordinates(start);
+        var targetMap = _transform.ToMapCoordinates(target);
         if (startMap.MapId != targetMap.MapId)
             return false;
 
         // The graph connects cardinal neighbours. Measure both lengths along its local
         // axes, otherwise an unobstructed staircase looks like a detour on a diagonal.
         var graph = route[0].GraphUid;
-        if (!TryComp<TransformComponent>(graph, out var graphTransform) || graphTransform.MapID != startMap.MapId)
+        if (!TryComp(graph, out TransformComponent? graphTransform) || graphTransform.MapID != startMap.MapId)
             return false;
 
         // Portals may join differently oriented graphs; there is no single cardinal
