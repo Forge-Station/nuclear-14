@@ -1,9 +1,9 @@
-weather-announcement = The weather is changing.
+# Forge-Change
+weather-announcement = Weather Service
 weather-ashfall = Ashfall is approaching.
 weather-ashfall-light = Ashfall is approaching.
 weather-ashfall-heavy = Heavy ashfall is approaching.
 weather-default = The weather is clearing up.
-weather-fallout = Fallout is approaching.
 weather-hail = Hail is approaching.
 weather-rain = Rain is approaching.
 weather-sandstorm = Sandstorm is approaching.
@@ -22,3 +22,8 @@ weather-rad-rain = Radioactive rain is approaching. [color=red]Seek shelter![/co
 weather-wasteland-haze = A wasteland haze is settling in.
 
 tiles-zlevel-deck = open deck (no roof)
+# Forge-Change-Start
+weather-snowfall-extreme = Extreme snowfall is approaching.
+weather-radioactive-particles = Radioactive fallout is approaching. Seek shelter immediately.
+weather-radioactive-rain = Radioactive rain is approaching. Seek shelter immediately.
+# Forge-Change-End

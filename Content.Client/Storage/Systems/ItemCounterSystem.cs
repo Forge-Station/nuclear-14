@@ -19,7 +19,8 @@ public sealed class ItemCounterSystem : SharedItemCounterSystem
 
     private void OnAppearanceChange(EntityUid uid, ItemCounterComponent comp, ref AppearanceChangeEvent args)
     {
-        if (args.Sprite == null || comp.LayerStates.Count < 1)
+        // RoundToEqualLevels / RoundToNearestLevels require at least 2 states.
+        if (args.Sprite == null || comp.LayerStates.Count < 2)
             return;
 
         // Skip processing if no actual
@@ -40,6 +41,9 @@ public sealed class ItemCounterSystem : SharedItemCounterSystem
 
     public void ProcessOpaqueSprite(EntityUid uid, string layer, int count, int maxCount, List<string> states, bool hide = false, SpriteComponent? sprite = null)
     {
+        if (states.Count < 2)
+            return;
+
         if (!Resolve(uid, ref sprite)
         ||  !sprite.LayerMapTryGet(layer, out var layerKey, logError: true))
             return;

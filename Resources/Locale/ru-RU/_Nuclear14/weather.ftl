@@ -1,9 +1,8 @@
-weather-announcement = Погода меняется.
+weather-announcement = метеослужбы
 weather-ashfall = Надвигается пеплопад.
 weather-ashfall-light = Надвигается лёгкий пеплопад.
 weather-ashfall-heavy = Надвигается сильный пеплопад.
 weather-default = Погода проясняется.
-weather-fallout = Надвигаются радиоактивные осадки.
 weather-hail = Надвигается град.
 weather-rain = Надвигается дождь.
 weather-sandstorm = Надвигается песчаная буря.
