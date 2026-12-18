@@ -48,21 +48,23 @@ public sealed partial class ItemCounterSystem : SharedItemCounterSystem
         ||  !sprite.LayerMapTryGet(layer, out var layerKey, logError: true))
             return;
 
-        var activeState = ContentHelpers.RoundToEqualLevels(count, maxCount, states.Count);
+        // RoundToEqualLevels requires levels > 1; single-state stacks just show that state.
+        var activeState = states.Count <= 1
+            ? 0
+            : ContentHelpers.RoundToEqualLevels(count, maxCount, states.Count);
         sprite.LayerSetState(layerKey, states[activeState]);
         sprite.LayerSetVisible(layerKey, !hide);
     }
 
     public void ProcessCompositeSprite(EntityUid uid, int count, int maxCount, List<string> layers, bool hide = false, SpriteComponent? sprite = null)
     {
-        if (layers.Count < 2)
-            return;
-
         if (!Resolve(uid, ref sprite))
             return;
 
-        var activeTill = ContentHelpers.RoundToNearestLevels(count, maxCount, layers.Count);
-        for(var i = 0; i < layers.Count; ++i)
+        var activeTill = layers.Count <= 1
+            ? (count > 0 ? 1 : 0)
+            : ContentHelpers.RoundToNearestLevels(count, maxCount, layers.Count);
+        for (var i = 0; i < layers.Count; ++i)
         {
             sprite.LayerSetVisible(layers[i], !hide && i < activeTill);
         }

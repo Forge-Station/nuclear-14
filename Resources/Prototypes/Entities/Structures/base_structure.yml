@@ -9,6 +9,7 @@
   - type: Clickable
   - type: Physics
     bodyType: Static
+  - type: CEZPhysics # CrystallEdge
   - type: Fixtures
     fixtures:
       fix1:

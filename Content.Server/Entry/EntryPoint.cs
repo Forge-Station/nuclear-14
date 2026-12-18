@@ -78,6 +78,7 @@ namespace Content.Server.Entry
 
 
             factory.RegisterIgnore(IgnoredComponents.List);
+            SecretComponents.IgnoreMissing(factory); // Forge-Secrets
             prototypes.RegisterIgnore("guideEntry");
             prototypes.RegisterIgnore("parallax");
 

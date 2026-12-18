@@ -214,6 +214,26 @@
   temperature: 310
   duration: 600 # Forge-Change
   showMessage: true
-  chance: 1
+  chance: 3
   sender: weather-announcement
   message: weather-storm
+
+- type: weather
+  id: Fallout
+  sprite:
+    sprite: /Textures/Effects/weather.rsi
+    state: fallout
+  sound:
+    path: /Audio/Effects/Weather/snowstorm_weak.ogg
+    params:
+      loop: true
+      volume: -6
+  temperature: 340
+  duration: 280
+  chance: 3
+  showMessage: true
+  sender: weather-announcement
+  message: weather-fallout
+  radioactive: true
+  rads: 1.0
+

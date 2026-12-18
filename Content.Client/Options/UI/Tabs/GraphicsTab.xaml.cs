@@ -77,6 +77,7 @@ namespace Content.Client.Options.UI.Tabs
             ViewportLowResCheckBox.OnToggled += OnCheckBoxToggled;
             ParallaxLowQualityCheckBox.OnToggled += OnCheckBoxToggled;
             FpsCounterCheckBox.OnToggled += OnCheckBoxToggled;
+            WfInitWeatherQuality(); // WOLFGATE(WolfWeather)
             ApplyButton.OnPressed += OnApplyButtonPressed;
             VSyncCheckBox.Pressed = _cfg.GetCVar(CVars.DisplayVSync);
             FullscreenCheckBox.Pressed = ConfigIsFullscreen;
@@ -123,6 +124,7 @@ namespace Content.Client.Options.UI.Tabs
             _cfg.SetCVar(CCVars.ParallaxLowQuality, ParallaxLowQualityCheckBox.Pressed);
             _cfg.SetCVar(CCVars.HudFpsCounterVisible, FpsCounterCheckBox.Pressed);
             _cfg.SetCVar(CCVars.ViewportWidth, (int) ViewportWidthSlider.Value);
+            WfApplyWeatherQuality(); // WOLFGATE(WolfWeather)
 
             _cfg.SaveToFile();
             UpdateApplyButton();
@@ -153,6 +155,7 @@ namespace Content.Client.Options.UI.Tabs
             var isPLQSame = ParallaxLowQualityCheckBox.Pressed == _cfg.GetCVar(CCVars.ParallaxLowQuality);
             var isFpsCounterVisibleSame = FpsCounterCheckBox.Pressed == _cfg.GetCVar(CCVars.HudFpsCounterVisible);
             var isWidthSame = (int) ViewportWidthSlider.Value == _cfg.GetCVar(CCVars.ViewportWidth);
+            var isWeatherQualitySame = WfIsWeatherQualitySame(); // WOLFGATE(WolfWeather)
 
             ApplyButton.Disabled = isVSyncSame &&
                                    isFullscreenSame &&
@@ -165,7 +168,8 @@ namespace Content.Client.Options.UI.Tabs
                                    isVPResSame &&
                                    isPLQSame &&
                                    isFpsCounterVisibleSame &&
-                                   isWidthSame;
+                                   isWidthSame &&
+                                   isWeatherQualitySame;
         }
 
         private bool ConfigIsFullscreen =>

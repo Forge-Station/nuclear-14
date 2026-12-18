@@ -47,6 +47,16 @@ namespace Content.Shared.Gravity
             return true;
         }
 
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid)
+        {
+        }
+
+        /// <summary>No-op shim for CrystallEdge flight (Mono gravity refresh API).</summary>
+        public void RefreshWeightless(EntityUid uid, bool weightless)
+        {
+        }
+
         /// <summary>
         /// Checks if a given entity is currently standing on a grid or map that supports having gravity at all.
         /// </summary>

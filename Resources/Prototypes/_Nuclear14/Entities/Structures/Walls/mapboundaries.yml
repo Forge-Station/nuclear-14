@@ -34,6 +34,11 @@
           state: rock_north
         - map: [ "enum.EdgeLayer.West" ]
           state: rock_west
+    # Walkable top for CE Z-Levels (mappers carve voids for rooms).
+    - type: CEZLevelHighGround
+      heightCurve: [1.05, 1.05]
+    # Underground rock holds up the surface; carving it out lets the floor above give way.
+    - type: CEZSupport
 
 - type: entity
   abstract: true

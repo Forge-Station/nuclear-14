@@ -47,8 +47,12 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
         var mapUid = Transform(uid).MapUid;
         var entXform = Transform(ent.Value);
 
+        // Forge-Secrets: a map whose weather another system plays is left to it, never both.
+        var overridden = new WeatherOverriddenEvent();
+        RaiseLocalEvent(uid, ref overridden);
+
         // Maybe have the viewports manage this?
-        if (mapUid == null || entXform.MapUid != mapUid)
+        if (mapUid == null || entXform.MapUid != mapUid || overridden.Overridden)
         {
             weather.Stream = _audio.Stop(weather.Stream);
             return;

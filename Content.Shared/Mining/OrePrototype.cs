@@ -1,4 +1,5 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.Mining;
 
@@ -12,14 +13,15 @@ public sealed partial class OrePrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
-    [DataField("oreEntity")]
-    public string? OreEntity;
+    [DataField]
+    public EntProtoId? OreEntity;
 
-    [DataField("minOreYield")]
+    [DataField]
     public int MinOreYield = 1;
 
-    [DataField("maxOreYield")]
+    [DataField]
     public int MaxOreYield = 1;
 
-    //TODO: add sprites for ores for things like mining analyzer
+    [DataField]
+    public SpriteSpecifier? OreSprite;
 }
