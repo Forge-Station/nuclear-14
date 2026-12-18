@@ -4,9 +4,6 @@ using Content.Shared.DeviceLinking;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
 
 namespace Content.Shared.Singularity.Components;
 
@@ -36,10 +33,10 @@ public sealed partial class EmitterComponent : Component
     /// <summary>
     ///     The entity that is spawned when the emitter fires.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField]
     public string BoltType = "EmitterBolt";
 
-    [DataField(customTypeSerializer: typeof(PrototypeIdListSerializer<EntityPrototype>))]
+    [DataField]
     public List<string> SelectableTypes = new();
 
     /// <summary>
@@ -102,7 +99,7 @@ public sealed partial class EmitterComponent : Component
     /// <summary>
     ///     The machine part that affects burst delay.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+    [DataField]
     public string MachinePartFireRate = "Capacitor";
 
     /// <summary>
@@ -120,25 +117,25 @@ public sealed partial class EmitterComponent : Component
     /// <summary>
     ///     Signal port that turns on the emitter.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
+    [DataField]
     public string OnPort = "On";
 
     /// <summary>
     ///     Signal port that turns off the emitter.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
+    [DataField]
     public string OffPort = "Off";
 
     /// <summary>
     ///     Signal port that toggles the emitter on or off.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<SinkPortPrototype>))]
+    [DataField]
     public string TogglePort = "Toggle";
 
     /// <summary>
     ///     Map of signal ports to entity prototype IDs of the entity that will be fired.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdDictionarySerializer<string, SinkPortPrototype>))]
+    [DataField]
     public Dictionary<string, string> SetTypePorts = new();
 }
 

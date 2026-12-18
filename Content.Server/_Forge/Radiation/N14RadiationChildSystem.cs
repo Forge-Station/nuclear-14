@@ -9,9 +9,9 @@ namespace Content.Server._Forge.Radiation;
 
 public sealed partial class N14RadiationChildSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly string[] HealedTypes = { "Blunt", "Slash", "Piercing", "Heat", "Shock" };
 

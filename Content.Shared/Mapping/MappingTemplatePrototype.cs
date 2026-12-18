@@ -5,7 +5,7 @@ namespace Content.Shared.Mapping;
 /// <summary>
 /// This is a prototype for predefining the start content of the “templates” section in the map editor.
 /// </summary>
-[Prototype("mappingTemplate")]
+[Prototype]
 public sealed partial class MappingTemplatePrototype : IPrototype
 {
     [IdDataField]

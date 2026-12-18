@@ -9,14 +9,14 @@ using PhaseShiftedComponent = Content.Shared.WhiteDream.BloodCult.Constructs.Pha
 
 namespace Content.Server.WhiteDream.BloodCult;
 
-public sealed class ConstructActionsSystem : EntitySystem
+public sealed partial class ConstructActionsSystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
+    [Dependency] private ITileDefinitionManager _tileDef = default!;
 
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     private const string CultTileSpawnEffect = "CultTileSpawnEffect";
 
@@ -32,7 +32,7 @@ public sealed class ConstructActionsSystem : EntitySystem
             return;
 
         if (args.Entity is { } entProtoId)
-            Spawn(entProtoId, args.Target);
+            SpawnAttachedTo(entProtoId, args.Target);
 
         if (args.TileId is { } tileId)
         {
@@ -43,7 +43,7 @@ public sealed class ConstructActionsSystem : EntitySystem
             var tile = new Tile(tileDef.TileId);
 
             _mapSystem.SetTile(grid, mapGrid, args.Target, tile);
-            Spawn(CultTileSpawnEffect, args.Target);
+            SpawnAttachedTo(CultTileSpawnEffect, args.Target);
         }
 
         if (args.Audio is { } audio)

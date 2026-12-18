@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace Content.Server.DeltaV.Speech.EntitySystems;
 
-public sealed class ScottishAccentSystem : EntitySystem
+public sealed partial class ScottishAccentSystem : EntitySystem
 {
     [Dependency]
     private readonly ReplacementAccentSystem _replacement = default!;

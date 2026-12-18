@@ -1,3 +1,4 @@
+using Robust.Shared.IoC;
 using Content.Server.EUI;
 using Content.Shared.Eui;
 using Content.Shared.Ghost.Roles;
@@ -40,7 +41,7 @@ namespace Content.Server.Ghost.Roles.UI
         {
             base.Closed();
 
-            EntitySystem.Get<GhostRoleSystem>().CloseEui(Player);
+            IoCManager.Resolve<IEntityManager>().System<GhostRoleSystem>().CloseEui(Player);
         }
     }
 }

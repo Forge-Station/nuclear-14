@@ -65,7 +65,7 @@ public class PvsBenchmark
             var success = _entMan.System<MapLoaderSystem>().TryLoadMapWithId(_mapId, new Robust.Shared.Utility.ResPath(Map), out _, out _);
             if (!success)
                 throw new Exception("Map load failed");
-            _pair.Server.MapMan.DoMapInitialize(_mapId);
+            _pair.Server.System<SharedMapSystem>().InitializeMap(_mapId);
         }).Wait();
 
         // Get list of ghost warp positions
@@ -82,7 +82,7 @@ public class PvsBenchmark
             for (var i = 0; i < PlayerCount; i++)
             {
                 var pos = _spawns[i % _spawns.Length];
-                var uid =_entMan.SpawnEntity("MobHuman", pos);
+                var uid =_entMan.SpawnAttachedTo("MobHuman", pos);
                 _pair.Server.ConsoleHost.ExecuteCommand($"setoutfit {_entMan.GetNetEntity(uid)} CaptainGear");
                 _players[i] = new DummySession{AttachedEntity = uid};
             }

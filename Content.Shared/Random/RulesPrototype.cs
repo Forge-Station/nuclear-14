@@ -2,7 +2,6 @@ using Content.Shared.Access;
 using Content.Shared.Maps;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.List;
 
 namespace Content.Shared.Random;
 
@@ -11,7 +10,7 @@ namespace Content.Shared.Random;
 /// Every single condition needs to be true for this to be selected.
 /// e.g. "choose maintenance audio if 90% of tiles nearby are maintenance tiles"
 /// </summary>
-[Prototype("rules")]
+[Prototype]
 public sealed partial class RulesPrototype : IPrototype
 {
     [IdDataField] public string ID { get; set; } = string.Empty;
@@ -63,7 +62,7 @@ public sealed partial class NearbyTilesPercentRule : RulesRule
     [DataField("percent", required: true)]
     public float Percent;
 
-    [DataField("tiles", required: true, customTypeSerializer:typeof(PrototypeIdListSerializer<ContentTileDefinition>))]
+    [DataField("tiles", required: true)]
     public List<string> Tiles = new();
 
     [DataField("range")]

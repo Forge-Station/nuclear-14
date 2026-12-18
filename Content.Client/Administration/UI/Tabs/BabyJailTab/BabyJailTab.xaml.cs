@@ -13,7 +13,7 @@ namespace Content.Client.Administration.UI.Tabs.BabyJailTab;
 [GenerateTypedNameReferences]
 public sealed partial class BabyJailTab : Control
 {
-    [Dependency] private readonly IConsoleHost _console = default!;
+    [Dependency] private IConsoleHost _console = default!;
 
     private string _maxAccountAge;
     private string _maxOverallHours;

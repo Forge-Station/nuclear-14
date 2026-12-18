@@ -72,7 +72,7 @@ public sealed partial class AtmosAlertsComputerWindow : FancyWindow
                 stationName = stationMetaData.EntityName;
 
             var msg = new FormattedMessage();
-            msg.AddMarkup(Loc.GetString("atmos-alerts-window-station-name", ("stationName", stationName)));
+            msg.AddMarkupOrThrow(Loc.GetString("atmos-alerts-window-station-name", ("stationName", stationName)));
 
             StationName.SetMessage(msg);
         }

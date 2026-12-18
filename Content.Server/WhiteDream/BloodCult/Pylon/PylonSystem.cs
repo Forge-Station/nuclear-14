@@ -21,21 +21,21 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Pylon;
 
-public sealed class PylonSystem : EntitySystem
+public sealed partial class PylonSystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly TurfSystem _turfs = default!;
-    [Dependency] private readonly PointLightSystem _pointLight = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private MapSystem _map = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private TileSystem _tile = default!;
+    [Dependency] private TurfSystem _turfs = default!;
+    [Dependency] private PointLightSystem _pointLight = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {
@@ -118,7 +118,7 @@ public sealed class PylonSystem : EntitySystem
             var tilePos = _turfs.GetTileCenter(tile);
             _audio.PlayPvs(pylon.Comp.CorruptTileSound, tilePos, AudioParams.Default.WithVolume(-5));
             _tile.ReplaceTile(tile, cultTileDefinition);
-            Spawn(pylon.Comp.TileCorruptEffect, tilePos);
+            SpawnAttachedTo(pylon.Comp.TileCorruptEffect, tilePos);
             return;
         }
     }

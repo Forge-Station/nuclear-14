@@ -6,9 +6,9 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.Language;
 
-public sealed class TranslatorImplantSystem : EntitySystem
+public sealed partial class TranslatorImplantSystem : EntitySystem
 {
-    [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private LanguageSystem _language = default!;
 
     public override void Initialize()
     {

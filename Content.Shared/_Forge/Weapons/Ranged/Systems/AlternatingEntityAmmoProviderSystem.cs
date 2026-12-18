@@ -42,7 +42,7 @@ public sealed class AlternatingEntityAmmoProviderSystem : EntitySystem
                 component.Count = count - 1;
 
             var proto = component.UseB ? component.ProtoB : component.ProtoA;
-            var ammo = Spawn(proto, args.Coordinates);
+            var ammo = SpawnAttachedTo(proto, args.Coordinates);
             args.Ammo.Add((ammo, EnsureShootable(ammo)));
 
             if (TryComp<GunComponent>(uid, out var gun))

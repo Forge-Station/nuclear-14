@@ -16,19 +16,17 @@ namespace Content.Server.StationGoal;
 /// <summary>
 ///     System for station goals
 /// </summary>
-public sealed class StationGoalPaperSystem : EntitySystem
+public sealed partial class StationGoalPaperSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly FaxSystem _fax = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private FaxSystem _fax = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private StationSystem _station = default!;
 
     private static readonly Regex StationIdRegex = new(@".*-(\d+)$");
 
-    [ValidatePrototypeId<WeightedRandomPrototype>]
     private const string RandomPrototype = "StationGoals";
-    [ValidatePrototypeId<DatasetPrototype>]
     private const string RandomSignature = "names_last";
 
     public override void Initialize()
@@ -86,7 +84,7 @@ public sealed class StationGoalPaperSystem : EntitySystem
     /// <returns>True if at least one fax received paper</returns>
     public bool SendStationGoal(StationGoalPrototype goal)
     {
-        var enumerator = EntityManager.EntityQueryEnumerator<FaxMachineComponent>();
+        var enumerator = EntityQueryEnumerator<FaxMachineComponent>();
         var wasSent = false;
         var signerName = _prototype.Index<DatasetPrototype>(RandomSignature);
 

@@ -79,6 +79,9 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: # RT 298: fixtures no longer default to a unit box
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
         layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
         - GlassAirlockLayer
 

@@ -8,10 +8,10 @@ using Robust.Shared.Physics.Events;
 namespace Content.Server.Stunnable.Systems;
 
 [UsedImplicitly]
-internal sealed class StunOnCollideSystem : EntitySystem
+internal sealed partial class StunOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly StunSystem _stunSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private StunSystem _stunSystem = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
 
     public override void Initialize()
     {
@@ -22,7 +22,7 @@ internal sealed class StunOnCollideSystem : EntitySystem
 
     private void TryDoCollideStun(Entity<StunOnCollideComponent> ent, EntityUid target)
     {
-        if (!EntityManager.TryGetComponent<StatusEffectsComponent>(target, out var status) ||
+        if (!TryComp<StatusEffectsComponent>(target, out var status) ||
             ent.Comp.Blacklist is { } blacklist && _entityWhitelist.IsValid(blacklist, target))
             return;
 

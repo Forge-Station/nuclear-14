@@ -16,15 +16,14 @@ namespace Content.Server.Labels
     /// A system that lets players see the contents of a label on an object.
     /// </summary>
     [UsedImplicitly]
-    public sealed class LabelSystem : SharedLabelSystem
+    public sealed partial class LabelSystem : SharedLabelSystem
     {
-        [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly NameModifierSystem _nameMod = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
+        [Dependency] private ItemSlotsSystem _itemSlotsSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private NameModifierSystem _nameMod = default!;
+        [Dependency] private TagSystem _tagSystem = default!;
 
         public const string ContainerName = "paper_label";
-        [ValidatePrototypeId<TagPrototype>]
         private const string PreventTag = "PreventLabel";
 
         public override void Initialize()
@@ -99,7 +98,7 @@ namespace Content.Server.Labels
                     return;
                 }
 
-                if (!EntityManager.TryGetComponent(item, out PaperComponent? paper))
+                if (!TryComp(item, out PaperComponent? paper))
                     // Assuming yaml has the correct entity whitelist, this should not happen.
                     return;
 

@@ -21,16 +21,16 @@ using YamlDotNet.RepresentationModel;
 
 namespace Content.Server.Mapping;
 
-public sealed class MappingManager : IPostInjectInit
+public sealed partial class MappingManager : IPostInjectInit
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly IMapManager _map = default!;
-    [Dependency] private readonly IServerNetManager _net = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IEntitySystemManager _systems = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly IResourceManager _resourceMan = default!;
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private ILogManager _log = default!;
+    [Dependency] private IEntityManager _mapEntMan = default!;
+    [Dependency] private IServerNetManager _net = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IEntitySystemManager _systems = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private IResourceManager _resourceMan = default!;
 
     private ISawmill _sawmill = default!;
     private ZStdCompressionContext _zstd = default!;
@@ -68,7 +68,7 @@ public sealed class MappingManager : IPostInjectInit
             }
 
             var mapId = _systems.GetEntitySystem<TransformSystem>().GetMapCoordinates(player).MapId;
-            var mapEntity = _map.GetMapEntityIdOrThrow(mapId);
+            var mapEntity = _mapEntMan.System<SharedMapSystem>().GetMap(mapId);
             var (data, _) = _systems.GetEntitySystem<MapLoaderSystem>().SerializeEntitiesRecursive(new HashSet<EntityUid> { mapEntity });
             var document = new YamlDocument(data.ToYaml());
             var stream = new YamlStream { document };

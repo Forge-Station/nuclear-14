@@ -68,8 +68,8 @@ public sealed partial class MappingSpawnButton : Control
     public void Collapse()
     {
         CollapseButton.Pressed = false;
-        ChildrenPrototypes.DisposeAllChildren();
-        ChildrenPrototypesGallery.DisposeAllChildren();
+        ChildrenPrototypes.RemoveAllChildren();
+        ChildrenPrototypesGallery.RemoveAllChildren();
         CollapseTexture.TexturePath = "/Textures/Interface/VerbIcons/chevron-right-solid.svg.192dpi.png";
     }
 

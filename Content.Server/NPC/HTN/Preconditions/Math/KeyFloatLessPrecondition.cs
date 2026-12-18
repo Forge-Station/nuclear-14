@@ -2,7 +2,7 @@
 
 public sealed partial class KeyFloatLessPrecondition : HTNPrecondition
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     [DataField(required: true)]
     public string Key = string.Empty;

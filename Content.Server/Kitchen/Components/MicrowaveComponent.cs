@@ -4,7 +4,6 @@ using Content.Shared.Item;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Kitchen.Components
 {
@@ -13,7 +12,7 @@ namespace Content.Server.Kitchen.Components
     {
         [DataField]
         public float CookTimeMultiplier = 1;
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+        [DataField]
         public string MachinePartCookTimeMultiplier = "Capacitor";
         [DataField]
         public float CookTimeScalingConstant = 0.5f;
@@ -23,7 +22,7 @@ namespace Content.Server.Kitchen.Components
         [DataField]
         public float ObjectHeatMultiplier = 100;
 
-        [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+        [DataField]
         public string BadRecipeEntityId = "FoodBadRecipe";
 
         #region  audio

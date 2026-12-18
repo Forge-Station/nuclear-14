@@ -6,9 +6,9 @@ using Robust.Shared.Animations;
 
 namespace Content.Client._Nuclear14.Bosses;
 
-public sealed class MilitaryAimIndicatorSystem : EntitySystem
+public sealed partial class MilitaryAimIndicatorSystem : EntitySystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _anim = default!;
+    [Dependency] private AnimationPlayerSystem _anim = default!;
 
     private const string ScaleAnimationKey = "n14_military_aim_scale";
 

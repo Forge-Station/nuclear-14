@@ -9,12 +9,12 @@ namespace Content.Server._Forge.ChemEffects;
 ///     The largest active chem modifier wins as an absolute StaminaModifier value;
 ///     when all sources expire the original StaminaModifier (or its absence) is restored.
 /// </summary>
-public sealed class TimedStaminaModifierSystem : EntitySystem
+public sealed partial class TimedStaminaModifierSystem : EntitySystem
 {
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StaminaSystem _stamina = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
 
     public override void Update(float frameTime)
     {

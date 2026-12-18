@@ -16,13 +16,13 @@ using static Content.Shared.Atmos.Components.GasAnalyzerComponent;
 namespace Content.Server.Atmos.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class GasAnalyzerSystem : EntitySystem
+    public sealed partial class GasAnalyzerSystem : EntitySystem
     {
-        [Dependency] private readonly PopupSystem _popup = default!;
-        [Dependency] private readonly AtmosphereSystem _atmo = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-        [Dependency] private readonly TransformSystem _transform = default!;
+        [Dependency] private PopupSystem _popup = default!;
+        [Dependency] private AtmosphereSystem _atmo = default!;
+        [Dependency] private SharedAppearanceSystem _appearance = default!;
+        [Dependency] private UserInterfaceSystem _userInterface = default!;
+        [Dependency] private TransformSystem _transform = default!;
 
         /// <summary>
         /// Minimum moles of a gas to be sent to the client.
@@ -161,7 +161,7 @@ namespace Content.Server.Atmos.EntitySystems
             if (component.LastPosition.HasValue)
             {
                 // Check if position is out of range => don't update and disable
-                if (!component.LastPosition.Value.InRange(EntityManager, _transform, userPos, SharedInteractionSystem.InteractionRange))
+                if (!_transform.InRange(component.LastPosition.Value, userPos, SharedInteractionSystem.InteractionRange))
                 {
                     if (component.User is { } userId && component.Enabled)
                         _popup.PopupEntity(Loc.GetString("gas-analyzer-shutoff"), userId, userId);

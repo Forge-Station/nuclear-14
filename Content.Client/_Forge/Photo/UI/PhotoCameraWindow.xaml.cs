@@ -19,8 +19,8 @@ namespace Content.Client._Forge.Photo.UI;
 [GenerateTypedNameReferences]
 public sealed partial class PhotoCameraWindow : FancyWindow
 {
-    [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly ITaskManager _taskManager = default!;
+    [Dependency] private IResourceCache _cache = default!;
+    [Dependency] private ITaskManager _taskManager = default!;
 
     public Vector2 MoveInput = Vector2.Zero;
     public float ZoomInput = 0;

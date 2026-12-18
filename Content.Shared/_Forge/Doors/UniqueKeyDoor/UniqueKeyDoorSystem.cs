@@ -8,7 +8,7 @@ using Content.Shared.Doors.Systems;
 namespace Content.Shared._Forge.Doors.UniqueKeyDoor;
 
 
-public sealed class UniqueKeyDoorSystem : EntitySystem
+public sealed partial class UniqueKeyDoorSystem : EntitySystem
 {
     private const string PlaceholderRu =
         "\u0443\u043A\u0430\u0436\u0438 \u0438\u043C\u044F \u043A\u043E\u043C\u043D\u0430\u0442\u044B";
@@ -16,8 +16,8 @@ public sealed class UniqueKeyDoorSystem : EntitySystem
     private const string PlaceholderEn = "set room name";
     private const string PlaceholderTemplate = "template";
 
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly SharedDoorSystem _doorSystem = default!;
+    [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private SharedDoorSystem _doorSystem = default!;
 
     public override void Initialize()
     {

@@ -17,16 +17,16 @@ using System.Numerics;
 
 namespace Content.Server.Warps;
 
-public class WarperSystem : EntitySystem
+public partial class WarperSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly WarpPointSystem _warpPointSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _sharedTransform = default!;
-    [Dependency] private readonly PullingSystem _pullingSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private WarpPointSystem _warpPointSystem = default!;
+    [Dependency] private SharedTransformSystem _sharedTransform = default!;
+    [Dependency] private PullingSystem _pullingSystem = default!;
 
     /// Forge-Change
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {
@@ -102,9 +102,9 @@ public class WarperSystem : EntitySystem
         }
 
         // Check that the destination map is initialized and return unless in aghost mode.
-        var mapMgr = IoCManager.Resolve<IMapManager>();
+        var mapSys = EntityManager.System<SharedMapSystem>();
         var destMap = destXform.MapID;
-        if (!mapMgr.IsMapInitialized(destMap) || mapMgr.IsMapPaused(destMap))
+        if (!mapSys.IsInitialized(destMap) || mapSys.IsPaused(destMap))
         {
             if (!entMan.HasComponent<GhostComponent>(user))
             {

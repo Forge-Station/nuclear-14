@@ -16,10 +16,10 @@ namespace Content.Client.DeltaV.VendingMachines.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ShopVendorWindow : FancyWindow
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
     private readonly ShopVendorSystem _vendor;
 
     /// <summary>
@@ -117,7 +117,7 @@ public sealed partial class ShopVendorWindow : FancyWindow
             var listing = listings[i];
             var proto = _proto.Index(listing.Id);
             var text = proto.Name;
-            if (proto.TryGetComponent<StackComponent>(out var stack, _factory) && stack.Count > 1)
+            if (proto.TryComp<StackComponent>(out var stack, _factory) && stack.Count > 1)
             {
                 text += " ";
                 text += Loc.GetString("shop-vendor-stack-suffix", ("count", stack.Count));

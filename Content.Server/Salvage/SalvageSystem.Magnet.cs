@@ -1,3 +1,4 @@
+using Content.Shared.Maps;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -14,7 +15,6 @@ namespace Content.Server.Salvage;
 
 public sealed partial class SalvageSystem
 {
-    [ValidatePrototypeId<RadioChannelPrototype>]
     private const string MagnetChannel = "Supply";
 
     private EntityQuery<SalvageMobRestrictionsComponent> _salvMobQuery;
@@ -251,7 +251,7 @@ public sealed partial class SalvageSystem
         var seed = data.Comp.Offered[index];
 
         var offering = GetSalvageOffering(seed);
-        var salvMap = _mapManager.CreateMap();
+        _mapSystem.CreateMap(out var salvMap);
 
         // Set values while awaiting asteroid dungeon if relevant so we can't double-take offers.
         data.Comp.ActiveSeed = seed;
@@ -262,7 +262,7 @@ public sealed partial class SalvageSystem
         switch (offering)
         {
             case AsteroidOffering asteroid:
-                var grid = _mapManager.CreateGrid(salvMap);
+                var grid = _mapSystem.CreateGridEntity(salvMap).Comp;
                 await _dungeon.GenerateDungeonAsync(asteroid.DungeonConfig, grid.Owner, grid, Vector2i.Zero, seed);
                 break;
             case SalvageOffering wreck:
@@ -270,7 +270,7 @@ public sealed partial class SalvageSystem
 
                 // Delete pre-created map and use TryLoadMapWithId instead of TryMergeMap
                 // (grid-maps not supported by TryMergeMap).
-                _mapManager.DeleteMap(salvMap);
+                _mapSystem.DeleteMap(salvMap);
                 if (!_map.TryLoadMapWithId(salvMap, salvageProto.MapPath, out _, out _))
                 {
                     Report(magnet, MagnetChannel, "salvage-system-announcement-spawn-debris-disintegrated");
@@ -283,7 +283,7 @@ public sealed partial class SalvageSystem
         }
 
         Box2? bounds = null;
-        var mapXform = _xformQuery.GetComponent(_mapManager.GetMapEntityId(salvMap));
+        var mapXform = _xformQuery.GetComponent(_mapSystem.GetMapOrInvalid(salvMap));
 
         if (mapXform.ChildCount == 0)
         {
@@ -335,7 +335,7 @@ public sealed partial class SalvageSystem
         if (!TryGetSalvagePlacementLocation(mapId, attachedBounds, bounds!.Value, worldAngle, out var spawnLocation, out var spawnAngle))
         {
             Report(magnet.Owner, MagnetChannel, "salvage-system-announcement-spawn-no-debris-available");
-            _mapManager.DeleteMap(salvMap);
+            _mapSystem.DeleteMap(salvMap);
             return;
         }
 
@@ -347,7 +347,7 @@ public sealed partial class SalvageSystem
         {
             var salvXForm = _xformQuery.GetComponent(mapChild);
             var localPos = salvXForm.LocalPosition;
-            _transform.SetParent(mapChild, salvXForm, _mapManager.GetMapEntityId(spawnLocation.MapId));
+            _transform.SetParent(mapChild, salvXForm, _mapSystem.GetMapOrInvalid(spawnLocation.MapId));
             _transform.SetWorldPositionRotation(mapChild, spawnLocation.Position + localPos, spawnAngle, salvXForm);
 
             data.Comp.ActiveEntities ??= new List<EntityUid>();
@@ -366,7 +366,7 @@ public sealed partial class SalvageSystem
         }
 
         Report(magnet.Owner, MagnetChannel, "salvage-system-announcement-arrived", ("timeLeft", data.Comp.ActiveTime.TotalSeconds));
-        _mapManager.DeleteMap(salvMap);
+        _mapSystem.DeleteMap(salvMap);
 
         data.Comp.Announced = false;
 
@@ -402,7 +402,7 @@ public sealed partial class SalvageSystem
 
             // This doesn't stop it from spawning on top of random things in space
             // Might be better like this, ghosts could stop it before
-            if (_mapManager.FindGridsIntersecting(finalCoords.MapId, box2Rot).Any())
+            if (_mapSystem.FindGridsIntersecting(finalCoords.MapId, box2Rot).Count > 0)
             {
                 // Bump it further and further just in case.
                 fraction += 0.25f;

@@ -7,8 +7,8 @@ namespace Content.Server._Goobstation.Interaction.Systems;
 
 public sealed partial class UseOnStationOnlySystem : EntitySystem
 {
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

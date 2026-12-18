@@ -13,16 +13,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.WhiteDream.BloodCult.Runes.Rending;
 
-public sealed class CultRuneRendingSystem : EntitySystem
+public sealed partial class CultRuneRendingSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly BloodCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private BloodCultRuleSystem _cultRule = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private TransformSystem _transform = default!;
 
     public override void Initialize()
     {

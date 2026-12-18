@@ -1,19 +1,18 @@
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Mining;
 
 /// <summary>
 /// This is a prototype for defining ores that generate in rock
 /// </summary>
-[Prototype("ore")]
+[Prototype]
 public sealed partial class OrePrototype : IPrototype
 {
     /// <inheritdoc/>
     [IdDataField]
     public string ID { get; private set; } = default!;
 
-    [DataField("oreEntity", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField("oreEntity")]
     public string? OreEntity;
 
     [DataField("minOreYield")]

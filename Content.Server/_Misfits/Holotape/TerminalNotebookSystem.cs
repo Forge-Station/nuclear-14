@@ -20,10 +20,10 @@ namespace Content.Server._Misfits.Holotape;
 /// Handles BUI messages for terminals with TerminalNotebookComponent.
 /// Reads/writes notes via TerminalNotesDataStore and pushes updated state.
 /// </summary>
-public sealed class TerminalNotebookSystem : EntitySystem
+public sealed partial class TerminalNotebookSystem : EntitySystem
 {
-    [Dependency] private readonly TerminalNotesDataStore _dataStore = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private TerminalNotesDataStore _dataStore = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     private readonly ISawmill _sawmill = Logger.GetSawmill("terminal.notebook");
 

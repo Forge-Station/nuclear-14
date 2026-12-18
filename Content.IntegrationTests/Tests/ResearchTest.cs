@@ -67,7 +67,7 @@ public sealed class ResearchTest
                 if (pair.IsTestPrototype(proto))
                     continue;
 
-                if (!proto.TryGetComponent<LatheComponent>(out var lathe, compFact))
+                if (!proto.TryComp<LatheComponent>(out var lathe, compFact))
                     continue;
                 allLathes.Add(lathe);
             }

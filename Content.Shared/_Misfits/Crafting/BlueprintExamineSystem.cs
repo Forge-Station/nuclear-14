@@ -4,10 +4,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Misfits.Crafting;
 
-public sealed class BlueprintExamineSystem : EntitySystem
+public sealed partial class BlueprintExamineSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedLatheSystem _lathe = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedLatheSystem _lathe = default!;
 
     public override void Initialize()
     {

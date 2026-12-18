@@ -13,11 +13,11 @@ using System.Linq;
 
 namespace Content.Server.DeltaV.Station.Systems;
 
-public sealed class CaptainStateSystem : EntitySystem
+public sealed partial class CaptainStateSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private bool _aaEnabled;
     private bool _acoOnDeparture;

@@ -201,7 +201,7 @@ public sealed partial class NcContractSystem : EntitySystem
     {
         try
         {
-            var spawned = Spawn(protoId, spawnCoords);
+            var spawned = SpawnAttachedTo(protoId, spawnCoords);
             RegisterRetrievalSpawnedCargo(key, state, spawned);
             return true;
         }

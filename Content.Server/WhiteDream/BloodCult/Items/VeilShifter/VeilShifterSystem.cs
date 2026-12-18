@@ -13,16 +13,16 @@ using Robust.Shared.Random;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.VeilShifter;
 
-public sealed class VeilShifterSystem : EntitySystem
+public sealed partial class VeilShifterSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
+    [Dependency] private AppearanceSystem _appearance = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private PullingSystem _pulling = default!;
 
     public override void Initialize()
     {
@@ -88,8 +88,8 @@ public sealed class VeilShifterSystem : EntitySystem
         _audio.PlayPvs(veil.Comp.TeleportInSound, coords);
         _audio.PlayPvs(veil.Comp.TeleportOutSound, oldCoords);
 
-        Spawn(veil.Comp.TeleportInEffect, coords);
-        Spawn(veil.Comp.TeleportOutEffect, oldCoords);
+        SpawnAttachedTo(veil.Comp.TeleportInEffect, coords);
+        SpawnAttachedTo(veil.Comp.TeleportOutEffect, oldCoords);
         return true;
     }
 }

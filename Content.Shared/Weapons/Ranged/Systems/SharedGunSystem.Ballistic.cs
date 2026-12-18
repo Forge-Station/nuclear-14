@@ -13,7 +13,7 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 
 public abstract partial class SharedGunSystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
 
     protected virtual void InitializeBallistic()
@@ -54,7 +54,7 @@ public abstract partial class SharedGunSystem
             return;
         }
 
-        if (EntityManager.HasComponent<SpeedLoaderComponent>(args.Used))
+        if (HasComp<SpeedLoaderComponent>(args.Used))
         {
             var emptySlots = component.Capacity - component.UnspawnedCount - component.Entities.Count; // Number of empty slots in the shotgun
 
@@ -287,7 +287,7 @@ public abstract partial class SharedGunSystem
             else if (component.UnspawnedCount > 0)
             {
                 component.UnspawnedCount--;
-                entity = Spawn(component.Proto, args.Coordinates);
+                entity = SpawnAttachedTo(component.Proto, args.Coordinates);
                 args.Ammo.Add((entity, EnsureShootable(entity)));
             }
         }

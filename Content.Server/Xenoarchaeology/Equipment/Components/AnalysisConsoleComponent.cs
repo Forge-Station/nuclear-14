@@ -1,7 +1,6 @@
 ﻿using Content.Shared.DeviceLinking;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Xenoarchaeology.Equipment.Components;
 
@@ -21,7 +20,7 @@ public sealed partial class AnalysisConsoleComponent : Component
     /// <summary>
     /// The machine linking port for the analyzer
     /// </summary>
-    [DataField("linkingPort", customTypeSerializer: typeof(PrototypeIdSerializer<SourcePortPrototype>))]
+    [DataField("linkingPort")]
     public string LinkingPort = "ArtifactAnalyzerSender";
 
     /// <summary>
@@ -33,6 +32,6 @@ public sealed partial class AnalysisConsoleComponent : Component
     /// <summary>
     /// The entity spawned by a report.
     /// </summary>
-    [DataField("reportEntityId", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
+    [DataField("reportEntityId")]
     public string ReportEntityId = "Paper";
 }

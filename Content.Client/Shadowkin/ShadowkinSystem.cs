@@ -12,9 +12,9 @@ namespace Content.Client.Shadowkin;
 
 public sealed partial class ShadowkinSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerMan = default!;
+    [Dependency] private IOverlayManager _overlayMan = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private ISharedPlayerManager _playerMan = default!;
 
     private ColorTintOverlay _overlay = default!;
 

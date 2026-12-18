@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.WhiteDream.BloodCult.Runes;
 
-[Prototype("runeSelector")]
+[Prototype]
 public sealed partial class RuneSelectorPrototype : IPrototype
 {
     [IdDataField]

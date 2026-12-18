@@ -196,7 +196,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,0.5,0.5,-0.5"
+          bounds: "-0.5,-0.5,0.5,0.5"
         density: 155
         mask:
         - MachineMask

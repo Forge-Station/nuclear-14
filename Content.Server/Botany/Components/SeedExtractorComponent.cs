@@ -1,7 +1,6 @@
 using Content.Server.Botany.Systems;
 using Content.Server.Construction;
 using Content.Shared.Construction.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Server.Botany.Components;
 
@@ -30,7 +29,7 @@ public sealed partial class SeedExtractorComponent : Component
     /// <summary>
     ///     Machine part whose rating modifies the amount of seed packets dropped.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(PrototypeIdSerializer<MachinePartPrototype>))]
+    [DataField]
     public string MachinePartSeedAmount = "Manipulator";
 
     /// <summary>

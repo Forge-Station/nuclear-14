@@ -9,7 +9,7 @@ namespace Content.Client.UserInterface.Systems.Actions.Widgets;
 [GenerateTypedNameReferences]
 public sealed partial class ActionsBar : UIWidget
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
+    [Dependency] private IEntityManager _entity = default!;
 
 
     public ActionsBar()

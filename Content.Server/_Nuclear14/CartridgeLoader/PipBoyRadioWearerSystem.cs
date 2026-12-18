@@ -5,9 +5,9 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._Nuclear14.CartridgeLoader;
 
-public sealed class PipBoyRadioWearerSystem : EntitySystem
+public sealed partial class PipBoyRadioWearerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

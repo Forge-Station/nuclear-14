@@ -14,15 +14,15 @@ namespace Content.Server._Forge.MobThresholdModifier;
 ///     If Crit would meet or exceed Dead, Crit is clamped just below Dead so the two
 ///     states never share a SortedDictionary key (Psycho-style "skip crit").
 /// </summary>
-public sealed class MobThresholdModifierSystem : EntitySystem
+public sealed partial class MobThresholdModifierSystem : EntitySystem
 {
     /// <summary>
     ///     How long a source remains valid after its last metabolism tick.
     /// </summary>
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobThresholdSystem _threshold = default!;
 
     public override void Update(float frameTime)
     {

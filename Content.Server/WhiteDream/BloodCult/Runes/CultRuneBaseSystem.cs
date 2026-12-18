@@ -30,17 +30,17 @@ namespace Content.Server.WhiteDream.BloodCult.Runes;
 
 public sealed partial class CultRuneBaseSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly BloodCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private BloodCultRuleSystem _cultRule = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -137,7 +137,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
         {
             _popup.PopupEntity(Loc.GetString("cult-rune-erased"), rune, args.User);
             _audio.PlayPvs(bible.HealSoundPath, args.User);
-            EntityManager.DeleteEntity(args.Target);
+            Del(args.Target);
             return;
         }
 
@@ -162,7 +162,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             return;
 
         _popup.PopupEntity(Loc.GetString("cult-rune-erased"), ent, args.User);
-        EntityManager.DeleteEntity(ent);
+        Del(ent);
     }
 
     private void EraseOnCollding(Entity<CultRuneBaseComponent> rune, ref StartCollideEvent args)
@@ -174,7 +174,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
 
         if (_solutionContainer.EnumerateSolutions((args.OtherEntity, solutionContainer))
             .Any(solution => solution.Solution.Comp.Solution.ContainsPrototype(rune.Comp.HolyWaterPrototype)))
-            EntityManager.DeleteEntity(rune);
+            Del(rune);
     }
 
     private void OnRuneActivate(Entity<CultRuneBaseComponent> rune, ref ActivateInWorldEvent args)
@@ -228,7 +228,7 @@ public sealed partial class CultRuneBaseSystem : EntitySystem
             MathF.Floor(transform.LocalPosition.X) + 0.5f,
             MathF.Floor(transform.LocalPosition.Y) + 0.5f);
         var spawnPosition = _transform.GetMapCoordinates(user);
-        var runeEntity = EntityManager.Spawn(rune, spawnPosition);
+        var runeEntity = Spawn(rune, spawnPosition);
         _transform.SetLocalPosition(runeEntity, snappedLocalPosition);
 
         return runeEntity;

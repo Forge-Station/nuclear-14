@@ -2,7 +2,6 @@
 using Content.Shared.Tag; // Corvax-Change
 using Robust.Shared.Prototypes; // Corvax-Change
 using Robust.Shared.Utility;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype; // Corvax-Change
 
 namespace Content.Shared.Construction.Steps
 {
@@ -12,7 +11,7 @@ namespace Content.Shared.Construction.Steps
 
         [DataField("icon")] public SpriteSpecifier? Icon { get; private set; }
 
-        [DataField("tag", customTypeSerializer: typeof(PrototypeIdSerializer<TagPrototype>))] // Corvax-Change
+        [DataField("tag")] // Corvax-Change
         public string? Tag { get; private set; } // Corvax-Change
 
         public override void DoExamine(ExaminedEvent examinedEvent)

@@ -1,5 +1,4 @@
 ﻿using Robust.Shared.GameStates;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Chat.TypingIndicator;
 
@@ -15,6 +14,6 @@ public sealed partial class TypingIndicatorComponent : Component
     ///     Prototype id that store all visual info about typing indicator.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("proto", customTypeSerializer: typeof(PrototypeIdSerializer<TypingIndicatorPrototype>))]
+    [DataField("proto")]
     public string Prototype = SharedTypingIndicatorSystem.InitialIndicatorId;
 }

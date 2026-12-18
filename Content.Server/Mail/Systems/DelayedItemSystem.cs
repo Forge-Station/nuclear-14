@@ -22,22 +22,22 @@ public sealed class DelayedItemSystem : EntitySystem
 
     private void OnRemovedFromContainer(EntityUid uid, Components.DelayedItemComponent component, ContainerModifiedMessage args)
     {
-        Spawn(component.Item, Transform(uid).Coordinates);
+        SpawnAttachedTo(component.Item, Transform(uid).Coordinates);
     }
 
     private void OnHandEquipped(EntityUid uid, Components.DelayedItemComponent component, EquippedHandEvent args)
     {
-        EntityManager.DeleteEntity(uid);
+        Del(uid);
     }
 
     private void OnDropAttempt(EntityUid uid, Components.DelayedItemComponent component, DropAttemptEvent args)
     {
-        EntityManager.DeleteEntity(uid);
+        Del(uid);
     }
 
     private void OnDamageChanged(EntityUid uid, Components.DelayedItemComponent component, DamageChangedEvent args)
     {
-        Spawn(component.Item, Transform(uid).Coordinates);
-        EntityManager.DeleteEntity(uid);
+        SpawnAttachedTo(component.Item, Transform(uid).Coordinates);
+        Del(uid);
     }
 }

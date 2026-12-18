@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Misfits.FactionResearch.Prototypes;
 
-[Prototype("factionResearchPrint")]
+[Prototype]
 public sealed partial class FactionResearchPrintPrototype : IPrototype
 {
     [IdDataField]

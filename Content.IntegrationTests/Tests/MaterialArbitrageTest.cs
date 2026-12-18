@@ -38,7 +38,7 @@ public sealed class MaterialArbitrageTest
         await server.WaitIdleAsync();
 
         var entManager = server.ResolveDependency<IEntityManager>();
-        var mapManager = server.ResolveDependency<IMapManager>();
+        var mapManager = server.System<SharedMapSystem>();
         var protoManager = server.ResolveDependency<IPrototypeManager>();
 
         var pricing = entManager.System<PricingSystem>();
@@ -368,7 +368,7 @@ public sealed class MaterialArbitrageTest
             {
                 await server.WaitPost(() =>
                 {
-                    var ent = entManager.SpawnEntity(id, testMap.GridCoords);
+                    var ent = entManager.SpawnAttachedTo(id, testMap.GridCoords);
                     stackSys.SetCount(ent, 1);
                     priceCache[id] = price = pricing.GetPrice(ent, false);
                     entManager.DeleteEntity(ent);

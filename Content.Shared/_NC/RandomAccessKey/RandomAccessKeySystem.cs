@@ -8,12 +8,12 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._NC.RandomAccessKey;
 
-public sealed class RandomAccessKeySystem : EntitySystem
+public sealed partial class RandomAccessKeySystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
     private const string RandomAccessPrefix = "RandomAccess";
     private const string Key = "N14IDKeyIronEmpty";
     public override void Initialize()

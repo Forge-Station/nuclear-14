@@ -1,6 +1,5 @@
 ﻿using Content.Shared.Access.Components;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Set;
 
 namespace Content.Shared.Access;
 
@@ -8,7 +7,7 @@ namespace Content.Shared.Access;
 ///     Contains a list of access tags that are part of this group.
 ///     Used by <see cref="AccessComponent"/> to avoid boilerplate.
 /// </summary>
-[Prototype("accessGroup")]
+[Prototype]
 public sealed partial class AccessGroupPrototype : IPrototype
 {
     [IdDataField]

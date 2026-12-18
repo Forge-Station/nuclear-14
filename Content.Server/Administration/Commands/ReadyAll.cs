@@ -1,4 +1,5 @@
-﻿using Content.Server.GameTicking;
+﻿using Robust.Shared.IoC;
+using Content.Server.GameTicking;
 using Content.Shared.Administration;
 using Content.Shared.GameTicking;
 using Robust.Shared.Console;
@@ -20,7 +21,7 @@ namespace Content.Server.Administration.Commands
                 ready = bool.Parse(args[0]);
             }
 
-            var gameTicker = EntitySystem.Get<GameTicker>();
+            var gameTicker = IoCManager.Resolve<IEntityManager>().System<GameTicker>();
 
 
             if (gameTicker.RunLevel != GameRunLevel.PreRoundLobby)

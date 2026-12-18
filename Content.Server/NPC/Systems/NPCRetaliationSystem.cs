@@ -16,8 +16,8 @@ namespace Content.Server.NPC.Systems;
 /// </summary>
 public sealed partial class NPCRetaliationSystem : EntitySystem // Forge-Change: helpers live in _Forge.
 {
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private IGameTiming _timing = default!;
     /// <inheritdoc />
     public override void Initialize()
     {

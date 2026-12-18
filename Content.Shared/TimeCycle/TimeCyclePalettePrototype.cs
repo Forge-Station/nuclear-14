@@ -5,7 +5,7 @@ namespace Content.Shared.TimeCycle;
 /// <summary>
 ///
 /// </summary>
-[Prototype("timeCyclePalette")]
+[Prototype]
 public sealed partial class TimeCyclePalettePrototype : IPrototype
 {
     [IdDataField]

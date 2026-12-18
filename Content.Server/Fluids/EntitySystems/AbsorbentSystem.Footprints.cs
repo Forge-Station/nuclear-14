@@ -7,7 +7,7 @@ namespace Content.Server.Fluids.EntitySystems;
 
 public sealed partial class AbsorbentSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
 
     /// <summary>
     ///     Tries to clean a number of footprints in a range determined by the component. Returns the number of cleaned footprints.

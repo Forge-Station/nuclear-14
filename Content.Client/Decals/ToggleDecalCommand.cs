@@ -1,4 +1,5 @@
-﻿using Robust.Shared.Console;
+﻿using Robust.Shared.IoC;
+using Robust.Shared.Console;
 using Robust.Shared.GameObjects;
 
 namespace Content.Client.Decals;
@@ -10,6 +11,6 @@ public sealed class ToggleDecalCommand : IConsoleCommand
     public string Help => $"{Command}";
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        EntitySystem.Get<DecalSystem>().ToggleOverlay();
+        IoCManager.Resolve<IEntityManager>().System<DecalSystem>().ToggleOverlay();
     }
 }

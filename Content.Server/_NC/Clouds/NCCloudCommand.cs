@@ -11,9 +11,9 @@ namespace Content.Server._NC.Clouds;
 ///     Console command that allows admins to manually start or stop NC cloud cover events.
 /// </summary>
 [AdminCommand(AdminFlags.Fun)]
-public sealed class NCCloudCommand : IConsoleCommand
+public sealed partial class NCCloudCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     public string Command => "nccloud";
 

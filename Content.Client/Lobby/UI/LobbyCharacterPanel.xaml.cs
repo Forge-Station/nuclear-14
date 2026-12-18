@@ -31,7 +31,7 @@ public sealed partial class LobbyCharacterPanel : Control
 
     public void SetSprite(EntityUid uid)
     {
-        ViewBox.DisposeAllChildren();
+        ViewBox.RemoveAllChildren();
         var spriteView = new SpriteView
         {
             OverrideDirection = Direction.South,

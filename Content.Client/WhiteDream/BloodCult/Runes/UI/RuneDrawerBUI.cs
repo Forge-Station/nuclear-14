@@ -14,12 +14,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.WhiteDream.BloodCult.Runes.UI;
 
 [UsedImplicitly]
-public sealed class RuneDrawerBUI : BoundUserInterface
+public sealed partial class RuneDrawerBUI : BoundUserInterface
 {
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] private EntityManager _entManager = default!;
+    [Dependency] private IClyde _displayManager = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private IInputManager _inputManager = default!;
 
     private readonly SpriteSystem _spriteSystem;
     private readonly RadialMenu _menu;

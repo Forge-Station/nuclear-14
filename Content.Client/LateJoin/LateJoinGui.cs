@@ -23,16 +23,16 @@ using Content.Shared._NC.Sponsor; // Forge-Change
 
 namespace Content.Client.LateJoin
 {
-    public sealed class LateJoinGui : DefaultWindow
+    public sealed partial class LateJoinGui : DefaultWindow
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
-        [Dependency] private readonly JobRequirementsManager _jobRequirements = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IClientPreferencesManager _prefs = default!;
-        [Dependency] private readonly ISharedSponsorManager _sponsorManager = default!; // Forge-Change
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IClientConsoleHost _consoleHost = default!;
+        [Dependency] private IConfigurationManager _configManager = default!;
+        [Dependency] private IEntitySystemManager _entitySystem = default!;
+        [Dependency] private JobRequirementsManager _jobRequirements = default!;
+        [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private IClientPreferencesManager _prefs = default!;
+        [Dependency] private ISharedSponsorManager _sponsorManager = default!; // Forge-Change
 
         public event Action<(NetEntity, string)> SelectedId;
 

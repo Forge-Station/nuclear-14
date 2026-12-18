@@ -8,7 +8,7 @@
 // public sealed class StrengthSystem : EntitySystem
 // {
 
-//     [Dependency] private readonly IEntityManager _entity = default!;
+//     [Dependency] private IEntityManager _entity = default!;
 
 //     public StrengthSystem()
 //     {

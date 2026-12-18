@@ -35,7 +35,7 @@ public sealed partial class NewspaperDeskWindow
         if (!_photoCards.Keys.SequenceEqual(ids))
         {
             ClearReplacementConfirmation();
-            PhotoGalleryItems.DisposeAllChildren();
+            PhotoGalleryItems.RemoveAllChildren();
             _photoCards.Clear();
             foreach (var id in ids)
             {

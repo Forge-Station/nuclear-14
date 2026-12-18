@@ -1,4 +1,5 @@
-﻿using Content.Server.Administration;
+﻿using Robust.Shared.IoC;
+using Content.Server.Administration;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -14,7 +15,7 @@ namespace Content.Server.Power.Commands
 
         public void Execute(IConsoleShell shell, string argStr, string[] args)
         {
-            var stats = EntitySystem.Get<PowerNetSystem>().GetStatistics();
+            var stats = IoCManager.Resolve<IEntityManager>().System<PowerNetSystem>().GetStatistics();
 
             shell.WriteLine($"networks: {stats.CountNetworks}");
             shell.WriteLine($"loads: {stats.CountLoads}");

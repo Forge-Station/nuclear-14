@@ -4,9 +4,9 @@ using Content.Shared.WhiteDream.BloodCult.Spells;
 
 namespace Content.Server.WhiteDream.BloodCult.Items.BaseAura;
 
-public abstract class BaseAuraSystem<T> : EntitySystem where T : BaseAuraComponent
+public abstract partial class BaseAuraSystem<T> : EntitySystem where T : BaseAuraComponent
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private ChatSystem _chat = default!;
 
     public override void Initialize()
     {

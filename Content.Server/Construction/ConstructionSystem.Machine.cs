@@ -12,7 +12,7 @@ namespace Content.Server.Construction;
 
 public sealed partial class ConstructionSystem
 {
-    [Dependency] private readonly ExamineSystem _examineSystem = default!;
+    [Dependency] private ExamineSystem _examineSystem = default!;
 
     private void InitializeMachines()
     {
@@ -43,7 +43,7 @@ public sealed partial class ConstructionSystem
         if (markup.IsEmpty)
             return; // Not upgradable.
 
-        markup = FormattedMessage.FromMarkup(markup.ToMarkup().TrimEnd('\n')); // Cursed workaround to https://github.com/space-wizards/RobustToolbox/issues/3371
+        markup = FormattedMessage.FromMarkupOrThrow(markup.ToMarkup().TrimEnd('\n')); // Cursed workaround to https://github.com/space-wizards/RobustToolbox/issues/3371
 
         var verb = new ExamineVerb()
         {
@@ -123,7 +123,7 @@ public sealed partial class ConstructionSystem
         if (boardContainer.ContainedEntities.Count > 0)
             return;
 
-        var board = EntityManager.SpawnEntity(component.BoardPrototype, Transform(uid).Coordinates);
+        var board = SpawnAttachedTo(component.BoardPrototype, Transform(uid).Coordinates);
 
         if (!_container.Insert(board, component.BoardContainer))
         {
@@ -141,7 +141,7 @@ public sealed partial class ConstructionSystem
             var partProto = _prototypeManager.Index<MachinePartPrototype>(part);
             for (var i = 0; i < amount; i++)
             {
-                var p = EntityManager.SpawnEntity(partProto.StockPartPrototype, xform.Coordinates);
+                var p = SpawnAttachedTo(partProto.StockPartPrototype, xform.Coordinates);
 
                 if (!_container.Insert(p, partContainer))
                     throw new Exception($"Couldn't insert machine part of type {part} to machine with prototype {partProto.StockPartPrototype ?? "N/A"}!");
@@ -160,7 +160,7 @@ public sealed partial class ConstructionSystem
         {
             for (var i = 0; i < info.Amount; i++)
             {
-                var c = EntityManager.SpawnEntity(info.DefaultPrototype, Transform(uid).Coordinates);
+                var c = SpawnAttachedTo(info.DefaultPrototype, Transform(uid).Coordinates);
 
                 if(!_container.Insert(c, partContainer))
                     throw new Exception($"Couldn't insert machine component part with default prototype '{compName}' to machine with prototype {MetaData(uid).EntityPrototype?.ID ?? "N/A"}");
@@ -171,7 +171,7 @@ public sealed partial class ConstructionSystem
         {
             for (var i = 0; i < info.Amount; i++)
             {
-                var c = EntityManager.SpawnEntity(info.DefaultPrototype, Transform(uid).Coordinates);
+                var c = SpawnAttachedTo(info.DefaultPrototype, Transform(uid).Coordinates);
 
                 if(!_container.Insert(c, partContainer))
                     throw new Exception($"Couldn't insert machine component part with default prototype '{tagName}' to machine with prototype {MetaData(uid).EntityPrototype?.ID ?? "N/A"}");
@@ -208,7 +208,7 @@ public sealed class UpgradeExamineEvent : EntityEventArgs
             > 1 => "machine-upgrade-increased-by-percentage",
         };
         var upgraded = Loc.GetString(upgradedLocId);
-        this.Message.AddMarkup(Loc.GetString(locId, ("upgraded", upgraded), ("percent", percent)) + '\n');
+        this.Message.AddMarkupOrThrow(Loc.GetString(locId, ("upgraded", upgraded), ("percent", percent)) + '\n');
     }
 
     /// <summary>
@@ -223,6 +223,6 @@ public sealed class UpgradeExamineEvent : EntityEventArgs
             > 0 => "machine-upgrade-increased-by-amount",
         };
         var upgraded = Loc.GetString(upgradedLocId);
-        this.Message.AddMarkup(Loc.GetString(locId, ("upgraded", upgraded), ("difference", difference)) + '\n');
+        this.Message.AddMarkupOrThrow(Loc.GetString(locId, ("upgraded", upgraded), ("difference", difference)) + '\n');
     }
 }

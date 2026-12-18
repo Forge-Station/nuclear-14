@@ -8,11 +8,11 @@ namespace Content.Server._Forge.ChemEffects;
 ///     is metabolized. The smallest active chem modifier wins against the pre-chem
 ///     base (e.g. perk); restores that base when all chem sources expire.
 /// </summary>
-public sealed class MeleeStaminaCostModifierSystem : EntitySystem
+public sealed partial class MeleeStaminaCostModifierSystem : EntitySystem
 {
     public static readonly TimeSpan ExpiryGrace = TimeSpan.FromSeconds(10);
 
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
     {
