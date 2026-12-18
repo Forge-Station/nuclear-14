@@ -1,0 +1,12 @@
+# Reusable version of Yuma's "power block" map overrides on PowerCellAntiqueProto.
+# Continuous self-recharge supplies the robot without external charging.
+- type: entity
+  id: ForgeBorgPowerBlock
+  parent: PowerCellAntiqueProto
+  name: power block
+  description: A self-recharging power source for a robot. Requires no external charging.
+  components:
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1200
+    autoRechargePause: false

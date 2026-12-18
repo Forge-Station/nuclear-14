@@ -63,6 +63,7 @@ public sealed partial class BorgSystem
         {
             action.EntityIcon = uid;
             Dirty(component.ModuleSwapActionEntity.Value, action);
+            UpdateModuleTooltip(uid, component.ModuleSwapActionEntity.Value); // #Forge-Change: Wizden #38750.
         }
 
         if (!TryComp(chassis, out BorgChassisComponent? chassisComp))

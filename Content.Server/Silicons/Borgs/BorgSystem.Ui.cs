@@ -51,17 +51,19 @@ public sealed partial class BorgSystem
         _hands.TryPickupAnyHand(args.Actor, ents.First());
     }
 
+    // #Forge-Change-Start: chassis selection shares the maintenance panel's naming rules.
     private void OnSetNameBuiMessage(EntityUid uid, BorgChassisComponent component, BorgSetNameBuiMessage args)
-    {
-        if (args.Name.Length > HumanoidCharacterProfile.MaxNameLength ||
-            args.Name.Length == 0 ||
-            string.IsNullOrWhiteSpace(args.Name) ||
-            string.IsNullOrEmpty(args.Name))
-        {
-            return;
-        }
+        => SetBorgName(uid, args.Actor, args.Name);
 
-        var name = args.Name.Trim();
+    internal static bool IsValidBorgName(string? name)
+        => name is { Length: <= HumanoidCharacterProfile.MaxNameLength } && !string.IsNullOrWhiteSpace(name);
+
+    internal void SetBorgName(EntityUid uid, EntityUid actor, string name)
+    {
+        if (!IsValidBorgName(name))
+            return;
+
+        name = name.Trim();
         if (TryComp<NameIdentifierComponent>(uid, out var identifier))
             name = $"{name} {identifier.FullIdentifier}";
 
@@ -71,9 +73,10 @@ public sealed partial class BorgSystem
         if (metaData.EntityName.Equals(name, StringComparison.InvariantCulture))
             return;
 
-        _adminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(args.Actor):player} set borg \"{ToPrettyString(uid)}\"'s name to: {name}");
+        _adminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(actor):player} set borg \"{ToPrettyString(uid)}\"'s name to: {name}");
         _metaData.SetEntityName(uid, name, metaData);
     }
+    // #Forge-Change-End
 
     private void OnRemoveModuleBuiMessage(EntityUid uid, BorgChassisComponent component, BorgRemoveModuleBuiMessage args)
     {

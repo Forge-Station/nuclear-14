@@ -9,6 +9,11 @@
     onUse: false
     onActivate: false
   - type: ToggleCellDraw
+  #Forge-Change-Start
+  - type: Repairable
+    allowSelfRepair: true
+    selfRepairPenalty: 3
+  #Forge-Change-End
   - type: IntrinsicRadioTransmitter
     channels:
     - Binary

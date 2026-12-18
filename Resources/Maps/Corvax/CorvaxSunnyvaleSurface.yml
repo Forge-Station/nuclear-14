@@ -5,7 +5,7 @@ meta:
   forkId: fallout_mapping
   forkVersion: 829d09ca5484ac282f22e42480687f55d719cfa4
   time: 08/07/2026 12:19:27
-  entityCount: 156300
+  entityCount: 156304 #Forge-Change
 maps:
 - 1
 grids:
@@ -1155486,4 +1155486,28 @@ entities:
     - type: Transform
       pos: 94.50197,-157.03867
       parent: 1
+#Forge-Change-Start: borg roundstart spawns share existing player spawn positions.
+- proto: N14SpawnPointJunkbot
+  entities:
+  - uid: 156301
+    components:
+    - type: Transform
+      pos: 134.5,-98.5
+      parent: 1
+  - uid: 156302
+    components:
+    - type: Transform
+      pos: 130.5,-98.5
+      parent: 1
+  - uid: 156303
+    components:
+    - type: Transform
+      pos: 47.5,-70.5
+      parent: 1
+  - uid: 156304
+    components:
+    - type: Transform
+      pos: 214.5,34.5
+      parent: 1
+#Forge-Change-End
 ...
