@@ -232,20 +232,6 @@ public static class ServerPackaging
             ServerContentIgnoresResources.Concat(RobustSharedPackaging.SharedIgnoredResources).ToHashSet(),
             cancel);
 
-        // Forge-Secrets-Start: the secret resources go in beside the public ones.
-        if (UseSecrets)
-        {
-            await RobustSharedPackaging.DoResourceCopy(
-                Path.Combine(contentDir, "FalloutSecrets", "Resources"),
-                inputPassResources,
-                RobustServerPackaging.ServerIgnoresResources
-                    .Union(ServerContentIgnoresResources)
-                    .Union(RobustSharedPackaging.SharedIgnoredResources)
-                    .ToHashSet(),
-                cancel: cancel);
-        }
-        // Forge-Secrets-End
-
         if (hybridAcz)
         {
             inputPassCore.InjectFileFromDisk("Content.Client.zip", Path.Combine("release", "SS14.Client.zip"));

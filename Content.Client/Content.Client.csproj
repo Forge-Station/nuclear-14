@@ -33,25 +33,6 @@
       <DependentUpon>LobbyCharacterPanel.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
-  <!-- Forge-Secrets: dev builds mount the secret resources when the secrets repository sits beside the code. -->
-  <PropertyGroup Condition="Exists('..\FalloutSecrets\Resources')">
-    <DefineConstants>$(DefineConstants);FORGE_SECRETS</DefineConstants>
-  </PropertyGroup>
-  <!-- Forge-Secrets: without the secrets beside the code, drop secret assemblies a past build left in bin, or they load without their resources. -->
-  <Target Name="ForgeRemoveStaleSecrets" AfterTargets="Build" Condition="!Exists('..\FalloutSecrets\Content.Secrets.Client\Content.Secrets.Client.csproj')">
-    <ItemGroup>
-      <ForgeStaleSecrets Include="$(OutputPath)Content.Secrets.*" />
-    </ItemGroup>
-    <Delete Files="@(ForgeStaleSecrets)" />
-  </Target>
-  <!-- Forge-Secrets: with the secrets beside the code, build them too, so their resources never load without their assemblies.
-       FalloutSecrets.slnx builds them itself. -->
-  <Target Name="ForgeBuildSecrets" AfterTargets="Build" Condition="Exists('..\FalloutSecrets\Content.Secrets.Client\Content.Secrets.Client.csproj') And '$(SolutionName)' != 'FalloutSecrets' And '$(ForgeSecretsBuild)' != 'true'">
-    <MSBuild Projects="..\FalloutSecrets\Content.Secrets.Shared\Content.Secrets.Shared.csproj;..\FalloutSecrets\Content.Secrets.Client\Content.Secrets.Client.csproj"
-             Targets="Build"
-             BuildInParallel="false"
-             Properties="Configuration=$(Configuration);BuildProjectReferences=false;ForgeSecretsBuild=true" />
-  </Target>
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
   <Import Project="..\RobustToolbox\MSBuild\XamlIL.targets" />
 </Project>

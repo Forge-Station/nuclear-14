@@ -111,17 +111,6 @@ public static class ClientPackaging
 
         await RobustClientPackaging.WriteClientResources(contentDir, pass, cancel);
 
-        // Forge-Secrets-Start: the secret resources go in beside the public ones.
-        if (UseSecrets)
-        {
-            await RobustSharedPackaging.DoResourceCopy(
-                Path.Combine(contentDir, "FalloutSecrets", "Resources"),
-                pass,
-                RobustClientPackaging.ClientIgnoredResources.Union(RobustSharedPackaging.SharedIgnoredResources).ToHashSet(),
-                cancel: cancel);
-        }
-        // Forge-Secrets-End
-
         inputPass.InjectFinished();
     }
 }
