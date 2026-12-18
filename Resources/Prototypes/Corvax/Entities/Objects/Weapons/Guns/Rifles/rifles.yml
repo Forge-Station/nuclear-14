@@ -112,6 +112,15 @@
     availableModes:
     - Fullauto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -166,6 +175,15 @@
     availableModes:
     - Fullauto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.6
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -218,6 +236,15 @@
     availableModes:
     - Fullauto
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -276,6 +303,15 @@
     availableModes:
     - Burst
     - SemiAuto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.5
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:

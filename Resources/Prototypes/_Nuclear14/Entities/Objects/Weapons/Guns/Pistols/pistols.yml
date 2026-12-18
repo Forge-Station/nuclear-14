@@ -169,6 +169,15 @@
     fireRate: 5
     soundGunshot:
       collection: N14Pistol9mmGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.2
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -209,6 +218,15 @@
     fireRate: 4
     soundGunshot:
       collection: N14Pistol10mmGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.3
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -246,6 +264,15 @@
     fireRate: 4
     soundGunshot:
       collection: N14PistolColtGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.3
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -293,6 +320,18 @@
     fireRate: 3
     soundGunshot:
       collection: N14Pistol12mmGunshot
+  - type: GunCondition #Forge-add
+    wornThreshold: 70
+    damagedThreshold: 50
+    criticalThreshold: 25
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -344,6 +383,15 @@
     fireRate: 4
     soundGunshot:
       collection: N14Pistol10mmGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 50
+    unjamTime: 0.25
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.15
+    jamCurve: 1.1
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -412,6 +460,15 @@
     selectedMode: Semiauto
     availableModes:
     - Semiauto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.2
+    jamStart: 45
+    jamPeak: 25
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: BallisticAmmoProvider
     capacity: 14
     proto: N14CartridgePistol9
@@ -459,6 +516,15 @@
     selectedMode: Fullauto
     availableModes:
     - Fullauto
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.2
+    repairAmount: 60
+    unjamTime: 0.2
+    jamStart: 45
+    jamPeak: 25
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: BallisticAmmoProvider
     capacity: 24
     proto: N14CartridgePistol9
@@ -500,6 +566,15 @@
     fireRate: 4
     soundGunshot:
       collection: N14PistolSpyGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.05
+    repairAmount: 26
+    unjamTime: 0.15
+    jamStart: 35
+    jamPeak: 10
+    jamChanceMin: 0
+    jamChanceMax: 0.04
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -540,6 +615,15 @@
     fireRate: 5
     soundGunshot:
       collection: N14Pistol9mmGunshot
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.2
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -572,6 +656,18 @@
     fireRate: 3
     soundGunshot:
       collection: N14PistolDesertEagleGunshot
+  - type: GunCondition #Forge-add
+    wornThreshold: 70
+    damagedThreshold: 50
+    criticalThreshold: 25
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -614,6 +710,18 @@
     fireRate: 3
     soundGunshot:
       collection: N14PistolDesertEagleGunshot
+  - type: GunCondition #Forge-add
+    wornThreshold: 70
+    damagedThreshold: 50
+    criticalThreshold: 25
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
