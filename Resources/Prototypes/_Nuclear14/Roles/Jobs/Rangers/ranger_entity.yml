@@ -3,6 +3,7 @@
   id: N14MobHumanRanger
   name: Desert Ranger
   components:
+    - type: FactionResearchAffiliation #Forge-Change
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/rangers.rsi
       state: ranger

@@ -80,22 +80,23 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<EmagLatheRecipesComponent, LatheGetRecipesEvent>(GetEmagLatheRecipes);
             SubscribeLocalEvent<LatheHeatProducingComponent, LatheStartPrintingEvent>(OnHeatStartPrinting);
         }
+        // #Forge-Change-Start
         public override void Update(float frameTime)
         {
             var query = EntityQueryEnumerator<LatheProducingComponent, LatheComponent>();
             while (query.MoveNext(out var uid, out var comp, out var lathe))
             {
-                if (lathe.CurrentRecipe == null)
+                if (lathe.CurrentRecipe == null || comp.PoweredOffAt != null)
                     continue;
 
                 if (_timing.CurTime - comp.StartTime >= comp.ProductionLength)
-                    FinishProducing(uid, lathe);
+                    FinishProducing(uid, lathe, comp);
             }
 
             var heatQuery = EntityQueryEnumerator<LatheHeatProducingComponent, LatheProducingComponent, TransformComponent>();
-            while (heatQuery.MoveNext(out var uid, out var heatComp, out _, out var xform))
+            while (heatQuery.MoveNext(out var uid, out var heatComp, out var production, out var xform))
             {
-                if (_timing.CurTime < heatComp.NextSecond)
+                if (production.PoweredOffAt != null || _timing.CurTime < heatComp.NextSecond)
                     continue;
                 heatComp.NextSecond += TimeSpan.FromSeconds(1);
 
@@ -124,6 +125,7 @@ namespace Content.Server.Lathe
                 }
             }
         }
+        // #Forge-Change-End
 
         private void OnGetWhitelist(EntityUid uid, LatheComponent component, ref GetMaterialWhitelistEvent args)
         {
@@ -236,6 +238,7 @@ namespace Content.Server.Lathe
             var lathe = EnsureComp<LatheProducingComponent>(uid);
             lathe.StartTime = _timing.CurTime;
             lathe.ProductionLength = time;
+            lathe.PoweredOffAt = null; // #Forge-Change
             component.CurrentRecipe = recipe;
 
             var ev = new LatheStartPrintingEvent(recipe);
@@ -358,9 +361,19 @@ namespace Content.Server.Lathe
             if (!Resolve(uid, ref component))
                 return;
 
-            var producing = component.CurrentRecipe ?? component.Queue.FirstOrDefault();
+            // #Forge-Change-Start
+            LatheProductionTiming? timing = null;
+            if (component.CurrentRecipe != null
+                && TryComp<LatheProducingComponent>(uid, out var production)
+                && production.ProductionLength > TimeSpan.Zero)
+            {
+                timing = new LatheProductionTiming(
+                    production.StartTime, production.ProductionLength, production.PoweredOffAt);
+            }
 
-            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue, producing);
+            var state = new LatheUpdateState(
+                GetAvailableRecipes(uid, component), component.Queue, component.CurrentRecipe, timing);
+            // #Forge-Change-End
             _uiSys.SetUiState(uid, LatheUiKey.Key, state);
         }
 
@@ -459,19 +472,44 @@ namespace Content.Server.Lathe
             _appearance.SetData(uid, LatheVisuals.IsRunning, isRunning);
         }
 
+        // #Forge-Change-Start
         private void OnPowerChanged(EntityUid uid, LatheComponent component, ref PowerChangedEvent args)
         {
             if (!args.Powered)
             {
-                RemComp<LatheProducingComponent>(uid);
+                if (component.CurrentRecipe != null
+                    && TryComp<LatheProducingComponent>(uid, out var active)
+                    && active.PoweredOffAt == null)
+                {
+                    active.PoweredOffAt = _timing.CurTime;
+                    UpdateUserInterfaceState(uid, component);
+                }
+
                 UpdateRunningAppearance(uid, false);
+                return;
             }
-            else if (component.CurrentRecipe != null)
+
+            if (component.CurrentRecipe == null)
             {
-                EnsureComp<LatheProducingComponent>(uid);
                 TryStartProducing(uid, component);
+                return;
             }
+
+            if (!TryComp<LatheProducingComponent>(uid, out var production)
+                || production.PoweredOffAt is not { } offAt)
+                return;
+
+            var outage = _timing.CurTime - offAt;
+            production.StartTime += outage;
+            production.PoweredOffAt = null;
+
+            if (TryComp<LatheHeatProducingComponent>(uid, out var heat))
+                heat.NextSecond += outage;
+
+            UpdateRunningAppearance(uid, true);
+            UpdateUserInterfaceState(uid, component);
         }
+        // #Forge-Change-End
 
         private void OnDatabaseModified(EntityUid uid, LatheComponent component, ref TechnologyDatabaseModifiedEvent args)
         {

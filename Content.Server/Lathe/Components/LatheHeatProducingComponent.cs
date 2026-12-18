@@ -6,7 +6,7 @@ namespace Content.Server.Lathe.Components;
 /// <summary>
 /// This is used for a <see cref="LatheComponent"/> that releases heat into the surroundings while producing items.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause] // #Forge-Change
 [Access(typeof(LatheSystem))]
 public sealed partial class LatheHeatProducingComponent : Component
 {
@@ -16,6 +16,6 @@ public sealed partial class LatheHeatProducingComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public float EnergyPerSecond = 30000;
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField] // #Forge-Change
     public TimeSpan NextSecond;
 }

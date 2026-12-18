@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes; // #Forge-Change
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Misfits.FactionResearch;
@@ -7,6 +8,20 @@ public enum FactionResearchUiKey : byte
 {
     Key,
 }
+
+// #Forge-Change-Start
+[Serializable, NetSerializable]
+public sealed class FactionResearchViewReadyState : BoundUserInterfaceState;
+
+[Serializable, NetSerializable]
+public sealed class FactionResearchRequestStateMessage(NetEntity bench) : EntityEventArgs
+{
+    public readonly NetEntity Bench = bench;
+}
+
+[Serializable, NetSerializable]
+public sealed class FactionResearchOpenStorageMessage : BoundUserInterfaceMessage;
+// #Forge-Change-End
 
 [Serializable, NetSerializable]
 public sealed class FactionResearchPrintMessage : BoundUserInterfaceMessage
@@ -46,10 +61,13 @@ public sealed class FactionResearchPrintState
 {
     public string Id = default!;
     public string Name = default!;
-    public string Category = default!;
+    // #Forge-Change-Start
+    public string Group = default!;
+    public EntProtoId? Blueprint;
+    public bool Random;
     public int Tier;
     public int Cost;
-    public bool Available;
+    // #Forge-Change-End
     public bool Learned;
     public bool Locked;
 }
@@ -62,12 +80,15 @@ public sealed class FactionResearchConvertState
     public int Points;
 }
 
+// #Forge-Change-Start
 [Serializable, NetSerializable]
-public sealed class FactionResearchBoundInterfaceState : BoundUserInterfaceState
+public sealed class FactionResearchStateMessage : EntityEventArgs
 {
+    public NetEntity Bench;
     public string Faction = default!;
     public int Points;
-    public bool CanCraft;
+    public TimeSpan NextPrint;
     public List<FactionResearchPrintState> Prints = new();
     public List<FactionResearchConvertState> Convertibles = new();
 }
+// #Forge-Change-End

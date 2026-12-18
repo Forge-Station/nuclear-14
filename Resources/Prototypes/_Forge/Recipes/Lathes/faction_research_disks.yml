@@ -1,0 +1,31 @@
+- type: latheRecipe
+  id: N14PrintFactionResearchDisk
+  result: N14FactionResearchDisk500
+  completetime: 150
+  applyMaterialDiscount: false
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  id: N14PrintFactionResearchDisk1000
+  result: N14FactionResearchDisk1000
+  completetime: 300
+  applyMaterialDiscount: false
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  id: N14PrintFactionResearchDisk2500
+  result: N14FactionResearchDisk2500
+  completetime: 750
+  applyMaterialDiscount: false
+  materials:
+    Plastic: 200
+
+- type: latheRecipe
+  id: N14PrintFactionResearchDisk5000
+  result: N14FactionResearchDisk5000
+  completetime: 1500
+  applyMaterialDiscount: false
+  materials:
+    Plastic: 200

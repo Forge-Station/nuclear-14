@@ -3,6 +3,10 @@
   id: N14MobHumanFollowers
   name: Followers
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Wastelander
+    #Forge-Change-End
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/wastelanders.rsi
       state: zetan
@@ -34,6 +38,10 @@
   id: N14MobHumanZetan
   name: Zetan
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: null # Overrides the inherited Wastelander affiliation.
+    #Forge-Change-End
     - type: Icon
       state: zetan
     - type: RandomHumanoidAppearance
