@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Server.Examine;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
+using Content.Server.Weather; // Forge-Change
 using Content.Shared.Climbing;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
@@ -17,6 +18,8 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCSteeringSystem
 {
+    [Dependency] private WeatherSystem _weather = default!; // Forge-Change
+
     private void ApplySeek(Span<float> interest, Vector2 direction, float weight)
     {
         if (weight == 0f || direction == Vector2.Zero)
@@ -43,7 +46,7 @@ public sealed partial class NPCSteeringSystem
         NPCSteeringComponent steering,
         PathPoly node)
     {
-        if (node.Data.IsFreeSpace)
+        if (node.Data.IsFreeSpace && node.Barrier == null) // Forge-Change: an indestructible closet is still a barrier.
         {
             return true;
         }
@@ -58,7 +61,10 @@ public sealed partial class NPCSteeringSystem
 
         // TODO: Ideally for "FreeSpace" we check all entities on the tile and build flags dynamically (pathfinder refactor in future).
         var ents = _entSetPool.Get();
-        _lookup.GetLocalEntitiesIntersecting(node.GraphUid, node.Box.Enlarged(-0.04f), ents, flags: LookupFlags.Static);
+        // Forge-Change-Start: movable storage barriers must not be mistaken for free space.
+        var lookupFlags = node.Barrier != null ? LookupFlags.Static | LookupFlags.Dynamic : LookupFlags.Static;
+        _lookup.GetLocalEntitiesIntersecting(node.GraphUid, node.Box.Enlarged(-0.04f), ents, flags: lookupFlags);
+        // Forge-Change-End
         var result = true;
 
         if (ents.Count > 0)
@@ -95,18 +101,26 @@ public sealed partial class NPCSteeringSystem
         float moveSpeed,
         Span<float> interest,
         float frameTime,
-        ref bool forceSteer)
+        // Forge-Change-Start
+        ref bool forceSteer,
+        bool returning)
+        // Forge-Change-End
     {
         var ourCoordinates = xform.Coordinates;
         var destinationCoordinates = steering.Coordinates;
         var inLos = true;
+        // Forge-Change: reaching shooting range requires the same weather visibility as firing.
+        var weatherVisible = !steering.ArriveOnLineOfSight || _weather.CanSeeThroughWeather(uid, destinationCoordinates.EntityId);
 
         // Check if we're in LOS if that's required.
         // TODO: Need something uhh better not sure on the interaction between these.
         if (!steering.ForceMove && steering.ArriveOnLineOfSight)
         {
             // TODO: use vision range
-            inLos = _interaction.InRangeUnobstructed(uid, steering.Coordinates, 10f);
+            // Forge-Change-Start: route around fences while ignoring mobs in the firing line.
+            inLos = weatherVisible && _interaction.InRangeUnobstructed(uid, steering.Coordinates, 10f) &&
+                    _combatTactics.HasFiringLine(uid, destinationCoordinates.EntityId, ignoreMobs: true);
+            // Forge-Change-End
 
             if (inLos)
             {
@@ -127,18 +141,59 @@ public sealed partial class NPCSteeringSystem
         else
         {
             steering.LineOfSightTimer = 0f;
+            // Forge-Change-Start: a forced approach to a blocked firing line still needs a route.
+            // Sliding along the obstacle can keep ordinary stuck detection from requesting one.
+            inLos = !steering.ArriveOnLineOfSight || weatherVisible &&
+                _combatTactics.HasFiringLine(uid, destinationCoordinates.EntityId, ignoreMobs: true);
+            // Forge-Change-End
             steering.ForceMove = false;
         }
+
+        // Forge-Change-Start: handle a reachable barrier before tight graph cells can trap the body.
+        if (HandleUpcomingForgeBarrier(uid, steering) is {} barrierStatus)
+        {
+            ResetStuck(steering, ourCoordinates);
+            if (barrierStatus == SteeringObstacleStatus.Repath)
+            {
+                RepathForgeBarrier(uid, steering, xform);
+                return true;
+            }
+            if (barrierStatus == SteeringObstacleStatus.Failed)
+            {
+                steering.Status = SteeringStatus.NoPath;
+                return false;
+            }
+            if (barrierStatus == SteeringObstacleStatus.Continuing)
+            {
+                steering.LastSteerDirection = Vector2.Zero;
+                forceSteer = false;
+                return true;
+            }
+        }
+        // Forge-Change-End
 
         // We've arrived, nothing else matters.
         if (xform.Coordinates.TryDistance(EntityManager, destinationCoordinates, out var targetDistance) &&
             inLos &&
-            targetDistance <= steering.Range)
+            // Forge-Change-Start: check for obstacles even within reach.
+            targetDistance <= steering.Range &&
+            !IsForgeChaseObstructed(uid, steering, targetDistance))
+            // Forge-Change-End
         {
             steering.Status = SteeringStatus.InRange;
             ResetStuck(steering, ourCoordinates);
             return true;
         }
+
+        // Forge-Change-Start: start climbing from interaction range, before collision avoidance stalls the approach.
+        if (TryClimbUpcomingForgeObstacle(uid, steering, xform, body))
+        {
+            ResetStuck(steering, ourCoordinates);
+            steering.LastSteerDirection = Vector2.Zero;
+            forceSteer = false;
+            return true;
+        }
+        // Forge-Change-End
 
         // Grab the target position, either the next path node or our end goal..
         var targetCoordinates = GetTargetCoordinates(steering);
@@ -150,7 +205,12 @@ public sealed partial class NPCSteeringSystem
             if (steering.CurrentPath.TryPeek(out var poly) &&
                 (poly.Data.Flags & PathfindingBreadcrumbFlag.Invalid) != 0x0)
             {
-                steering.CurrentPath.Dequeue();
+                // Forge-Change-Start: one door update can invalidate several consecutive nodes.
+                do
+                {
+                    steering.CurrentPath.Dequeue();
+                } while (steering.CurrentPath.TryPeek(out poly) && !poly.IsValid());
+                // Forge-Change-End
                 // Try to get the next node temporarily.
                 targetCoordinates = GetTargetCoordinates(steering);
                 needsPath = true;
@@ -184,12 +244,26 @@ public sealed partial class NPCSteeringSystem
         else if (steering.CurrentPath.TryPeek(out var node) && IsFreeSpace(uid, steering, node))
         {
             arrived = node.Box.Contains(ourCoordinates.Position);
+            // Forge-Change-Start: keep the final floor polygon while walking to the exact home position.
+            if (returning && arrived && steering.CurrentPath.Count == 1 &&
+                node.GraphUid == destinationCoordinates.EntityId && node.GraphUid == ourCoordinates.EntityId &&
+                node.Box.Contains(destinationCoordinates.Position))
+            {
+                arrived = false;
+                direction = _transform.ToMapCoordinates(destinationCoordinates).Position - ourMap.Position;
+            }
+            // Forge-Change-End
         }
         // Try getting into blocked range I guess?
         // TODO: Consider melee range or the likes.
         else
         {
-            arrived = direction.Length() <= SharedInteractionSystem.InteractionRange - 0.05f;
+            // Forge-Change-Start: breaking needs weapon reach; there may be no path node while a request is pending.
+            var obstacleRange = steering.CurrentPath.TryPeek(out var obstacle)
+                ? ForgeObstacleRange(uid, steering, obstacle)
+                : SharedInteractionSystem.InteractionRange - 0.05f;
+            arrived = direction.Length() <= obstacleRange;
+            // Forge-Change-End
         }
 
         // Are we in range
@@ -217,6 +291,11 @@ public sealed partial class NPCSteeringSystem
                 // TODO: Need to handle re-pathing in case the target moves around.
                 switch (status)
                 {
+                    // Forge-Change-Start
+                    case SteeringObstacleStatus.Repath:
+                        RepathForgeBarrier(uid, steering, xform);
+                        return true;
+                    // Forge-Change-End
                     case SteeringObstacleStatus.Completed:
                         steering.DoAfterId = null;
                         break;
@@ -246,6 +325,14 @@ public sealed partial class NPCSteeringSystem
 
                 if (!targetCoordinates.IsValid(EntityManager))
                 {
+                    // Forge-Change-Start: a rebuilt door chunk can invalidate the node we just advanced to.
+                    if (steering.CurrentPath.TryPeek(out var invalidNode) && !invalidNode.IsValid())
+                    {
+                        CheckPath(uid, steering, xform, true, targetDistance);
+                        return true;
+                    }
+                    // Forge-Change-End
+
                     SetDirection(uid, mover, steering, Vector2.Zero);
                     steering.Status = SteeringStatus.NoPath;
                     return false;
@@ -290,11 +377,15 @@ public sealed partial class NPCSteeringSystem
                 Log.Debug($"NPC {ToPrettyString(uid)} found stuck at {ourCoordinates}");
                 needsPath = true;
 
-                if (stuckTime.TotalSeconds > maxStuckTime * 3)
+                // Forge-Change-Start: return has its own progress timeout. Retry once per stuck interval.
+                if (returning)
+                    ResetStuck(steering, ourCoordinates);
+                else if (stuckTime.TotalSeconds > maxStuckTime * 3)
                 {
                     steering.Status = SteeringStatus.NoPath;
                     return false;
                 }
+                // Forge-Change-End
             }
         }
         else
@@ -334,7 +425,7 @@ public sealed partial class NPCSteeringSystem
         ApplySeek(interest, norm, weight);
 
         // Prefer our current direction
-        if (weight > 0f && body.LinearVelocity.LengthSquared() > 0f)
+        if (!returning && weight > 0f && body.LinearVelocity.LengthSquared() > 0f) // Forge-Change
         {
             const float sameDirectionWeight = 0.1f;
             norm = body.LinearVelocity.Normalized();
@@ -495,7 +586,10 @@ public sealed partial class NPCSteeringSystem
         int layer,
         int mask,
         TransformComponent xform,
-        Span<float> danger)
+        // Forge-Change-Start
+        Span<float> danger,
+        bool returning)
+        // Forge-Change-End
     {
         var objectRadius = 0.25f;
         var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
@@ -514,6 +608,11 @@ public sealed partial class NPCSteeringSystem
             {
                 continue;
             }
+
+            // Forge-Change-Start: sensor layers on a puddle or fence must not block a walkable return route.
+            if (returning && !_physics.IsCurrentlyHardCollidable(uid, ent))
+                continue;
+            // Forge-Change-End
 
             var xformB = _xformQuery.GetComponent(ent);
 
