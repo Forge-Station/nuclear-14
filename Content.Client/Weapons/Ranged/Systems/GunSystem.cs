@@ -3,6 +3,7 @@ using Content.Client.Animations;
 using Content.Client.Gameplay;
 using Content.Client.Items;
 using Content.Client.Weapons.Ranged.Components;
+using Content.Shared._Forge.Abilities; // #Forge-Change
 using Content.Shared.Camera;
 using Content.Shared.CombatMode;
 using Content.Shared.Mech.Components; // Goobstation
@@ -29,6 +30,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
+    [Dependency] private N14AmbidextrousSystem _ambidextrous = default!; // #Forge-Change
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
@@ -145,9 +147,6 @@ public sealed partial class GunSystem : SharedGunSystem
 
     public override void Update(float frameTime)
     {
-        if (!Timing.IsFirstTimePredicted)
-            return;
-
         var entityNull = _player.LocalEntity;
 
         if (entityNull == null || !TryComp<CombatModeComponent>(entityNull, out var combat) || !combat.IsInCombatMode)
@@ -165,17 +164,34 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
+        // #Forge-Change-Start
+        // Replay the accepted burst during prediction without sending another trigger request.
+        if (gun.BurstActivated)
+        {
+            if (gun.NextFire <= Timing.CurTime)
+                AttemptShoot(entity, gunUid, gun);
+
+            return;
+        }
+
+        if (!Timing.IsFirstTimePredicted)
+            return;
+        // #Forge-Change-End
+
         var useKey = gun.UseKey ? EngineKeyFunctions.Use : EngineKeyFunctions.UseSecondary;
 
-        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down && !gun.BurstActivated)
+        if (_inputSystem.CmdStates.GetState(useKey) != BoundKeyState.Down) // #Forge-Change
         {
             if (gun.ShotCounter != 0)
                 RaisePredictiveEvent(new RequestStopShootEvent { Gun = GetNetEntity(gunUid) });
             return;
         }
 
-        if (gun.NextFire > Timing.CurTime)
+        // #Forge-Change-Start
+        if (gun.NextFire > Timing.CurTime ||
+            NeedsTriggerRelease(gun) && !_ambidextrous.CanAlternateFire(entity, gunUid))
             return;
+        // #Forge-Change-End
 
         var mousePos = _eyeManager.PixelToMap(_inputManager.MouseScreenPosition);
 
@@ -246,7 +262,8 @@ public sealed partial class GunSystem : SharedGunSystem
                         Audio.PlayPredicted(gun.SoundEmpty, gunUid, user);
                     }
 
-                    if (IsClientSide(ent!.Value))
+                    // #Forge-Change: a manually cycled chamber still owns the spent cartridge.
+                    if (IsClientSide(ent!.Value) && !Containers.IsEntityInContainer(ent.Value))
                         Del(ent.Value);
 
                     break;

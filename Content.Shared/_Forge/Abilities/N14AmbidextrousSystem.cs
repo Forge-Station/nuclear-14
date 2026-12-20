@@ -45,6 +45,13 @@ public sealed partial class N14AmbidextrousSystem : EntitySystem
         args.Handled = true;
     }
 
+    public bool CanAlternateFire(EntityUid user, EntityUid active)
+    {
+        return HasComp<AmbidextrousComponent>(user) &&
+               TryComp<DualWieldableComponent>(active, out var dual) &&
+               TryFindPartner(user, active, dual, out _, out _);
+    }
+
     private void OnPickGun(Entity<AmbidextrousComponent> ent, ref N14PickDualGunEvent args)
     {
         if (args.User != ent.Owner)

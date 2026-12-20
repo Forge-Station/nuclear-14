@@ -8,6 +8,7 @@ using Content.Shared.Gravity;
 using Content.Shared.Projectiles;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
+using Robust.Shared.Network; // #Forge-Change
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
@@ -35,6 +36,7 @@ public sealed partial class ThrowingSystem : EntitySystem
 
     private float _frictionModifier;
 
+    [Dependency] private INetManager _net = default!; // #Forge-Change
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -138,6 +140,11 @@ public sealed partial class ThrowingSystem : EntitySystem
         bool playSound = true,
         bool doSpin = true)
     {
+        // #Forge-Change-Start
+        if (_net.IsClient)
+            return;
+        // #Forge-Change-End
+
         if (baseThrowSpeed <= 0 || direction == Vector2Helpers.Infinity || direction == Vector2Helpers.NaN || direction == Vector2.Zero || friction < 0)
             return;
 
