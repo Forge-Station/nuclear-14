@@ -3,6 +3,10 @@
   id: N14MobHumanRaider
   name: Raider
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Raider
+    #Forge-Change-End
     - type: RandomHumanoidAppearance
       randomizeName: true
     - type: Loadout

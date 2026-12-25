@@ -1,5 +1,15 @@
+#Forge-Change-Start
 - type: entity
   parent: MobHuman
+  id: N14MobHumanCaesarLegionBase
+  abstract: true
+  components:
+  - type: FactionResearchAffiliation
+    faction: CaesarLegion
+#Forge-Change-End
+
+- type: entity
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionCenturion
   name: Centurion
   components:
@@ -18,7 +28,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionVenator
   name: Venator
   components:
@@ -31,7 +41,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionDean
   name: Dean
   components:
@@ -50,7 +60,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionnaireVeteran
   name: Legionnaire-Veteran
   components:
@@ -69,7 +79,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionnaireWarrior
   name: Legionnaire-Warrior
   components:
@@ -86,7 +96,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarLegionnaireRecruit
   name: Legionnaire-Recruit
   components:
@@ -99,7 +109,7 @@
       - CaesarLegion
 
 - type: entity
-  parent: MobHuman
+  parent: N14MobHumanCaesarLegionBase #Forge-Change
   id: N14MobHumanCaesarCaesarLegionSlave
   name: CaesarLegionSlave
   components:

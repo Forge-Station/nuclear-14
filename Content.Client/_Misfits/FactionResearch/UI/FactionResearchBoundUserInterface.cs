@@ -19,13 +19,21 @@ public sealed class FactionResearchBoundUserInterface : BoundUserInterface
         _menu.OnPrint += id => SendMessage(new FactionResearchPrintMessage(id));
         _menu.OnConvert += ent => SendMessage(new FactionResearchConvertMessage(ent));
         _menu.OnWithdrawDisk += amount => SendMessage(new FactionResearchWithdrawDiskMessage(amount));
+        _menu.OnOpenStorage += () => SendMessage(new FactionResearchOpenStorageMessage()); // #Forge-Change
     }
 
+    // #Forge-Change-Start
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is FactionResearchBoundInterfaceState msg)
-            _menu?.UpdateState(msg);
+        if (state is FactionResearchViewReadyState)
+            EntMan.System<FactionResearchUiSystem>().RequestState(Owner);
     }
+
+    internal void UpdateResearch(FactionResearchStateMessage state)
+    {
+        _menu?.UpdateState(state);
+    }
+    // #Forge-Change-End
 }
