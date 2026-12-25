@@ -34,6 +34,7 @@ public sealed partial class FactionResearchSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storage = default!;
     private static readonly SoundPathSpecifier FaxSound = new("/Audio/Machines/printer.ogg");
     private readonly HashSet<EntityUid> _uiUpdates = new();
+    private readonly Dictionary<(ProtoId<DepartmentPrototype> Faction, string Group), int> _startingTiers = new();
     // #Forge-Change-End
 
     public override void Initialize()
@@ -41,6 +42,8 @@ public sealed partial class FactionResearchSystem : EntitySystem
         base.Initialize();
 
         // #Forge-Change-Start
+        CacheStartingTiers();
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<FactionResearchComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<UserInterfaceUserComponent, RoleAddedEvent>(OnActorRoleChanged);
         SubscribeLocalEvent<UserInterfaceUserComponent, RoleRemovedEvent>(OnActorRoleChanged);
@@ -269,10 +272,37 @@ public sealed partial class FactionResearchSystem : EntitySystem
         return id;
     }
 
-    /// <summary>
-    /// Non-random prints of tier N&gt;1 require the previous tier (N-1) of the same group for the same
-    /// faction to be learned on this bench. Learned prints are always unlocked.
-    /// </summary>
+    // #Forge-Change-Start
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (!args.WasModified<FactionResearchPrintPrototype>())
+            return;
+
+        CacheStartingTiers();
+        var query = EntityQueryEnumerator<FactionResearchComponent>();
+        while (query.MoveNext(out var uid, out _))
+        {
+            if (_ui.IsUiOpen(uid, FactionResearchUiKey.Key))
+                _uiUpdates.Add(uid);
+        }
+    }
+
+    private void CacheStartingTiers()
+    {
+        _startingTiers.Clear();
+        foreach (var print in _proto.EnumeratePrototypes<FactionResearchPrintPrototype>())
+        {
+            // Random sheets are never learned and cannot unlock another tier.
+            if (print.RandomSheet != null)
+                continue;
+
+            var key = (print.Faction, GetPrintGroup(print));
+            if (!_startingTiers.TryGetValue(key, out var firstTier) || print.Tier < firstTier)
+                _startingTiers[key] = print.Tier;
+        }
+    }
+    // #Forge-Change-End
+
     private bool IsTierUnlocked(FactionResearchComponent component, FactionResearchPrintPrototype print)
     {
         if (print.RandomSheet != null)
@@ -281,10 +311,12 @@ public sealed partial class FactionResearchSystem : EntitySystem
         if (component.LearnedPrints.Contains(print.ID))
             return true;
 
-        if (print.Tier <= 1)
-            return true;
-
+        // #Forge-Change-Start
         var group = GetPrintGroup(print);
+        if (_startingTiers.TryGetValue((print.Faction, group), out var firstTier) && print.Tier == firstTier)
+            return true;
+        // #Forge-Change-End
+
         foreach (var learnedId in component.LearnedPrints)
         {
             if (!_proto.TryIndex(learnedId, out FactionResearchPrintPrototype? learned))
@@ -293,7 +325,7 @@ public sealed partial class FactionResearchSystem : EntitySystem
             if (learned.Faction != print.Faction || learned.Tier != print.Tier - 1)
                 continue;
 
-            if (GetPrintGroup(learned) == group)
+            if (learned.RandomSheet == null && GetPrintGroup(learned) == group) // #Forge-Change
                 return true;
         }
 
