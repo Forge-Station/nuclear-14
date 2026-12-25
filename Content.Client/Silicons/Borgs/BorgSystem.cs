@@ -49,7 +49,8 @@ public sealed partial class BorgSystem : SharedBorgSystem
         AppearanceComponent? appearance = null,
         SpriteComponent? sprite = null)
     {
-        if (!Resolve(uid, ref component, ref appearance, ref sprite))
+        // #Forge-Change: Camera actions can trigger container events before the chassis starts.
+        if (!Resolve(uid, ref component, ref appearance, ref sprite) || component.BrainContainer == null)
             return;
 
         if (_appearance.TryGetData<MobState>(uid, MobStateVisuals.State, out var state, appearance))

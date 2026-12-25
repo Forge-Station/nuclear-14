@@ -5,7 +5,6 @@
   components:
   - type: TTS
     voice: MisterGutsyFl3
-  # Действия камеры создаются до переопределённого BorgChassis.
   - type: CameraFollow
   - type: BorgChassis
     maxModules: 4
@@ -178,7 +177,6 @@
   components:
   - type: TTS
     voice: MisterHandyFl3
-  # Действия камеры создаются до BorgChassis, пока контейнер мозга ещё не инициализирован.
   - type: CameraFollow
   # Для хирургического интерфейса SurgeryTarget нужен и пациенту, и хирургу.
   - type: SurgeryTarget
@@ -273,7 +271,6 @@
   components:
   - type: TTS
     voice: Glados
-  # Действия камеры создаются до BorgChassis, пока контейнер мозга ещё не инициализирован.
   - type: CameraFollow
     backStrength: 3
     defaultBackStrength: 3
