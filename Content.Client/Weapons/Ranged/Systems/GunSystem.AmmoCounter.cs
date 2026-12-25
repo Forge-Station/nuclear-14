@@ -5,15 +5,37 @@ using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Client.Weapons.Ranged.ItemStatus;
+using Content.Shared._Forge.Weapons.Ranged.Components; // #Forge-Change
 using Robust.Client.Animations;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.GameStates; // #Forge-Change
 
 namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
+    // #Forge-Change-Start
+    private void InitializeAmmoCounterDisplay()
+    {
+        SubscribeLocalEvent<AmmoCounterDisplayComponent, AfterAutoHandleStateEvent>(OnAmmoCounterDisplayState);
+        SubscribeLocalEvent<AmmoCounterDisplayComponent, ComponentShutdown>(OnAmmoCounterDisplayShutdown);
+    }
+
+    private void OnAmmoCounterDisplayState(Entity<AmmoCounterDisplayComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        UpdateAmmoCount(ent.Owner, prediction: false);
+    }
+
+    private void OnAmmoCounterDisplayShutdown(EntityUid uid, AmmoCounterDisplayComponent display,
+        ComponentShutdown args)
+    {
+        if (TryComp<AmmoCounterComponent>(uid, out var counter) && counter.Control is { } control)
+            control.Visible = true;
+    }
+    // #Forge-Change-End
+
     private void OnAmmoCounterCollect(EntityUid uid, AmmoCounterComponent component, ItemStatusCollectMessage args)
     {
         RefreshControl(uid, component);
@@ -49,6 +71,11 @@ public sealed partial class GunSystem
     {
         if (component.Control == null)
             return;
+
+        // #Forge-Change-Start
+        if (TryComp<AmmoCounterDisplayComponent>(uid, out var display))
+            component.Control.Visible = !display.Hidden;
+        // #Forge-Change-End
 
         var ev = new UpdateAmmoCounterEvent()
         {

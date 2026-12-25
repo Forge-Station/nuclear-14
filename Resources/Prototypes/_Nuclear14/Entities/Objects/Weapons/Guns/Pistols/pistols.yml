@@ -1,6 +1,6 @@
 - type: entity
   name: N14BasePistol
-  parent: [ BaseItem, ForgeGunConditionProfileSidearm ]
+  parent: [ BaseItem, ForgeGunConditionProfileSidearm, N14BaseFirearmExecution ] #Forge-Change
   id: N14BaseWeaponPistol
   description: A rooty tooty point and shooty.
   abstract: true
@@ -84,7 +84,7 @@
 
 - type: entity
   name: N14BaseInternalPistol
-  parent: [ BaseItem, ForgeGunConditionProfileSidearm ]
+  parent: [ BaseItem, ForgeGunConditionProfileSidearm, N14BaseFirearmExecution ] #Forge-Change
   id: N14BaseWeaponInternalMagPistol
   description: A rooty tooty point and shooty.
   abstract: true

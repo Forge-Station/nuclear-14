@@ -1,6 +1,6 @@
 - type: entity
   name: N14WeaponShotgunBase
-  parent: [ BaseItem, ForgeGunConditionProfileShotgun ]
+  parent: [ BaseItem, ForgeGunConditionProfileShotgun, N14BaseFirearmExecution ] #Forge-Change
   id: N14WeaponShotgunBase
   description: A rooty tooty point and shooty.
   abstract: true
@@ -182,7 +182,7 @@
 - type: entity
   name: combat shotgun
   # Don't parent to N14BaseWeaponShotgun because it differs significantly
-  parent: [BaseItem, BaseGunWieldable]
+  parent: [BaseItem, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: N14WeaponShotgunAuto
   description: "It's a magazine-fed automatic shotgun designed for close quarters combat, uses 12 gauge shells."
   components:
@@ -336,7 +336,7 @@
 - type: entity
   name: riot shotgun
   # Don't parent to N14BaseWeaponShotgun because it differs significantly
-  parent: [BaseItem, BaseGunWieldable]
+  parent: [BaseItem, BaseGunWieldable, N14BaseFirearmExecution] #Forge-Change
   id: N14WeaponShotgunRiot
   description: A compact semiautomatic shotgun used by pre-war police forces, chambered in 20 gauge shells and using a drum magazine.
   components:

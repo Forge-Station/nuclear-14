@@ -14,6 +14,12 @@ public sealed partial class ExecutionComponent : Component
     [DataField, AutoNetworkedField]
     public float DoAfterDuration = 5f;
 
+    // #Forge-Change-Start
+    /// <summary>Use the held item's melee damage and messages for the suicide command.</summary>
+    [DataField]
+    public bool UseForSuicide = true;
+    // #Forge-Change-End
+
     /// <summary>
     /// Arbitrarily chosen number to multiply damage by, used to deal reasonable amounts of damage to a victim of an execution.
     /// /// </summary>
