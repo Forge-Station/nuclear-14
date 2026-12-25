@@ -992580,16 +992580,6 @@ entities:
     - type: Transform
       pos: -82.36212,-169.34058
       parent: 1
-- proto: SpeedLoader45-70Tube
-  entities:
-  - uid: 79810
-    components:
-    - type: Transform
-      parent: 115004
-    - type: Physics
-      angularDamping: 0
-      linearDamping: 0
-      canCollide: False
   - uid: 79811
     components:
     - type: Transform
