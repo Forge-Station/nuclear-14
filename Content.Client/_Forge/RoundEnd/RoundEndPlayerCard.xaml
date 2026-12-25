@@ -1,0 +1,14 @@
+<PanelContainer xmlns="https://spacestation14.io" StyleClasses="PanelBackgroundBaseDark">
+    <BoxContainer Margin="6" SeparationOverride="8">
+        <SpriteView Name="Portrait" OverrideDirection="South" SetSize="64 64" Stretch="Fill"
+                    VerticalAlignment="Center" Visible="False" />
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center"
+                      SeparationOverride="3">
+            <RichTextLabel Name="Heading" />
+            <RichTextLabel Name="LastWords" Visible="False" />
+            <RichTextLabel Name="DeathDescription" Visible="False" />
+            <WrapContainer Name="DamageGroups" SeparationOverride="4" CrossSeparationOverride="4"
+                           Visible="False" />
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>
