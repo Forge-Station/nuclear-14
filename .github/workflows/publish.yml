@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [ Publish ]
     env:
       SECRETS_TOKEN: ${{ secrets.SECRETS_TOKEN }}
 
