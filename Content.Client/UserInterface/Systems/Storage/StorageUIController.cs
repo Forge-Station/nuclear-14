@@ -54,6 +54,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
     public bool StaticStorageUIEnabled;
     public bool OpaqueStorageWindow;
     private int _openStorageLimit = -1;
+    private uint _interactionId; // #Forge-Change
 
     public bool IsDragging => _menuDragHelper.IsDragging;
     public ItemGridPiece? CurrentlyDragging => _menuDragHelper.Dragged;
@@ -382,7 +383,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
         {
             EntityManager.RaisePredictiveEvent(new StorageInteractWithItemEvent(
                 EntityManager.GetNetEntity(control.Entity),
-                EntityManager.GetNetEntity(sourceStorage)));
+                EntityManager.GetNetEntity(sourceStorage), ++_interactionId)); // #Forge-Change
         }
 
         _menuDragHelper.EndDrag();

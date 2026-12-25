@@ -38,6 +38,7 @@ namespace Content.Client.Verbs
         ///     These flags determine what entities the user can see on the context menu.
         /// </summary>
         public MenuVisibility Visibility;
+        private uint _interactionId; // #Forge-Change
 
         public Action<VerbsResponseEvent>? OnVerbsResponse;
 
@@ -204,7 +205,7 @@ namespace Content.Client.Verbs
                 // is this a client exclusive (gui) verb?
                 ExecuteVerb(verb, user, GetEntity(target));
             else
-                RaisePredictiveEvent(new ExecuteVerbEvent(target, verb));
+                RaisePredictiveEvent(new ExecuteVerbEvent(target, verb, ++_interactionId)); // #Forge-Change
         }
 
         private void HandleVerbResponse(VerbsResponseEvent msg)
