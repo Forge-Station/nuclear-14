@@ -23,7 +23,15 @@ public sealed class PathPoly : IEquatable<PathPoly>
     [ViewVariables]
     public readonly HashSet<PathPoly> Neighbors;
 
-    public PathPoly(EntityUid graphUid, Vector2i chunkOrigin, byte tileIndex, Box2 vertices, PathfindingData data, HashSet<PathPoly> neighbors)
+    // Forge-Change-Start: server-side identity of a single barrier, excluding mixed obstacles.
+    public readonly EntityUid? Barrier;
+    public readonly bool BarrierCanOpen;
+    public readonly EntityUid? ClimbObstacle;
+    public readonly float ClimbDelay;
+
+    public PathPoly(EntityUid graphUid, Vector2i chunkOrigin, byte tileIndex, Box2 vertices, PathfindingData data, HashSet<PathPoly> neighbors,
+        EntityUid? barrier = null, bool barrierCanOpen = false, EntityUid? climbObstacle = null, float climbDelay = 0f)
+    // Forge-Change-End
     {
         GraphUid = graphUid;
         ChunkOrigin = chunkOrigin;
@@ -31,6 +39,12 @@ public sealed class PathPoly : IEquatable<PathPoly>
         Box = vertices;
         Data = data;
         Neighbors = neighbors;
+        // Forge-Change-Start
+        Barrier = barrier;
+        BarrierCanOpen = barrierCanOpen;
+        ClimbObstacle = climbObstacle;
+        ClimbDelay = climbDelay;
+        // Forge-Change-End
     }
 
     public bool IsValid()
@@ -48,7 +62,10 @@ public sealed class PathPoly : IEquatable<PathPoly>
         return GraphUid.Equals(other.GraphUid) &&
                ChunkOrigin.Equals(other.ChunkOrigin) &&
                TileIndex == other.TileIndex &&
-               Data.IsEquivalent(other.Data) &&
+               // Forge-Change-Start
+               Data.IsEquivalent(other.Data) && Barrier == other.Barrier && BarrierCanOpen == other.BarrierCanOpen &&
+               ClimbObstacle == other.ClimbObstacle && ClimbDelay.Equals(other.ClimbDelay) &&
+               // Forge-Change-End
                Box.Equals(other.Box);
     }
 
@@ -58,7 +75,10 @@ public sealed class PathPoly : IEquatable<PathPoly>
                GraphUid.Equals(other.GraphUid) &&
                ChunkOrigin.Equals(other.ChunkOrigin) &&
                TileIndex == other.TileIndex &&
-               Data.Equals(other.Data) &&
+               // Forge-Change-Start
+               Data.Equals(other.Data) && Barrier == other.Barrier && BarrierCanOpen == other.BarrierCanOpen &&
+               ClimbObstacle == other.ClimbObstacle && ClimbDelay.Equals(other.ClimbDelay) &&
+               // Forge-Change-End
                Box.Equals(other.Box);
     }
 

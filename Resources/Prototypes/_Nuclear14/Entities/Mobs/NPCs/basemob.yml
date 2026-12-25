@@ -157,6 +157,9 @@
   id: N14MobBaseHostileScaley
   parent: N14MobBaseHostile
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: N14Scale
@@ -172,6 +175,9 @@
   id: N14MobBaseHostileInsect
   parent: N14MobBaseHostile
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: N14Insect
@@ -232,6 +238,9 @@
   parent: N14MobBaseHostile
   description: A mean looking ghoul.
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: GhoulNPC

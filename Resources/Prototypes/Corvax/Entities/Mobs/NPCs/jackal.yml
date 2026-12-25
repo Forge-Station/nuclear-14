@@ -4,6 +4,9 @@
   parent: N14MobBaseHostile
   description: Это не собака, ЭТО НЕ СОБАКА!!!
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Sprite
     drawdepth: Mobs
     layers:

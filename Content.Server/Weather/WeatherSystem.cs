@@ -165,9 +165,26 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
             return true;
         }
 
-        if (viewerXform.MapUid == null ||
-            viewerXform.MapUid != targetXform.MapUid ||
-            !TryComp<WeatherComponent>(viewerXform.MapUid.Value, out var weather))
+        return CanSeeThroughWeather(viewerXform.Coordinates, viewerXform, targetXform);
+    }
+
+    /// <summary>Checks visibility from a prospective position relative to its grid.</summary>
+    public bool CanSeeThroughWeather(EntityCoordinates viewer, EntityUid target)
+    {
+        if (!TryComp(viewer.EntityId, out TransformComponent? reference) ||
+            !TryComp(target, out TransformComponent? targetXform))
+        {
+            return true;
+        }
+
+        return CanSeeThroughWeather(viewer, reference, targetXform);
+    }
+
+    private bool CanSeeThroughWeather(EntityCoordinates viewer, TransformComponent viewerXform, TransformComponent targetXform)
+    {
+        if (viewerXform.MapUid is not {} mapUid ||
+            mapUid != targetXform.MapUid ||
+            !TryComp<WeatherComponent>(mapUid, out var weather))
         {
             return true;
         }
@@ -190,13 +207,13 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
         if (visibilityRadius == float.MaxValue)
             return true;
 
-        if (!IsWeatherExposed(viewerXform.MapUid.Value, viewerXform) &&
-            !IsWeatherExposed(viewerXform.MapUid.Value, targetXform))
+        if (!IsWeatherExposed(viewerXform.GridUid, viewer) &&
+            !IsWeatherExposed(targetXform.GridUid, targetXform.Coordinates))
         {
             return true;
         }
 
-        if (!viewerXform.Coordinates.TryDistance(EntityManager, _transform, targetXform.Coordinates, out var distance))
+        if (!viewer.TryDistance(EntityManager, _transform, targetXform.Coordinates, out var distance))
             return true;
 
         return distance <= visibilityRadius;
@@ -223,7 +240,7 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
             if (HasComp<GhostComponent>(uid) || HasComp<WeatherImmuneComponent>(uid))
                 continue;
 
-            if (!IsWeatherExposed(mapUid, xform))
+            if (xform.MapUid != mapUid || !IsWeatherExposed(xform.GridUid, xform.Coordinates))
                 continue;
 
             _radiation.IrradiateReceiver((uid, receiver), weatherProto.RadsPerSecond, accumulator);
@@ -234,18 +251,14 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
             _radiation.RaiseRadiationUpdated();
     }
 
-    private bool IsWeatherExposed(EntityUid mapUid, TransformComponent xform)
+    private bool IsWeatherExposed(EntityUid? gridUid, EntityCoordinates coordinates)
     {
-        if (xform.MapUid != mapUid || xform.GridUid == null)
+        if (gridUid is not {} gridEntity || !TryComp<MapGridComponent>(gridEntity, out var grid))
             return false;
 
-        var gridUid = xform.GridUid.Value;
-        if (!TryComp<MapGridComponent>(gridUid, out var grid))
-            return false;
-
-        TryComp<RoofComponent>(gridUid, out var roof);
-        var tile = EntityManager.System<SharedMapSystem>().GetTileRef(gridUid, grid, xform.Coordinates);
-        return CanWeatherAffect(gridUid, grid, tile, roof);
+        TryComp<RoofComponent>(gridEntity, out var roof);
+        var tile = EntityManager.System<SharedMapSystem>().GetTileRef(gridEntity, grid, coordinates);
+        return CanWeatherAffect(gridEntity, grid, tile, roof);
     }
 
     private bool WeatherEventRunning()
