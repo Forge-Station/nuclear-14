@@ -130,7 +130,10 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnDrop(EntityUid uid, EmitSoundOnDropComponent component, DroppedEvent args)
     {
-        TryEmitSound(uid, component, args.User);
+        // #Forge-Change-Start
+        if (args.PlaySound)
+            TryEmitSound(uid, component, args.User);
+        // #Forge-Change-End
     }
 
     private void OnEmitSoundOnInteractUsing(Entity<EmitSoundOnInteractUsingComponent> ent, ref InteractUsingEvent args)

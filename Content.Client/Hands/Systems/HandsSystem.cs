@@ -128,9 +128,16 @@ namespace Content.Client.Hands.Systems
             OnPlayerHandsAdded?.Invoke(hands);
         }
 
-        public override void DoDrop(EntityUid uid, Hand hand, bool doDropInteraction = true, HandsComponent? hands = null)
+        // #Forge-Change-Start
+        public override void DoDrop(
+            EntityUid uid,
+            Hand hand,
+            bool doDropInteraction = true,
+            HandsComponent? hands = null,
+            bool playSound = true)
         {
-            base.DoDrop(uid, hand, doDropInteraction, hands);
+            base.DoDrop(uid, hand, doDropInteraction, hands, playSound);
+            // #Forge-Change-End
 
             if (TryComp(hand.HeldEntity, out SpriteComponent? sprite))
                 sprite.RenderOrder = EntityManager.CurrentTick.Value;

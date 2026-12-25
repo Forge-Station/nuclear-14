@@ -254,8 +254,11 @@ namespace Content.Server.Hands.Systems
                 return true;
 
             // This can grief the above event so we raise it afterwards
-            if (IsHolding(player, throwEnt, out _, hands) && !TryDrop(player, throwEnt, handsComp: hands))
+            // #Forge-Change-Start
+            if (IsHolding(player, throwEnt, out var hand, hands) &&
+                !TryDrop(player, hand, handsComp: hands, playSound: false))
                 return false;
+            // #Forge-Change-End
 
             _throwingSystem.TryThrow(ev.ItemUid, ev.Direction, ev.ThrowSpeed, ev.PlayerUid, compensateFriction: !HasComp<LandAtCursorComponent>(ev.ItemUid));
 
