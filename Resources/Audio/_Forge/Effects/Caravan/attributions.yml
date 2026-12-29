@@ -1,0 +1,17 @@
+- files:
+  - take1.ogg
+  - take2.ogg
+  - take3.ogg
+  - place1.ogg
+  - place2.ogg
+  - place3.ogg
+  - deal.ogg
+  - reveal.ogg
+  - draw.ogg
+  - discard.ogg
+  - sweep.ogg
+  license: CC0-1.0
+  copyright: >-
+    Kenney.nl, edited for Nuclear14 from cardSlide, cardPlace, cardShove and cardFan.
+    Trimmed, layered and equalized with synthesized table taps.
+  source: https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips

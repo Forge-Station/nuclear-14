@@ -1,0 +1,25 @@
+- type: entity
+  parent: BaseItem
+  id: N14CaravanKit
+  name: Caravan kit
+  description: Two decks of cards in a wooden case. Put it down to play.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Fun/caravan.rsi
+    state: kit
+  - type: Item
+    size: Small
+  - type: CaravanTable
+  - type: ActivatableUI
+    key: enum.CaravanUiKey.Key
+    verbText: caravan-verb
+    requiresComplex: false
+    userWhitelist:
+      components:
+      - ComplexInteraction
+      - Ghost
+  - type: UserInterface
+    interfaces:
+      enum.CaravanUiKey.Key:
+        type: CaravanBoundUserInterface
+        interactionRange: 2

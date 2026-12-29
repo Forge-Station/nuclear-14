@@ -1,0 +1,6 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:caravan="clr-namespace:Content.Client._Forge.Caravan"
+    Title="{Loc caravan-title}" SetSize="1010 660" MinSize="760 520" Resizable="True">
+    <caravan:CaravanSurface Name="Board" MouseFilter="Stop" HorizontalExpand="True" VerticalExpand="True"/>
+</controls:FancyWindow>

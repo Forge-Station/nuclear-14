@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel lettering and suit marks for the Nuclear14 Caravan deck editor",
+  "size": { "x": 22, "y": 20 },
+  "states": [
+    { "name": "A" },
+    { "name": "2" },
+    { "name": "3" },
+    { "name": "4" },
+    { "name": "5" },
+    { "name": "6" },
+    { "name": "7" },
+    { "name": "8" },
+    { "name": "9" },
+    { "name": "10" },
+    { "name": "J" },
+    { "name": "Q" },
+    { "name": "K" },
+    { "name": "spades" },
+    { "name": "hearts" },
+    { "name": "clubs" },
+    { "name": "diamonds" },
+    { "name": "star" }
+  ]
+}

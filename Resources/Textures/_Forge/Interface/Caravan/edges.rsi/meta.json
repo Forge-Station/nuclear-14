@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original card shadows and highlights for the Nuclear14 Caravan kit",
+  "size": { "x": 96, "y": 128 },
+  "states": [
+    { "name": "shade" },
+    { "name": "outline" }
+  ]
+}

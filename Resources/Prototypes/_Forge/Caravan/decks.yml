@@ -1,0 +1,23 @@
+# Use A, 2–10, J, Q or K once per suit. Each deck needs at least 30 cards, including the optional joker.
+- type: caravanDeck
+  id: N14CaravanStandard
+  spades: [A, 6, 7, 8, 9, 10, J, K]
+  hearts: [6, 7, 8, 9, 10, Q, K]
+  clubs: [6, 7, 8, 9, 10, Q]
+  diamonds: [A, 6, 7, 8, 9, 10, J, K]
+  joker: true
+
+- type: caravanDeck
+  id: N14CaravanTrader
+  spades: [5, 6, 7, 8, 9, 10, K]
+  hearts: [5, 6, 7, 8, 9, 10, J, K]
+  clubs: [5, 6, 7, 8, 9, 10, J, K]
+  diamonds: [5, 6, 7, 8, 9, 10, K]
+
+- type: caravanDeck
+  id: N14CaravanSaboteur
+  spades: [A, 6, 7, 8, 9, 10, J, Q]
+  hearts: [A, 6, 7, 8, 9, 10, J, Q, K]
+  clubs: [A, 6, 7, 8, 9, 10, J, Q, K]
+  diamonds: [A, 6, 7, 8, 9, 10, J, Q]
+  joker: true

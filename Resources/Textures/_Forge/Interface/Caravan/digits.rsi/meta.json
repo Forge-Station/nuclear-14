@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Hand-cut leather pile counts for the Nuclear14 Caravan kit",
+  "size": { "x": 14, "y": 18 },
+  "states": [
+    { "name": "0" },
+    { "name": "1" },
+    { "name": "2" },
+    { "name": "3" },
+    { "name": "4" },
+    { "name": "5" },
+    { "name": "6" },
+    { "name": "7" },
+    { "name": "8" },
+    { "name": "9" }
+  ]
+}
