@@ -22,8 +22,17 @@ namespace Content.Client.Info
             };
             AddChild(_richTextLabel);
         }
-        public void SetInfoBlob(string markup)
+
+        // #Forge-Change-Start
+        public void SetInfoBlob(string markup, bool plainText = false)
         {
+            if (plainText)
+            {
+                _richTextLabel.SetMessage(FormattedMessage.RemoveMarkupOrThrow(markup));
+                return;
+            }
+            // #Forge-Change-End
+
             _richTextLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(markup));
         }
     }

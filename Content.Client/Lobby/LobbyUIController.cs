@@ -50,6 +50,10 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     [UISystemDependency] private readonly SharedLoadoutSystem _loadouts = default!;
     [UISystemDependency] private readonly StationSpawningSystem _stationSpawning = default!;
 
+    // #Forge-Change-Start
+    [UISystemDependency] private readonly Content.Client._RMC14.Roles.Ranks.RankSystem _ranks = default!;
+    // #Forge-Change-End
+
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
 
@@ -78,12 +82,18 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
     public void OnStateEntered(LobbyState state)
     {
+        _ranks.PreferencesUpdated += UpdateLobbyRank; // #Forge-Change
         PreviewPanel?.SetLoaded(_preferencesManager.ServerDataLoaded);
         ReloadCharacterSetup();
     }
 
     public void OnStateExited(LobbyState state)
     {
+        // #Forge-Change-Start
+        // Disconnect can shut down entity systems before the lobby exits.
+        if (_ranks != null)
+            _ranks.PreferencesUpdated -= UpdateLobbyRank;
+        // #Forge-Change-End
         PreviewPanel?.SetLoaded(false);
         _characterSetup?.Dispose();
         _profileEditor?.Dispose();
@@ -129,7 +139,10 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         if (obj.WasModified<JobPrototype>()
             || obj.WasModified<DepartmentPrototype>())
+        { // #Forge-Change-Start
+            RefreshLobbyPreview();
             _profileEditor.RefreshJobs();
+        } // #Forge-Change-End
 
         if (obj.WasModified<TraitPrototype>())
             _profileEditor.UpdateTraits(null, true);
@@ -168,8 +181,29 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         var dummy = LoadProfileEntity(humanoid, true, true);
         PreviewPanel.SetSprite(dummy);
-        PreviewPanel.SetSummaryText(humanoid.Summary);
+        // #Forge-Change-Start
+        var job = GetPreferredJob(humanoid);
+        PreviewPanel.SetSummaryText(humanoid.Summary, JobSummary(job));
+        // #Forge-Change-End
     }
+
+    // #Forge-Change-Start
+    private void UpdateLobbyRank()
+    {
+        if (PreviewPanel is { } preview &&
+            _preferencesManager.Preferences?.SelectedCharacter is HumanoidCharacterProfile profile)
+            preview.SetSummaryText(profile.Summary, JobSummary(GetPreferredJob(profile)));
+    }
+
+    internal string JobSummary(JobPrototype job)
+    {
+        if (_ranks.GetPreference(job.ID) is { } id &&
+            _prototypeManager.TryIndex<Content.Shared._RMC14.Roles.Ranks.RankPrototype>(id, out var rank))
+            return $"{job.LocalizedName} · {Loc.GetString(rank.Name)}";
+
+        return job.LocalizedName;
+    }
+    // #Forge-Change-End
 
     private void RefreshProfileEditor()
     {
@@ -194,10 +228,10 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
     private (CharacterSetupGui, HumanoidProfileEditor) EnsureGui()
     {
+        var sheet = (_stateManager.CurrentState as LobbyState)?.Lobby?.CharacterSetupState.Stylesheet; // #Forge-Change
         if (_characterSetup != null && _profileEditor != null)
         {
-            /// Forge-Change
-            _characterSetup.ApplyTheme();
+            _characterSetup.ApplyTheme(sheet); // #Forge-Change
             _characterSetup.Visible = true;
             _profileEditor.Visible = true;
             return (_characterSetup, _profileEditor);
@@ -218,6 +252,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         _characterSetup = new CharacterSetupGui(EntityManager, _prototypeManager, _resourceCache, _preferencesManager, _profileEditor);
 
+        _characterSetup.ApplyTheme(sheet); // #Forge-Change
         _characterSetup.CloseButton.OnPressed += _ =>
         {
             // Reset sliders etc.
@@ -261,7 +296,11 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     public JobPrototype GetPreferredJob(HumanoidCharacterProfile profile)
     {
         var highPriorityJob = profile.JobPriorities.FirstOrDefault(p => p.Value == JobPriority.High).Key;
-        return _prototypeManager.Index<JobPrototype>(highPriorityJob ?? SharedGameTicker.FallbackOverflowJob);
+        // #Forge-Change-Start
+        return highPriorityJob != null && _prototypeManager.TryIndex<JobPrototype>(highPriorityJob, out var job)
+            ? job
+            : _prototypeManager.Index<JobPrototype>(SharedGameTicker.FallbackOverflowJob);
+        // #Forge-Change-End
     }
 
     public void RemoveDummyClothes(EntityUid dummy)

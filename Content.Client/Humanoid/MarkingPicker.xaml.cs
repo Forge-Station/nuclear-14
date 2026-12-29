@@ -365,12 +365,28 @@ public sealed partial class MarkingPicker : Control
         PopulateUsed();
     }
 
+    // #Forge-Change-Start
+    private string _pointsLabel = "marking-points-remaining";
+    private bool _terminalTheme;
+
+    internal void ApplyLobbyTheme(bool terminalTheme)
+    {
+        _terminalTheme = terminalTheme;
+        UnusedHeading.Text = Loc.GetString(terminalTheme ? "forge-markings-available" : "markings-unused");
+        UsedHeading.Text = Loc.GetString(terminalTheme ? "forge-markings-selected" : "markings-used");
+        CMarkingAdd.Text = Loc.GetString(terminalTheme ? "forge-markings-add" : "markings-add");
+        CMarkingRemove.Text = Loc.GetString(terminalTheme ? "forge-markings-remove" : "markings-remove");
+        _pointsLabel = terminalTheme ? "forge-markings-remaining" : "marking-points-remaining";
+        UpdatePoints();
+    }
+    // #Forge-Change-End
+
     private void UpdatePoints()
     {
         var count = _currentMarkings.PointsLeft(_selectedMarkingCategory);
         if (count > -1)
         {
-            CMarkingPoints.Text = Loc.GetString("marking-points-remaining", ("points", count));
+            CMarkingPoints.Text = Loc.GetString(_pointsLabel, ("points", count)); // #Forge-Change
         }
     }
 
@@ -383,7 +399,6 @@ public sealed partial class MarkingPicker : Control
         UpdatePoints();
     }
 
-    // TODO: This should be using ColorSelectorSliders once that's merged, so
     private void OnUsedMarkingSelected(ItemList.ItemListSelectedEventArgs item)
     {
         _selectedMarking = CMarkingsUsed[item.ItemIndex];
@@ -399,7 +414,6 @@ public sealed partial class MarkingPicker : Control
         var stateNames = GetMarkingStateNames(prototype);
         _currentMarkingColors.Clear();
         CMarkingColors.RemoveAllChildren();
-        List<ColorSelectorSliders> colorSliders = new();
         for (int i = 0; i < prototype.Sprites.Count; i++)
         {
             var colorContainer = new BoxContainer
@@ -409,20 +423,17 @@ public sealed partial class MarkingPicker : Control
 
             CMarkingColors.AddChild(colorContainer);
 
-            ColorSelectorSliders colorSelector = new ColorSelectorSliders();
-            colorSliders.Add(colorSelector);
-
-            colorContainer.AddChild(new Label { Text = $"{stateNames[i]} color:" });
+            // #Forge-Change-Start
+            var colorSelector = new ProfileColorPicker();
+            colorContainer.AddChild(new Label { Text = _terminalTheme ? stateNames[i] : $"{stateNames[i]} color:" });
+            // #Forge-Change-End
             colorContainer.AddChild(colorSelector);
 
             var listing = _currentMarkings.Markings[_selectedMarkingCategory];
 
             var color = listing[listing.Count - 1 - item.ItemIndex].MarkingColors[i];
-            var currentColor = new Color(
-                color.RByte,
-                color.GByte,
-                color.BByte
-            );
+            // #Forge-Change
+            var currentColor = _terminalTheme ? color : new Color(color.RByte, color.GByte, color.BByte);
             colorSelector.Color = currentColor;
             _currentMarkingColors.Add(currentColor);
             var colorIndex = _currentMarkingColors.Count - 1;

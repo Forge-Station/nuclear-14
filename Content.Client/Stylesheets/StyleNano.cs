@@ -544,6 +544,16 @@ namespace Content.Client.Stylesheets
             {
                 Element().Class("monospace")
                     .Prop("font", notoSansMono),
+                // #Forge-Change-Start
+                Element<PanelContainer>().Class("LoadoutDetails")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#2f2f2f"))
+                    {
+                        BorderColor = Color.FromHex("#2f2f2faf"),
+                        BorderThickness = new Thickness(1),
+                    }),
+                Element<PanelContainer>().Class("LoadoutDescription")
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#222222"))),
+                // #Forge-Change-End
                 // Window title.
                 new StyleRule(
                     new SelectorElement(typeof(Label), new[] {DefaultWindow.StyleClassWindowTitle}, null, null),
@@ -1715,8 +1725,8 @@ namespace Content.Client.Stylesheets
                     .Prop(TextureButton.StylePropertyTexture, resCache.GetTexture("/Textures/_Shitmed/Interface/Targeting/Doll/mouth_hover.png")),
                 // Shitmed Change End
 
-            /// Forge-Change
-            }).Concat(StyleNewVegas.Rules()).ToList());
+            // #Forge-Change
+            }).ToList());
         }
     }
 }

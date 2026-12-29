@@ -1,3 +1,4 @@
+using System.Numerics; // #Forge-Change
 using Content.Client.Info;
 using Content.Client.Info.PlaytimeStats;
 /// Forge-Change
@@ -11,9 +12,7 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 /// Forge-Change-Start
 using Content.Client.Resources;
-using Content.Shared.CCVar;
 using Robust.Client.Graphics;
-using Robust.Shared.Configuration;
 /// Forge-Change-End
 
 namespace Content.Client.Lobby.UI
@@ -28,9 +27,12 @@ namespace Content.Client.Lobby.UI
         private readonly IEntityManager _entManager;
         private readonly IPrototypeManager _protomanager;
 
-        private readonly Button _createNewCharacterButton;
-        /// Forge-Change
+        /// Forge-Change-Start
         private readonly StyleBoxTexture _classicBackground;
+        private readonly HumanoidProfileEditor _editor;
+        private bool? _terminalTheme;
+        private CharacterPickerButton? _reveal;
+        /// Forge-Change-End
 
         public event Action<int>? SelectCharacter;
         public event Action<int>? DeleteCharacter;
@@ -47,33 +49,28 @@ namespace Content.Client.Lobby.UI
             _entManager = entManager;
             _protomanager = protoManager;
 
-            /// Forge-Change
+            /// Forge-Change-Start
+            _editor = profileEditor;
             _classicBackground = new StyleBoxTexture
             {
-                /// Forge-Change-Start
                 Texture = resourceCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png"),
                 Modulate = new Color(37, 37, 42),
-                /// Forge-Change-End
             };
-            /// Forge-Change
             _classicBackground.SetPatchMargin(StyleBox.Margin.All, 10);
 
-            /// Forge-Change-Start
-            // A local stylesheet also covers tabs and character controls created after opening the editor.
-            ApplyTheme();
-            /// Forge-Change-End
-
-            _createNewCharacterButton = new Button
+            CharactersButton.OnToggled += args => ShowCharacters(args.Pressed);
+            CloseButton.OnPressed += _ => ShowCharacters(false);
+            RosterFilter.OnTextChanged += _ => FilterRoster();
+            CreateCharacter.OnPressed += args =>
             {
-                Text = Loc.GetString("character-setup-gui-create-new-character-button"),
-            };
-
-            _createNewCharacterButton.OnPressed += args =>
-            {
-                preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random());
-                ReloadCharacterPickers();
+                var created = HumanoidCharacterProfile.Random();
+                preferencesManager.CreateCharacter(created);
+                if (_terminalTheme == true)
+                    ShowCharacters(true);
+                ReloadCharacterPickers(created);
                 args.Event.Handle();
             };
+            /// Forge-Change-End
 
             CharEditor.AddChild(profileEditor);
             RulesButton.OnPressed += _ => new RulesAndInfoWindow().Open();
@@ -82,14 +79,110 @@ namespace Content.Client.Lobby.UI
         /// Forge-Change-Start
         }
 
-        public void ApplyTheme()
+        private void ShowCharacters(bool show)
         {
-            var enabled = IoCManager.Resolve<IConfigurationManager>().GetCVar(CCVars.LobbyNewVegasTheme);
-            Stylesheet = enabled
-                ? StyleNewVegas.CharacterSetupStylesheet(UserInterfaceManager.Stylesheet!)
-                : null;
+            CharactersButton.Pressed = show;
+            CharactersButton.Text = Loc.GetString(show ? "forge-character-edit" : "forge-character-list");
+            if (_terminalTheme == true)
+            {
+                RosterFilter.Text = string.Empty;
+                FilterRoster();
+            }
+            InvalidateMeasure();
+        }
+
+        private void FilterRoster()
+        {
+            var filter = RosterFilter.Text.Trim();
+            var found = false;
+            _reveal = null;
+            foreach (var child in Characters.Children)
+            {
+                if (child is not CharacterPickerButton picker)
+                    continue;
+
+                picker.SetExpanded(CharactersButton.Pressed);
+                picker.Visible = picker.Matches(filter);
+                if (filter.Length == 0 && picker.Pressed)
+                    _reveal = picker;
+                found |= picker.Visible;
+            }
+
+            NoMatches.Visible = !found && filter.Length > 0;
+            CharacterList.VScroll = 0;
+        }
+
+        protected override Vector2 ArrangeOverride(Vector2 finalSize)
+        {
+            var size = base.ArrangeOverride(finalSize);
+            if (_reveal is not { } row || !CharacterList.VisibleInTree || CharacterList.Height <= 0)
+                return size;
+
+            _reveal = null;
+            var scroll = CharacterList.VScroll;
+            var bottom = row.Position.Y + row.Height;
+            if (row.Position.Y < scroll || bottom > scroll + CharacterList.Height)
+                CharacterList.VScroll = MathF.Max(0, row.Position.Y - (CharacterList.Height - row.Height) / 2);
+
+            return size;
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            var terminal = _terminalTheme == true;
+            var wide = terminal && availableSize.X >= 910 && availableSize.Y >= 590;
+            var sidebar = !terminal && availableSize.X >= 1150;
+            var compact = !wide && !sidebar;
+            Title.Visible = SidebarDivider.Visible = sidebar;
+            EditorHeading.Visible = HeaderDivider.Visible = !wide;
+            CharactersButton.Visible = !sidebar;
+            Roster.Visible = sidebar || CharactersButton.Pressed;
+            Roster.HorizontalExpand = compact;
+            Roster.SetWidth = sidebar ? 280 : float.NaN;
+            RosterFilter.Visible = terminal && CharactersButton.Pressed;
+            CharEditor.Visible = !compact || !CharactersButton.Pressed;
+            CharEditor.Margin = wide ? default : new Thickness(6);
+
+            if (wide != (Roster.Parent == _editor))
+            {
+                _editor.SetConsole(wide, Roster, CharactersButton, HeaderActions);
+                var group = new ButtonGroup();
+                foreach (var child in Characters.Children)
+                {
+                    if (child is not CharacterPickerButton picker)
+                        continue;
+
+                    var selected = picker.Pressed;
+                    picker.Group = group;
+                    picker.Pressed = selected;
+                }
+            }
+
+            return base.MeasureOverride(availableSize);
+        }
+
+        internal void UpdateListSheet(Stylesheet? sheet) => _editor.UpdateListSheet(sheet);
+
+        internal void ApplyTheme(Stylesheet? sheet)
+        {
+            var enabled = sheet != null;
+            if (_terminalTheme == enabled)
+                return;
+
+            if (!enabled)
+                _editor.SetConsole(false, Roster, CharactersButton, HeaderActions);
+            _terminalTheme = enabled;
+
+            EditorHeading.MinHeight = enabled ? 34 : 40;
+            Roster.Margin = enabled ? default : new Thickness(5);
+            EditorBody.Margin = enabled ? new Thickness(12) : default;
+            HeaderActions.SeparationOverride = enabled ? 6 : null;
+            SlotCount.Visible = RosterTools.Visible = enabled;
+            Characters.SeparationOverride = enabled ? 2 : 4;
+            ShowCharacters(false);
+            _editor.ApplyTheme(sheet);
             BackgroundPanel.PanelOverride = enabled ? null : _classicBackground;
-            var color = enabled ? StyleNewVegas.Amber : StyleNano.NanoGold;
+            var color = enabled ? StyleLobbyTerminal.Rule : StyleNano.NanoGold;
             ((StyleBoxFlat) HeaderDivider.PanelOverride!).BackgroundColor = color;
             ((StyleBoxFlat) SidebarDivider.PanelOverride!).BackgroundColor = color;
         /// Forge-Change-End
@@ -98,9 +191,18 @@ namespace Content.Client.Lobby.UI
         /// <summary>
         /// Disposes and reloads all character picker buttons from the preferences data.
         /// </summary>
-        public void ReloadCharacterPickers()
+        // #Forge-Change-Start
+        public void ReloadCharacterPickers(ICharacterProfile? created = null)
         {
-            _createNewCharacterButton.Orphan();
+            _reveal = null;
+            CreateCharacter.Orphan();
+            CharacterPickerButton? newRow = null;
+            foreach (var child in Characters.Children)
+            {
+                if (child is CharacterPickerButton picker)
+                    picker.ReleasePreview();
+            }
+            // #Forge-Change-End
             Characters.RemoveAllChildren();
 
             var numberOfFullSlots = 0;
@@ -111,10 +213,7 @@ namespace Content.Client.Lobby.UI
                 return;
             }
 
-            _createNewCharacterButton.ToolTip =
-                Loc.GetString("character-setup-gui-create-new-character-button-tooltip",
-                    ("maxCharacters", _preferencesManager.Settings!.MaxCharacterSlots));
-
+            var limit = _preferencesManager.Settings!.MaxCharacterSlots; // #Forge-Change
             var selectedSlot = _preferencesManager.Preferences?.SelectedCharacterIndex;
 
             foreach (var (slot, character) in _preferencesManager.Preferences!.Characters)
@@ -126,10 +225,20 @@ namespace Content.Client.Lobby.UI
                     character,
                     slot == selectedSlot);
 
+                // #Forge-Change-Start
+                if (_terminalTheme == true)
+                {
+                    characterPickerButton.ApplyTerminalTheme(character, _protomanager);
+                    if (character == created)
+                        newRow = characterPickerButton;
+                }
+                // #Forge-Change-End
+
                 Characters.AddChild(characterPickerButton);
 
                 characterPickerButton.OnPressed += args =>
                 {
+                    ShowCharacters(false); // #Forge-Change
                     SelectCharacter?.Invoke(slot);
                 };
 
@@ -139,8 +248,26 @@ namespace Content.Client.Lobby.UI
                 };
             }
 
-            _createNewCharacterButton.Disabled = numberOfFullSlots >= _preferencesManager.Settings.MaxCharacterSlots;
-            Characters.AddChild(_createNewCharacterButton);
+            // #Forge-Change-Start
+            CreateCharacter.Disabled = numberOfFullSlots >= limit;
+            if (_terminalTheme == true)
+            {
+                SlotCount.Text = Loc.GetString("forge-roster-count", ("count", numberOfFullSlots), ("limit", limit));
+                CreateCharacter.Text = Loc.GetString("forge-roster-create");
+                CreateCharacter.ToolTip = Loc.GetString("forge-roster-create-hint", ("limit", limit));
+                RosterTools.AddChild(CreateCharacter);
+                FilterRoster();
+                if (newRow != null)
+                    _reveal = newRow;
+            }
+            else
+            {
+                CreateCharacter.Text = Loc.GetString("character-setup-gui-create-new-character-button");
+                CreateCharacter.ToolTip = Loc.GetString("character-setup-gui-create-new-character-button-tooltip",
+                    ("maxCharacters", limit));
+                Characters.AddChild(CreateCharacter);
+            }
+            // #Forge-Change-End
         }
     }
 }

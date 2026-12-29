@@ -5,43 +5,53 @@
          xmlns:style="clr-namespace:Content.Client.Stylesheets"
          VerticalExpand="True">
     <Control>
-        <PanelContainer Name="BackgroundPanel" />
-        <BoxContainer Orientation="Vertical" SeparationOverride="0">
-            <BoxContainer Orientation="Horizontal" MinSize="0 40">
-                <Label Text="{Loc 'character-setup-gui-character-setup-label'}"
-                       Margin="8 0 0 0" VAlign="Center"
-                       StyleClasses="LabelHeadingBigger" />
-                <Button Name="StatsButton" HorizontalExpand="True"
-                        Text="{Loc 'character-setup-gui-character-setup-stats-button'}"
-                        StyleClasses="ButtonBig"
-                        HorizontalAlignment="Right" />
-                <Button Name="RulesButton"
-                        Text="{Loc 'character-setup-gui-character-setup-rules-button'}"
-                        StyleClasses="ButtonBig"/>
-                <Button Name="CloseButton"
-                        Access="Public"
-                        Text="{Loc 'character-setup-gui-character-setup-close-button'}"
-                        StyleClasses="ButtonBig"/>
-            </BoxContainer>
-
+        <PanelContainer Name="BackgroundPanel" StyleClasses="TerminalPlate" />
+        <BoxContainer Name="EditorBody" Orientation="Vertical" SeparationOverride="0">
+            <WrapContainer Name="EditorHeading" MinHeight="40" SeparationOverride="8">
+                <Label Name="Title" Text="{Loc 'character-setup-gui-character-setup-label'}" Margin="8 0 0 0"
+                       VAlign="Center" StyleClasses="LabelHeadingBigger TerminalHeading" />
+                <Button Name="CharactersButton" Text="{Loc 'forge-character-list'}" ToggleMode="True"
+                        StyleClasses="TerminalUtility" VerticalAlignment="Center" />
+                <BoxContainer Name="HeaderActions" HorizontalExpand="True" HorizontalAlignment="Right">
+                    <Button Name="StatsButton" Text="{Loc 'character-setup-gui-character-setup-stats-button'}"
+                            StyleClasses="ButtonBig TerminalUtility" />
+                    <Button Name="RulesButton" Text="{Loc 'character-setup-gui-character-setup-rules-button'}"
+                            StyleClasses="ButtonBig TerminalUtility" />
+                    <Button Name="CloseButton" Access="Public" StyleClasses="ButtonBig TerminalUtility"
+                            Text="{Loc 'character-setup-gui-character-setup-close-button'}" />
+                </BoxContainer>
+            </WrapContainer>
 
             <PanelContainer Name="HeaderDivider">
                 <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleNewVegas.Amber}" ContentMarginTopOverride="2" />
+                    <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleLobbyTerminal.Rule}"
+                                      ContentMarginTopOverride="2" />
                 </PanelContainer.PanelOverride>
             </PanelContainer>
-            <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="0">
-                <ScrollContainer MinSize="325 0" Margin="5 5 0 0">
-                    <BoxContainer Name="Characters" Orientation="Vertical" />
-                </ScrollContainer>
-
-
-                <PanelContainer Name="SidebarDivider" MinSize="2 0">
+            <BoxContainer Name="EditorColumns" VerticalExpand="True" SeparationOverride="0">
+                <BoxContainer Name="Roster" Orientation="Vertical" SeparationOverride="0">
+                    <Label Name="SlotCount" StyleClasses="TerminalHeading" Visible="False" Margin="0 0 0 6" />
+                    <PanelContainer StyleClasses="TerminalScreen" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="0">
+                            <LineEdit Name="RosterFilter" Visible="False" Margin="0 0 0 6"
+                                      PlaceHolder="{Loc 'forge-roster-search'}" />
+                            <Label Name="NoMatches" Text="{Loc 'forge-roster-empty'}" Visible="False" />
+                            <ScrollContainer Name="CharacterList" HScrollEnabled="False" VerticalExpand="True"
+                                             ReserveScrollbarSpace="True">
+                                <BoxContainer Name="Characters" Orientation="Vertical" SeparationOverride="4" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <BoxContainer Name="RosterTools" Visible="False" Margin="0 6 0 0" Align="Center">
+                        <Button Name="CreateCharacter" StyleClasses="TerminalUtility" />
+                    </BoxContainer>
+                </BoxContainer>
+                <PanelContainer Name="SidebarDivider" MinWidth="2">
                     <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleNewVegas.Amber}" ContentMarginTopOverride="2" />
+                        <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleLobbyTerminal.Rule}" />
                     </PanelContainer.PanelOverride>
                 </PanelContainer>
-                <BoxContainer Name="CharEditor" HorizontalExpand="True" />
+                <BoxContainer Name="CharEditor" HorizontalExpand="True" Margin="6" />
             </BoxContainer>
         </BoxContainer>
     </Control>

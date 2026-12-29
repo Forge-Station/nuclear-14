@@ -1,0 +1,4 @@
+- type: shader
+  id: ForgeTerminalLobby
+  kind: source
+  path: /Textures/_Forge/Shaders/terminal_lobby.swsl

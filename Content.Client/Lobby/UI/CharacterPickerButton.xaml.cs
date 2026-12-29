@@ -22,6 +22,8 @@ public sealed partial class CharacterPickerButton : ContainerButton
 
     private EntityUid _previewDummy;
 
+    private string _searchText = string.Empty; // #Forge-Change
+
     /// Invoked if we should delete the attached character
     public event Action? OnDeletePressed;
 
@@ -64,17 +66,73 @@ public sealed partial class CharacterPickerButton : ContainerButton
 
         ConfirmDeleteButton.OnPressed += _ =>
         {
-            Parent?.RemoveChild(this);
-            Parent?.RemoveChild(ConfirmDeleteButton);
+            // #Forge-Change: The owner releases all preview entities when it reloads the list.
             OnDeletePressed?.Invoke();
         };
 
         DeleteButton.OnPressed += _ =>
         {
+            CancelDelete.Visible = TerminalRow.Visible; // #Forge-Change
             DeleteButton.Visible = false;
             ConfirmDeleteButton.Visible = true;
         };
     }
+
+    // #Forge-Change-Start
+    public void ApplyTerminalTheme(ICharacterProfile profile, IPrototypeManager prototypes)
+    {
+        _searchText = profile.Name;
+        string? role = null;
+        if (profile is HumanoidCharacterProfile human)
+        {
+            role = UserInterfaceManager.GetUIController<LobbyUIController>().GetPreferredJob(human).LocalizedName;
+            _searchText += $" {role}";
+            if (prototypes.TryIndex<SpeciesPrototype>(human.Species, out var species))
+                role = $"{role} · {Loc.GetString(species.Name)}";
+            role = Loc.GetString("forge-lobby-profile-details", ("job", role), ("age", human.Age));
+        }
+
+        ToolTip = $"{profile.Name}\n{role}";
+        View.Margin = new Thickness(0, 0, 10, 0);
+        View.SetWidth = 60;
+        View.MaxHeight = 64;
+        DescriptionLabel.Orphan();
+        TerminalRow.Visible = true;
+        RosterName.SetMessage(profile.Name, Stylesheets.StyleLobbyTerminal.Highlight);
+        RosterRole.Visible = role != null;
+        if (role != null)
+            RosterRole.SetMessage(role, Stylesheets.StyleLobbyTerminal.Secondary);
+
+        // Keep both confirmation buttons together if a long name fills the row.
+        DeleteButton.Orphan();
+        ConfirmDeleteButton.Orphan();
+        DeleteActions.AddChild(DeleteButton);
+        DeleteActions.AddChild(ConfirmDeleteButton);
+        CancelDelete.SetPositionLast();
+        CancelDelete.OnPressed += _ => SetExpanded(true);
+        DeleteButton.VerticalAlignment = ConfirmDeleteButton.VerticalAlignment = VAlignment.Center;
+        ConfirmDeleteButton.ModulateSelfOverride = null;
+        ConfirmDeleteButton.AddStyleClass(Stylesheets.StyleBase.ButtonDanger);
+        ConfirmDeleteButton.Text = Loc.GetString("forge-roster-confirm");
+    }
+
+    public bool Matches(string search) => _searchText.Contains(search, StringComparison.OrdinalIgnoreCase);
+
+    public void SetExpanded(bool expanded)
+    {
+        DeleteButton.Visible = expanded && !Pressed;
+        ConfirmDeleteButton.Visible = CancelDelete.Visible = false;
+    }
+
+    public void ReleasePreview()
+    {
+        if (_previewDummy == EntityUid.Invalid)
+            return;
+
+        _entManager.DeleteEntity(_previewDummy);
+        _previewDummy = EntityUid.Invalid;
+    }
+    // #Forge-Change-End
 
     protected override void Dispose(bool disposing)
     {
@@ -82,7 +140,6 @@ public sealed partial class CharacterPickerButton : ContainerButton
         if (!disposing)
             return;
 
-        _entManager.DeleteEntity(_previewDummy);
-        _previewDummy = default;
+        ReleasePreview(); // #Forge-Change
     }
 }

@@ -1,12 +1,25 @@
-<DefaultWindow xmlns="https://spacestation14.io"
+<!-- #Forge-Change-Start -->
+<options:OptionsMenu xmlns="https://spacestation14.io"
+            xmlns:options="clr-namespace:Content.Client.Options.UI"
             xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
             Title="{Loc 'ui-options-title'}"
             MinSize="800 450">
+    <!-- #Forge-Change-End -->
     <TabContainer Name="Tabs" Access="Public">
         <tabs:MiscTab Name="MiscTab" />
-        <tabs:GraphicsTab Name="GraphicsTab" />
+        <!-- #Forge-Change-Start -->
+        <ScrollContainer HScrollEnabled="False" ReturnMeasure="True">
+            <tabs:GraphicsTab Name="GraphicsTab" />
+        </ScrollContainer>
+        <!-- #Forge-Change-End -->
         <tabs:KeyRebindTab Name="KeyRebindTab" />
-        <tabs:AudioTab Name="AudioTab" />
-        <tabs:NetworkTab Name="NetworkTab" />
+        <!-- #Forge-Change-Start -->
+        <ScrollContainer ReturnMeasure="True">
+            <tabs:AudioTab Name="AudioTab" />
+        </ScrollContainer>
+        <ScrollContainer ReturnMeasure="True">
+            <tabs:NetworkTab Name="NetworkTab" />
+        </ScrollContainer>
+        <!-- #Forge-Change-End -->
     </TabContainer>
-</DefaultWindow>
+</options:OptionsMenu> <!-- #Forge-Change -->

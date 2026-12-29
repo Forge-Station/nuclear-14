@@ -1,4 +1,4 @@
-﻿using Content.Client.Changelog;
+using Content.Client.Changelog;
 using Content.Client.UserInterface.Systems.EscapeMenu;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Shared.CCVar;
@@ -15,15 +15,20 @@ namespace Content.Client.Info
 
         private ValueList<(CVarDef<string> cVar, Button button)> _infoLinks;
 
+        // #Forge-Change-Start
+        private readonly WrapContainer _buttons = new() { SeparationOverride = 6, CrossSeparationOverride = 6 };
+
+        internal void SetExpanded(bool expanded)
+        {
+            _buttons.HorizontalExpand = expanded;
+            foreach (var button in _buttons.Children)
+                button.HorizontalExpand = expanded;
+        }
+        // #Forge-Change-End
+
         public LinkBanner()
         {
-            var buttons = new BoxContainer
-            {
-                /// Forge-Change-Start
-                Orientation = LayoutOrientation.Horizontal,
-                SeparationOverride = 6
-                /// Forge-Change-End
-            };
+            var buttons = _buttons; // #Forge-Change
             AddChild(buttons);
 
             var uriOpener = IoCManager.Resolve<IUriOpener>();
@@ -33,10 +38,14 @@ namespace Content.Client.Info
             rulesButton.OnPressed += args => new RulesAndInfoWindow().Open();
             buttons.AddChild(rulesButton);
 
+            // #Forge-Change-Start
             AddInfoButton("server-info-discord-button", CCVars.InfoLinksDiscord);
-            AddInfoButton("server-info-website-button", CCVars.InfoLinksWebsite);
-            AddInfoButton("server-info-wiki-button", CCVars.InfoLinksWiki);
+            AddInfoButton("ui-lobby-website-button", CCVars.InfoLinksWebsite,
+                "https://site.corvaxforge.ru/");
+            AddInfoButton("ui-lobby-wiki-button", CCVars.InfoLinksWiki,
+                "https://station14.ru/wiki/Портал:Fallout");
             AddInfoButton("server-info-forum-button", CCVars.InfoLinksForum);
+            // #Forge-Change-End
 
             var guidebookController = UserInterfaceManager.GetUIController<GuidebookUIController>();
             var guidebookButton = new Button() { Text = Loc.GetString("server-info-guidebook-button") };
@@ -50,13 +59,23 @@ namespace Content.Client.Info
             changelogButton.OnPressed += args => UserInterfaceManager.GetUIController<ChangelogUIController>().ToggleWindow();
             buttons.AddChild(changelogButton);
 
-            void AddInfoButton(string loc, CVarDef<string> cVar)
+            // #Forge-Change-Start
+            foreach (var button in buttons.Children)
+                button.AddStyleClass("TerminalUtility");
+
+            void AddInfoButton(string loc, CVarDef<string> cVar, string? fallback = null)
             {
                 var button = new Button { Text = Loc.GetString(loc) };
-                button.OnPressed += _ => uriOpener.OpenUri(_cfg.GetCVar(cVar));
+                button.OnPressed += _ =>
+                {
+                    var url = _cfg.GetCVar(cVar);
+                    uriOpener.OpenUri(url == "" && fallback != null ? fallback : url);
+                };
                 buttons.AddChild(button);
-                _infoLinks.Add((cVar, button));
+                if (fallback == null)
+                    _infoLinks.Add((cVar, button));
             }
+            // #Forge-Change-End
         }
 
         protected override void EnteredTree()

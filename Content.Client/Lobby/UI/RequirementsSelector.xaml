@@ -1,6 +1,12 @@
 <BoxContainer xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Orientation="Horizontal">
-    <Label Name="TitleLabel" Margin="5 0" MouseFilter="Stop"/>
-    <BoxContainer Name="OptionsContainer" SetWidth="400"/>
+    <!-- #Forge-Change-Start -->
+    <WrapContainer Name="ClassicRow" HorizontalExpand="True">
+        <BoxContainer Name="TitleRow" VerticalAlignment="Center">
+            <Label Name="TitleLabel" Margin="5 0" MouseFilter="Stop" />
+        </BoxContainer>
+        <BoxContainer Name="OptionsContainer" MinWidth="360" HorizontalExpand="True" MaxWidth="400" />
+    </WrapContainer>
+    <!-- #Forge-Change-End -->
 </BoxContainer>

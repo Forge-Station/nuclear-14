@@ -84,7 +84,11 @@ namespace Content.Client.Credits
             }
 
             var first = true;
-            foreach (var tier in patrons.GroupBy(p => p.Tier).OrderBy(p => PatronTierPriority[p.Key]))
+            // #Forge-Change-Start
+            // Keep server-specific tiers in their Patrons.yml order after the known tiers.
+            foreach (var tier in patrons.GroupBy(p => p.Tier)
+                         .OrderBy(p => PatronTierPriority.GetValueOrDefault(p.Key, int.MaxValue)))
+            // #Forge-Change-End
             {
                 if (!first)
                 {

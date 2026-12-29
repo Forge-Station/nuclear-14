@@ -11,8 +11,8 @@ public sealed partial class CCVars
         CVarDef.Create("interface.hover_sound", "/Audio/UserInterface/hover.ogg", CVar.REPLICATED);
     /// Forge-Change-Start
 
-    /// <summary>Use the New Vegas theme in the lobby and character setup.</summary>
-    public static readonly CVarDef<bool> LobbyNewVegasTheme =
+    /// <summary>Use the terminal theme in the lobby and character setup.</summary>
+    public static readonly CVarDef<bool> LobbyTerminalTheme =
         CVarDef.Create("ui.lobby_new_vegas_theme", true, CVar.CLIENTONLY | CVar.ARCHIVE);
     /// Forge-Change-End
 

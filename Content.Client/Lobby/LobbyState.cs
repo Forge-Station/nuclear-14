@@ -27,6 +27,7 @@ namespace Content.Client.Lobby
         private ISawmill _sawmill = default!;
         private ClientGameTicker _gameTicker = default!;
         private ContentAudioSystem _contentAudioSystem = default!;
+        private LobbySoundtrackChangedEvent? _lastSong; // #Forge-Change
 
         protected override Type? LinkedScreenType { get; } = typeof(LobbyGui);
         public LobbyGui? Lobby;
@@ -52,6 +53,7 @@ namespace Content.Client.Lobby
 
             UpdateLobbyUi();
 
+            Lobby.ThemeChanged += RefreshTheme; // #Forge-Change
             Lobby.CharacterPreview.CharacterSetupButton.OnPressed += OnSetupPressed;
             Lobby.ReadyButton.OnPressed += OnReadyPressed;
             Lobby.ReadyButton.OnToggled += OnReadyToggled;
@@ -72,6 +74,7 @@ namespace Content.Client.Lobby
 
             _voteManager.ClearPopupContainer();
 
+            Lobby!.ThemeChanged -= RefreshTheme; // #Forge-Change
             Lobby!.CharacterPreview.CharacterSetupButton.OnPressed -= OnSetupPressed;
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
@@ -108,12 +111,40 @@ namespace Content.Client.Lobby
         {
             if (_gameTicker.IsGameStarted)
             {
-                Lobby!.StartTime.Text = string.Empty;
+                // #Forge-Change-Start
+                Lobby!.StationTime.Visible = true;
+                Lobby.StartTime.Text = string.Empty;
                 var roundTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
+                if (Lobby.TerminalTheme)
+                {
+                    if (roundTime < TimeSpan.Zero)
+                        roundTime = TimeSpan.Zero;
+                    var elapsed = $"{(int) roundTime.TotalHours:D2}:{roundTime.Minutes:D2}:{roundTime.Seconds:D2}";
+                    Lobby.SetRoundTimer(elapsed, counting: true, started: true);
+                    Lobby.StationTime.Text = Loc.GetString("forge-lobby-elapsed", ("time", elapsed));
+                    return;
+                }
+                // #Forge-Change-End
                 Lobby!.StationTime.Text = Loc.GetString("lobby-state-player-status-round-time", ("hours", roundTime.Hours), ("minutes", roundTime.Minutes));
                 return;
             }
 
+            // #Forge-Change-Start
+            Lobby!.StationTime.Visible = true;
+            if (Lobby.TerminalTheme)
+            {
+                Lobby!.StationTime.Text = Loc.GetString("lobby-state-player-status-round-not-started");
+                var remaining = _gameTicker.StartTime - _gameTiming.CurTime;
+                Lobby.SetRoundTimer(_gameTicker.Paused
+                    ? Loc.GetString("forge-lobby-paused")
+                    : remaining <= TimeSpan.Zero
+                        ? Loc.GetString("forge-lobby-wait")
+                        : Loc.GetString("forge-lobby-start",
+                            ("timeLeft", $"{(int) remaining.TotalMinutes:D2}:{remaining.Seconds:D2}")),
+                    !_gameTicker.Paused && remaining > TimeSpan.Zero);
+                return;
+            }
+            // #Forge-Change-End
             Lobby!.StationTime.Text = Loc.GetString("lobby-state-player-status-round-not-started");
             string text;
 
@@ -162,25 +193,56 @@ namespace Content.Client.Lobby
             else
             {
                 Lobby!.StartTime.Text = string.Empty;
-                Lobby!.ReadyButton.Text = Loc.GetString(Lobby!.ReadyButton.Pressed ? "lobby-state-player-status-ready" : "lobby-state-player-status-not-ready");
-                Lobby!.ReadyButton.ToggleMode = true;
-                Lobby!.ReadyButton.Disabled = false;
-                Lobby!.ReadyButton.Pressed = _gameTicker.AreWeReady;
+                // #Forge-Change-Start
+                var ready = _gameTicker.AreWeReady;
+                Lobby.ReadyButton.Text = Lobby.TerminalTheme
+                    ? Loc.GetString(ready ? "forge-lobby-cancel-ready" : "forge-lobby-ready-up")
+                    : Loc.GetString(Lobby.ReadyButton.Pressed
+                        ? "lobby-state-player-status-ready"
+                        : "lobby-state-player-status-not-ready");
+                Lobby.ReadyButton.ToggleMode = true;
+                Lobby.ReadyButton.Disabled = false;
+                Lobby.ReadyButton.Pressed = ready;
+                // #Forge-Change-End
                 Lobby!.ObserveButton.Disabled = true;
             }
 
             if (_gameTicker.ServerInfoBlob != null)
-                Lobby!.ServerInfo.SetInfoBlob(_gameTicker.ServerInfoBlob);
+                // #Forge-Change
+                Lobby!.ServerInfo.SetInfoBlob(_gameTicker.ServerInfoBlob, plainText: Lobby.TerminalTheme);
         }
+
+        // #Forge-Change-Start
+        private void RefreshTheme()
+        {
+            UpdateLobbyUi();
+            UpdateLobbyBackground();
+            if (_lastSong is { } song)
+                UpdateLobbySoundtrackInfo(song);
+        }
+        // #Forge-Change-End
 
         private void UpdateLobbySoundtrackInfo(LobbySoundtrackChangedEvent ev)
         {
+            // #Forge-Change-Start
+            _lastSong = ev;
+            Lobby!.LobbySong.Visible = !Lobby.TerminalTheme;
+            // #Forge-Change-End
+
             if (ev.SoundtrackFilename == null)
                 Lobby!.LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));
             else if (ev.SoundtrackFilename != null
                 && _resourceCache.TryGetResource<AudioResource>(ev.SoundtrackFilename, out var lobbySongResource))
             {
                 var lobbyStream = lobbySongResource.AudioStream;
+
+                // #Forge-Change-Start
+                if (Lobby.TerminalTheme)
+                {
+                    SetCredit(Lobby.LobbySong, "forge-lobby-music", lobbyStream.Artist, lobbyStream.Title);
+                    return;
+                }
+                // #Forge-Change-End
 
                 var title = string.IsNullOrEmpty(lobbyStream.Title)
                     ? Loc.GetString("lobby-state-song-unknown-title")
@@ -198,6 +260,23 @@ namespace Content.Client.Lobby
             }
         }
 
+        // #Forge-Change-Start
+        private static void SetCredit(RichTextLabel label, string key, string? first, string? second)
+        {
+            var credit = string.IsNullOrWhiteSpace(first) ? second
+                : string.IsNullOrWhiteSpace(second) || first == second ? first
+                : $"{first} — {second}";
+            if (string.IsNullOrWhiteSpace(credit))
+            {
+                label.Visible = false;
+                return;
+            }
+
+            label.Visible = true;
+            label.SetMessage(Loc.GetString(key, ("credit", credit)), Stylesheets.StyleLobbyTerminal.Ink);
+        }
+        // #Forge-Change-End
+
         private void UpdateLobbyBackground()
         {
             if (_gameTicker.LobbyBackground != null)
@@ -205,6 +284,14 @@ namespace Content.Client.Lobby
                 Lobby!.Background.Texture = _resourceCache.GetResource<TextureResource>(_gameTicker.LobbyBackground.Background);
 
                 var lobbyBackground = _gameTicker.LobbyBackground;
+
+                // #Forge-Change-Start
+                if (Lobby.TerminalTheme)
+                {
+                    SetCredit(Lobby.LobbyBackground, "forge-lobby-art", lobbyBackground.Name, lobbyBackground.Artist);
+                    return;
+                }
+                // #Forge-Change-End
 
                 var name = string.IsNullOrEmpty(lobbyBackground.Name)
                     ? Loc.GetString("lobby-state-background-unknown-title")
@@ -225,6 +312,7 @@ namespace Content.Client.Lobby
 
             _sawmill.Warning("_gameTicker.LobbyBackground was null! No lobby background selected.");
             Lobby!.Background.Texture = null;
+            Lobby.LobbyBackground.Visible = !Lobby.TerminalTheme; // #Forge-Change
             Lobby!.LobbyBackground.SetMarkup(Loc.GetString("lobby-state-background-no-background-text"));
         }
 

@@ -1,0 +1,19 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              SeparationOverride="2" VerticalAlignment="Center">
+    <Button Name="Down" StyleClasses="TerminalFormAction" MinWidth="26" Text="−" />
+    <Control Name="InputSlot" Access="Internal" MinSize="66 36" MouseFilter="Ignore">
+        <BoxContainer Name="Drums" SeparationOverride="0" MouseFilter="Ignore">
+            <PanelContainer StyleClasses="TerminalDrum" SetWidth="22">
+                <Label Name="Hundreds" Align="Center" VAlign="Center" StyleClasses="TerminalNumber" />
+            </PanelContainer>
+            <PanelContainer StyleClasses="TerminalDrum" SetWidth="22">
+                <Label Name="Tens" Align="Center" VAlign="Center" StyleClasses="TerminalNumber" />
+            </PanelContainer>
+            <PanelContainer StyleClasses="TerminalDrum" SetWidth="22">
+                <Label Name="Ones" Align="Center" VAlign="Center" StyleClasses="TerminalNumber" />
+            </PanelContainer>
+        </BoxContainer>
+    </Control>
+    <Button Name="Up" StyleClasses="TerminalFormAction" MinWidth="26" Text="+" />
+</BoxContainer>

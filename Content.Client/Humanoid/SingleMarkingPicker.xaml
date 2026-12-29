@@ -13,13 +13,9 @@
 
     <!-- Item list -->
     <BoxContainer Name="MarkingSelectorContainer" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-        <ScrollContainer MinHeight="500" VerticalExpand="True" HorizontalExpand="True">
-            <ItemList Name="MarkingList" VerticalExpand="True" />
-        </ScrollContainer>
-
-        <!-- Color sliders -->
-        <ScrollContainer MinHeight="200" HorizontalExpand="True">
-            <BoxContainer Name="ColorSelectorContainer" HorizontalExpand="True" />
-        </ScrollContainer>
+        <!-- #Forge-Change-Start -->
+        <ItemList Name="MarkingList" MinHeight="250" VerticalExpand="True" />
+        <BoxContainer Name="ColorSelectorContainer" Orientation="Vertical" HorizontalExpand="True" />
+        <!-- #Forge-Change-End -->
     </BoxContainer>
 </BoxContainer>

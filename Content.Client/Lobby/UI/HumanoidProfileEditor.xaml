@@ -1,176 +1,362 @@
 <!-- Forge-Change-Start -->
 <BoxContainer xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:forge="clr-namespace:Content.Client._Forge.Lobby.UI"
     xmlns:humanoid="clr-namespace:Content.Client.Humanoid"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
     HorizontalExpand="True">
-    <!-- Left side -->
-    <BoxContainer Orientation="Vertical" Margin="10 10 10 10" HorizontalExpand="True">
-        <!-- Name and actions share the same top inset and control spacing. -->
-        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
-            <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
-                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                    <Label Text="{Loc 'humanoid-profile-editor-name-label'}" VerticalAlignment="Center" />
-                    <LineEdit Name="NameEdit" MinSize="270 0" VerticalAlignment="Center" />
-                    <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
-                </BoxContainer>
-                <Button Name="RandomizeEverything" HorizontalAlignment="Left" HorizontalExpand="False"
-                        Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" />
-                <RichTextLabel Name="WarningLabel" HorizontalExpand="False" VerticalExpand="True"
-                               MaxWidth="425" HorizontalAlignment="Left" />
+    <WrapContainer Name="ConsoleActions" Visible="False" SeparationOverride="6" CrossSeparationOverride="4">
+        <Control Name="NameSlot">
+            <Button Name="NamePlate" StyleClasses="TerminalIndex" ClipText="True" ReservesSpace="True" />
+        </Control>
+    </WrapContainer>
+    <BoxContainer Name="ConsoleLeft" Orientation="Vertical" Visible="False" SeparationOverride="6">
+        <BoxContainer Name="ConsoleIdentity" SeparationOverride="4">
+            <BoxContainer Name="RosterSwitch" HorizontalExpand="True" SizeFlagsStretchRatio="1.4" />
+            <BoxContainer Name="ConsoleAge" HorizontalExpand="True" SizeFlagsStretchRatio="1.5" SeparationOverride="4">
+                <Label Text="{Loc 'humanoid-profile-editor-age-label'}" StyleClasses="TerminalHeading"
+                       HorizontalExpand="True" Align="Center" VAlign="Center" />
             </BoxContainer>
-            <!-- Import/Export -->
-            <BoxContainer Orientation="Horizontal" Margin="10" VerticalAlignment="Top" SeparationOverride="6">
-                <Button Name="ImportButton" Text="{Loc 'humanoid-profile-editor-import-button'}" />
-                <Button Name="ExportButton" Text="{Loc 'humanoid-profile-editor-export-button'}" />
-                <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}" />
-                <Button Name="ResetButton" Disabled="True" Text="{Loc 'humanoid-profile-editor-reset-button'}" />
-                <Button Name="ExportImageButton" Text="{Loc 'humanoid-profile-editor-export-image-button'}" />
-                <Button Name="OpenImagesButton" Text="{Loc 'humanoid-profile-editor-open-image-button'}" />
+            <Control Name="ConsoleSex" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Name="ConsoleUpper" SeparationOverride="6">
+            <PanelContainer StyleClasses="TerminalScreen" HorizontalExpand="True" SizeFlagsStretchRatio="1.3">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="ConsoleAttributes" Orientation="Vertical" SeparationOverride="6" Margin="4">
+                        <BoxContainer SeparationOverride="8">
+                            <Label Text="{Loc 'forge-lobby-identity'}" StyleClasses="TerminalFieldHeading" />
+                            <PanelContainer StyleClasses="TerminalListRule" HorizontalExpand="True"
+                                            SetHeight="1" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer Name="ConsoleSpecies" SeparationOverride="5">
+                            <Label Text="{Loc 'humanoid-profile-editor-species-label'}" MinWidth="126"
+                                   VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer Name="ConsolePronouns" SeparationOverride="5">
+                            <Label Text="{Loc 'forge-profile-pronouns-label'}" MinWidth="126"
+                                   VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer Name="ConsoleSpawn" SeparationOverride="5">
+                            <Label Text="{Loc 'forge-terminal-spawn'}" MinWidth="126" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer SeparationOverride="8">
+                            <BoxContainer Name="ConsoleHair" HorizontalExpand="True">
+                                <Button Name="HairShortcut" HorizontalExpand="True" Text="{Loc 'forge-terminal-hair'}" />
+                                <PanelContainer Name="HairChip" MinWidth="24" />
+                            </BoxContainer>
+                            <BoxContainer HorizontalExpand="True">
+                                <Button Name="EyesShortcut" HorizontalExpand="True" Text="{Loc 'forge-terminal-eyes'}" />
+                                <PanelContainer Name="EyeChip" MinWidth="24" />
+                            </BoxContainer>
+                        </BoxContainer>
+                        <BoxContainer Name="SpeechHeading" SeparationOverride="8" Margin="0 4 0 0">
+                            <Label Text="{Loc 'forge-terminal-speech'}" StyleClasses="TerminalFieldHeading" />
+                            <PanelContainer StyleClasses="TerminalListRule" HorizontalExpand="True"
+                                            SetHeight="1" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer Name="ConsoleTts" SeparationOverride="5">
+                            <Label Text="{Loc 'forge-terminal-tts'}" MinWidth="126" VerticalAlignment="Center" />
+                            <ContainerButton Name="VoiceShortcut" HorizontalExpand="True">
+                                <RichTextLabel Name="VoiceShortcutName" VerticalAlignment="Center" />
+                            </ContainerButton>
+                            <Button Name="VoicePreview" Text="{Loc 'humanoid-profile-editor-voice-play'}" MinWidth="30"
+                                    ToolTip="{Loc 'humanoid-profile-editor-voice-tooltip-play'}" />
+                        </BoxContainer>
+                        <BoxContainer Name="ConsoleVoice" />
+                    </BoxContainer>
+                </ScrollContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                <PanelContainer Name="PortraitScreen" StyleClasses="TerminalScreen" VerticalExpand="True">
+                    <BoxContainer Name="PortraitDisplay" Orientation="Vertical" SeparationOverride="3">
+                        <Label Name="ConsoleRole" ClipText="True" Align="Center" StyleClasses="TerminalDepartment" />
+                    </BoxContainer>
+                </PanelContainer>
+                <BoxContainer Name="PortraitSettings" SeparationOverride="4">
+                    <BoxContainer Name="PortraitSwitches" Orientation="Vertical" HorizontalExpand="True"
+                                  SeparationOverride="2" />
+                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
-        <Control MinHeight="10" />
-        <!-- TabContainer -->
-        <ui:NeoTabContainer Name="CTabContainer" VerticalExpand="True" HScrollEnabled="False" VScrollEnabled="False">
-            <BoxContainer Name="Appearance" HorizontalExpand="True" Orientation="Vertical">
-                <!-- appearanceList -->
-                <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
-                    <BoxContainer HorizontalExpand="True" Orientation="Vertical">
-                        <BoxContainer Margin="10" Orientation="Vertical" HorizontalExpand="True">
-                            <!-- Species -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-species-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3" VerticalAlignment="Center"
-                                    ToolTip="{Loc 'humanoid-profile-editor-guidebook-button-tooltip'}"/>
-                                <OptionButton Name="SpeciesButton" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Species -->
-                            <BoxContainer Name="CCustomSpecieName" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-customspeciename-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                    <LineEdit Name="CCustomSpecieNameEdit" MinSize="270 0" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Age -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-age-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <LineEdit Name="AgeEdit" MinSize="40 0" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Sex -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-sex-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <OptionButton Name="SexButton" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Pronouns -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-pronouns-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <OptionButton Name="PronounsButton" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Customizable, cosmetic pronouns -->
-                            <BoxContainer Name="CosmeticPronousContainer" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-display-pronouns-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <LineEdit Name="CosmeticPronounsNameEdit" MinSize="270 0" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Station AI name -->
-                            <BoxContainer Name="StationAiNameContainer" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-station-ai-name-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <LineEdit Name="StationAINameEdit" MinSize="270 0" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Cyborg name -->
-                            <BoxContainer Name="CyborgNameContainer" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-cyborg-name-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <LineEdit Name="CyborgNameEdit" MinSize="270 0" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Show clothing -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-clothing'}" />
-                                <Control HorizontalExpand="True"/>
-                                <Button Name="ShowClothes" Pressed="True" ToggleMode="True" Text="{Loc 'humanoid-profile-editor-clothing-show'}" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Show loadouts -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-loadouts'}" />
-                                <Control HorizontalExpand="True"/>
-                                <Button Name="ShowLoadouts" Pressed="True" ToggleMode="True" Text="{Loc 'Show'}" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Spawn Priority -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-spawn-priority-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <OptionButton Name="SpawnPriorityButton" HorizontalAlignment="Right" />
-                            </BoxContainer>
-                            <!-- Corvax-Fallout-Barks-Start -->
-                            <BoxContainer HorizontalExpand="True" Visible="False" Name="BarksContainer">
-                                <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" />
-                                <Control HorizontalExpand="True"/>
-                                <OptionButton Name="BarkVoiceButton" HorizontalAlignment="Right" />
-                                <Button Name="BarkVoicePlayButton" Text="{Loc 'humanoid-profile-editor-BarkVoice-play'}" MaxWidth="80" />
-                            </BoxContainer>
-                            <!-- Corvax-Fallout-Barks-End -->
-						    <!-- Height -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Name="HeightLabel" MinWidth="110" />
-                                <Slider Name="HeightSlider" MinValue="0.5" Value="1" MaxValue="1.5" HorizontalExpand="True" Margin="5 0 5 0" />
-                                <Button Name="HeightReset" Text="{Loc 'ui-options-bind-reset'}" />
-                            </BoxContainer>
-                            <!-- Width -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Name="WidthLabel" MinWidth="110" />
-                                <Slider Name="WidthSlider" MinValue="0.5" Value="1" MaxValue="1.5" HorizontalExpand="True" Margin="5 0 5 0" />
-                                <Button Name="WidthReset" Text="{Loc 'ui-options-bind-reset'}" />
-                            </BoxContainer>
-                            <!--Weight -->
-                            <BoxContainer HorizontalExpand="True">
-                                <Label Name="WeightLabel" />
-                            </BoxContainer>
-                        </BoxContainer>
-                        <!-- Skin -->
-                        <BoxContainer Margin="10" HorizontalExpand="True" Orientation="Vertical">
-                            <Label Text="{Loc 'humanoid-profile-editor-skin-color-label'}" />
-                            <Slider HorizontalExpand="True" Name="Skin" MinValue="0" MaxValue="100" Value="20" />
-                            <BoxContainer Name="RgbSkinColorContainer" Visible="False" Orientation="Vertical" HorizontalExpand="True"></BoxContainer>
-                        </BoxContainer>
-                        <!-- Hair -->
-                        <BoxContainer Margin="10" Orientation="Horizontal">
-                            <humanoid:SingleMarkingPicker Name="HairStylePicker" Category="Hair" />
-                            <humanoid:SingleMarkingPicker Name="FacialHairPicker" Category="FacialHair" />
-                        </BoxContainer>
-                        <!-- Eyes -->
-                        <BoxContainer Margin="10" Orientation="Vertical">
-                            <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
-                            <humanoid:EyeColorPicker Name="EyeColorPicker" />
-                        </BoxContainer>
+        <ScrollContainer Name="ConsoleTraits" VerticalExpand="True" HScrollEnabled="False" VScrollEnabled="False" />
+    </BoxContainer>
+    <BoxContainer Name="ConsoleNav" Visible="False" SeparationOverride="2">
+        <Button Name="AppearanceButton" />
+        <Button Name="JobsButton" />
+        <Button Name="GearButton" />
+        <Button Name="VoiceButton" Text="{Loc 'forge-terminal-tts'}" />
+        <OptionButton Name="MoreSections" StyleClasses="TerminalIndex" HorizontalExpand="True" />
+    </BoxContainer>
+    <PanelContainer Name="Note" StyleClasses="TerminalPaper" Visible="False">
+        <BoxContainer Margin="16 10" SeparationOverride="14">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="2.35"
+                          SeparationOverride="6">
+                <ScrollContainer Name="NoteScroll" HScrollEnabled="False" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                        <RichTextLabel Name="NoteTitle" StyleClasses="TerminalNoteTitle" />
+                        <PanelContainer StyleClasses="TerminalNoteRule" SetHeight="2" />
+                        <RichTextLabel Name="NoteDescription" StyleClasses="TerminalNote" VerticalAlignment="Top" />
                     </BoxContainer>
                 </ScrollContainer>
+                <RichTextLabel Name="NoteStatus" StyleClasses="TerminalNoteStatus" />
             </BoxContainer>
-            <BoxContainer Name="Jobs" HorizontalExpand="True">
-                <!-- Jobs -->
-                <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
-                    <BoxContainer HorizontalExpand="True" Orientation="Vertical">
-                        <OptionButton Name="PreferenceUnavailableButton" StyleClasses="OpenBoth" />
-                        <BoxContainer Name="JobList" Orientation="Vertical" />
+            <SpriteView Name="NoteSprite" HorizontalExpand="True" Stretch="Fill" Visible="False" />
+        </BoxContainer>
+    </PanelContainer>
+    <BoxContainer Name="ProfileHeader" Orientation="Vertical" SeparationOverride="6" VerticalAlignment="Center">
+        <BoxContainer SeparationOverride="6" HorizontalExpand="True" VerticalAlignment="Center">
+            <Label Text="{Loc 'humanoid-profile-editor-name-label'}" StyleClasses="TerminalBudget"
+                   VerticalAlignment="Center" />
+            <LineEdit Name="NameEdit" HorizontalExpand="True"
+                      VerticalAlignment="Center" />
+            <Button Name="NameRandomize" StyleClasses="TerminalFormAction"
+                    Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
+        </BoxContainer>
+        <WrapContainer Name="ProfileActions" SeparationOverride="6" CrossSeparationOverride="4"
+                       VerticalAlignment="Center">
+            <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}"
+                    StyleClasses="TerminalAction" HorizontalExpand="True" />
+            <Button Name="ResetButton" StyleClasses="TerminalFormAction"
+                    Text="{Loc 'humanoid-profile-editor-reset-button'}" Disabled="True"
+                    HorizontalExpand="True" />
+            <Button Name="RandomizeEverything" StyleClasses="TerminalFormAction"
+                    Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}"
+                    HorizontalExpand="True" />
+        </WrapContainer>
+    </BoxContainer>
+
+    <ui:NeoTabContainer Name="CTabContainer">
+        <BoxContainer Name="Appearance" HorizontalExpand="True" Orientation="Vertical"
+                      StyleClasses="TerminalCategories">
+            <ScrollContainer Name="AppearanceScroll" HorizontalExpand="True" HScrollEnabled="False"
+                             VerticalExpand="True">
+                <BoxContainer HorizontalExpand="True" Orientation="Vertical">
+                    <BoxContainer Name="PersonalData" Margin="10" Orientation="Vertical" HorizontalExpand="True">
+                        <PanelContainer Name="IdentityScreen" StyleClasses="TerminalScreen" Visible="False">
+                            <BoxContainer Name="IdentityFields" Orientation="Vertical" SeparationOverride="4" />
+                        </PanelContainer>
+                        <WrapContainer Name="IdentityDials" Visible="False" SeparationOverride="12"
+                                       CrossSeparationOverride="4" Margin="0 6 0 0" />
+                        <RichTextLabel Name="WarningLabel" Margin="0 0 0 8" />
+                        <BoxContainer Name="DetailColumns" HorizontalExpand="True" Visible="False">
+                            <BoxContainer Name="IdentityData" Orientation="Vertical" HorizontalExpand="True">
+                                <BoxContainer Name="IdentityDataHeading" SeparationOverride="10" Visible="False">
+                                    <Label Text="{Loc 'forge-lobby-identity'}" StyleClasses="TerminalFieldHeading" />
+                                    <PanelContainer StyleClasses="TerminalHeadingLine" HorizontalExpand="True" />
+                                </BoxContainer>
+                            </BoxContainer>
+                            <BoxContainer Name="PreviewOptions" Orientation="Vertical" HorizontalExpand="True">
+                                <BoxContainer Name="PreviewOptionsHeading" SeparationOverride="10" Visible="False">
+                                    <Label Text="{Loc 'forge-lobby-options'}" StyleClasses="TerminalFieldHeading" />
+                                    <PanelContainer StyleClasses="TerminalHeadingLine" HorizontalExpand="True" />
+                                </BoxContainer>
+                            </BoxContainer>
+                        </BoxContainer>
+                        <!-- Species -->
+                        <BoxContainer Name="SpeciesRow" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-species-label'}" />
+                            <Control HorizontalExpand="True"/>
+                            <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3" VerticalAlignment="Center"
+                                ToolTip="{Loc 'humanoid-profile-editor-guidebook-button-tooltip'}"/>
+                            <OptionButton Name="SpeciesButton" HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Species -->
+                        <BoxContainer Name="CCustomSpecieName" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-customspeciename-label'}" />
+                            <LineEdit Name="CCustomSpecieNameEdit" HorizontalExpand="True" MaxWidth="270"
+                                      HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Age -->
+                        <BoxContainer Name="AgeRow" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-age-label'}" StyleClasses="TerminalHeading" />
+                            <Control HorizontalExpand="True"/>
+                            <LineEdit Name="AgeEdit" MinSize="40 0" HorizontalAlignment="Right" />
+                            <forge:TerminalDial Name="AgeDial" Visible="False" />
+                        </BoxContainer>
+                        <!-- Sex -->
+                        <BoxContainer Name="SexRow" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-sex-label'}" StyleClasses="TerminalHeading" />
+                            <Control HorizontalExpand="True"/>
+                            <OptionButton Name="SexButton" HorizontalAlignment="Right" />
+                            <ContainerButton Name="SexSwitch" Visible="False" StyleClasses="TerminalFormAction"
+                                             VerticalAlignment="Center">
+                                <BoxContainer SeparationOverride="4">
+                                    <Label Name="MaleStop" Text="{Loc 'forge-terminal-male'}" VAlign="Center"
+                                           HorizontalExpand="True" Align="Center" StyleClasses="TerminalStop" />
+                                    <TextureRect Name="LeverLeft"
+                                                 TexturePath="/Textures/_Forge/Lobby/Terminal/lever-left.png"
+                                                 SetSize="40 24" VerticalAlignment="Center" />
+                                    <TextureRect Name="LeverRight"
+                                                 TexturePath="/Textures/_Forge/Lobby/Terminal/lever-right.png"
+                                                 SetSize="40 24" VerticalAlignment="Center" />
+                                    <Label Name="FemaleStop" Text="{Loc 'forge-terminal-female'}" VAlign="Center"
+                                           HorizontalExpand="True" Align="Center" StyleClasses="TerminalStop" />
+                                </BoxContainer>
+                            </ContainerButton>
+                        </BoxContainer>
+                        <!-- Pronouns -->
+                        <BoxContainer Name="PronounsRow" HorizontalExpand="True">
+                            <Label Name="PronounsCaption" Text="{Loc 'humanoid-profile-editor-pronouns-label'}" />
+                            <Control HorizontalExpand="True"/>
+                            <OptionButton Name="PronounsButton" HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Customizable, cosmetic pronouns -->
+                        <BoxContainer Name="CosmeticPronousContainer" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-display-pronouns-label'}" />
+                            <LineEdit Name="CosmeticPronounsNameEdit" HorizontalExpand="True" MaxWidth="270"
+                                      HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Station AI name -->
+                        <BoxContainer Name="StationAiNameContainer" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-station-ai-name-label'}" />
+                            <LineEdit Name="StationAINameEdit" HorizontalExpand="True" MaxWidth="270"
+                                      HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Cyborg name -->
+                        <BoxContainer Name="CyborgNameContainer" HorizontalExpand="True">
+                            <Label Text="{Loc 'humanoid-profile-editor-cyborg-name-label'}" />
+                            <LineEdit Name="CyborgNameEdit" HorizontalExpand="True" MaxWidth="270"
+                                      HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Show clothing -->
+                        <BoxContainer Name="ClothingRow" HorizontalExpand="True">
+                            <Label Name="ClothesCaption" Text="{Loc 'humanoid-profile-editor-clothing'}" />
+                            <Control HorizontalExpand="True"/>
+                            <Button Name="ShowClothes" StyleClasses="TerminalTextAction"
+                                    Pressed="True" ToggleMode="True"
+                                    Text="{Loc 'humanoid-profile-editor-clothing-show'}"
+                                    HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Show loadouts -->
+                        <BoxContainer Name="GearRow" HorizontalExpand="True">
+                            <Label Name="LoadoutCaption" Text="{Loc 'humanoid-profile-editor-loadouts'}" />
+                            <Control HorizontalExpand="True"/>
+                            <Button Name="ShowLoadouts" StyleClasses="TerminalTextAction"
+                                    Pressed="True" ToggleMode="True"
+                                    Text="{Loc 'humanoid-profile-editor-clothing-show'}"
+                                    HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Spawn Priority -->
+                        <BoxContainer Name="SpawnRow" HorizontalExpand="True">
+                            <Label Name="SpawnCaption" Text="{Loc 'humanoid-profile-editor-spawn-priority-label'}" />
+                            <Control HorizontalExpand="True"/>
+                            <OptionButton Name="SpawnPriorityButton" HorizontalAlignment="Right" />
+                        </BoxContainer>
+                        <!-- Corvax-Fallout-Barks-Start -->
+                        <BoxContainer HorizontalExpand="True" Visible="False" Name="BarksContainer">
+                            <Label Name="BarkCaption" Text="{Loc 'humanoid-profile-editor-voice-label'}" />
+                            <Control Name="VoiceSpacer" HorizontalExpand="True"/>
+                            <OptionButton Name="BarkVoiceButton" HorizontalAlignment="Right" />
+                            <Button Name="BarkVoicePlayButton"
+                                    Text="{Loc 'humanoid-profile-editor-BarkVoice-play'}" MaxWidth="80" />
+                        </BoxContainer>
+                        <!-- Corvax-Fallout-Barks-End -->
+                        <BoxContainer Name="BuildHeading" SeparationOverride="10" Margin="0 12 0 4" Visible="False">
+                            <Label Text="{Loc 'forge-lobby-build'}" StyleClasses="TerminalHeading" />
+                            <PanelContainer StyleClasses="TerminalHeadingLine" HorizontalExpand="True" />
+                        </BoxContainer>
+                        <!-- Height -->
+                        <BoxContainer HorizontalExpand="True">
+                            <Label Name="HeightCaption" Visible="False" MinWidth="76" VerticalAlignment="Center"
+                                   Text="{Loc 'forge-terminal-height'}" StyleClasses="TerminalHeading" />
+                            <Label Name="HeightLabel" MinWidth="110" StyleClasses="TerminalStop" />
+                            <Slider Name="HeightSlider" MinValue="0.5" Value="1" MaxValue="1.5"
+                                    HorizontalExpand="True" Margin="5 0" StyleClasses="TerminalFader" />
+                            <BoxContainer Name="HeightControls" Visible="False" SeparationOverride="6" Margin="0 0 6 0">
+                                <forge:TerminalDial Name="HeightDial" />
+                                <Label Text="{Loc 'forge-terminal-centimeters'}" StyleClasses="TerminalStop"
+                                       VerticalAlignment="Center" />
+                            </BoxContainer>
+                            <Button Name="HeightReset" StyleClasses="TerminalFormAction"
+                                    Text="{Loc 'ui-options-bind-reset'}" />
+                        </BoxContainer>
+                        <!-- Width -->
+                        <BoxContainer HorizontalExpand="True">
+                            <Label Name="WidthCaption" Visible="False" MinWidth="76" VerticalAlignment="Center"
+                                   Text="{Loc 'forge-terminal-width'}" StyleClasses="TerminalHeading" />
+                            <Label Name="WidthLabel" MinWidth="110" StyleClasses="TerminalStop" />
+                            <Slider Name="WidthSlider" MinValue="0.5" Value="1" MaxValue="1.5"
+                                    HorizontalExpand="True" Margin="5 0" StyleClasses="TerminalFader" />
+                            <BoxContainer Name="WidthControls" Visible="False" SeparationOverride="6" Margin="0 0 6 0">
+                                <forge:TerminalDial Name="WidthDial" />
+                                <Label Text="{Loc 'forge-terminal-centimeters'}" StyleClasses="TerminalStop"
+                                       VerticalAlignment="Center" />
+                            </BoxContainer>
+                            <Button Name="WidthReset" StyleClasses="TerminalFormAction"
+                                    Text="{Loc 'ui-options-bind-reset'}" />
+                        </BoxContainer>
+                        <BoxContainer Name="SkinToneRow" Visible="False" HorizontalExpand="True">
+                            <Label Name="SkinToneCaption" Text="{Loc 'forge-terminal-skin'}"
+                                   StyleClasses="TerminalHeading" VerticalAlignment="Center" />
+                            <PanelContainer Name="SkinFrame" StyleClasses="TerminalDrum"
+                                            SetHeight="26" VerticalAlignment="Center">
+                                <PanelContainer Name="SkinChip" Margin="4" />
+                            </PanelContainer>
+                        </BoxContainer>
+                        <!--Weight -->
+                        <BoxContainer HorizontalExpand="True">
+                            <Label Name="WeightLabel" StyleClasses="TerminalStop" />
+                        </BoxContainer>
                     </BoxContainer>
-                </ScrollContainer>
+                    <PanelContainer Name="ColorScreen" StyleClasses="TerminalScreen" Visible="False">
+                        <BoxContainer Name="ColorFields" Orientation="Vertical" />
+                    </PanelContainer>
+                    <!-- Skin -->
+                    <BoxContainer Name="SkinFields" Margin="10" HorizontalExpand="True" Orientation="Vertical">
+                        <Label Text="{Loc 'humanoid-profile-editor-skin-color-label'}" />
+                        <Slider HorizontalExpand="True" Name="Skin" MinValue="0" MaxValue="100" Value="20"
+                                StyleClasses="TerminalFader" />
+                        <BoxContainer Name="RgbSkinColorContainer" Visible="False" Orientation="Vertical"
+                                      HorizontalExpand="True" />
+                    </BoxContainer>
+                    <!-- Hair -->
+                    <WrapContainer Name="HairFields" Margin="10" SeparationOverride="8" CrossSeparationOverride="10">
+                        <humanoid:SingleMarkingPicker Name="HairStylePicker" Category="Hair" MinWidth="330" />
+                        <humanoid:SingleMarkingPicker Name="FacialHairPicker" Category="FacialHair" MinWidth="330" />
+                    </WrapContainer>
+                    <!-- Eyes -->
+                    <BoxContainer Name="EyeFields" Margin="10" Orientation="Vertical">
+                        <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
+                        <humanoid:EyeColorPicker Name="EyeColorPicker" />
+                    </BoxContainer>
                 </BoxContainer>
-            <BoxContainer Name="Antags" HorizontalExpand="True" Orientation="Vertical" Margin="10">
-                <!-- Antags -->
-                <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
-                    <BoxContainer Name="AntagList" Orientation="Vertical" />
-                </ScrollContainer>
+            </ScrollContainer>
+        </BoxContainer>
+        <BoxContainer Name="Jobs" HorizontalExpand="True" Orientation="Vertical">
+            <BoxContainer Name="JobFilters" Visible="False">
+                <OptionButton Name="DepartmentPicker" HorizontalExpand="True" />
+                <OptionButton Name="JobFilter" />
             </BoxContainer>
-            <BoxContainer Name="TraitsTab" HorizontalExpand="True" Orientation="Vertical" Margin="10">
+            <BoxContainer Name="JobColumns" Visible="False" SeparationOverride="4">
+                <Label Text="{Loc 'forge-terminal-job'}" HorizontalExpand="True" StyleClasses="TerminalDepartment" />
+                <Label Name="PriorityColumn" Align="Center"
+                       Text="{Loc 'forge-terminal-priority'}" StyleClasses="TerminalDepartment" />
+                <Label Name="RankColumn" Align="Center"
+                       Text="{Loc 'forge-terminal-rank'}" StyleClasses="TerminalDepartment" />
+            </BoxContainer>
+            <!-- Jobs -->
+            <ScrollContainer Name="JobsScroll" HorizontalExpand="True" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer HorizontalExpand="True" Orientation="Vertical">
+                    <OptionButton Name="PreferenceUnavailableButton" StyleClasses="OpenBoth" />
+                    <BoxContainer Name="JobList" Orientation="Vertical" />
+                </BoxContainer>
+            </ScrollContainer>
+        </BoxContainer>
+        <BoxContainer Name="Antags" HorizontalExpand="True" Orientation="Vertical" Margin="10">
+            <!-- Antags -->
+            <ScrollContainer HorizontalExpand="True" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="AntagList" Orientation="Vertical" />
+            </ScrollContainer>
+        </BoxContainer>
+        <ScrollContainer Name="TraitsTab" StyleClasses="TerminalCategories"
+                         HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="TraitsContent" Orientation="Vertical" Margin="6 4" HorizontalExpand="True">
                 <!-- Traits -->
-                <Label Name="TraitPointsLabel" HorizontalAlignment="Stretch" Align="Center" />
+                <Label Name="TraitPointsLabel" StyleClasses="TerminalBudget" Align="Center" />
                 <ProgressBar Name="TraitPointsBar" MaxValue="1" Value="1" MaxHeight="8" Margin="0 5" />
 
-                <BoxContainer HorizontalExpand="True" Margin="0 0 0 5">
+                <WrapContainer Margin="0 0 0 5">
                     <Button
                         Name="TraitsShowUnusableButton"
                         Text="{Loc 'humanoid-profile-editor-traits-show-unusable-button'}"
@@ -178,24 +364,26 @@
                         ToggleMode="True"
                         HorizontalAlignment="Stretch"
                         HorizontalExpand="True"
-                        StyleClasses="OpenRight" />
+                        StyleClasses="OpenRight TerminalUtility" />
                     <Button
                         Name="TraitsRemoveUnusableButton"
-                        Text="You shouldn't see this"
                         ToolTip="{Loc 'humanoid-profile-editor-traits-remove-unusable-button-tooltip'}"
                         HorizontalAlignment="Stretch"
                         HorizontalExpand="True"
                         StyleClasses="OpenLeft" />
-                </BoxContainer>
+                </WrapContainer>
 
                 <ui:NeoTabContainer Name="TraitsTabs" VerticalExpand="True" SeparatorMargin="0" />
             </BoxContainer>
-            <BoxContainer Name="LoadoutsTab" HorizontalExpand="True" Orientation="Vertical" Margin="10">
+        </ScrollContainer>
+        <ScrollContainer Name="LoadoutsTab" StyleClasses="TerminalCategories"
+                         HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Orientation="Vertical" Margin="6 4" HorizontalExpand="True">
                 <!-- Loadouts -->
-                <Label Name="LoadoutPointsLabel" HorizontalAlignment="Stretch" Align="Center" />
+                <Label Name="LoadoutPointsLabel" StyleClasses="TerminalBudget" Align="Center" />
                 <ProgressBar Name="LoadoutPointsBar" MaxValue="1" Value="1" MaxHeight="8" Margin="0 5" />
 
-                <BoxContainer HorizontalExpand="True" Margin="0 0 0 5">
+                <WrapContainer Margin="0 0 0 5">
                     <Button
                         Name="LoadoutsShowUnusableButton"
                         Text="{Loc 'humanoid-profile-editor-loadouts-show-unusable-button'}"
@@ -203,34 +391,42 @@
                         ToggleMode="True"
                         HorizontalAlignment="Stretch"
                         HorizontalExpand="True"
-                        StyleClasses="OpenRight" />
+                        StyleClasses="OpenRight TerminalUtility" />
                     <Button
                         Name="LoadoutsRemoveUnusableButton"
-                        Text="You shouldn't see this"
                         ToolTip="{Loc 'humanoid-profile-editor-loadouts-remove-unusable-button-tooltip'}"
                         HorizontalAlignment="Stretch"
                         HorizontalExpand="True"
                         StyleClasses="OpenLeft" />
-                </BoxContainer>
+                </WrapContainer>
 
                 <ui:NeoTabContainer Name="LoadoutsTabs" VerticalExpand="True" SeparatorMargin="0" />
             </BoxContainer>
-            <BoxContainer Name="MarkingsTab" HorizontalExpand="True" Orientation="Vertical" Margin="10">
-                <ScrollContainer HorizontalExpand="True" HScrollEnabled="True" VerticalExpand="True" VScrollEnabled="True">
-                    <!-- Markings -->
-                    <humanoid:MarkingPicker Name="Markings" IgnoreCategories="Hair,FacialHair" />
-                </ScrollContainer>
-            </BoxContainer>
-        </ui:NeoTabContainer>
-    </BoxContainer>
-    <!-- Right side -->
-    <BoxContainer Orientation="Vertical" VerticalExpand="True" VerticalAlignment="Center">
-        <!-- #Forge-Change: Space Wizards #33763, leave room for non-humanoid previews. -->
-        <SpriteView Name="SpriteView" Scale="8 8" Margin="4" SizeFlagsStretchRatio="1" />
-        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 5">
-            <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="OpenRight" />
-            <cc:VSeparator Margin="2 0 3 0" />
-            <Button Name="SpriteRotateRight" Text="▶" StyleClasses="OpenLeft" />
+        </ScrollContainer>
+        <BoxContainer Name="MarkingsTab" HorizontalExpand="True" Orientation="Vertical" Margin="10">
+            <ScrollContainer HorizontalExpand="True" HScrollEnabled="False" VerticalExpand="True">
+                <!-- Markings -->
+                <humanoid:MarkingPicker Name="Markings" IgnoreCategories="Hair,FacialHair" />
+            </ScrollContainer>
+        </BoxContainer>
+        <ScrollContainer Name="FilesTab" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+            <WrapContainer Margin="8" SeparationOverride="6" CrossSeparationOverride="6">
+                <Button Name="ImportButton" Text="{Loc 'humanoid-profile-editor-import-button'}" />
+                <Button Name="ExportButton" Text="{Loc 'humanoid-profile-editor-export-button'}" />
+                <Button Name="ExportImageButton" Text="{Loc 'humanoid-profile-editor-export-image-button'}" />
+                <Button Name="OpenImagesButton" Text="{Loc 'humanoid-profile-editor-open-image-button'}" />
+            </WrapContainer>
+        </ScrollContainer>
+    </ui:NeoTabContainer>
+
+    <BoxContainer Name="Preview" Orientation="Vertical" VerticalAlignment="Center">
+        <PanelContainer Name="PreviewFrame" StyleClasses="TerminalScreen" VerticalExpand="True">
+            <SpriteView Name="SpriteView" Scale="8 8" VerticalExpand="True" />
+        </PanelContainer>
+        <BoxContainer Name="PreviewTurns" HorizontalAlignment="Center">
+            <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="OpenRight TerminalTab" />
+            <cc:VSeparator Name="TurnDivider" Margin="2 0 3 0" />
+            <Button Name="SpriteRotateRight" Text="▶" StyleClasses="OpenLeft TerminalTab" />
         </BoxContainer>
     </BoxContainer>
 </BoxContainer>

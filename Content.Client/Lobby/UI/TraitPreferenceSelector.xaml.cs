@@ -24,6 +24,14 @@ public sealed partial class TraitPreferenceSelector : Control
 {
     public TraitPrototype Trait { get; }
 
+    // #Forge-Change-Start
+    private PreferenceEntry Entry { get; }
+    internal Button HoverTarget => PreferenceButton;
+    internal string? Description { get; private set; }
+
+    internal void ApplyLobbyTheme(bool enabled) => Entry.ApplyTheme(PreferenceButton, enabled);
+    // #Forge-Change-End
+
     public bool Valid;
     private bool _showUnusable;
     public bool ShowUnusable
@@ -55,33 +63,17 @@ public sealed partial class TraitPreferenceSelector : Control
 
         Trait = trait;
 
-        // Create a checkbox to get the loadout
-        PreferenceButton.AddChild(new BoxContainer
-        {
-            Children =
-            {
-                new Label
-                {
-                    Text = trait.Points.ToString(),
-                    StyleClasses = { StyleBase.StyleClassLabelHeading },
-                    MinWidth = 32,
-                    MaxWidth = 32,
-                    ClipText = true,
-                    Margin = new Thickness(0, 0, 8, 0),
-                },
-                new Label
-                {
-                    Text = Loc.GetString($"trait-name-{trait.ID}"),
-                    Margin = new Thickness(8, 0, 0, 0),
-                },
-            },
-        });
+        // #Forge-Change-Start
+        var desc = Loc.TryGetString($"trait-description-{trait.ID}", out var effect) ? effect : null;
+        Description = desc; // #Forge-Change
+        Entry = new PreferenceEntry(trait.Points, Loc.GetString($"trait-name-{trait.ID}"), effect: desc);
+        PreferenceButton.AddChild(Entry);
+        // #Forge-Change-End
         PreferenceButton.OnToggled += OnPrefButtonToggled;
 
         var tooltip = new StringBuilder();
         // Add the loadout description to the tooltip if there is one
-        var desc = Loc.GetString($"trait-description-{trait.ID}");
-        if (!string.IsNullOrEmpty(desc) && desc != $"trait-description-{trait.ID}")
+        if (!string.IsNullOrEmpty(desc)) // #Forge-Change
             tooltip.Append(desc);
 
 

@@ -2,11 +2,13 @@
     <!-- Primary container -->
     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
         <!-- Marking lists -->
-        <BoxContainer Orientation="Horizontal" SeparationOverride="5" HorizontalExpand="True">
+        <!-- #Forge-Change-Start -->
+        <WrapContainer SeparationOverride="5" CrossSeparationOverride="10">
             <!-- Unused markings -->
             <BoxContainer Orientation="Vertical" HorizontalExpand="True">
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                    <Label Text="{Loc 'markings-unused'}" HorizontalAlignment="Stretch" HorizontalExpand="True" />
+                    <Label Name="UnusedHeading" Text="{Loc 'markings-unused'}"
+                           HorizontalAlignment="Stretch" HorizontalExpand="True" />
                     <Label Name="CMarkingPoints" Text="uwu" HorizontalAlignment="Right" />
                 </BoxContainer>
 
@@ -19,7 +21,7 @@
 
             <!-- Used markings -->
             <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                <Label Text="{Loc 'markings-used'}" />
+                <Label Name="UsedHeading" Text="{Loc 'markings-used'}" />
 
                 <ItemList Name="CMarkingsUsed" VerticalExpand="True" MinSize="300 250" />
 
@@ -29,7 +31,8 @@
                 </BoxContainer>
                 <Button Name="CMarkingRemove" Text="{Loc 'markings-remove'}" StyleClasses="OpenRight" />
             </BoxContainer>
-        </BoxContainer>
+        </WrapContainer>
+        <!-- #Forge-Change-End -->
 
         <!-- Colors -->
         <BoxContainer Name="CMarkingColors" Orientation="Vertical" Visible="False" />
