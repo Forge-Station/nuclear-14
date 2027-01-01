@@ -7,11 +7,15 @@
     HorizontalExpand="True"
     VerticalExpand="True">
     <BoxContainer Name="Container" HorizontalExpand="True" VerticalExpand="True">
+        <!-- #Forge-Change-Start -->
+        <OptionButton Name="TabPicker" StyleClasses="TerminalTab" Visible="False" HorizontalExpand="True" />
+        <!-- #Forge-Change-End -->
         <ScrollContainer Name="TabScrollContainer" MinSize="42 42" ReserveScrollbarSpace="True" ReturnMeasure="True">
             <BoxContainer Name="TabContainer" />
         </ScrollContainer>
 
-        <PanelContainer Name="Separator" MinSize="2 2">
+        <!-- #Forge-Change -->
+        <PanelContainer Name="Separator" MinSize="2 2" StyleClasses="TerminalDivider">
             <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BackgroundColor="{x:Static style:StyleNano.NanoGold}" />
             </PanelContainer.PanelOverride>

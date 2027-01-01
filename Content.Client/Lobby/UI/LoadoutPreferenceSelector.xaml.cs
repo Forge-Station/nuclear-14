@@ -39,18 +39,90 @@ public sealed partial class LoadoutPreferenceSelector : Control
 
     public LoadoutPrototype Loadout { get; }
 
+    // #Forge-Change-Start
+    internal Button HoverTarget => PreferenceButton;
+    internal string ItemName { get; }
+    internal string ItemDescription { get; }
+    private PreferenceEntry Entry { get; }
+    private bool _terminalTheme;
+
+    internal void ApplyLobbyTheme(bool enabled)
+    {
+        if (_terminalTheme == enabled)
+            return;
+
+        _terminalTheme = enabled;
+        Entry.ApplyTheme(PreferenceButton, enabled);
+        UpdateAvailability();
+        SaveButton.Text = Loc.GetString(enabled
+            ? "forge-terminal-apply-item"
+            : "humanoid-profile-editor-loadouts-customize-save");
+        SaveButton.HorizontalAlignment = enabled ? HAlignment.Right : HAlignment.Stretch;
+        PreferenceButton.MaxWidth = float.PositiveInfinity;
+        foreach (var button in new[] { HeadingButton, HeirloomButton, GuidebookButton })
+        {
+            button.SetHeight = float.NaN;
+            button.VerticalAlignment = enabled ? VAlignment.Stretch : VAlignment.Center;
+        }
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        if (_terminalTheme)
+        {
+            // Reserve the actions before measuring a wrapped item name.
+            var remaining = availableSize.X;
+            foreach (var action in ButtonGroup.Children)
+            {
+                if (action == PreferenceButton || !action.Visible)
+                    continue;
+
+                action.Measure(availableSize);
+                remaining -= action.DesiredSize.X;
+            }
+
+            var width = remaining >= 200 ? remaining : availableSize.X;
+            if (PreferenceButton.MaxWidth != width)
+                PreferenceButton.MaxWidth = width;
+        }
+        else if (_initialized && float.IsNaN(HeadingButton.SetHeight))
+        {
+            // Restore the classic row height after leaving the terminal.
+            PreferenceButton.Measure(availableSize);
+            SetActionHeight(PreferenceButton.DesiredSize.Y);
+        }
+
+        return base.MeasureOverride(availableSize);
+    }
+
+    private void SetActionHeight(float height) =>
+        HeadingButton.SetHeight = HeirloomButton.SetHeight = GuidebookButton.SetHeight = height;
+
+    private void UpdateAvailability()
+    {
+        var available = Valid && Wearable;
+        Visible = available || ShowUnusable;
+        Entry.SetUnavailable(_terminalTheme && !available);
+    }
+    // #Forge-Change-End
+
     private LoadoutPreference _preference = null!;
     public LoadoutPreference Preference
     {
         get => _preference;
         set
         {
+            var tintChanged = _preference?.CustomColorTint != value.CustomColorTint; // #Forge-Change
             _preference = value;
             NameEdit.Text = value.CustomName ?? "";
             DescriptionEdit.TextRope = new Rope.Leaf(value.CustomDescription ?? "");
+            // #Forge-Change-Start
+            DescriptionEdit.CursorPosition = default;
+            SpecialColorTintToggle.Pressed = ColorEdit.Visible = value.CustomColorTint != null;
             ColorEdit.Color = Color.FromHex(value.CustomColorTint, Color.White);
-            if (value.CustomColorTint != null)
-                UpdatePaint(new(DummyEntityUid, _entityManager.GetComponent<PaintedComponent>(DummyEntityUid)), _entityManager);
+            if (tintChanged)
+                UpdatePaint();
+            // #Forge-Change-End
             HeirloomButton.Pressed = value.CustomHeirloom ?? false;
             PreferenceButton.Pressed = value.Selected;
         }
@@ -64,7 +136,7 @@ public sealed partial class LoadoutPreferenceSelector : Control
         set
         {
             _showUnusable = value;
-            Visible = Valid && _wearable || _showUnusable;
+            UpdateAvailability(); // #Forge-Change
             PreferenceButton.RemoveStyleClass(StyleBase.ButtonDanger);
             PreferenceButton.AddStyleClass(Valid ? "" : StyleBase.ButtonDanger);
         }
@@ -77,7 +149,7 @@ public sealed partial class LoadoutPreferenceSelector : Control
         set
         {
             _wearable = value;
-            Visible = Valid && _wearable || _showUnusable;
+            UpdateAvailability(); // #Forge-Change
             PreferenceButton.RemoveStyleClass(StyleBase.ButtonCaution);
             PreferenceButton.AddStyleClass(_wearable ? "" : StyleBase.ButtonCaution);
         }
@@ -137,7 +209,7 @@ public sealed partial class LoadoutPreferenceSelector : Control
         DummyEntityUid = dummyLoadoutItem;
 
         entityManager.EnsureComponent<AppearanceComponent>(dummyLoadoutItem);
-        entityManager.EnsureComponent<PaintedComponent>(dummyLoadoutItem, out var paint);
+        // #Forge-Change: only tinted previews need a PaintedComponent.
 
         var loadoutName =
             Loc.GetString($"loadout-name-{loadout.ID}") == $"loadout-name-{loadout.ID}"
@@ -177,64 +249,43 @@ public sealed partial class LoadoutPreferenceSelector : Control
                 selected: loadout.GuideEntry);
         };
 
-        // Create a checkbox to get the loadout
-        PreferenceButton.AddChild(new BoxContainer
-        {
-            Children =
-            {
-                new Label
-                {
-                    Text = loadout.Cost.ToString(),
-                    StyleClasses = { StyleBase.StyleClassLabelHeading },
-                    MinWidth = 32,
-                    MaxWidth = 32,
-                    ClipText = true,
-                    Margin = new Thickness(0, 0, 8, 0),
-                },
-                new PanelContainer
-                {
-                    PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#2f2f2f") },
-                    Children =
-                    {
-                        previewLoadout,
-                    },
-                },
-                new Label
-                {
-                    Text = loadoutName,
-                    Margin = new Thickness(8, 0, 0, 0),
-                },
-            },
-        });
-        PreferenceButton.OnToggled += args =>
-        {
-            _preference.Selected = args.Pressed;
-            PreferenceChanged?.Invoke(Preference);
-        };
+        // #Forge-Change-Start
+        ItemName = loadoutName;
+        ItemDescription = loadoutDesc;
+        Entry = new PreferenceEntry(loadout.Cost, loadoutName, previewLoadout);
+        PreferenceButton.AddChild(Entry);
+        PreferenceButton.OnToggled += _ => ApplyPreference();
         HeirloomButton.OnToggled += args =>
         {
             _preference.CustomHeirloom = args.Pressed ? true : null;
-            PreferenceChanged?.Invoke(Preference);
+            ApplyPreference();
         };
-        SaveButton.OnPressed += _ =>
+        SaveButton.OnPressed += _ => ApplyPreference();
+
+        void ApplyPreference()
         {
-            _preference.CustomColorTint = SpecialColorTintToggle.Pressed ? ColorEdit.Color.ToHex() : null;
+            var description = Rope.Collapse(DescriptionEdit.TextRope);
+            _preference.CustomName = string.IsNullOrEmpty(NameEdit.Text) ? null : NameEdit.Text;
+            _preference.CustomDescription = string.IsNullOrEmpty(description) ? null : description;
             _preference.Selected = PreferenceButton.Pressed;
             PreferenceChanged?.Invoke(Preference);
-        };
+        }
 
-        // Update prefs cache when something changes
-        NameEdit.OnTextChanged += _ =>
-            _preference.CustomName = string.IsNullOrEmpty(NameEdit.Text) ? null : NameEdit.Text;
-        DescriptionEdit.OnTextChanged += _ =>
-            _preference.CustomDescription = string.IsNullOrEmpty(Rope.Collapse(DescriptionEdit.TextRope)) ? null : Rope.Collapse(DescriptionEdit.TextRope);
         SpecialColorTintToggle.OnToggled += args =>
-            ColorEdit.Visible = args.Pressed;
-        ColorEdit.OnColorChanged += _ =>
         {
-            _preference.CustomColorTint = SpecialColorTintToggle.Pressed ? ColorEdit.Color.ToHex() : null;
-            UpdatePaint(new Entity<PaintedComponent>(dummyLoadoutItem, paint), entityManager);
+            ColorEdit.Visible = args.Pressed;
+            _preference.CustomColorTint = args.Pressed ? ColorEdit.Color.ToHex() : null;
+            UpdatePaint();
         };
+        ColorEdit.OnColorChanged += color =>
+        {
+            if (!SpecialColorTintToggle.Pressed)
+                return;
+
+            _preference.CustomColorTint = color.ToHex();
+            UpdatePaint();
+        };
+        // #Forge-Change-End
 
         NameEdit.PlaceHolder = loadoutName;
         DescriptionEdit.Placeholder = new Rope.Leaf(Loc.GetString(loadoutDesc));
@@ -278,26 +329,36 @@ public sealed partial class LoadoutPreferenceSelector : Control
         GuidebookButton.Orphan();
         ButtonGroup.AddChild(GuidebookButton);
 
-        // These guys are here too for reasons
-        HeadingButton.SetHeight = HeirloomButton.SetHeight = GuidebookButton.SetHeight = PreferenceButton.Size.Y;
-        SpecialColorTintToggle.Pressed = ColorEdit.Visible = _preference.CustomColorTint != null;
-
-        _initialized = true;
-    }
-
-
-    private void UpdatePaint(Entity<PaintedComponent> entity, IEntityManager entityManager)
-    {
-        if (_preference.CustomColorTint != null)
+        // #Forge-Change-Start
+        if (_terminalTheme)
         {
-            entity.Comp.Color = Color.FromHex(_preference.CustomColorTint);
-            entity.Comp.Enabled = true;
+            // Moving the heading out of the collapsible frees a line even if the category still fills the page.
+            Container.InvalidateArrange();
+            Parent?.InvalidateArrange();
         }
         else
-            entity.Comp.Enabled = false;
-
-        var app = entityManager.System<SharedAppearanceSystem>();
-        app.TryGetData(entity, PaintVisuals.Painted, out bool value);
-        app.SetData(entity, PaintVisuals.Painted, !value);
+            SetActionHeight(PreferenceButton.Size.Y);
+        _initialized = true;
+        // #Forge-Change-End
     }
+
+
+    // #Forge-Change-Start
+    private void UpdatePaint()
+    {
+        if (_preference.CustomColorTint == null)
+        {
+            // The paint visualizer restores the original sprite layers on shutdown.
+            _entityManager.RemoveComponent<PaintedComponent>(DummyEntityUid);
+            return;
+        }
+
+        _entityManager.EnsureComponent<PaintedComponent>(DummyEntityUid, out var paint);
+        paint.Color = Color.FromHex(_preference.CustomColorTint);
+        paint.Enabled = true;
+        var app = _entityManager.System<SharedAppearanceSystem>();
+        app.TryGetData(DummyEntityUid, PaintVisuals.Painted, out bool value);
+        app.SetData(DummyEntityUid, PaintVisuals.Painted, !value);
+    }
+    // #Forge-Change-End
 }

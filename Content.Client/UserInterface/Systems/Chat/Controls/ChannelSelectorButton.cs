@@ -7,6 +7,8 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
 {
     public event Action<ChatSelectChannel>? OnChannelSelect;
 
+    internal bool Monochrome { get; set; } // #Forge-Change
+
     public ChatSelectChannel SelectedChannel { get; private set; }
 
     private const int SelectorDropdownOffset = 38;
@@ -72,6 +74,6 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
     public void UpdateChannelSelectButton(ChatSelectChannel channel, Shared.Radio.RadioChannelPrototype? radio)
     {
         Text = radio != null ? Loc.GetString(radio.Name) : ChannelSelectorName(channel);
-        Modulate = radio?.Color ?? ChannelSelectColor(channel);
+        Modulate = Monochrome ? Color.White : radio?.Color ?? ChannelSelectColor(channel); // #Forge-Change
     }
 }

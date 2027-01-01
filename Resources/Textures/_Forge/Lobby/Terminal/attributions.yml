@@ -1,0 +1,30 @@
+- files:
+  - dead.png
+  - down.png
+  - ink.png
+  - panel.png
+  - rim.png
+  - switch.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Original metal, paper and switch textures from the Nuclear 14 lobby mockup, Forge project."
+  source: "https://github.com/Forge-Station/nuclear-14"
+- files:
+  - drum.png
+  - fader-grip.png
+  - fader-rail.png
+  - lever-left.png
+  - lever-right.png
+  - glass.png
+  - housing.png
+  - key.png
+  - key-in.png
+  - slider.png
+  - slot.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Original terminal frames, mechanical controls and key bevels for the Nuclear 14 lobby, Forge project."
+  source: "https://github.com/Forge-Station/nuclear-14"
+- files:
+  - pigments.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Original terminal colour swatches and selection marks for Nuclear 14, Forge project."
+  source: "https://github.com/Forge-Station/nuclear-14"

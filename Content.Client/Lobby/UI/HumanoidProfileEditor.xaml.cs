@@ -7,7 +7,6 @@ using Content.Client.Humanoid;
 using Content.Client.Message;
 using Content.Client.Sprite; // Forge-Change
 using Content.Client.Players.PlayTimeTracking;
-using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Shared.CCVar;
 using Content.Shared.Clothing.Components;
@@ -91,8 +90,13 @@ namespace Content.Client.Lobby.UI
         public JobPrototype? JobOverride;
 
         private List<SpeciesPrototype> _species = new();
-        private List<(string, RequirementsSelector)> _jobPriorities = new();
+        // #Forge-Change: a job can appear in more than one department.
+        private readonly List<ProfileJobRow> _jobRows = new();
         private readonly Dictionary<string, BoxContainer> _jobCategories;
+        // #Forge-Change-Start
+        private readonly PreferenceCategories _traitCategories;
+        private readonly PreferenceCategories _loadoutCategories;
+        // #Forge-Change-End
 
         private Dictionary<Button, ConfirmationData> _confirmationData = new();
         private List<TraitPreferenceSelector> _traitPreferences = new();
@@ -100,7 +104,7 @@ namespace Content.Client.Lobby.UI
         private HashSet<LoadoutPreferenceSelector> _loadoutPreferences = new();
 
         private Direction _previewRotation = Direction.North;
-        private ColorSelectorSliders _rgbSkinColorSelector;
+        private ProfileColorPicker _rgbSkinColorSelector; // #Forge-Change
 
         private bool _customizePronouns;
         private bool _customizeStationAiName;
@@ -175,7 +179,6 @@ namespace Content.Client.Lobby.UI
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameRandomize.OnPressed += _ => RandomizeName();
             RandomizeEverything.OnPressed += _ => { RandomizeProfile(); };
-            WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
 
             #endregion Name
 
@@ -207,7 +210,7 @@ namespace Content.Client.Lobby.UI
                 if (!int.TryParse(args.Text, out var newAge))
                     return;
 
-                SetAge(newAge);
+                SetAge(_terminalTheme ? LimitAge(newAge) : newAge); // #Forge-Change
             };
 
             #endregion Age
@@ -316,7 +319,8 @@ namespace Content.Client.Lobby.UI
 
 
             Skin.OnValueChanged += _ => { OnSkinColorOnValueChanged(); };
-            RgbSkinColorContainer.AddChild(_rgbSkinColorSelector = new());
+            // #Forge-Change
+            RgbSkinColorContainer.AddChild(_rgbSkinColorSelector = new() { Samples = ProfileColorPicker.Palette.Skin });
             _rgbSkinColorSelector.OnColorChanged += _ => { OnSkinColorOnValueChanged(); };
 
             #endregion
@@ -504,12 +508,15 @@ namespace Content.Client.Lobby.UI
             TraitsTab.Orphan();
             CTabContainer.AddTab(TraitsTab, Loc.GetString("humanoid-profile-editor-traits-tab"));
             _traitPreferences = new List<TraitPreferenceSelector>();
+            _traitCategories = new(TraitsTabs, prototypeManager, list => _note?.PreviewCategory(list)); // #Forge-Change
 
             // Show/Hide the traits tab if they ever get enabled/disabled
             var traitsEnabled = cfgManager.GetCVar(CCVars.GameTraitsEnabled);
-            CTabContainer.SetTabVisible(3, traitsEnabled);
+            // #Forge-Change-Start
+            CTabContainer.SetTabVisible(TraitsTab, traitsEnabled);
             cfgManager.OnValueChanged(CCVars.GameTraitsEnabled,
-                enabled => CTabContainer.SetTabVisible(3, enabled));
+                enabled => CTabContainer.SetTabVisible(TraitsTab, enabled));
+            // #Forge-Change-End
 
             TraitsShowUnusableButton.OnToggled += args => UpdateTraits(args.Pressed);
             TraitsRemoveUnusableButton.OnPressed += _ => TryRemoveUnusableTraits();
@@ -524,10 +531,11 @@ namespace Content.Client.Lobby.UI
             LoadoutsTab.Orphan();
             CTabContainer.AddTab(LoadoutsTab, Loc.GetString("humanoid-profile-editor-loadouts-tab"));
             _loadoutPreferences = new();
+            _loadoutCategories = new(LoadoutsTabs, prototypeManager, list => _note?.PreviewCategory(list)); // #Forge-Change
 
             // Show/Hide the loadouts tab if they ever get enabled/disabled
             var loadoutsEnabled = cfgManager.GetCVar(CCVars.GameLoadoutsEnabled);
-            CTabContainer.SetTabVisible(4, loadoutsEnabled);
+            CTabContainer.SetTabVisible(LoadoutsTab, loadoutsEnabled); // #Forge-Change
             ShowLoadouts.Visible = loadoutsEnabled;
             cfgManager.OnValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
 
@@ -552,7 +560,12 @@ namespace Content.Client.Lobby.UI
 
             RefreshFlavorText();
             
-            RefreshVoiceTab(); // Corvax-TTS
+            _cfgManager.OnValueChanged(CorvaxVars.TTSEnabled, RefreshVoiceTab, true); // #Forge-Change
+
+            // #Forge-Change-Start
+            FilesTab.Orphan();
+            CTabContainer.AddTab(FilesTab, Loc.GetString("forge-character-files"));
+            // #Forge-Change-End
 
             #region Dummy
 
@@ -571,8 +584,19 @@ namespace Content.Client.Lobby.UI
 
             #endregion Left
 
-            ShowClothes.OnToggled += _ => { SetProfile(Profile, CharacterSlot); };
-            ShowLoadouts.OnToggled += _ => { SetProfile(Profile, CharacterSlot); };
+            // #Forge-Change-Start
+            ShowClothes.OnToggled += _ => RefreshPreview();
+            ShowLoadouts.OnToggled += _ => RefreshPreview();
+
+            void RefreshPreview()
+            {
+                UpdatePreviewButtons();
+                if (_terminalTheme)
+                    ReloadPreview();
+                else
+                    SetProfile(Profile, CharacterSlot);
+            }
+            // #Forge-Change-End
 
             SpeciesInfoButton.OnPressed += OnSpeciesInfoButtonPressed;
             UpdateSpeciesGuidebookIcon();
@@ -599,9 +623,8 @@ namespace Content.Client.Lobby.UI
                 if (_flavorText == null)
                     return;
 
-                CTabContainer.RemoveChild(_flavorText);
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
-                _flavorText.Dispose();
+                CTabContainer.RemoveTab(_flavorText); // #Forge-Change
                 _flavorText = null;
                 _flavorTextEdit?.Dispose();
                 _flavorTextEdit = null;
@@ -611,26 +634,37 @@ namespace Content.Client.Lobby.UI
         // Corvax-TTS-Start
         #region Voice
 
-        private void RefreshVoiceTab()
+        // #Forge-Change-Start
+        private void RefreshVoiceTab(bool enabled)
         {
-            if (!_cfgManager.GetCVar(CorvaxVars.TTSEnabled))
-                return;
+            if (enabled && _ttsTab == null)
+                CreateVoiceTab();
 
+            if (_ttsTab != null)
+            {
+                if (!enabled && _consoleRoster != null && CTabContainer.CurrentControl == _ttsTab)
+                    ChangeSection(Jobs);
+                CTabContainer.SetTabVisible(_ttsTab, enabled);
+                if (enabled)
+                    UpdateTTSVoicesControls();
+            }
+            UpdateVoiceTheme();
+        }
+
+        private void CreateVoiceTab()
+        {
             _ttsTab = new TTSTab
-                {
-                    HorizontalExpand = true,
-                    VerticalExpand = true
-                };
+            {
+                HorizontalExpand = true,
+                VerticalExpand = true
+            };
             CTabContainer.AddTab(_ttsTab, Loc.GetString("humanoid-profile-editor-voice-tab"));
-
-            CTabContainer.SetTabVisible(CTabContainer.ChildCount - 1, true);
-            _cfgManager.OnValueChanged(CorvaxVars.TTSEnabled, 
-                enabled => CTabContainer.SetTabVisible(CTabContainer.ChildCount - 1, enabled));
 
             _ttsTab.OnVoiceSelected += voiceId =>
             {
                 SetVoice(voiceId);
                 _ttsTab.SetSelectedVoice(voiceId);
+                UpdateVoiceShortcut();
             };
 
             _ttsTab.OnPreviewRequested += voiceId =>
@@ -645,8 +679,9 @@ namespace Content.Client.Lobby.UI
                 return;
 
             _ttsTab.UpdateControls(Profile, Profile.Sex);
-            _ttsTab.SetSelectedVoice(Profile.Voice);
+            UpdateVoiceShortcut();
         }
+        // #Forge-Change-End
 
         #endregion
         // Corvax-TTS-End
@@ -750,6 +785,8 @@ namespace Content.Client.Lobby.UI
                 antagContainer.AddChild(selector);
                 AntagList.AddChild(antagContainer);
             }
+
+            CTabContainer.SetTabVisible(Antags, AntagList.ChildCount > 0); // #Forge-Change
         }
 
         private void SetDirty()
@@ -769,6 +806,7 @@ namespace Content.Client.Lobby.UI
         /// <remarks>This is expensive so not recommended to run if you have a slider</remarks>
         private void ReloadPreview()
         {
+            var showingPortrait = NoteSprite.Entity?.Owner == PreviewDummy; // #Forge-Change
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
 
@@ -777,20 +815,10 @@ namespace Content.Client.Lobby.UI
 
             PreviewDummy = _controller.LoadProfileEntity(Profile, ShowClothes.Pressed, ShowLoadouts.Pressed);
             SpriteView.SetEntity(PreviewDummy);
-        }
-
-        /// Reloads the dummy entity's clothes for preview
-        private void ReloadClothes()
-        {
-            if (Profile == null)
-                return;
-
-            _controller.RemoveDummyClothes(PreviewDummy);
-            var job = _controller.GetPreferredJob(Profile);
-            if (ShowClothes.Pressed)
-                _controller.GiveDummyJobClothes(PreviewDummy, job, Profile);
-            if (ShowLoadouts.Pressed)
-                _controller.GiveDummyLoadout(PreviewDummy, job, Profile);
+            // #Forge-Change-Start
+            if (showingPortrait)
+                NoteSprite.SetEntity(PreviewDummy);
+            // #Forge-Change-End
         }
 
         /// Resets the profile to the defaults
@@ -804,6 +832,14 @@ namespace Content.Client.Lobby.UI
         /// Sets the editor to the specified profile with the specified slot
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
+            // #Forge-Change-Start
+            // Unselected items keep their edits only while working on the same character.
+            if (profile != Profile || slot != CharacterSlot)
+            {
+                foreach (var row in _loadoutPreferences)
+                    row.Preference = new(row.Loadout.ID);
+            }
+            // #Forge-Change-End
             Profile = profile?.Clone();
             CharacterSlot = slot;
             IsDirty = false;
@@ -830,13 +866,19 @@ namespace Content.Client.Lobby.UI
             UpdateCMarkingsFacialHair();
             UpdateHeightWidthSliders();
             UpdateWeight();
+            // #Forge-Change-Start
+            var previous = Profile;
             UpdateCharacterRequired();
-
             RefreshAntags();
-            RefreshJobs();
+
+            // UpdateCharacterRequired already built the rows. Validation can replace the profile.
+            if (!_terminalTheme || !ReferenceEquals(previous, Profile))
+                RefreshJobs();
+            else
+                UpdateConsoleRole();
+            // #Forge-Change-End
             RefreshSpecies();
             RefreshFlavorText();
-            ReloadPreview();
 
             if (Profile != null)
                 PreferenceUnavailableButton.SelectId((int) Profile.PreferenceUnavailable);
@@ -864,7 +906,7 @@ namespace Content.Client.Lobby.UI
 
         private void LoadoutsChanged(bool enabled)
         {
-            CTabContainer.SetTabVisible(4, enabled);
+            CTabContainer.SetTabVisible(LoadoutsTab, enabled); // #Forge-Change
             ShowLoadouts.Visible = enabled;
         }
 
@@ -894,8 +936,10 @@ namespace Content.Client.Lobby.UI
         {
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
-            _jobPriorities.Clear();
-            _rankSelectors.Clear(); // #Forge-Change
+            // #Forge-Change-Start
+            _jobRows.Clear();
+            _rankSelectors.Clear();
+            // #Forge-Change-End
             var firstCategory = true;
 
             // Get all displayed departments
@@ -939,11 +983,12 @@ namespace Content.Client.Lobby.UI
 
                     category.AddChild(new PanelContainer
                     {
-                        PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#464966") },
+                        PanelOverride = DepartmentHeading(), // #Forge-Change
                         Children =
                         {
                             new Label
                             {
+                                StyleClasses = { "TerminalDepartment" }, // #Forge-Change
                                 Text = Loc.GetString("humanoid-profile-editor-department-jobs-label",
                                     ("departmentName", departmentName)),
                                 Margin = new Thickness(5f, 0, 0, 0),
@@ -963,8 +1008,8 @@ namespace Content.Client.Lobby.UI
 
                 foreach (var job in jobs)
                 {
-                    var jobContainer = new BoxContainer { Orientation = LayoutOrientation.Horizontal, };
-                    var selector = new RequirementsSelector { Margin = new(3f, 3f, 3f, 0f) };
+                    // #Forge-Change
+                    var selector = new RequirementsSelector(_terminalTheme) { Margin = new(3f, 3f, 3f, 0f) };
 
                     var icon = new TextureRect
                     {
@@ -998,7 +1043,7 @@ namespace Content.Client.Lobby.UI
                         var selectedJobPrio = (JobPriority) selectedPrio;
                         Profile = Profile?.WithJobPriority(job.ID, selectedJobPrio);
 
-                        foreach (var (jobId, other) in _jobPriorities)
+                        foreach (var (jobId, other, _) in _jobRows) // #Forge-Change
                         {
                             // Sync other selectors with the same job in case of multiple department jobs
                             if (jobId == job.ID)
@@ -1020,7 +1065,16 @@ namespace Content.Client.Lobby.UI
 
                     var rankLabel = CreateRankOptions(job); // #Forge-Change
 
-                    _jobPriorities.Add((job.ID, selector));
+                    // #Forge-Change-Start
+                    _jobRows.Add(new(job.ID, selector, category));
+                    if (_terminalTheme && _terminalJobs != null)
+                    {
+                        ClipChoice(rankLabel, true);
+                        _terminalJobs.Add(category, selector, rankLabel, reason => DescribeJob(job, reason));
+                        continue;
+                    }
+                    var jobContainer = new WrapContainer();
+                    // #Forge-Change-End
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(rankLabel); // #Forge-Change
                     category.AddChild(jobContainer);
@@ -1028,148 +1082,21 @@ namespace Content.Client.Lobby.UI
             }
 
             UpdateJobPriorities();
-            UpdateRankSelectors(); // #Forge-Change
-        }
-
-        private void UpdateRoleRequirements()
-        {
-            JobList.RemoveAllChildren();
-            _jobCategories.Clear();
-            _jobPriorities.Clear();
-            var firstCategory = true;
-
-            var departments = _prototypeManager.EnumeratePrototypes<DepartmentPrototype>().ToArray();
-            Array.Sort(departments, DepartmentUIComparer.Instance);
-
-            var items = new[]
+            // #Forge-Change-Start
+            UpdateRankSelectors();
+            JobFilters.Visible = JobColumns.Visible = _terminalTheme;
+            if (_terminalTheme)
             {
-                ("humanoid-profile-editor-job-priority-never-button", (int) JobPriority.Never),
-                ("humanoid-profile-editor-job-priority-low-button", (int) JobPriority.Low),
-                ("humanoid-profile-editor-job-priority-medium-button", (int) JobPriority.Medium),
-                ("humanoid-profile-editor-job-priority-high-button", (int) JobPriority.High),
-            };
-
-            foreach (var department in departments)
-            {
-                var departmentName = Loc.GetString($"department-{department.ID}");
-
-                if (!_jobCategories.TryGetValue(department.ID, out var category))
-                {
-                    category = new BoxContainer
-                    {
-                        Orientation = LayoutOrientation.Vertical,
-                        Name = department.ID,
-                        ToolTip = Loc.GetString("humanoid-profile-editor-jobs-amount-in-department-tooltip",
-                            ("departmentName", departmentName))
-                    };
-
-                    if (firstCategory)
-                        firstCategory = false;
-                    else
-                    {
-                        category.AddChild(new Control
-                        {
-                            MinSize = new Vector2(0, 23),
-                        });
-                    }
-
-                    category.AddChild(new PanelContainer
-                    {
-                        PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#464966")},
-                        Children =
-                        {
-                            new Label
-                            {
-                                Text = Loc.GetString("humanoid-profile-editor-department-jobs-label",
-                                    ("departmentName", departmentName)),
-                                Margin = new Thickness(5f, 0, 0, 0)
-                            }
-                        }
-                    });
-
-                    _jobCategories[department.ID] = category;
-                    JobList.AddChild(category);
-                }
-
-                var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
-                    .Where(job => job.SetPreference && IsJobUnrestricted(job))
-                    .ToArray();
-                Array.Sort(jobs, JobUIComparer.Instance);
-
-                foreach (var job in jobs)
-                {
-                    var jobContainer = new BoxContainer()
-                    {
-                        Orientation = LayoutOrientation.Horizontal,
-                    };
-
-                    var selector = new RequirementsSelector { Margin = new Thickness(3f, 3f, 3f, 0f), };
-
-                    var icon = new TextureRect
-                    {
-                        TextureScale = new Vector2(2, 2),
-                        VerticalAlignment = VAlignment.Center
-                    };
-                    var jobIcon = _prototypeManager.Index(job.Icon);
-                    icon.Texture = jobIcon.Icon.Frame0();
-                    selector.Setup(items, job.LocalizedName, 200, job.LocalizedDescription, icon);
-
-                    if (!_requirements.CheckJobWhitelist(job, out var reason))
-                        selector.LockRequirements(reason);
-                    else if (!_characterRequirementsSystem.CheckRequirementsValid(
-                        job.Requirements ?? new(),
-                        job,
-                        Profile ?? HumanoidCharacterProfile.DefaultWithSpecies(),
-                        _requirements.GetRawPlayTimeTrackers(),
-                        _requirements.IsWhitelisted(),
-                        job,
-                        _entManager,
-                        _prototypeManager,
-                        _cfgManager,
-                        _sponsorMan, // Forge-Change
-                        out var reasons))
-                        selector.LockRequirements(_characterRequirementsSystem.GetRequirementsText(reasons));
-                    else
-                        selector.UnlockRequirements();
-
-                    category.AddChild(selector);
-                    _jobPriorities.Add((job.ID, selector));
-                    EnsureJobRequirementsValid(); // DeltaV
-
-                    selector.OnSelected += priority =>
-                    {
-                        foreach (var (jobId, other) in _jobPriorities)
-                        {
-                            // Sync other selectors with the same job in case of multiple department jobs
-                            if (jobId == job.ID)
-                                other.Select(other.Selected);
-                            else if ((JobPriority) other.Selected == JobPriority.High && (JobPriority) other.Selected == JobPriority.High)
-                            {
-                                // Lower any other high priorities to medium.
-                                other.Select((int) JobPriority.Medium);
-                                Profile = Profile?.WithJobPriority(jobId, JobPriority.Medium);
-                            }
-                        }
-
-                        Profile = Profile?.WithJobPriority(job.ID, (JobPriority) priority);
-                        ReloadPreview();
-                        SetDirty();
-                        SetProfile(Profile, CharacterSlot);
-                    };
-
-                    _jobPriorities.Add((job.ID, selector));
-                    category.AddChild(jobContainer);
-                }
+                ApplyJobPickerStyle();
+                _terminalJobs?.Refresh(Profile != null ? _controller.GetPreferredJob(Profile).ID : null);
             }
-
-            if (Profile is not null)
-                UpdateJobPriorities();
+            // #Forge-Change-End
         }
 
         /// DeltaV - Make sure that no invalid job priorities get through
         private void EnsureJobRequirementsValid()
         {
-            foreach (var (jobId, selector) in _jobPriorities)
+            foreach (var (jobId, selector, _) in _jobRows) // #Forge-Change
             {
                 var proto = _prototypeManager.Index<JobPrototype>(jobId);
                 if ((JobPriority) selector.Selected == JobPriority.Never
@@ -1298,6 +1225,7 @@ namespace Content.Client.Lobby.UI
                 }
             }
 
+            UpdateSkinToneRow(); // #Forge-Change
             SetDirty();
             ReloadProfilePreview();
         }
@@ -1312,6 +1240,7 @@ namespace Content.Client.Lobby.UI
             PreviewDummy = EntityUid.Invalid;
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
+            _cfgManager.UnsubValueChanged(CorvaxVars.TTSEnabled, RefreshVoiceTab); // #Forge-Change
             _gameTicker.JobRestrictionsUpdated -= RefreshJobs;
             // #Forge-Change: systems may already be shut down when the UI is disposed on client shutdown
             if (_entManager.EntitySysManager.TryGetEntitySystem<Content.Client._RMC14.Roles.Ranks.RankSystem>(out var rankSystem))
@@ -1343,6 +1272,10 @@ namespace Content.Client.Lobby.UI
             }
             UpdateGenderControls();
             Markings.SetSex(newSex);
+            // #Forge-Change-Start
+            if (_terminalTheme)
+                UpdateTTSVoicesControls();
+            // #Forge-Change-End
             ReloadProfilePreview();
             SetDirty();
         }
@@ -1394,14 +1327,21 @@ namespace Content.Client.Lobby.UI
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             UpdateSexControls(); // Update sex for new species
+            // #Forge-Change-Start
+            if (_terminalTheme && Profile != null)
+            {
+                var age = LimitAge(Profile.Age);
+                if (age != Profile.Age)
+                    SetAge(age);
+                UpdateAgeEdit();
+            }
+            // #Forge-Change-End
             UpdateCharacterRequired();
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();
             UpdateWeight();
             UpdateSpeciesGuidebookIcon();
             IsDirty = true;
-            ReloadProfilePreview();
-            ReloadClothes(); // Species may have job-specific gear, reload the clothes
         }
 
         private void SetName(string newName)
@@ -1468,6 +1408,7 @@ namespace Content.Client.Lobby.UI
         private void UpdateNameEdit()
         {
             NameEdit.Text = Profile?.Name ?? "";
+            _namePlate?.Refresh(); // #Forge-Change
         }
 
         private void UpdateCustomSpecieNameEdit()
@@ -1486,12 +1427,18 @@ namespace Content.Client.Lobby.UI
         private void UpdateAgeEdit()
         {
             AgeEdit.Text = Profile?.Age.ToString() ?? "";
+            UpdateAgeDrums(); // #Forge-Change
         }
 
         /// Updates selected job priorities to the profile's
         private void UpdateJobPriorities()
         {
-            foreach (var (jobId, prioritySelector) in _jobPriorities)
+            // #Forge-Change-Start
+            if (_terminalTheme && Profile != null)
+                UpdateConsoleRole();
+            // #Forge-Change-End
+
+            foreach (var (jobId, prioritySelector, _) in _jobRows) // #Forge-Change
             {
                 var priority = Profile?.JobPriorities.GetValueOrDefault(jobId, JobPriority.Never) ?? JobPriority.Never;
                 prioritySelector.Select((int) priority);
@@ -1524,6 +1471,7 @@ namespace Content.Client.Lobby.UI
                 SexButton.SelectId((int) Profile.Sex);
             else
                 SexButton.SelectId((int) sexes[0]);
+            UpdateSexSwitch(); // #Forge-Change
         }
 
         private void UpdateSkinColor()
@@ -1595,6 +1543,7 @@ namespace Content.Client.Lobby.UI
                         break;
                 }
             }
+            UpdateSkinToneRow(); // #Forge-Change
         }
 
         public void UpdateSpeciesGuidebookIcon()
@@ -1696,10 +1645,10 @@ namespace Content.Client.Lobby.UI
             WidthSlider.SetValueWithoutEvent(Profile?.Width ?? species.DefaultWidth);
 
             var height = MathF.Round(species.AverageHeight * HeightSlider.Value);
-            HeightLabel.Text = Loc.GetString("humanoid-profile-editor-height-label", ("height", (int) height));
+            HeightLabel.Text = ProfileText("height-label", ("height", (int) height)); // #Forge-Change
 
             var width = MathF.Round(species.AverageWidth * WidthSlider.Value);
-            WidthLabel.Text = Loc.GetString("humanoid-profile-editor-width-label", ("width", (int) width));
+            WidthLabel.Text = ProfileText("width-label", ("width", (int) width)); // #Forge-Change
 
             UpdateDimensions(SliderUpdate.Both);
         }
@@ -1741,11 +1690,12 @@ namespace Content.Client.Lobby.UI
             SetProfileWidth(widthValue);
 
             var height = MathF.Round(species.AverageHeight * HeightSlider.Value);
-            HeightLabel.Text = Loc.GetString("humanoid-profile-editor-height-label", ("height", (int) height));
+            HeightLabel.Text = ProfileText("height-label", ("height", (int) height)); // #Forge-Change
 
             var width = MathF.Round(species.AverageWidth * WidthSlider.Value);
-            WidthLabel.Text = Loc.GetString("humanoid-profile-editor-width-label", ("width", (int) width));
+            WidthLabel.Text = ProfileText("width-label", ("width", (int) width)); // #Forge-Change
 
+            UpdateDimensionDials(); // #Forge-Change
             UpdateWeight();
         }
 
@@ -1763,10 +1713,10 @@ namespace Content.Client.Lobby.UI
                 var density = fixture.Fixtures["fix1"].Density;
                 var avg = (Profile.Width + Profile.Height) / 2;
                 var weight = MathF.Round(MathF.PI * MathF.Pow(radius * avg, 2) * density);
-                WeightLabel.Text = Loc.GetString("humanoid-profile-editor-weight-label", ("weight", (int) weight));
+                WeightLabel.Text = ProfileText("weight-label", ("weight", (int) weight)); // #Forge-Change
             }
             else // Whelp, the fixture doesn't exist, guesstimate it instead
-                WeightLabel.Text = Loc.GetString("humanoid-profile-editor-weight-label", ("weight", (int) 71));
+                WeightLabel.Text = ProfileText("weight-label", ("weight", (int) 71)); // #Forge-Change
 
             SpriteView.InvalidateMeasure();
         }
@@ -1863,8 +1813,7 @@ namespace Content.Client.Lobby.UI
 
         private void RandomizeProfile()
         {
-            Profile = HumanoidCharacterProfile.Random();
-            SetProfile(Profile, CharacterSlot);
+            SetProfile(HumanoidCharacterProfile.Random(), CharacterSlot); // #Forge-Change
             SetDirty();
         }
 
@@ -1998,16 +1947,19 @@ namespace Content.Client.Lobby.UI
             }
 
             TraitPointsBar.Value = points;
-            TraitPointsLabel.Text = Loc.GetString("humanoid-profile-editor-traits-header",
-                ("points", points), ("traits", _traitCount),
-                ("maxTraits", _cfgManager.GetCVar(CCVars.GameTraitsMax)));
+            // #Forge-Change-Start
+            var limit = _cfgManager.GetCVar(CCVars.GameTraitsMax);
+            var header = _terminalTheme
+                ? limit == int.MaxValue ? "forge-profile-traits-unlimited" : "forge-profile-traits-header"
+                : "humanoid-profile-editor-traits-header";
+            TraitPointsLabel.Text = Loc.GetString(header,
+                ("points", points), ("traits", _traitCount), ("maxTraits", limit));
 
-            // Set the remove unusable button's label to have the correct amount of unusable traits
+            _unavailableTraits = _traitPreferences.Count(t => t.Preference && !t.Valid);
             TraitsRemoveUnusableButton.Text = Loc.GetString("humanoid-profile-editor-traits-remove-unusable-button",
-                ("count", _traits
-                    .Where(t => _traitPreferences
-                        .Where(tps => tps.Preference).Select(tps => tps.Trait).Contains(t.Key))
-                    .Count(t => !t.Value)));
+                ("count", _unavailableTraits));
+            UpdatePreferenceFilters();
+            // #Forge-Change-End
             AdminUIHelpers.RemoveConfirm(TraitsRemoveUnusableButton, _confirmationData);
 
             IsDirty = true;
@@ -2074,50 +2026,10 @@ namespace Content.Client.Lobby.UI
             }
 
 
-            var uncategorized = TraitsTabs.Contents.FirstOrDefault(c => c.Name == "Uncategorized");
-            if (uncategorized == null)
-            {
-                uncategorized = new BoxContainer
-                {
-                    Name = "Uncategorized",
-                    Orientation = LayoutOrientation.Vertical,
-                    HorizontalExpand = true,
-                    VerticalExpand = true,
-                    // I hate ScrollContainers
-                    Children =
-                    {
-                        new ScrollContainer
-                        {
-                            HScrollEnabled = false,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            Children =
-                            {
-                                new BoxContainer
-                                {
-                                    Orientation = LayoutOrientation.Vertical,
-                                    HorizontalExpand = true,
-                                    VerticalExpand = true,
-                                },
-                            },
-                        },
-                    },
-                };
-
-                TraitsTabs.AddTab(uncategorized, Loc.GetString("trait-category-Uncategorized"));
-            }
-
-            // Create a Dictionary/tree of categories and subcategories
-            var cats = CreateTree(_prototypeManager.EnumeratePrototypes<TraitCategoryPrototype>()
-                .Where(c => c.Root)
-                .OrderBy(c => Loc.GetString($"trait-category-{c.ID}"))
-                .ToList());
-            var categories = new Dictionary<string, object>();
-            foreach (var (key, value) in cats)
-                categories.Add(key, value);
-
-            // Create the UI elements for the category tree
-            CreateCategoryUI(categories, TraitsTabs);
+            // #Forge-Change-Start
+            _traitCategories.Ensure<TraitCategoryPrototype>(
+                "trait-category", category => category.Root, category => category.SubCategories);
+            // #Forge-Change-End
 
             // Fill categories with traits
             foreach (var (trait, usable) in _traits
@@ -2140,78 +2052,21 @@ namespace Content.Client.Lobby.UI
                 selector.ShowUnusable = showUnusable.Value;
                 AddSelector(selector);
 
-                // Look for an existing category tab
-                var match = FindCategory(trait.Category, TraitsTabs);
-
-                // If there is no category put it in Uncategorized (this shouldn't happen)
-                (match ?? uncategorized).Children.First().Children.First().AddChild(selector);
+                // #Forge-Change
+                _traitCategories.Add(trait.Category, selector);
             }
 
             // Hide any empty tabs
-            HideEmptyTabs(_prototypeManager.EnumeratePrototypes<TraitCategoryPrototype>().ToList());
+            _traitCategories.HideEmptyTabs(); // #Forge-Change
 
             UpdateTraitPreferences();
             return;
 
 
-            void CreateCategoryUI(Dictionary<string, object> tree, NeoTabContainer parent)
-            {
-                foreach (var (key, value) in tree)
-                {
-                    // If the category's container exists already, ignore it
-                    if (parent.Contents.Any(c => c.Name == key))
-                        continue;
-
-                    // If the value is a list of TraitPrototypes, create a final tab for them
-                    if (value is List<TraitPrototype>)
-                    {
-                        var category = new BoxContainer
-                        {
-                            Name = key,
-                            Orientation = LayoutOrientation.Vertical,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            Children =
-                            {
-                                new ScrollContainer
-                                {
-                                    HScrollEnabled = false,
-                                    HorizontalExpand = true,
-                                    VerticalExpand = true,
-                                    Children =
-                                    {
-                                        new BoxContainer
-                                        {
-                                            Orientation = LayoutOrientation.Vertical,
-                                            HorizontalExpand = true,
-                                            VerticalExpand = true,
-                                        },
-                                    },
-                                },
-                            },
-                        };
-
-                        parent.AddTab(category, Loc.GetString($"trait-category-{key}"));
-                    }
-                    // If the value is a dictionary, create a new tab for it and recursively call this function to fill it
-                    else
-                    {
-                        var category = new NeoTabContainer
-                        {
-                            Name = key,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            SeparatorMargin = new Thickness(0),
-                        };
-
-                        parent.AddTab(category, Loc.GetString($"trait-category-{key}"));
-                        CreateCategoryUI((Dictionary<string, object>) value, category);
-                    }
-                }
-            }
-
             void AddSelector(TraitPreferenceSelector selector)
             {
+                selector.ApplyLobbyTheme(_terminalTheme); // #Forge-Change
+                selector.HoverTarget.OnMouseEntered += _ => _note?.ShowTrait(selector); // #Forge-Change
                 _traitPreferences.Add(selector);
                 selector.PreferenceChanged += preference =>
                 {
@@ -2225,6 +2080,7 @@ namespace Content.Client.Lobby.UI
                     IsDirty = true;
                     UpdateTraitPreferences();
                     SetProfile(Profile, CharacterSlot);
+                    _note?.ShowTrait(selector); // #Forge-Change
                 };
             }
 
@@ -2238,49 +2094,6 @@ namespace Content.Client.Lobby.UI
         #endregion
 
         #region Functions
-
-        private Dictionary<string, object> CreateTree(List<TraitCategoryPrototype> cats)
-        {
-            var tree = new Dictionary<string, object>();
-            foreach (var category in cats)
-            {
-                // If the category is already in the tree, ignore it
-                if (tree.ContainsKey(category.ID))
-                    continue;
-
-                // Categories don't have a Parent field, so we need to instead check the SubCategories of every Category
-                var subCategories = category.SubCategories.Where(subCategory => !tree.ContainsKey(subCategory)).ToList();
-                // If there are no subcategories, add a loadout spot to the dictionary
-                if (subCategories.Count == 0)
-                {
-                    tree.Add(category.ID, new List<TraitPrototype>());
-                    continue;
-                }
-
-                // If there are subcategories, we need to add them to the dictionary as well
-                var subCategoryTree = CreateTree(subCategories.Select(c => _prototypeManager.Index(c)).ToList());
-                tree.Add(category.ID, subCategoryTree);
-            }
-
-            return tree;
-        }
-
-        private void HideEmptyTabs(List<TraitCategoryPrototype> cats)
-        {
-            foreach (var tab in cats.Select(category => FindCategory(category.ID, TraitsTabs)))
-            {
-                // If it's empty, hide it
-                if (tab != null)
-                    ((NeoTabContainer) tab.Parent!.Parent!.Parent!.Parent!).SetTabVisible(tab, tab.Children.First().Children.First().Children.Any());
-
-                // If it has a parent tab container, hide it if it's empty
-                if (tab?.Parent?.Parent is NeoTabContainer parent)
-                {
-                    var parentCats = parent.Contents.Select(c => _prototypeManager.Index<TraitCategoryPrototype>(c.Name!)).ToList();
-                    HideEmptyTabs(parentCats);
-                }
-            }
-        }
 
         private void TryRemoveUnusableTraits()
         {
@@ -2330,12 +2143,22 @@ namespace Content.Client.Lobby.UI
         {
             var points = _cfgManager.GetCVar(CCVars.GameLoadoutsPoints);
             LoadoutPointsBar.Value = points;
-            LoadoutPointsLabel.Text = Loc.GetString("humanoid-profile-editor-loadouts-points-label", ("points", points), ("max", points));
+            // #Forge-Change
+            LoadoutPointsLabel.Text = ProfileText("loadouts-points-label", ("points", points), ("max", points));
 
             foreach (var preferenceSelector in _loadoutPreferences)
             {
                 var loadoutId = preferenceSelector.Loadout.ID;
-                var loadoutPreference = Profile?.LoadoutPreferences.FirstOrDefault(l => l.LoadoutName == loadoutId) ?? preferenceSelector.Preference;
+                // #Forge-Change-Start
+                var loadoutPreference = Profile?.LoadoutPreferences.FirstOrDefault(l => l.LoadoutName == loadoutId);
+                if (loadoutPreference == null)
+                {
+                    // A selected item can disappear after a budget or availability check.
+                    if (preferenceSelector.Preference.Selected)
+                        preferenceSelector.Preference = new(loadoutId);
+                    continue;
+                }
+                // #Forge-Change-End
                 var preference = new LoadoutPreference(
                     loadoutPreference.LoadoutName,
                     loadoutPreference.CustomName,
@@ -2350,17 +2173,21 @@ namespace Content.Client.Lobby.UI
                 {
                     points -= preferenceSelector.Loadout.Cost;
                     LoadoutPointsBar.Value = points;
-                    LoadoutPointsLabel.Text = Loc.GetString("humanoid-profile-editor-loadouts-points-label", ("points", points), ("max", LoadoutPointsBar.MaxValue));
+                    // #Forge-Change-Start
+                    LoadoutPointsLabel.Text = ProfileText("loadouts-points-label",
+                        ("points", points), ("max", LoadoutPointsBar.MaxValue));
+                    // #Forge-Change-End
                 }
             }
 
-            // Set the remove unusable button's label to have the correct amount of unusable loadouts
+            // #Forge-Change-Start
+            _unavailableItems = _loadoutPreferences.Count(l => l.Preference.Selected && (!l.Valid || !l.Wearable));
             LoadoutsRemoveUnusableButton.Text = Loc.GetString("humanoid-profile-editor-loadouts-remove-unusable-button",
-                ("count", _loadouts
-                    .Where(l => _loadoutPreferences
-                        .Where(lps => lps.Preference.Selected).Select(lps => lps.Loadout).Contains(l.Key))
-                    .Count(l => !l.Value
-                        || !_loadoutPreferences.First(lps => lps.Loadout == l.Key).Wearable)));
+                ("count", _unavailableItems));
+            UpdatePreferenceFilters();
+            if (CTabContainer.CurrentControl == LoadoutsTab)
+                _note?.RefreshLoadout(_loadoutPreferences);
+            // #Forge-Change-End
             AdminUIHelpers.RemoveConfirm(LoadoutsRemoveUnusableButton, _confirmationData);
 
             IsDirty = true;
@@ -2375,7 +2202,8 @@ namespace Content.Client.Lobby.UI
 
             // Reset loadout points so you don't get -14 points or something for no reason
             var points = _cfgManager.GetCVar(CCVars.GameLoadoutsPoints);
-            LoadoutPointsLabel.Text = Loc.GetString("humanoid-profile-editor-loadouts-points-label", ("points", points), ("max", points));
+            // #Forge-Change
+            LoadoutPointsLabel.Text = ProfileText("loadouts-points-label", ("points", points), ("max", points));
             LoadoutPointsBar.MaxValue = points;
             LoadoutPointsBar.Value = points;
 
@@ -2437,50 +2265,10 @@ namespace Content.Client.Lobby.UI
             }
 
 
-            var uncategorized = LoadoutsTabs.Contents.FirstOrDefault(c => c.Name == "Uncategorized");
-            if (uncategorized == null)
-            {
-                uncategorized = new BoxContainer
-                {
-                    Name = "Uncategorized",
-                    Orientation = LayoutOrientation.Vertical,
-                    HorizontalExpand = true,
-                    VerticalExpand = true,
-                    // I hate ScrollContainers
-                    Children =
-                    {
-                        new ScrollContainer
-                        {
-                            HScrollEnabled = false,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            Children =
-                            {
-                                new BoxContainer
-                                {
-                                    Orientation = LayoutOrientation.Vertical,
-                                    HorizontalExpand = true,
-                                    VerticalExpand = true,
-                                },
-                            },
-                        },
-                    },
-                };
-
-                LoadoutsTabs.AddTab(uncategorized, Loc.GetString("loadout-category-Uncategorized"));
-            }
-
-            // Create a Dictionary/tree of categories and subcategories
-            var cats = CreateTree(_prototypeManager.EnumeratePrototypes<LoadoutCategoryPrototype>()
-                .Where(c => c.Root)
-                .OrderBy(c => Loc.GetString($"loadout-category-{c.ID}"))
-                .ToList());
-            var categories = new Dictionary<string, object>();
-            foreach (var (key, value) in cats)
-                categories.Add(key, value);
-
-            // Create the UI elements for the category tree
-            CreateCategoryUI(categories, LoadoutsTabs);
+            // #Forge-Change-Start
+            _loadoutCategories.Ensure<LoadoutCategoryPrototype>(
+                "loadout-category", category => category.Root, category => category.SubCategories);
+            // #Forge-Change-End
 
             // Fill categories with loadouts
             foreach (var (loadout, usable) in _loadouts
@@ -2492,8 +2280,7 @@ namespace Content.Client.Lobby.UI
                 if (_loadoutPreferences.Select(lps => lps.Loadout.ID).Contains(loadout.ID))
                 {
                     var first = _loadoutPreferences.First(lps => lps.Loadout.ID == loadout.ID);
-                    var prof = Profile?.LoadoutPreferences.FirstOrDefault(lp => lp.LoadoutName == loadout.ID);
-                    first.Preference = new(loadout.ID, prof?.CustomName, prof?.CustomDescription, prof?.CustomColorTint, prof?.CustomHeirloom);
+                    // #Forge-Change: UpdateLoadoutPreferences syncs selected items and keeps local drafts.
                     UpdateSelector(first, usable);
                     continue;
                 }
@@ -2506,18 +2293,15 @@ namespace Content.Client.Lobby.UI
                 UpdateSelector(selector, usable);
                 AddSelector(selector);
 
-                // Look for an existing category tab
-                var match = FindCategory(loadout.Category, LoadoutsTabs);
-
-                // If there is no category put it in Uncategorized (this shouldn't happen)
-                (match ?? uncategorized).Children.First().Children.First().AddChild(selector);
+                // #Forge-Change
+                _loadoutCategories.Add(loadout.Category, selector);
                 } catch (Exception e) {
                     Logger.ErrorS("character setup", $"failed to preview loadout {loadout.ID}: {e}");
                 }
             }
 
             // Hide any empty tabs
-            HideEmptyTabs(_prototypeManager.EnumeratePrototypes<LoadoutCategoryPrototype>().ToList());
+            _loadoutCategories.HideEmptyTabs(); // #Forge-Change
 
             UpdateLoadoutPreferences();
             return;
@@ -2554,160 +2338,50 @@ namespace Content.Client.Lobby.UI
                 }
             }
 
-            void CreateCategoryUI(Dictionary<string, object> tree, NeoTabContainer parent)
-            {
-                foreach (var (key, value) in tree)
-                {
-                    // If the category's container exists already, ignore it
-                    if (parent.Contents.Any(c => c.Name == key))
-                        continue;
-
-                    // If the value is a list of LoadoutPrototypes, create a final tab for them
-                    if (value is List<LoadoutPrototype>)
-                    {
-                        var category = new BoxContainer
-                        {
-                            Name = key,
-                            Orientation = LayoutOrientation.Vertical,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            Children =
-                            {
-                                new ScrollContainer
-                                {
-                                    HScrollEnabled = false,
-                                    HorizontalExpand = true,
-                                    VerticalExpand = true,
-                                    Children =
-                                    {
-                                        new BoxContainer
-                                        {
-                                            Orientation = LayoutOrientation.Vertical,
-                                            HorizontalExpand = true,
-                                            VerticalExpand = true,
-                                        },
-                                    },
-                                },
-                            },
-                        };
-
-                        parent.AddTab(category, Loc.GetString($"loadout-category-{key}"));
-                    }
-                    // If the value is a dictionary, create a new tab for it and recursively call this function to fill it
-                    else
-                    {
-                        var category = new NeoTabContainer
-                        {
-                            Name = key,
-                            HorizontalExpand = true,
-                            VerticalExpand = true,
-                            SeparatorMargin = new Thickness(0),
-                        };
-
-                        parent.AddTab(category, Loc.GetString($"loadout-category-{key}"));
-                        CreateCategoryUI((Dictionary<string, object>) value, category);
-                    }
-                }
-            }
-
             void AddSelector(LoadoutPreferenceSelector selector)
             {
+                selector.ApplyLobbyTheme(_terminalTheme); // #Forge-Change
+                selector.HoverTarget.OnMouseEntered += _ => _note?.ShowLoadout(selector); // #Forge-Change
                 _loadoutPreferences.Add(selector);
                 selector.PreferenceChanged += preference =>
                 {
-                    // Make sure they have enough loadout points
-                    var selected = preference.Selected
-                        ? CheckPoints(-selector.Loadout.Cost, preference.Selected)
-                        : CheckPoints(selector.Loadout.Cost, preference.Selected);
+                    // #Forge-Change-Start
+                    var wasSelected = Profile?.LoadoutPreferences
+                        .Any(l => l.LoadoutName == selector.Loadout.ID) == true;
+                    if (!wasSelected)
+                    {
+                        // Applying a draft does not buy the item. Editing a purchase costs no extra points.
+                        if (!preference.Selected)
+                        {
+                            _note?.ShowLoadout(selector);
+                            return;
+                        }
 
-                    // Update Preferences
+                        if (selector.Loadout.Cost > LoadoutPointsBar.Value)
+                        {
+                            preference.Selected = false;
+                            selector.Preference = preference;
+                            return;
+                        }
+                    }
+
                     Profile = Profile?.WithLoadoutPreference(
                         selector.Loadout.ID,
-                        selected,
+                        preference.Selected,
                         preference.CustomName,
                         preference.CustomDescription,
                         preference.CustomColorTint,
                         preference.CustomHeirloom);
-                    IsDirty = true;
-                    UpdateLoadoutPreferences();
                     SetProfile(Profile, CharacterSlot);
+                    _note?.ShowLoadout(selector);
+                    // #Forge-Change-End
                 };
-            }
-
-            bool CheckPoints(int points, bool preference)
-            {
-                var temp = LoadoutPointsBar.Value + points;
-                return preference ? !(temp < 0) : temp < 0;
             }
         }
 
         #endregion
 
         #region Functions
-
-        private Dictionary<string, object> CreateTree(List<LoadoutCategoryPrototype> cats)
-        {
-            var tree = new Dictionary<string, object>();
-            foreach (var category in cats)
-            {
-                // If the category is already in the tree, ignore it
-                if (tree.ContainsKey(category.ID))
-                    continue;
-
-                // Categories don't have a Parent field, so we need to instead check the SubCategories of every Category
-                var subCategories = category.SubCategories.Where(subCategory => !tree.ContainsKey(subCategory)).ToList();
-                // If there are no subcategories, add a loadout spot to the dictionary
-                if (subCategories.Count == 0)
-                {
-                    tree.Add(category.ID, new List<LoadoutPrototype>());
-                    continue;
-                }
-
-                // If there are subcategories, we need to add them to the dictionary as well
-                var subCategoryTree = CreateTree(subCategories.Select(c => _prototypeManager.Index(c)).ToList());
-                tree.Add(category.ID, subCategoryTree);
-            }
-
-            return tree;
-        }
-
-        private BoxContainer? FindCategory(string id, NeoTabContainer parent)
-        {
-            BoxContainer? match = null;
-            foreach (var child in parent.Contents)
-            {
-                if (string.IsNullOrEmpty(child.Name))
-                    continue;
-
-                if (child.Name == id)
-                    match = (BoxContainer?) child;
-            }
-
-            if (match != null)
-                return match;
-
-            foreach (var subcategory in parent.Contents.Where(c => c is NeoTabContainer).Cast<NeoTabContainer>())
-                match ??= FindCategory(id, subcategory);
-
-            return match;
-        }
-
-        private void HideEmptyTabs(List<LoadoutCategoryPrototype> cats)
-        {
-            foreach (var tab in cats.Select(category => FindCategory(category.ID, LoadoutsTabs)))
-            {
-                // If it's empty, hide it
-                if (tab != null)
-                    ((NeoTabContainer) tab.Parent!.Parent!.Parent!.Parent!).SetTabVisible(tab, tab.Children.First().Children.First().Children.Any());
-
-                // If it has a parent tab container, hide it if it's empty
-                if (tab?.Parent?.Parent is NeoTabContainer parent)
-                {
-                    var parentCats = parent.Contents.Select(c => _prototypeManager.Index<LoadoutCategoryPrototype>(c.Name!)).ToList();
-                    HideEmptyTabs(parentCats);
-                }
-            }
-        }
 
         private void TryRemoveUnusableLoadouts()
         {
@@ -2765,6 +2439,11 @@ namespace Content.Client.Lobby.UI
 
             RefreshJobs(); // #Forge-Change
             EnsureJobRequirementsValid(); // #Forge-Change
+
+            // #Forge-Change-Start
+            // Wearability checks need the new character's inventory even on the first visit to the editor.
+            ReloadPreview();
+            // #Forge-Change-End
             UpdateTraits(TraitsShowUnusableButton.Pressed);
             UpdateLoadouts(LoadoutsShowUnusableButton.Pressed);
         }

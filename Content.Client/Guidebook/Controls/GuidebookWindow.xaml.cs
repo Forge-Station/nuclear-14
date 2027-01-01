@@ -23,7 +23,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler
 
     private Dictionary<string, GuideEntry> _entries = new();
 
-    public ProtoId<GuideEntryPrototype> LastEntry;
+    public ProtoId<GuideEntryPrototype>? LastEntry; // #Forge-Change: a guide can close before any page is selected.
 
     public GuidebookWindow()
     {

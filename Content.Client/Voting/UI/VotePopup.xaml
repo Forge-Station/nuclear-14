@@ -1,6 +1,7 @@
 ﻿<Control xmlns="https://spacestation14.io" MinWidth="300">
     <PanelContainer StyleClasses="AngleRect" />
-    <BoxContainer Margin="4" Orientation="Vertical">
+    <!-- #Forge-Change -->
+    <BoxContainer Name="VoteBody" Margin="4" Orientation="Vertical">
         <Label Name="VoteCaller" />
         <Label Name="VoteTitle" />
 

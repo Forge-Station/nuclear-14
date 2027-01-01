@@ -11,6 +11,11 @@ using Content.Shared.Humanoid;
 using System.Text.RegularExpressions;
 using Content.Shared._NC.Sponsor;
 using Robust.Client.Player;
+// #Forge-Change-Start
+using System.Numerics;
+using Content.Client.UserInterface.Controls;
+using Robust.Shared.Localization;
+// #Forge-Change-End
 
 namespace Content.Client._NC.TTS;
 
@@ -20,6 +25,7 @@ public sealed partial class TTSTab : Control
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private ISharedSponsorManager _sponsorMng = default!;
+    [Dependency] private ILocalizationManager _loc = default!; // #Forge-Change
 
     public event Action<string>? OnVoiceSelected;
     public event Action<string>? OnPreviewRequested;
@@ -38,13 +44,108 @@ public sealed partial class TTSTab : Control
 
         LoadVoices();
         SearchEdit.OnTextChanged += OnSearchChanged;
+        // #Forge-Change-Start
+        VoiceCategory.OnItemSelected += args => SelectSource(args.Id);
+        PlaySelected.OnPressed += _ => PreviewSelected();
     }
+
+    internal string? SelectedName { get; private set; }
+
+    internal void PreviewSelected()
+    {
+        if (SelectedName != null && _selectedVoiceId != null)
+            OnPreviewRequested?.Invoke(_selectedVoiceId);
+    }
+
+    internal void ApplyLobbyTheme(bool enabled)
+    {
+        if (CurrentVoice.Visible == enabled)
+            return;
+
+        CurrentVoice.Visible = VoiceList.Visible = enabled;
+        CategoryPanel.Visible = VoicesGrid.Visible = !enabled;
+        SelectSource(0);
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        var wide = CurrentVoice.Visible && availableSize.X >= 550;
+        CategoryScroll.Visible = SourceDivider.Visible = wide;
+        VoiceCategory.Visible = CurrentVoice.Visible && !wide;
+        return base.MeasureOverride(availableSize);
+    }
+
+    private void SelectSource(int id)
+    {
+        VoiceCategory.SelectId(id);
+        VoiceScroll.VScroll = 0;
+        UpdateResults();
+    }
+
+    private void UpdateCurrentVoice()
+    {
+        if (!CurrentVoice.Visible)
+            return;
+
+        // The saved voice can fall outside the list after a change of sex.
+        TTSVoicePrototype? voice = null;
+        if (_selectedVoiceId != null)
+            _prototypeManager.TryIndex(_selectedVoiceId, out voice);
+        SelectedName = voice == null ? null : DisplayName(voice);
+        PlaySelected.Visible = voice != null;
+        VoiceName.ToolTip = VoiceName.Text = SelectedName == null
+            ? Loc.GetString("forge-terminal-choose-voice")
+            : Loc.GetString("forge-terminal-current-voice", ("voice", SelectedName));
+    }
+
+    private void AddSource(string title, List<TTSVoicePrototype> voices)
+    {
+        var id = VoiceCategory.ItemCount;
+        VoiceCategory.AddItem(title, id);
+        VoiceCategory.SetItemMetadata(id, voices);
+        var button = new ContainerButton { ToggleMode = true, StyleClasses = { "TerminalVoiceRow" } };
+        var row = new BoxContainer { SeparationOverride = 6 };
+        row.AddChild(new RichTextLabel { Text = title, HorizontalExpand = true });
+        row.AddChild(new Label { Text = voices.Count.ToString(), StyleClasses = { "TerminalCost" } });
+        button.AddChild(row);
+        button.OnPressed += _ => SelectSource(id);
+        SourceList.AddChild(button);
+    }
+
+    private ContainerButton VoiceEntry(string name)
+    {
+        var parts = CategoryRegex.Match(name);
+        var row = new BoxContainer { SeparationOverride = 8 };
+        row.AddChild(new RichTextLabel
+        {
+            Text = parts.Success ? parts.Groups[1].Value : name,
+            HorizontalExpand = true,
+            VerticalAlignment = VAlignment.Center,
+        });
+        if (VoiceCategory.SelectedId == 0)
+        {
+            row.AddChild(new RichTextLabel
+            {
+                Text = parts.Success ? parts.Groups[2].Value : string.Empty,
+                HorizontalExpand = true,
+                VerticalAlignment = VAlignment.Center,
+                StyleClasses = { "TerminalVoiceSource" },
+            });
+        }
+        var button = new ContainerButton { StyleClasses = { "TerminalVoiceRow" } };
+        button.AddChild(row);
+        return button;
+    }
+
+    private string DisplayName(TTSVoicePrototype voice) =>
+        _loc.TryGetString(voice.Name, out var display) ? display : voice.Name;
+    // #Forge-Change-End
 
     private void LoadVoices()
     {
         foreach (var voice in _allVoices)
         {
-            var name = Loc.GetString(voice.Name);
+            var name = DisplayName(voice); // #Forge-Change
             var category = Loc.GetString("humanoid-profile-editor-voice-other");
 
             var match = CategoryRegex.Match(name);
@@ -60,9 +161,17 @@ public sealed partial class TTSTab : Control
         }
 
         CategoriesContainer.RemoveAllChildren();
+        // #Forge-Change-Start
+        NeoTabContainer.ClearPicker(VoiceCategory);
+        SourceList.RemoveAllChildren();
+        CategoryScroll.VScroll = VoiceScroll.VScroll = 0;
+        AddSource(Loc.GetString("forge-terminal-all-voices"), _allVoices);
+        VoiceCategory.Select(0);
+        // #Forge-Change-End
 
         foreach (var category in _categorizedVoices.Keys.OrderBy(k => k))
         {
+            AddSource(category, _categorizedVoices[category]); // #Forge-Change
             var button = new Button
             {
                 Text = category,
@@ -84,19 +193,30 @@ public sealed partial class TTSTab : Control
 
     private void OnSearchChanged(LineEdit.LineEditEventArgs args)
     {
+        VoiceScroll.VScroll = 0; // #Forge-Change
         UpdateResults();
     }
 
     private void UpdateResults()
     {
+        // #Forge-Change-Start
+        var terminal = CurrentVoice.Visible;
+        UpdateCurrentVoice();
+        VoiceList.RemoveAllChildren();
+        for (var i = 0; i < SourceList.ChildCount; i++)
+            ((ContainerButton) SourceList.GetChild(i)).Pressed = i == VoiceCategory.SelectedId;
+        // #Forge-Change-End
         VoicesGrid.RemoveAllChildren();
         _filteredVoices.Clear();
 
         var searchText = SearchEdit.Text.ToLowerInvariant();
 
-        foreach (var voice in _allVoices)
+        // #Forge-Change-Start
+        var voices = VoiceCategory.SelectedMetadata as List<TTSVoicePrototype> ?? _allVoices;
+        foreach (var voice in voices)
         {
-            var name = Loc.GetString(voice.Name).ToLowerInvariant();
+            var name = DisplayName(voice).ToLowerInvariant();
+            // #Forge-Change-End
 
             if (string.IsNullOrEmpty(searchText) ||
                 name.Contains(searchText) ||
@@ -108,7 +228,7 @@ public sealed partial class TTSTab : Control
 
         foreach (var voice in _filteredVoices)
         {
-            var displayName = Loc.GetString(voice.Name);
+            var displayName = DisplayName(voice); // #Forge-Change
             var canSelectVoice = CanUseVoice(voice);
 
             var voiceContainer = new BoxContainer
@@ -118,19 +238,23 @@ public sealed partial class TTSTab : Control
                 VerticalAlignment = VAlignment.Center
             };
 
-            var selectButton = new Button
+            // #Forge-Change-Start
+            var selectButton = terminal ? VoiceEntry(displayName) : new Button
             {
                 Text = displayName,
-                ToolTip = canSelectVoice ? voice.ID : Loc.GetString("humanoid-profile-editor-voice-tooltip-sponsoronly"),
-                HorizontalExpand = true,
-                Disabled = !canSelectVoice,
                 StyleClasses = { StyleNano.ButtonOpenRight }
             };
+            selectButton.HorizontalExpand = true;
+            selectButton.Disabled = !canSelectVoice;
+            if (terminal && !canSelectVoice)
+                selectButton.Modulate = Color.FromHex("#889687");
+            selectButton.ToolTip = canSelectVoice
+                ? terminal ? null : voice.ID
+                : Loc.GetString("humanoid-profile-editor-voice-tooltip-sponsoronly");
 
             if (voice.ID == _selectedVoiceId)
-            {
-                selectButton.AddStyleClass(StyleBase.ButtonCaution);
-            }
+                selectButton.AddStyleClass(terminal ? "TerminalVoiceSelected" : StyleBase.ButtonCaution);
+            // #Forge-Change-End
 
             selectButton.OnPressed += _ =>
             {
@@ -156,7 +280,12 @@ public sealed partial class TTSTab : Control
             voiceContainer.AddChild(selectButton);
             voiceContainer.AddChild(previewButton);
 
-            VoicesGrid.AddChild(voiceContainer);
+            // #Forge-Change-Start
+            if (terminal)
+                VoiceList.AddChild(voiceContainer);
+            else
+                VoicesGrid.AddChild(voiceContainer);
+            // #Forge-Change-End
         }
 
         ResultsLabel.Text = Loc.GetString("humanoid-profile-editor-voice-match",
@@ -185,7 +314,7 @@ public sealed partial class TTSTab : Control
         _allVoices = _prototypeManager
             .EnumeratePrototypes<TTSVoicePrototype>()
             .Where(o => o.RoundStart && HumanoidCharacterProfile.CanHaveVoice(o, sex))
-            .OrderBy(o => Loc.GetString(o.Name))
+            .OrderBy(DisplayName) // #Forge-Change
             .ToList();
 
         _categorizedVoices.Clear();

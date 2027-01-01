@@ -2,19 +2,29 @@
     xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
-    <BoxContainer Name="VBox" Orientation="Vertical">
-        <controls:NanoHeading Name="Header" Text="{Loc 'lobby-character-preview-panel-header'}">
-
-        </controls:NanoHeading>
-        <BoxContainer Name="Loaded" Orientation="Vertical" Visible="False">
-            <Label Name="Summary" HorizontalAlignment="Center" Margin="3 3"/>
-            <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center">
-
+    <!-- #Forge-Change-Start -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <controls:NanoHeading Name="ClassicHeading" Text="{Loc 'lobby-character-preview-panel-header'}" />
+        <Label Name="TerminalHeading" Visible="False" Text="{Loc 'lobby-character-preview-panel-header'}"
+               StyleClasses="TerminalHeading" />
+        <PanelContainer Name="TerminalDisplay" Visible="False" StyleClasses="TerminalScreen">
+            <BoxContainer Name="TerminalProfile" Orientation="Vertical" SeparationOverride="2">
+                <Label Name="Details" Align="Center" ClipText="True" StyleClasses="TerminalDetails" />
             </BoxContainer>
-            <controls:VSpacer/>
-            <Button Name="CharacterSetup" Text="{Loc 'lobby-character-preview-panel-character-setup-button'}"
-                HorizontalAlignment="Center" Margin="0 5 0 0"/>
+        </PanelContainer>
+        <BoxContainer Name="TerminalEdit" Visible="False" HorizontalAlignment="Center" />
+        <BoxContainer Name="Loaded" Visible="False" SeparationOverride="12">
+            <Control VerticalAlignment="Center">
+                <BoxContainer Name="ViewBox" VerticalAlignment="Center" />
+            </Control>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True"
+                          VerticalAlignment="Center" SeparationOverride="8">
+                <RichTextLabel Name="Summary" />
+                <Button Name="CharacterSetup" Text="{Loc 'lobby-character-preview-panel-character-setup-button'}"
+                        HorizontalAlignment="Left" StyleClasses="TerminalAction" />
+            </BoxContainer>
         </BoxContainer>
-        <Label Name="Unloaded" Text="{Loc 'lobby-character-preview-panel-unloaded-preferences-label'}"/>
+        <RichTextLabel Name="Unloaded" />
     </BoxContainer>
+    <!-- #Forge-Change-End -->
 </Control>

@@ -7,7 +7,7 @@ public sealed class EyeColorPicker : Control
 {
     public event Action<Color>? OnEyeColorPicked;
 
-    private readonly ColorSelectorSliders _colorSelectors;
+    private readonly ProfileColorPicker _colorSelectors; // #Forge-Change
 
     private Color _lastColor;
 
@@ -26,7 +26,8 @@ public sealed class EyeColorPicker : Control
         };
         AddChild(vBox);
 
-        vBox.AddChild(_colorSelectors = new ColorSelectorSliders());
+        // #Forge-Change
+        vBox.AddChild(_colorSelectors = new ProfileColorPicker { Samples = ProfileColorPicker.Palette.Eyes });
 
         _colorSelectors.OnColorChanged += ColorValueChanged;
     }

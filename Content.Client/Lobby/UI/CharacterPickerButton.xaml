@@ -8,5 +8,19 @@
         <Button Name="DeleteButton" Text="{Loc 'character-setup-gui-character-picker-button-delete-button'}"/>
         <Button Name="ConfirmDeleteButton" Text="{Loc 'character-setup-gui-character-picker-button-confirm-delete-button'}"
             Visible="False" ModulateSelfOverride="{x:Static style:StyleNano.ButtonColorDangerDefault}"/>
+        <!-- #Forge-Change-Start -->
+        <WrapContainer Name="TerminalRow" HorizontalExpand="True" Visible="False"
+                       SeparationOverride="0" CrossSeparationOverride="0">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center"
+                          SeparationOverride="0">
+                <RichTextLabel Name="RosterName" StyleClasses="TerminalRosterName" />
+                <RichTextLabel Name="RosterRole" StyleClasses="TerminalRosterRole" />
+            </BoxContainer>
+            <BoxContainer Name="DeleteActions" HorizontalAlignment="Right" SeparationOverride="5">
+                <Button Name="CancelDelete" Text="{Loc 'forge-roster-cancel'}" Visible="False"
+                        VerticalAlignment="Center" />
+            </BoxContainer>
+        </WrapContainer>
+        <!-- #Forge-Change-End -->
     </BoxContainer>
 </ContainerButton>

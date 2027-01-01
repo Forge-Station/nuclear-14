@@ -30,6 +30,21 @@ public partial class ChatBox : UIWidget
 
     public bool Main { get; set; }
 
+    // #Forge-Change-Start
+    private Func<ChatMessage, Color>? _messageColor;
+
+    internal void SetChannelPalette(Func<ChatMessage, Color>? messageColor)
+    {
+        if (ReferenceEquals(_messageColor, messageColor))
+            return;
+
+        _messageColor = messageColor;
+        ChatInput.ChannelSelector.Monochrome = messageColor is not null;
+        _controller.UpdateSelectedChannel(this);
+        Repopulate();
+    }
+    // #Forge-Change-End
+
     public ChatSelectChannel SelectedChannel => ChatInput.ChannelSelector.SelectedChannel;
    
     private int _chatStackAmount = 0;
@@ -88,7 +103,8 @@ public partial class ChatBox : UIWidget
 
         msg.Read = true;
 
-        var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
+        // #Forge-Change: resolve the display colour without changing the shared chat history.
+        var color = _messageColor?.Invoke(msg) ?? msg.MessageColorOverride ?? msg.Channel.TextColor();
 
        
         if (msg.IgnoreChatStack)
@@ -98,7 +114,10 @@ public partial class ChatBox : UIWidget
             return;
         }
 
-        int index = _chatStackList.FindIndex(data => data.WrappedMessage == msg.WrappedMessage && !data.IgnoresChatstack);
+        // #Forge-Change-Start
+        var index = _chatStackList.FindIndex(data => !data.IgnoresChatstack &&
+            data.WrappedMessage == msg.WrappedMessage && (_messageColor is null || data.ColorOverride == color));
+        // #Forge-Change-End
 
         if (index == -1) // this also handles chatstack being disabled, since FindIndex won't find anything in an empty array
         {
@@ -160,12 +179,7 @@ public partial class ChatBox : UIWidget
 
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
-        Contents.Clear();
-
-        foreach (var message in _controller.History)
-        {
-            OnMessageAdded(message.Item2);
-        }
+        Repopulate(); // #Forge-Change: reset the repeat stack together with the visible lines.
 
         if (active)
         {

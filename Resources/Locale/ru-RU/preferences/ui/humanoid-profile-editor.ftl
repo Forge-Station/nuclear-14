@@ -31,8 +31,10 @@ humanoid-profile-editor-reset-button = Сбросить
 humanoid-profile-editor-spawn-priority-label = Приоритет спавна:
 humanoid-profile-editor-eyes-label = Цвет глаз:
 humanoid-profile-editor-jobs-tab = Должности
-humanoid-profile-editor-preference-unavailable-stay-in-lobby-button = Остаться в лобби, если должность недоступна.
-humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button = Получить должность "{ $overflowJob }", если должность недоступна.
+# Forge-Change-Start
+humanoid-profile-editor-preference-unavailable-stay-in-lobby-button = Если нет мест, остаться в лобби
+humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button = Если нет мест, выбрать «{ $overflowJob }»
+# Forge-Change-End
 humanoid-profile-editor-preference-jumpsuit = Комбинезон
 humanoid-profile-editor-preference-jumpskirt = Юбка-комбинезон
 humanoid-profile-editor-preference-backpack = Рюкзак
@@ -71,7 +73,8 @@ humanoid-profile-editor-traits-show-unusable-button-tooltip =
     При включении этой опции будут показаны черты, которые ваш текущий персонаж не может использовать, выделенные красным цветом.
     Вы по-прежнему не сможете использовать недопустимые черты, пока настройки вашего персонажа не будут соответствовать требованиям.
     Это может быть полезно, если есть ошибка, скрывающая черты, которые вы на самом деле можете использовать, или если вы хотите увидеть черты других видов.
-humanoid-profile-editor-traits-remove-unusable-button = Удалить {$count} недоступные черты
+# Forge-Change
+humanoid-profile-editor-traits-remove-unusable-button = Убрать недоступные ({ $count })
 humanoid-profile-editor-traits-remove-unusable-button-tooltip =
     Если вы нажмете эту кнопку, все черты, которые ваша текущая настройка персонажа не может использовать, будут удалены.
     Вам будет предложено подтвердить удаление черт перед их удалением.
@@ -97,10 +100,19 @@ humanoid-profile-editor-loadouts-show-unusable-button-tooltip =
     Если эта функция включена, снаряжение, которое не подходит для текущей конфигурации вашего персонажа, будет выделено красным цветом.
     Вы по-прежнему не сможете использовать недоступное снаряжение, пока конфигурация вашего персонажа не будет соответствовать требованиям.
     Эта опция может быть полезна, если вы часто переключаетесь между несколькими профессиями и не хотите каждый раз заново выбирать снаряжение.
-humanoid-profile-editor-loadouts-remove-unusable-button = Удалить {$count ->
-    [1] {$count} недоступное
-    *[other] {$count} недоступное
-}
+# Forge-Change
+humanoid-profile-editor-loadouts-remove-unusable-button = Убрать недоступное ({ $count })
 humanoid-profile-editor-loadouts-remove-unusable-button-tooltip =
     Если вы нажмете на эту кнопку, все предметы, которые не могут быть использованы в текущей настройке персонажа, будут удалены.
     Перед удалением предметов вам будет предложено подтвердить их удаление.
+# Forge-Change-Start
+humanoid-profile-editor-loadouts-customize = Настроить
+humanoid-profile-editor-loadouts-customize-name = Название
+humanoid-profile-editor-loadouts-customize-description = Описание
+humanoid-profile-editor-loadouts-customize-color = Оттенок
+humanoid-profile-editor-loadouts-customize-save = Сохранить
+humanoid-profile-editor-loadouts-guidebook-button-tooltip = Подробнее в руководстве
+humanoid-profile-editor-loadouts-heirloom = Реликвия
+humanoid-profile-editor-loadouts-heirloom-tooltip =
+    При появлении персонажа один из отмеченных предметов случайным образом станет его реликвией.
+# Forge-Change-End

@@ -18,8 +18,7 @@ namespace Content.Client.UserInterface.Controls;
 [GenerateTypedNameReferences]
 public sealed partial class NeoTabContainer : BoxContainer
 {
-    private readonly Dictionary<Control, BaseButton> _tabs = new();
-    private readonly List<Control> _controls = new();
+    private readonly Dictionary<Control, Button> _tabs = new(); // #Forge-Change
     private readonly ButtonGroup _tabGroup = new(false);
 
     /// All children within the <see cref="ContentContainer"/>
@@ -27,47 +26,28 @@ public sealed partial class NeoTabContainer : BoxContainer
     /// All children within the <see cref="ContentContainer"/> that are visible
     public List<Control> VisibleContents => Contents.Where(c => c == CurrentControl).ToList();
 
-    /// All children within the <see cref="TabContainer"/>
+    // #Forge-Change-Start
+    /// All tab buttons in registration order.
     public OrderedChildCollection Tabs => TabContainer.Children;
-    /// All children within the <see cref="TabContainer"/> that are visible
+    /// All visible tab buttons in registration order.
     public List<Control> VisibleTabs => Tabs.Where(c => c.Visible).ToList();
+    // #Forge-Change-End
 
     public Control? CurrentControl { get; private set; }
-    public int? CurrentTab => _controls.FirstOrDefault(control => control == CurrentControl) switch
-    {
-        { } control => _controls.IndexOf(control),
-        _ => null,
-    };
+    // #Forge-Change-Start
+    public int? CurrentTab => CurrentControl?.GetPositionInParent();
 
+    internal Control? PageAt(int index) => index >= 0 && index < ContentContainer.ChildCount ? Contents[index] : null;
+    // #Forge-Change-End
 
     /// <inheritdoc cref="NeoTabContainer"/>
     public NeoTabContainer()
     {
         RobustXamlLoader.Load(this);
 
+        TabPicker.OnItemSelected += args => SelectTab(Contents[args.Id]); // #Forge-Change
         LayoutChanged(TabLocation);
         ScrollingChanged(HScrollEnabled, VScrollEnabled);
-    }
-
-    protected override void ChildRemoved(Control child)
-    {
-        if (_tabs.Remove(child, out var button))
-            button.Dispose();
-
-        // Set the current tab to a different control
-        if (CurrentControl == child)
-        {
-            var previous = _controls.IndexOf(child) - 1;
-
-            if (previous > -1)
-                SelectTab(_controls[previous]);
-            else
-                CurrentControl = null;
-        }
-
-        _controls.Remove(child);
-        base.ChildRemoved(child);
-        UpdateTabMerging();
     }
 
     // A fun display of every location for the tabs if you want it
@@ -108,6 +88,7 @@ public sealed partial class NeoTabContainer : BoxContainer
         var button = new Button
         {
             Group = _tabGroup,
+            StyleClasses = { "TerminalTab" }, // #Forge-Change
             MinHeight = 32,
             MaxHeight = 32,
             HorizontalExpand = true,
@@ -118,8 +99,7 @@ public sealed partial class NeoTabContainer : BoxContainer
 
         TabContainer.AddChild(button);
         ContentContainer.AddChild(control);
-        _controls.Add(control);
-        _tabs.Add(control, button);
+        _tabs.Add(control, button); // #Forge-Change: ContentContainer owns the page order.
 
         // Show it if it has content
         if (ContentContainer.ChildCount > 1)
@@ -130,7 +110,7 @@ public sealed partial class NeoTabContainer : BoxContainer
 
         if (updateTabMerging)
             UpdateTabMerging();
-        return ChildCount - 1;
+        return ContentContainer.ChildCount - 1; // #Forge-Change
     }
 
     /// <summary>
@@ -139,15 +119,10 @@ public sealed partial class NeoTabContainer : BoxContainer
     /// <param name="index">The index of the tab to remove</param>
     /// <param name="updateTabMerging">Whether the tabs should fix their styling automatically. Useful if you're doing tons of updates at once</param>
     /// <returns>True if the tab was removed, false otherwise</returns>
-    public bool RemoveTab(int index, bool updateTabMerging = true)
-    {
-        if (index < 0 || index >= _controls.Count)
-            return false;
-
-        var control = _controls[index];
-        RemoveTab(control, updateTabMerging);
-        return true;
-    }
+    // #Forge-Change-Start
+    public bool RemoveTab(int index, bool updateTabMerging = true) =>
+        PageAt(index) is { } page && RemoveTab(page, updateTabMerging);
+    // #Forge-Change-End
 
     /// <summary>
     ///     Removes/Disposes the tab associated with the given control
@@ -160,6 +135,11 @@ public sealed partial class NeoTabContainer : BoxContainer
         if (!_tabs.TryGetValue(control, out var button))
             return false;
 
+        // #Forge-Change-Start
+        if (control == CurrentControl)
+            SetTabVisible(control, false);
+        _tabs.Remove(control);
+        // #Forge-Change-End
         button.Dispose();
         control.Dispose();
         if (updateTabMerging)
@@ -171,11 +151,10 @@ public sealed partial class NeoTabContainer : BoxContainer
     /// Sets the title of the tab associated with the given index
     public void SetTabTitle(int index, string title)
     {
-        if (index < 0 || index >= _controls.Count)
-            return;
-
-        var control = _controls[index];
-        SetTabTitle(control, title);
+        // #Forge-Change-Start
+        if (PageAt(index) is { } page)
+            SetTabTitle(page, title);
+        // #Forge-Change-End
     }
 
     /// Sets the title of the tab associated with the given control
@@ -184,18 +163,17 @@ public sealed partial class NeoTabContainer : BoxContainer
         if (!_tabs.TryGetValue(control, out var button))
             return;
 
-        if (button is Button b)
-            b.Text = title;
+        button.Text = title; // #Forge-Change
+        InvalidatePickers(); // #Forge-Change
     }
 
     /// Shows or hides the tab associated with the given index
     public void SetTabVisible(int index, bool visible)
     {
-        if (index < 0 || index >= _controls.Count)
-            return;
-
-        var control = _controls[index];
-        SetTabVisible(control, visible);
+        // #Forge-Change-Start
+        if (PageAt(index) is { } page)
+            SetTabVisible(page, visible);
+        // #Forge-Change-End
     }
 
     /// Shows or hides the tab associated with the given control
@@ -204,13 +182,33 @@ public sealed partial class NeoTabContainer : BoxContainer
         if (!_tabs.TryGetValue(control, out var button))
             return;
 
+        // #Forge-Change-Start
+        if (button.Visible == visible)
+            return;
+
         button.Visible = visible;
+        if (!visible && CurrentControl == control)
+        {
+            control.Visible = false;
+            CurrentControl = null;
+        }
+
+        if (CurrentControl == null && Contents.FirstOrDefault(HasTab) is { } first)
+            SelectTab(first);
+        // #Forge-Change-End
         UpdateTabMerging();
     }
 
     /// Selects the tab associated with the control
     public void SelectTab(Control control)
     {
+        // #Forge-Change-Start
+        if (CurrentControl != control && _scrollList)
+        {
+            ContentScrollContainer.VScroll = 0;
+            InvalidateMeasure();
+        }
+        // #Forge-Change-End
         if (CurrentControl != null)
             CurrentControl.Visible = false;
 
@@ -218,11 +216,17 @@ public sealed partial class NeoTabContainer : BoxContainer
         button.Pressed = true;
         control.Visible = true;
         CurrentControl = control;
+        // #Forge-Change-Start
+        if (TabPicker.Visible)
+            TabPicker.TrySelectId(control.GetPositionInParent());
+        _refreshNavigation?.Invoke();
+        // #Forge-Change-End
     }
 
     /// Sets the style of every visible tab's Button to be Open to Right, Both, or Left depending on position
     public void UpdateTabMerging()
     {
+        InvalidatePickers(); // #Forge-Change
         var visibleTabs = VisibleTabs;
 
         if (visibleTabs.Count == 0)

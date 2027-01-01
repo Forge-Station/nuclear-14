@@ -15,17 +15,19 @@
                 <Control MinSize="4 0" />
                 <OptionButton Name="UIScaleOption" />
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal">
+            <!-- #Forge-Change-Start -->
+            <WrapContainer>
                 <CheckBox Name="ViewportStretchCheckBox" Text="{Loc 'ui-options-vp-stretch'}" />
-                <BoxContainer Name="ViewportScaleBox" Orientation="Horizontal">
+                <WrapContainer Name="ViewportScaleBox">
                     <Label Name="ViewportScaleText" Margin="8 0" />
                     <Slider Name="ViewportScaleSlider"
                             MinValue="1"
                             MaxValue="5"
                             Rounded="True"
                             MinWidth="200" />
-                </BoxContainer>
-            </BoxContainer>
+                </WrapContainer>
+            </WrapContainer>
+            <!-- #Forge-Change-End -->
             <BoxContainer Orientation="Horizontal">
                 <Label Name="ViewportWidthSliderDisplay" />
                 <Control MinSize="4 0" />

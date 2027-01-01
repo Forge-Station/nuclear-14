@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Forge.Lobby.UI; // #Forge-Change
 using Content.Client.CrewManifest;
 using Content.Client.GameTicking.Managers;
 using Content.Client.Lobby;
@@ -23,7 +24,7 @@ using Content.Shared._NC.Sponsor; // Forge-Change
 
 namespace Content.Client.LateJoin
 {
-    public sealed partial class LateJoinGui : DefaultWindow
+    public sealed partial class LateJoinGui : ScreenBoundWindow // #Forge-Change
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IClientConsoleHost _consoleHost = default!;
