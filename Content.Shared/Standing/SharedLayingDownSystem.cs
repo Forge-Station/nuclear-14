@@ -109,13 +109,22 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
 
     private void OnStandingUpDoAfter(EntityUid uid, StandingStateComponent component, StandingUpDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled
-            || HasComp<KnockedDownComponent>(uid)
-            || _mobState.IsIncapacitated(uid)
-            || !_standing.Stand(uid))
-            component.CurrentState = StandingState.Lying;
+        // #Forge-Change-Start: Only Stand can restore the upright pose and collision masks.
+        if (component.CurrentState != StandingState.GettingUp)
+            return;
 
-        component.CurrentState = StandingState.Standing;
+        // Stand may unbuckle the mob before raising StandAttemptEvent.
+        var knockedDown = TryComp<KnockedDownComponent>(uid, out var knockdown)
+            && knockdown.LifeStage <= ComponentLifeStage.Running;
+        if (!args.Handled && !args.Cancelled && !knockedDown && !_mobState.IsIncapacitated(uid))
+            _standing.Stand(uid, component);
+
+        if (component.CurrentState == StandingState.GettingUp)
+        {
+            component.CurrentState = StandingState.Lying;
+            Dirty(uid, component);
+        }
+        // #Forge-Change-End
     }
 
     private void OnRefreshMovementSpeed(EntityUid uid, LayingDownComponent component, RefreshMovementSpeedModifiersEvent args)
@@ -156,10 +165,16 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
             RequireCanInteract = false
         };
 
-        if (!_doAfter.TryStartDoAfter(args))
-            return false;
-
+        // #Forge-Change-Start: Instant do-afters can finish inside TryStartDoAfter.
         standingState.CurrentState = StandingState.GettingUp;
+        if (!_doAfter.TryStartDoAfter(args))
+        {
+            standingState.CurrentState = StandingState.Lying;
+            return false;
+        }
+
+        Dirty(uid, standingState);
+        // #Forge-Change-End
         layingDown.IsCrawlingUnder = false;
         return true;
     }

@@ -360,7 +360,8 @@ public partial class SharedBodySystem
         if (!Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false))
             return;
 
-        if (legEnt.Comp.PartType == BodyPartType.Leg)
+        // #Forge-Change: Restoring containers on PVS entry can also reattach disabled legs.
+        if (legEnt.Comp.PartType == BodyPartType.Leg && !_timing.ApplyingState)
         {
             bodyEnt.Comp.LegEntities.Add(legEnt);
             UpdateMovementSpeed(bodyEnt);
@@ -373,7 +374,8 @@ public partial class SharedBodySystem
         if (!Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false))
             return;
 
-        if (legEnt.Comp.PartType == BodyPartType.Leg)
+        // #Forge-Change: Leaving PVS can temporarily detach healthy legs on the client.
+        if (legEnt.Comp.PartType == BodyPartType.Leg && !_timing.ApplyingState)
         {
             bodyEnt.Comp.LegEntities.Remove(legEnt);
             UpdateMovementSpeed(bodyEnt);
