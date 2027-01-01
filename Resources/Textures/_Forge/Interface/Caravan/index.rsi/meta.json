@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original art for the Nuclear14 Caravan deck editor and score marker",
+  "size": { "x": 46, "y": 65 },
+  "states": [
+    { "name": "paper" },
+    { "name": "leather" },
+    { "name": "cap" }
+  ]
+}

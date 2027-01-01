@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original art for the Nuclear14 Caravan controls",
+  "size": { "x": 248, "y": 620 },
+  "states": [
+    { "name": "rail" },
+    { "name": "ledger" },
+    { "name": "register" }
+  ]
+}

@@ -683,6 +683,10 @@
     price: 15
   - proto: Handcuffs
     price: 20
+  # Forge-Add-Start
+  - proto: N14CaravanKit
+    price: 20
+  # Forge-Add-End
   - proto: N14FoodBloatflyAcidSac
     price: 25
   - proto: N14FoodFireantNectar

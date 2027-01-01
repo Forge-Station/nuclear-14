@@ -1,0 +1,13 @@
+- type: soundCollection
+  id: N14CaravanTake
+  files:
+  - /Audio/_Forge/Effects/Caravan/take1.ogg
+  - /Audio/_Forge/Effects/Caravan/take2.ogg
+  - /Audio/_Forge/Effects/Caravan/take3.ogg
+
+- type: soundCollection
+  id: N14CaravanPlace
+  files:
+  - /Audio/_Forge/Effects/Caravan/place1.ogg
+  - /Audio/_Forge/Effects/Caravan/place2.ogg
+  - /Audio/_Forge/Effects/Caravan/place3.ogg
