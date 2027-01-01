@@ -1,0 +1,8 @@
+<BoxContainer xmlns="https://spacestation14.io" Orientation="Vertical">
+    <LineEdit Name="Search" Margin="10 8 10 2" PlaceHolder="{Loc 'round-end-summary-window-player-manifest-search'}" />
+    <ScrollContainer Name="Scroll" VerticalExpand="True" HScrollEnabled="False" Margin="10 0 10 10">
+        <BoxContainer Name="Players" Orientation="Vertical" SeparationOverride="6" />
+    </ScrollContainer>
+    <Label Name="NoResults" Text="{Loc 'round-end-manifest-no-results'}" Align="Center"
+           VerticalExpand="True" VerticalAlignment="Center" Visible="False" />
+</BoxContainer>
