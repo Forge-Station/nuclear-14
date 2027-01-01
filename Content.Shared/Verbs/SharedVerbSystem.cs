@@ -1,3 +1,4 @@
+using Content.Shared._Forge.Interaction; // #Forge-Change
 using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
@@ -10,6 +11,7 @@ namespace Content.Shared.Verbs
     public abstract partial class SharedVerbSystem : EntitySystem
     {
         [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] private InteractionEffectSystem _effects = default!; // #Forge-Change
         [Dependency] private ActionBlockerSystem _actionBlockerSystem = default!;
         [Dependency] protected SharedContainerSystem ContainerSystem = default!;
 
@@ -26,8 +28,16 @@ namespace Content.Shared.Verbs
             if (user == null)
                 return;
 
+            // #Forge-Change-Start
+            var interaction = args.RequestedVerb is InteractionVerb;
+            var attempt = new InteractionEffectId(InteractionInput.Verb, args.InteractionId, 0, args.Target);
             if (!TryGetEntity(args.Target, out var target))
+            {
+                if (interaction)
+                    _effects.Reject(eventArgs.SenderSession, attempt);
                 return;
+            }
+            // #Forge-Change-End
 
             // It is possible that client-side prediction can cause this event to be raised after the target entity has
             // been deleted. So we need to check that the entity still exists.
@@ -43,8 +53,14 @@ namespace Content.Shared.Verbs
             // The one exception here is the "other" verb type, which has 3-4 verbs + all the debug verbs.
 
             // Find the requested verb.
+            // #Forge-Change-Start
+            var wasHeld = interaction && _effects.IsHeld(user.Value, target.Value);
             if (verbs.TryGetValue(args.RequestedVerb, out var verb))
                 ExecuteVerb(verb, user.Value, target.Value);
+
+            if (interaction)
+                _effects.Finish(eventArgs.SenderSession, attempt, user.Value, target.Value, verb != null && !wasHeld);
+            // #Forge-Change-End
         }
 
         /// <summary>

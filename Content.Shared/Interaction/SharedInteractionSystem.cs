@@ -318,19 +318,12 @@ namespace Content.Shared.Interaction
             return false;
         }
 
-        public bool HandleUseInteraction(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
+        // #Forge-Change-Start
+        private bool HandleUseInteraction(in PointerInputCmdHandler.PointerInputCmdArgs args)
         {
-            // client sanitization
-            if (!ValidateClientInput(session, coords, uid, out var userEntity))
-            {
-                Log.Info($"Use input validation failed");
-                return true;
-            }
-
-            UserInteraction(userEntity.Value, coords, !Deleted(uid) ? uid : null, checkAccess: ShouldCheckAccess(userEntity.Value));
-
-            return false;
+            return HandleInteractionInput(args, activate: false);
         }
+        // #Forge-Change-End
 
         private bool ShouldCheckAccess(EntityUid user)
         {
@@ -386,6 +379,23 @@ namespace Content.Shared.Interaction
             bool checkAccess = true,
             bool checkCanUse = true)
         {
+            // #Forge-Change-Start
+            UserInteraction(user, coordinates, target, altInteract, checkCanInteract, checkAccess, checkCanUse, out _);
+        }
+
+        private void UserInteraction(
+            EntityUid user,
+            EntityCoordinates coordinates,
+            EntityUid? target,
+            bool altInteract,
+            bool checkCanInteract,
+            bool checkAccess,
+            bool checkCanUse,
+            out bool showEffect)
+        {
+            // Only direct, handled interactions may produce an effect for this input.
+            showEffect = false;
+            // #Forge-Change-End
             if (_relayQuery.TryComp(user, out var relay) && relay.RelayEntity is not null)
             {
                 // TODO this needs to be handled better. This probably bypasses many complex can-interact checks in weird roundabout ways.
@@ -440,7 +450,7 @@ namespace Content.Shared.Interaction
             if (!TryGetUsedEntity(user, out var used, checkCanUse))
             {
                 if (inRangeUnobstructed && target != null)
-                    InteractHand(user, target.Value);
+                    showEffect = TryInteractHand(user, target.Value); // #Forge-Change
 
                 return;
             }
@@ -453,13 +463,16 @@ namespace Content.Shared.Interaction
 
             if (inRangeUnobstructed && target != null)
             {
-                InteractUsing(
+                // #Forge-Change-Start
+                showEffect = TryInteractUsing(
                     user,
                     used.Value,
                     target.Value,
                     coordinates,
                     checkCanInteract: false,
-                    checkCanUse: false);
+                    checkCanUse: false,
+                    out var suppressEffect) && !suppressEffect;
+                // #Forge-Change-End
 
                 return;
             }
@@ -485,16 +498,24 @@ namespace Content.Shared.Interaction
 
         public void InteractHand(EntityUid user, EntityUid target)
         {
+            // #Forge-Change-Start
+            TryInteractHand(user, target);
+        }
+
+        private bool TryInteractHand(EntityUid user, EntityUid target)
+        {
+            // #Forge-Change-End
             var complexInteractions = _actionBlockerSystem.CanComplexInteract(user);
             if (!complexInteractions)
             {
-                InteractionActivate(user,
+                // #Forge-Change-Start
+                return InteractionActivate(user,
                     target,
                     checkCanInteract: false,
                     checkUseDelay: true,
                     checkAccess: false,
                     complexInteractions: complexInteractions);
-                return;
+                // #Forge-Change-End
             }
 
             // allow for special logic before main interaction
@@ -503,7 +524,7 @@ namespace Content.Shared.Interaction
             if (ev.Handled)
             {
                 _adminLogger.Add(LogType.InteractHand, LogImpact.Low, $"{ToPrettyString(user):user} interacted with {ToPrettyString(target):target}, but it was handled by another system");
-                return;
+                return false; // #Forge-Change
             }
 
             DebugTools.Assert(!IsDeleted(user) && !IsDeleted(target));
@@ -514,12 +535,12 @@ namespace Content.Shared.Interaction
             _adminLogger.Add(LogType.InteractHand, LogImpact.Low, $"{ToPrettyString(user):user} interacted with {ToPrettyString(target):target}");
             DoContactInteraction(user, target, message);
             if (message.Handled)
-                return;
+                return true; // #Forge-Change
 
             DebugTools.Assert(!IsDeleted(user) && !IsDeleted(target));
 
             // Else we run Activate.
-            InteractionActivate(user,
+            return InteractionActivate(user, // #Forge-Change
                 target,
                 checkCanInteract: false,
                 checkUseDelay: true,
@@ -993,6 +1014,21 @@ namespace Content.Shared.Interaction
             bool checkCanInteract = true,
             bool checkCanUse = true)
         {
+            // #Forge-Change-Start
+            return TryInteractUsing(user, used, target, clickLocation, checkCanInteract, checkCanUse, out _);
+        }
+
+        private bool TryInteractUsing(
+            EntityUid user,
+            EntityUid used,
+            EntityUid target,
+            EntityCoordinates clickLocation,
+            bool checkCanInteract,
+            bool checkCanUse,
+            out bool suppressEffect)
+        {
+            suppressEffect = false;
+            // #Forge-Change-End
             if (IsDeleted(user) || IsDeleted(used) || IsDeleted(target))
                 return false;
 
@@ -1019,6 +1055,7 @@ namespace Content.Shared.Interaction
             DoContactInteraction(user, used, interactUsingEvent);
             DoContactInteraction(user, target, interactUsingEvent);
             // Contact interactions are currently only used for forensics, so we don't raise used -> target
+            suppressEffect = interactUsingEvent.SuppressInteractionEffect; // #Forge-Change
             if (interactUsingEvent.Handled)
                 return true;
 
@@ -1079,20 +1116,12 @@ namespace Content.Shared.Interaction
         }
 
         #region ActivateItemInWorld
-        private bool HandleActivateItemInWorld(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
+        // #Forge-Change-Start
+        private bool HandleActivateItemInWorld(in PointerInputCmdHandler.PointerInputCmdArgs args)
         {
-            if (!ValidateClientInput(session, coords, uid, out var user))
-            {
-                Log.Info($"ActivateItemInWorld input validation failed");
-                return false;
-            }
-
-            if (Deleted(uid))
-                return false;
-
-            InteractionActivate(user.Value, uid, checkAccess: ShouldCheckAccess(user.Value));
-            return false;
+            return HandleInteractionInput(args, activate: true);
         }
+        // #Forge-Change-End
 
         /// <summary>
         /// Raises <see cref="ActivateInWorldEvent"/> events and activates the IActivate behavior of an object.

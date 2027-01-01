@@ -70,6 +70,17 @@
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="OpaqueStorageWindowCheckBox" Text="{Loc 'ui-options-opaque-storage-window'}" />
                 <CheckBox Name="StaticStorageUI" Text="{Loc 'ui-options-static-storage-ui'}" />
+                <!-- #Forge-Change-Start -->
+                <Label Text="{Loc 'ui-options-interaction-title'}"
+                       FontColorOverride="{xNamespace:Static s:StyleNano.NanoGold}"
+                       StyleClasses="LabelKeyText"/>
+                <CheckBox Name="InteractionEffects" Text="{Loc 'ui-options-interaction-effects'}" />
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'ui-options-pickup-scale'}" Margin="8 0" />
+                    <Slider Name="PickupScaleSlider" MinValue="0" MaxValue="100" Rounded="True" MinWidth="130" HorizontalExpand="True" />
+                    <Label Name="PickupScaleLabel" Margin="8 0" MinWidth="48" />
+                </BoxContainer>
+                <!-- #Forge-Change-End -->
                 <Label Text="{Loc 'ui-options-general-other'}"
                        FontColorOverride="{xNamespace:Static s:StyleNano.NanoGold}"
                        StyleClasses="LabelKeyText"/>

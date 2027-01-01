@@ -30,6 +30,11 @@ namespace Content.Shared.Interaction
         /// </summary>
         public EntityCoordinates ClickLocation { get; }
 
+        // #Forge-Change-Start
+        // Some handlers consume the click even on failure or play their own animation.
+        public bool SuppressInteractionEffect { get; set; }
+        // #Forge-Change-End
+
         public InteractUsingEvent(EntityUid user, EntityUid used, EntityUid target, EntityCoordinates clickLocation)
         {
             // Interact using should not have the same used and target.

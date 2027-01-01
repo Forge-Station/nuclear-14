@@ -60,10 +60,13 @@ namespace Content.Shared.Verbs
         public readonly NetEntity Target;
         public readonly Verb RequestedVerb;
 
-        public ExecuteVerbEvent(NetEntity target, Verb requestedVerb)
+        public readonly uint InteractionId; // #Forge-Change
+
+        public ExecuteVerbEvent(NetEntity target, Verb requestedVerb, uint interactionId = 0) // #Forge-Change
         {
             Target = target;
             RequestedVerb = requestedVerb;
+            InteractionId = interactionId; // #Forge-Change
         }
     }
 
