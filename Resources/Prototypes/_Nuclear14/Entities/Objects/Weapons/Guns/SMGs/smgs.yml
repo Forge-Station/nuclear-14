@@ -81,6 +81,15 @@
             - N14CartridgePistol10
   - type: StaticPrice
     price: 75
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
 
 - type: entity
   name: 10mm suppressed SMG
@@ -95,7 +104,6 @@
     - Back
     - suitStorage
   - type: Sprite
-    scale: 0.8, 0.8
     sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/10mmSMGsuppressed.rsi
     layers:
     - state: base
@@ -138,6 +146,15 @@
             - N14CartridgePistol10
   - type: StaticPrice
     price: 75
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
 
 - type: entity
   name: 12.7mm SMG
@@ -195,6 +212,15 @@
             - N14CartridgePistol127
   - type: StaticPrice
     price: 100
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
 
 - type: entity
   name: 12.7mm pipe SMG
@@ -232,6 +258,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.35
+    repairAmount: 50
+    unjamTime: 0.6
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.15
+    jamCurve: 1.1
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -252,7 +287,6 @@
             - N14CartridgePistol127
   - type: StaticPrice
     price: 10
-
 
 - type: entity
   parent: N14WeaponSMG12mmPipe
@@ -315,6 +349,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 50
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.15
+    jamCurve: 1.1
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -395,6 +438,15 @@
   - type: GunWieldBonus
     minAngle: -15
     maxAngle: -29
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -457,6 +509,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.3
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -490,7 +551,6 @@
     - Back
     - suitStorage
   - type: Sprite
-    scale: 0.8, 0.8
     sprite: _Nuclear14/Objects/Weapons/Guns/SMGs/infiltrator.rsi
     layers:
     - state: base
@@ -514,6 +574,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -17
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.3
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -575,6 +644,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.4
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.02
+    jamChanceMax: 0.08
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -656,6 +734,15 @@
             - N14CartridgePistol9
   - type: StaticPrice
     price: 50
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.1
+    repairAmount: 60
+    unjamTime: 0.2
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0
+    jamChanceMax: 0.05
+    jamCurve: 0.95
 
 - type: entity
   name: douglas advanced SMG
@@ -693,6 +780,15 @@
   - type: GunWieldBonus
     minAngle: -15
     maxAngle: -23 # Forge-Change
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -770,6 +866,15 @@
             - N14CartridgePistol127
   - type: StaticPrice
     price: 175
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.25
+    repairAmount: 40
+    unjamTime: 0.5
+    jamStart: 50
+    jamPeak: 30
+    jamChanceMin: 0.03
+    jamChanceMax: 0.1
+    jamCurve: 0.95
 
 - type: entity
   name: chinese SMG
@@ -812,6 +917,15 @@
   - type: GunWieldBonus
     minAngle: -7
     maxAngle: -15
+  - type: GunCondition #Forge-add
+    wearPerShot: 0.15
+    repairAmount: 60
+    unjamTime: 0.3
+    jamStart: 40
+    jamPeak: 20
+    jamChanceMin: 0.03
+    jamChanceMax: 0.09
+    jamCurve: 0.95
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -831,3 +945,4 @@
             - N14CartridgePistol10
   - type: StaticPrice
     price: 100
+

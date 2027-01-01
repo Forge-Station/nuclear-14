@@ -43,6 +43,6 @@ ent-N14WeaponSMG9mminfiltrator = инфильтратор
 ent-N14WeaponSMG10mmSuppressed = пистолет-пулемёт с глушителем 10 мм
     .suffix = 10mm, 10x25mm
     .desc = Полностью автоматический пистолет-пулемёт под патроны 10x25mm Auto, оснащённый глушителем.
-ent-N14WeaponSMGNAil = гвездомет
+ent-N14WeaponSMGNAil = гвоздомет
     .suffix = Nail
     .desc = Пневматический гвоздезабиватель, созданный до войны для замены устаревших орудий труда.
