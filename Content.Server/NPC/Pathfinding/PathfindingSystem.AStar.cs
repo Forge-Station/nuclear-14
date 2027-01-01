@@ -19,12 +19,21 @@ public sealed partial class PathfindingSystem
         }
 
         // TODO: Need partial planning that uses best node.
-        PathPoly? currentNode = null;
+        PathPoly currentNode; // Forge-Change
 
         // First run
         if (!request.Started)
         {
+            // Forge-Change-Start: enqueue the start node only on the first update.
+            var startNode = GetPoly(request.Start);
+            if (startNode == null)
+                return PathResult.NoPath;
+
+            currentNode = startNode;
             request.Frontier = new PriorityQueue<(float, PathPoly)>(PathPolyComparer);
+            request.Frontier.Add((0.0f, startNode));
+            request.CostSoFar[startNode] = 0.0f;
+            // Forge-Change-End
             request.Started = true;
         }
         // Re-validate nodes
@@ -53,17 +62,13 @@ public sealed partial class PathfindingSystem
         DebugTools.Assert(!request.Task.IsCompleted);
         request.Stopwatch.Restart();
 
-        var startNode = GetPoly(request.Start);
         var endNode = GetPoly(request.End);
 
-        if (startNode == null || endNode == null)
+        if (endNode == null) // Forge-Change: the start node was checked when the search began.
         {
             return PathResult.NoPath;
         }
 
-        currentNode = startNode;
-        request.Frontier.Add((0.0f, startNode));
-        request.CostSoFar[startNode] = 0.0f;
         var count = 0;
         var arrived = false;
 

@@ -87,6 +87,10 @@
   name: fire gecko
   description: A dangerous fire gecko. Don't let it get close!
   components:
+  - type: NPCCombatTactics # Forge-Add-Start
+    style: Skirmish
+    minimumRange: 4
+    maximumRange: 7 # Forge-Add-End
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -241,6 +245,9 @@
   parent: N14MobBaseHostile
   description: Is it a coyote? Why does it have a rattler... This one is small.
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -335,6 +342,9 @@
   parent: N14MobBaseHostile
   description: Is it a coyote? Why does it have a rattler...
   components:
+  - type: NPCBarrier # Forge-Add-Start
+  - type: NPCCombatTactics
+    style: Skirmish # Forge-Add-End
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -454,6 +464,9 @@
   parent: N14MobBaseHostileScaley
   description: Look at those claws.
   components:
+  - type: NPCCombatTactics # Forge-Add-Start
+    style: Direct
+    minimumBodyRadius: 0.4 # Forge-Add-End
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: N14ToughAnimal

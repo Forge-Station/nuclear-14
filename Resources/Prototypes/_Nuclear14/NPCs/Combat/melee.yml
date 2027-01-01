@@ -8,6 +8,9 @@
             proto: NearbyMeleeTargets
         - !type:HTNCompoundTask
           task: N14MeleeAttackTargetCompound
+    - tasks: # Forge-Add-Start: resume the pre-encounter position after the combat branches fail.
+        - !type:HTNPrimitiveTask
+          operator: !type:NPCReturnFromEncounterOperator # Forge-Add-End
 
 - type: htnCompound
   id: N14MeleeAttackTargetCompound

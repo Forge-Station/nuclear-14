@@ -23,6 +23,12 @@ public sealed partial class TargetInRangePrecondition : HTNPrecondition
             !_entManager.TryGetComponent<TransformComponent>(target, out var targetXform))
             return false;
 
-        return _entManager.System<SharedTransformSystem>().InRange(coordinates, targetXform.Coordinates, blackboard.GetValueOrDefault<float>(RangeKey, _entManager));
+        // #Forge-Change-Start: Melee attacks must include the arrival distance used by MoveToOperator.
+        var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
+        if (RangeKey == "MeleeRange" && targetXform.MapID != MapId.Nullspace)
+            return coordinates.TryDistance(_entManager, targetXform.Coordinates, out var distance) && distance <= range;
+
+        return _entManager.System<SharedTransformSystem>().InRange(coordinates, targetXform.Coordinates, range);
+        // #Forge-Change-End
     }
 }

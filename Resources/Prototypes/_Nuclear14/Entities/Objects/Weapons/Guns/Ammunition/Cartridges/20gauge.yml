@@ -4,6 +4,9 @@
   parent: BaseCartridgePistol
   abstract: true
   components:
+  - type: NPCWeaponTactics # Forge-Add-Start: firing band for integrated shotgun NPCs.
+    minimumRange: 2
+    maximumRange: 4 # Forge-Add-End
   - type: Tag
     tags:
     - Cartridge

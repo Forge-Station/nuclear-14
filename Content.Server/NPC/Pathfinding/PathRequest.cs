@@ -21,6 +21,11 @@ public abstract class PathRequest
 
     public bool Started = false;
 
+    // Forge-Change-Start: capture blocked barriers and climbing cost before queuing the search.
+    public HashSet<EntityUid>? BlockedBarriers;
+    public float ClimbCostPerSecond; // convert the climb delay into equivalent walking distance.
+    // Forge-Change-End
+
     #region Pathfinding state
 
     public readonly Stopwatch Stopwatch = new();

@@ -141,7 +141,8 @@ public sealed partial class NPCCombatSystem
                 // For consistency with NPC steering.
                 /// Forge-Change-Start
                 comp.TargetInLOS = _weather.CanSeeThroughWeather(uid, comp.Target) &&
-                    _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f);
+                    _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f) &&
+                    _combatTactics.HasFiringLine(uid, comp.Target);
                 /// Forge-Change-End
             }
 

@@ -5,6 +5,9 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
+  - type: NPCWeaponTactics # Forge-Add-Start: actual equipped shotguns use the same close-range band.
+    minimumRange: 2
+    maximumRange: 4 # Forge-Add-End
   - type: Sprite
     layers:
     - state: icon

@@ -27,7 +27,13 @@
       canOperate: false
     - type: HTN
       rootTask:
-        task: N14RangedHostileCompound
+        task: ForgeHumanoidCombatCompound # Forge-Change-Start: witnessed hiding, then the existing combat plans.
+      blackboard:
+        NavClimb: !type:Bool
+          true
+    - type: NPCBarrier
+      openBarriers: true
+    - type: NPCCombatTactics # Forge-Change-End
     - type: NPCRetaliation # Forge-Change: pursue players who damage NPCs from beyond vision range
       attackMemoryLength: 30 # Forge-Change
     - type: Carriable
@@ -116,6 +122,8 @@
   abstract: true
   suffix: AI
   components:
+    - type: NPCCombatTactics # Forge-Add-Start
+      style: Skirmish # Forge-Add-End
     - type: NpcFactionMember
       factions:
       - Raider
@@ -141,6 +149,11 @@
     - type: HTN
       rootTask:
         task: N14RangedHostileCompound
+      blackboard: # Forge-Add-Start
+        NavClimb: !type:Bool
+          true
+    - type: NPCBarrier
+      openBarriers: true # Forge-Add-End
     - type: NPCRetaliation # Forge-Change: pursue players who damage NPCs from beyond vision range
       attackMemoryLength: 30 # Forge-Change
     - type: Carriable
@@ -221,6 +234,8 @@
   abstract: true
   suffix: AI
   components:
+    - type: NPCCombatTactics # Forge-Add-Start
+      style: Skirmish # Forge-Add-End
     - type: NpcFactionMember
       factions:
       - Raider
@@ -246,6 +261,11 @@
     - type: HTN
       rootTask:
         task: N14RangedHostileCompound
+      blackboard: # Forge-Add-Start
+        NavClimb: !type:Bool
+          true
+    - type: NPCBarrier
+      openBarriers: true # Forge-Add-End
     - type: NPCRetaliation # Forge-Change: pursue players who damage NPCs from beyond vision range
       attackMemoryLength: 30 # Forge-Change
     - type: Carriable
