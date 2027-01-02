@@ -16,22 +16,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100               # максимум прочности
-    condition: 100                  # прочность при спавне
-    brokenThreshold: 0              # при скольки ломается (0% защиты)
-    # Пороги износа (от лучшего к худшему)
-    idealThreshold: 85              # от 85% и выше — идеальное состояние (бонус защиты и ПУ)
-    wornThreshold: 60               # ниже 60% — изношенное
-    damagedThreshold: 35            # повреждённое
-    criticalThreshold: 15           # критическое
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.05      # +5% к резистам и взрывозащите
     idealFlatReduction: 1.0         # -1.0 плоского урона (ПУ) до умножения на резист
     # Деградация защиты (только строго ниже 60%)
-    degradationStart: 60            # с 60% до 84% штрафов нет, падение начинается ниже 60%
     degradationCurve: 1.3           # кривая падения (1 = линейно, >1 = плавнее в начале)
-    minProtectionMultiplier: 0      # минимальная доля защиты перед поломкой
     # Износ и ремонт
     wearPerDamage: 0.022            # потеря прочности за 1 ед. входящего урона по зоне
     piercingWearMultiplier: 1.0     # множитель износа от пуль (Piercing)
@@ -61,22 +50,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.06
     idealFlatReduction: 1.5
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.35
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.013
     piercingWearMultiplier: 0.95
@@ -109,22 +87,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.07
     idealFlatReduction: 2.0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.45
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.010
     piercingWearMultiplier: 0.85
@@ -152,22 +119,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.08
     idealFlatReduction: 2.5
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.55
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.0085
     piercingWearMultiplier: 0.60
@@ -195,22 +151,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%): у СБ уже есть собственный базовый ПУ 2..5 в прототипах
     idealResistanceBonus: 0.10
     idealFlatReduction: 1.5
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.65
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.0065
     piercingWearMultiplier: 0.50
@@ -238,22 +183,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.05
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.3
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.022
     piercingWearMultiplier: 1.0
@@ -283,22 +217,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.06
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.35
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.013
     piercingWearMultiplier: 0.95
@@ -322,22 +245,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.07
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.45
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.010
     piercingWearMultiplier: 0.85
@@ -361,22 +273,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.08
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.55
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.0085
     piercingWearMultiplier: 0.60
@@ -400,22 +301,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.10
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.65
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.0065
     piercingWearMultiplier: 0.50
@@ -439,22 +329,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.05
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.35
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.011
     piercingWearMultiplier: 0.90
@@ -481,22 +360,11 @@
   abstract: true
   components:
   - type: ArmorCondition
-    # Состояние
-    maxCondition: 100
-    condition: 100
-    brokenThreshold: 0
-    # Пороги износа
-    idealThreshold: 85
-    wornThreshold: 60
-    damagedThreshold: 35
-    criticalThreshold: 15
     # Бонус идеального состояния (85%..100%)
     idealResistanceBonus: 0.07
     idealFlatReduction: 0
     # Деградация защиты (строго ниже 60%)
-    degradationStart: 60
     degradationCurve: 1.65
-    minProtectionMultiplier: 0
     # Износ и ремонт
     wearPerDamage: 0.0075
     piercingWearMultiplier: 0.50

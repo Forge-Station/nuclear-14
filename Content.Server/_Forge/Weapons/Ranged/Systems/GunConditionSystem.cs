@@ -4,19 +4,17 @@ using Content.Server.DoAfter;
 using Content.Server.Inventory;
 using Content.Server.Silicons.Borgs;
 using Content.Server.Storage.EntitySystems;
+using Content.Shared._Forge.Condition;
 using Content.Shared._Forge.Weapons.Ranged.Components;
 using Content.Shared._Forge.Weapons.Ranged.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
-using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
-using Content.Shared.Item.ItemToggle;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
-using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -38,8 +36,8 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private DamageableSystem _damage = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
-    [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ConditionRepairSystem _repair = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedToolSystem _tool = default!;
@@ -52,7 +50,6 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
     private EntityQuery<StaminaDamageOnCollideComponent> _staminaProjectileQuery;
     private EntityQuery<GunConditionProjectileComponent> _projectileTrackerQuery;
     private EntityQuery<GunConditionRepairToolComponent> _repairToolQuery;
-    private EntityQuery<WelderComponent> _welderQuery;
     private EntityQuery<ChamberMagazineAmmoProviderComponent> _chamberQuery;
     private EntityQuery<BallisticAmmoProviderComponent> _ballisticQuery;
     private EntityQuery<CannonBoostedComponent> _cannonBoostedQuery;
@@ -71,14 +68,11 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         _staminaProjectileQuery = GetEntityQuery<StaminaDamageOnCollideComponent>();
         _projectileTrackerQuery = GetEntityQuery<GunConditionProjectileComponent>();
         _repairToolQuery = GetEntityQuery<GunConditionRepairToolComponent>();
-        _welderQuery = GetEntityQuery<WelderComponent>();
         _chamberQuery = GetEntityQuery<ChamberMagazineAmmoProviderComponent>();
         _ballisticQuery = GetEntityQuery<BallisticAmmoProviderComponent>();
         _cannonBoostedQuery = GetEntityQuery<CannonBoostedComponent>();
 
         SubscribeLocalEvent<GunComponent, ComponentStartup>(OnGunStartup);
-        SubscribeLocalEvent<GunConditionRepairToolComponent, ComponentStartup>(OnRepairToolStartup);
-        SubscribeLocalEvent<GunConditionRepairToolComponent, ExaminedEvent>(OnRepairToolExamined);
         SubscribeLocalEvent<GunConditionComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<GunConditionComponent, TakeAmmoEvent>(OnTakeAmmo, after: new[] { typeof(ThrowingAmmoProviderSystem) });
         SubscribeLocalEvent<GunConditionComponent, AmmoShotEvent>(OnAmmoShot);
@@ -107,7 +101,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         }
     }
 
-    #region Инициализация и осмотр инструментов
+    #region Инициализация
 
     private void OnGunStartup(EntityUid uid, GunComponent component, ref ComponentStartup args)
     {
@@ -115,28 +109,6 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
             return;
 
         EnsureComp<GunConditionComponent>(uid);
-    }
-
-    private void OnRepairToolStartup(Entity<GunConditionRepairToolComponent> ent, ref ComponentStartup args)
-    {
-        if (ent.Comp.Uses != 0)
-            return;
-
-        Log.Warning($"Gun condition repair tool {ent.Owner} has Uses=0 in prototype. Forcing Uses=1.");
-        ent.Comp.Uses = 1;
-    }
-
-    private void OnRepairToolExamined(Entity<GunConditionRepairToolComponent> ent, ref ExaminedEvent args)
-    {
-        if (!args.IsInDetailsRange || ent.Comp.RepairFraction is not { } fraction)
-            return;
-
-        args.PushMarkup(Loc.GetString("gun-condition-repair-tool-examine",
-            ("amount", $"{fraction * 100f:0}"),
-            ("minimum", $"{ent.Comp.RepairMinimum * 100f:0}"),
-            ("limit", $"{ent.Comp.RepairLimit * 100f:0}")));
-        if (ent.Comp.Uses > 0)
-            args.PushMarkup(Loc.GetString("gun-condition-repair-tool-uses", ("uses", ent.Comp.Uses)));
     }
 
     #endregion
@@ -321,14 +293,15 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         if (args.Handled || ent.Comp.Condition >= ent.Comp.MaxCondition)
             return;
 
-        if (TryStartCustomToolRepair(
+        if (_repair.TryStartToolRepair(
                 ent.Owner,
                 args.User,
                 args.Used,
                 ent.Comp.Condition,
                 ent.Comp.MaxCondition,
                 ent.Comp.RepairAmount,
-                new GunConditionRepairDoAfterEvent()))
+                new GunConditionRepairDoAfterEvent(),
+                "gun-condition-repair-limit"))
         {
             args.Handled = true;
             return;
@@ -352,7 +325,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         if (repairTool is { Uses: 0 })
             return;
 
-        var amount = CalculateRepairAmount(ent.Comp.Condition, ent.Comp.MaxCondition, ent.Comp.RepairAmount, repairTool);
+        var amount = ConditionRepairSystem.CalculateRepairAmount(ent.Comp.Condition, ent.Comp.MaxCondition, ent.Comp.RepairAmount, repairTool);
         if (amount <= 0f)
             return;
 
@@ -376,7 +349,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         Gun.RefreshModifiers(ent.Owner);
 
         if (repairTool != null)
-            ConsumeRepairTool(toolUid, repairTool);
+            _repair.ConsumeRepairTool(toolUid, repairTool);
 
         _popup.PopupEntity(Loc.GetString("gun-condition-repair-finished"), ent, args.User);
     }
@@ -417,104 +390,6 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
             EnsureComp<GunUnjammingComponent>(user).DoAfter = id;
 
         _popup.PopupEntity(Loc.GetString("gun-condition-unjam-started"), ent, user);
-    }
-
-    public bool TryStartCustomToolRepair(
-        EntityUid target,
-        EntityUid user,
-        EntityUid used,
-        float condition,
-        float maxCondition,
-        float defaultRepairAmount,
-        SimpleDoAfterEvent doAfterEvent,
-        string limitLocId = "gun-condition-repair-limit")
-    {
-        if (!_repairToolQuery.TryComp(used, out var repairTool) || repairTool.RepairFraction == null)
-            return false;
-
-        if (repairTool.Uses == 0 || CalculateRepairAmount(condition, maxCondition, defaultRepairAmount, repairTool) <= 0f)
-        {
-            _popup.PopupEntity(Loc.GetString(limitLocId), target, user);
-            return true;
-        }
-
-        if (repairTool.RepairQuality is { } quality)
-        {
-            if (!_tool.UseTool(used, user, target, repairTool.RepairTime, quality, doAfterEvent, repairTool.RepairFuel) &&
-                _welderQuery.TryComp(used, out var welder))
-            {
-                if (!_itemToggle.IsActivated(used))
-                {
-                    _popup.PopupEntity(Loc.GetString("welder-component-welder-not-lit-message"), used, user);
-                }
-                else
-                {
-                    var (fuel, _) = _tool.GetWelderFuelAndCapacity(used, welder);
-                    if (repairTool.RepairFuel > fuel)
-                        _popup.PopupEntity(Loc.GetString("welder-component-cannot-weld-message"), used, user);
-                }
-            }
-
-            return true;
-        }
-
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, repairTool.RepairTime, doAfterEvent, target, target: target, used: used)
-        {
-            BreakOnDamage = true,
-            BreakOnMove = true,
-            NeedHand = true,
-            DistanceThreshold = 2f,
-        });
-        return true;
-    }
-
-    public bool TryResolveToolRepair(
-        EntityUid toolUid,
-        float condition,
-        float maxCondition,
-        float defaultRepairAmount,
-        out float repairAmount,
-        out GunConditionRepairToolComponent? repairTool)
-    {
-        repairAmount = 0f;
-        _repairToolQuery.TryComp(toolUid, out repairTool);
-        if (repairTool is { Uses: 0 })
-            return false;
-
-        repairAmount = CalculateRepairAmount(condition, maxCondition, defaultRepairAmount, repairTool);
-        return repairAmount > 0f;
-    }
-
-    public static float CalculateRepairAmount(
-        float condition,
-        float maxCondition,
-        float defaultRepairAmount,
-        GunConditionRepairToolComponent? tool)
-    {
-        if (condition < maxCondition * Math.Clamp(tool?.RepairMinimum ?? 0f, 0f, 1f))
-            return 0f;
-
-        var limit = maxCondition * Math.Clamp(tool?.RepairLimit ?? 1f, 0f, 1f);
-        var amount = tool?.RepairFraction is { } fraction ? maxCondition * fraction : defaultRepairAmount;
-        return Math.Max(0f, Math.Min(amount, limit - condition));
-    }
-
-    public void ConsumeRepairTool(EntityUid toolUid, GunConditionRepairToolComponent? tool = null)
-    {
-        if (tool == null && !_repairToolQuery.TryComp(toolUid, out tool))
-            return;
-
-        if (tool.Uses < 0)
-            return;
-
-        tool.Uses--;
-        if (tool.Uses == 0)
-        {
-            QueueDel(toolUid);
-            return;
-        }
-
-        Dirty(toolUid, tool);
     }
 
     private void PlayUnjamSound(EntityUid gunUid, EntityUid user)

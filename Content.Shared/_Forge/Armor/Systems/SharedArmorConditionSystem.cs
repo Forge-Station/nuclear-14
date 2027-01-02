@@ -4,7 +4,10 @@ using Content.Shared.Armor;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.Interaction;
 using Content.Shared.Stacks;
+using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Tools.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -28,16 +31,55 @@ public abstract partial class SharedArmorConditionSystem : EntitySystem
     };
 
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ConditionRepairSystem _repair = default!;
 
     protected EntityQuery<ArmorComponent> ArmorQuery;
+    protected EntityQuery<StackComponent> StackQuery;
 
     public override void Initialize()
     {
         ArmorQuery = GetEntityQuery<ArmorComponent>();
+        StackQuery = GetEntityQuery<StackComponent>();
+
         SubscribeLocalEvent<ArmorConditionComponent, ExaminedEvent>(OnExamined);
+
+        // Ремонт должен срабатывать раньше карманов бронированной одежды и разборки ломом.
+        SubscribeLocalEvent<ArmorConditionComponent, InteractUsingEvent>(
+            OnInteractUsing,
+            before: new[] { typeof(SharedStorageSystem), typeof(ToolRefinableSystem) });
     }
 
     #region События
+
+    private void OnInteractUsing(Entity<ArmorConditionComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled ||
+            ent.Comp.Condition >= ent.Comp.MaxCondition ||
+            !ArmorQuery.HasComp(ent.Owner) ||
+            !CanRepairWith(ent.Comp, args.Used))
+        {
+            return;
+        }
+
+        args.Handled = TryStartRepair(ent, args.User, args.Used);
+    }
+
+    /// <summary>
+    ///     Чем можно чинить эту броню: подручные средства, универсальный набор или материалы из <c>RepairMaterials</c>.
+    /// </summary>
+    private bool CanRepairWith(ArmorConditionComponent cond, EntityUid used)
+    {
+        return _repair.IsRepairTool(used, cond.RepairToolQuality) ||
+               StackQuery.TryComp(used, out var stack) && cond.RepairMaterials.ContainsKey(stack.StackTypeId);
+    }
+
+    /// <summary>
+    ///     Начинает ремонт. На клиенте лишь предсказывает перехват клика, сам ремонт делает сервер.
+    /// </summary>
+    protected virtual bool TryStartRepair(Entity<ArmorConditionComponent> ent, EntityUid user, EntityUid used)
+    {
+        return true;
+    }
 
     private void OnExamined(Entity<ArmorConditionComponent> ent, ref ExaminedEvent args)
     {

@@ -1,11 +1,10 @@
-using Content.Server._Forge.Weapons.Ranged.Systems;
 using Content.Server.Armor;
 using Content.Server.DoAfter;
 using Content.Server.Explosion.Components;
 using Content.Server.Explosion.EntitySystems;
-using Content.Server.Storage.EntitySystems;
 using Content.Shared._Forge.Armor.Components;
 using Content.Shared._Forge.Armor.Systems;
+using Content.Shared._Forge.Condition;
 using Content.Shared.Armor;
 using Content.Shared.Body.Part;
 using Content.Shared.Clothing.Components;
@@ -50,9 +49,9 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
 
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
-    [Dependency] private GunConditionSystem _gunCondition = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ConditionRepairSystem _repair = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedToolSystem _tool = default!;
@@ -60,7 +59,6 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
     private EntityQuery<ClothingComponent> _clothingQuery;
     private EntityQuery<ExplosionResistanceComponent> _explosionResistanceQuery;
     private EntityQuery<GodmodeComponent> _godmodeQuery;
-    private EntityQuery<StackComponent> _stackQuery;
     private EntityQuery<TransformComponent> _xformQuery;
 
     private readonly Dictionary<EntityUid, WearHitContext> _tickHits = new();
@@ -74,13 +72,9 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         _clothingQuery = GetEntityQuery<ClothingComponent>();
         _explosionResistanceQuery = GetEntityQuery<ExplosionResistanceComponent>();
         _godmodeQuery = GetEntityQuery<GodmodeComponent>();
-        _stackQuery = GetEntityQuery<StackComponent>();
         _xformQuery = GetEntityQuery<TransformComponent>();
 
         SubscribeLocalEvent<ArmorConditionComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ArmorConditionComponent, InteractUsingEvent>(
-            OnInteractUsing,
-            before: new[] { typeof(StorageSystem), typeof(ToolRefinableSystem) });
         SubscribeLocalEvent<ArmorConditionComponent, ArmorConditionRepairDoAfterEvent>(OnToolRepairFinished);
         SubscribeLocalEvent<ArmorConditionComponent, ArmorConditionMaterialRepairDoAfterEvent>(OnMaterialRepairFinished);
         SubscribeLocalEvent<ArmorConditionComponent, BeforeExplodeEvent>(OnBeforeExplode);
@@ -150,7 +144,6 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         {
             ctx.PendingPart = partEnt.Comp.PartType;
             ctx.HasTargetedParts = true;
-            _tickHits[bodyUid] = ctx;
             return;
         }
 
@@ -185,7 +178,6 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
             ctx.ActivePart = pendingPart;
             ctx.CurrentPartEvent = args.Args;
             ctx.PendingPart = null;
-            _tickHits[wearerUid] = ctx;
         }
 
         var isPartRelay = ReferenceEquals(args.Args, ctx.CurrentPartEvent);
@@ -203,11 +195,7 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
                 return;
             }
 
-            if (ctx.BodyEvent == null)
-            {
-                ctx.BodyEvent = args.Args;
-                _tickHits[wearerUid] = ctx;
-            }
+            ctx.BodyEvent ??= args.Args;
         }
 
         var cond = ent.Comp;
@@ -358,44 +346,39 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
 
     #region Ремонт набором, подручными инструментами и материалами
 
-    private void OnInteractUsing(Entity<ArmorConditionComponent> ent, ref InteractUsingEvent args)
+    protected override bool TryStartRepair(Entity<ArmorConditionComponent> ent, EntityUid user, EntityUid used)
     {
-        if (args.Handled || ent.Comp.Condition >= ent.Comp.MaxCondition || !ArmorQuery.HasComp(ent.Owner))
-            return;
-
         // 1) Подручные ремонтные средства (изолента, чудо-клей, отвёртка, ключ, сварка и т.д.).
-        if (_gunCondition.TryStartCustomToolRepair(
+        if (_repair.TryStartToolRepair(
                 ent.Owner,
-                args.User,
-                args.Used,
+                user,
+                used,
                 ent.Comp.Condition,
                 ent.Comp.MaxCondition,
                 ent.Comp.RepairAmount,
                 new ArmorConditionRepairDoAfterEvent(),
                 "armor-condition-repair-limit"))
         {
-            args.Handled = true;
-            return;
+            return true;
         }
 
         // 2) Обслуживание универсальным набором (тем же, что и оружие).
-        if (_tool.HasQuality(args.Used, ent.Comp.RepairToolQuality))
+        if (_tool.HasQuality(used, ent.Comp.RepairToolQuality))
         {
-            args.Handled = _tool.UseTool(
-                args.Used,
-                args.User,
+            return _tool.UseTool(
+                used,
+                user,
                 ent.Owner,
                 ent.Comp.RepairTime,
                 ent.Comp.RepairToolQuality,
                 new ArmorConditionRepairDoAfterEvent());
-            return;
         }
 
         // 3) Полевой ремонт материалами (сталь, ткань, кожа, пласталь и т.д.).
-        if (!_stackQuery.TryComp(args.Used, out var stack) ||
+        if (!StackQuery.TryComp(used, out var stack) ||
             !ent.Comp.RepairMaterials.TryGetValue(stack.StackTypeId, out var repairEntry))
         {
-            return;
+            return false;
         }
 
         if (stack.Count < repairEntry.Cost)
@@ -403,19 +386,18 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
             _popup.PopupEntity(
                 Loc.GetString("armor-condition-repair-not-enough-material", ("cost", repairEntry.Cost)),
                 ent.Owner,
-                args.User);
-            args.Handled = true;
-            return;
+                user);
+            return true;
         }
 
         var doAfter = new DoAfterArgs(
             EntityManager,
-            args.User,
+            user,
             ent.Comp.MaterialRepairTime,
             new ArmorConditionMaterialRepairDoAfterEvent(),
             ent.Owner,
             target: ent.Owner,
-            used: args.Used)
+            used: used)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -424,10 +406,10 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         };
 
         if (!_doAfter.TryStartDoAfter(doAfter))
-            return;
+            return false;
 
-        _popup.PopupEntity(Loc.GetString("armor-condition-repair-started"), ent.Owner, args.User);
-        args.Handled = true;
+        _popup.PopupEntity(Loc.GetString("armor-condition-repair-started"), ent.Owner, user);
+        return true;
     }
 
     private void OnToolRepairFinished(Entity<ArmorConditionComponent> ent, ref ArmorConditionRepairDoAfterEvent args)
@@ -442,7 +424,7 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
             return;
         }
 
-        if (!_gunCondition.TryResolveToolRepair(
+        if (!_repair.TryResolveToolRepair(
                 toolUid,
                 ent.Comp.Condition,
                 ent.Comp.MaxCondition,
@@ -459,7 +441,7 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         RefreshArmorModifiers(ent, armor);
 
         if (repairTool != null)
-            _gunCondition.ConsumeRepairTool(toolUid, repairTool);
+            _repair.ConsumeRepairTool(toolUid, repairTool);
 
         _popup.PopupEntity(Loc.GetString("armor-condition-repair-finished"), ent.Owner, args.User);
     }
@@ -472,7 +454,7 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
             ent.Comp.Condition >= ent.Comp.MaxCondition ||
             args.Used is not { } usedUid ||
             !ArmorQuery.TryComp(ent.Owner, out var armor) ||
-            !_stackQuery.TryComp(usedUid, out var stack) ||
+            !StackQuery.TryComp(usedUid, out var stack) ||
             !ent.Comp.RepairMaterials.TryGetValue(stack.StackTypeId, out var repairEntry))
         {
             return;
@@ -572,7 +554,10 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         _ => SlotFlags.WITHOUT_POCKET,
     };
 
-    private struct WearHitContext(long hitId, float nonPiercingDamage, float piercingDamage)
+    /// <summary>
+    ///     Контекст одного удара по носителю в пределах тика: сумма урона для износа и привязка к поражённой конечности.
+    /// </summary>
+    private sealed class WearHitContext(long hitId, float nonPiercingDamage, float piercingDamage)
     {
         public readonly long HitId = hitId;
         public readonly float NonPiercingDamage = nonPiercingDamage;
