@@ -388,6 +388,7 @@
 
 - type: construction
   id: N14DoorMetalSecureLockedRedLegion
+  name: N14DoorMetalSecureLockedRedLegion
   graph: N14RadialDoorsGraph
   startNode: start
   targetNode: MetalDoorLegion
