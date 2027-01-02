@@ -32,6 +32,11 @@ public sealed partial class ProjectileComponent : Component
     [DataField, AutoNetworkedField]
     public EntityUid? Weapon;
 
+    // #Forge-Change-Start
+    /// <summary>Only this target can receive lethal execution damage from this shot.</summary>
+    public EntityUid? ExecutionTarget;
+    // #Forge-Change-End
+
     /// <summary>
     ///     The projectile spawns inside the shooter most of the time, this prevents entities from shooting themselves.
     /// </summary>

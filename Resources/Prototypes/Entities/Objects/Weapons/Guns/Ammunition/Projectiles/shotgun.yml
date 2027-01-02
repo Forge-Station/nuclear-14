@@ -16,7 +16,7 @@
   id: PelletShotgunBeanbag
   name: beanbag (.50)
   categories: [ HideSpawnMenu ]
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
@@ -160,6 +160,7 @@
   name: pellet (.50 flare)
   categories: [ HideSpawnMenu ]
   components:
+  - type: NonLethalOnExecution #Forge-Change
   - type: Physics
     bodyType: Dynamic
     fixedRotation: false

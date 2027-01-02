@@ -33,6 +33,7 @@
 
 - type: hitscan
   id: RedLaserPractice
+  nonLethalOnExecution: true #Forge-Change
   damage:
     types:
       Heat: 1

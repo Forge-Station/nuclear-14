@@ -1,6 +1,6 @@
 - type: entity
   name: BaseWeaponLightMachineGun
-  parent: BaseItem
+  parent: [BaseItem, N14BaseFirearmExecution] #Forge-Change
   id: BaseWeaponLightMachineGun
   description: A rooty tooty point and shooty.
   abstract: true
@@ -63,7 +63,6 @@
     price: 500
   - type: UseDelay
     delay: 1
-  - type: Execution
   - type: MeleeWeapon
     attackRate: 1.4
     damage:

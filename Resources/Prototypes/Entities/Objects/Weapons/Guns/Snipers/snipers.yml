@@ -1,6 +1,6 @@
 - type: entity
   name: BaseWeaponSniper
-  parent: BaseItem
+  parent: [BaseItem, N14BaseFirearmExecution] #Forge-Change
   id: BaseWeaponSniper
   description: A rooty tooty point and shooty.
   abstract: true
@@ -40,7 +40,6 @@
         ents: []
   - type: StaticPrice
     price: 500
-  - type: Execution
   - type: MeleeWeapon
     attackRate: 1.3333
     damage:

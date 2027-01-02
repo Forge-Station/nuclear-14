@@ -287,13 +287,15 @@ public abstract partial class SharedGunSystem : EntitySystem
         gun.ShotCounter = 0;
     }
 
-    private void AttemptShoot(EntityUid user, EntityUid gunUid, GunComponent gun)
+    // #Forge-Change
+    protected void AttemptShoot(EntityUid user, EntityUid gunUid, GunComponent gun, EntityUid? executionTarget = null)
     {
         if (gun.FireRateModified <= 0f ||
             !_actionBlockerSystem.CanAttack(user))
             return;
 
-        var toCoordinates = gun.ShootCoordinates;
+        // #Forge-Change
+        var toCoordinates = executionTarget is {} target ? Transform(target).Coordinates : gun.ShootCoordinates;
 
         if (toCoordinates == null)
             return;
@@ -354,7 +356,10 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         // Get how many shots we're actually allowed to make, due to clip size or otherwise.
         // Don't do this in the loop so we still reset NextFire.
-        if (!gun.BurstActivated)
+        // #Forge-Change-Start
+        if (executionTarget != null)
+            shots = 1;
+        else if (!gun.BurstActivated) // #Forge-Change-End
         {
             switch (gun.SelectedMode)
             {
@@ -377,8 +382,15 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         if (attemptEv.Cancelled)
         {
+            // #Forge-Change-Start
             if (attemptEv.Message != null)
-                PopupSystem.PopupClient(attemptEv.Message, gunUid, user);
+            {
+                if (executionTarget != null)
+                    PopupSystem.PopupEntity(attemptEv.Message, gunUid, user);
+                else
+                    PopupSystem.PopupClient(attemptEv.Message, gunUid, user);
+            }
+            // #Forge-Change-End
 
             gun.BurstActivated = false;
             gun.BurstShotsCount = 0;
@@ -400,7 +412,10 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         // Even if we don't actually shoot update the ShotCounter. This is to avoid spamming empty sounds
         // where the gun may be SemiAuto or Burst.
-        gun.ShotCounter += shots;
+        // #Forge-Change-Start
+        if (executionTarget == null)
+            gun.ShotCounter += shots;
+        // #Forge-Change-End
 
         if (ev.Ammo.Count <= 0)
         {
@@ -418,13 +433,18 @@ public abstract partial class SharedGunSystem : EntitySystem
             {
                 if (ev.Reason != null && Timing.IsFirstTimePredicted)
                 {
-                    PopupSystem.PopupCursor(ev.Reason);
+                    // #Forge-Change-Start
+                    if (executionTarget != null)
+                        PopupSystem.PopupCursor(ev.Reason, user);
+                    else
+                        PopupSystem.PopupCursor(ev.Reason);
+                    // #Forge-Change-End
                 }
 
                 // Don't spam safety sounds at gun fire rate, play it at a reduced rate.
                 // May cause prediction issues? Needs more tweaking
                 gun.NextFire = TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.NextFire.TotalSeconds));
-                Audio.PlayPredicted(gun.SoundEmpty, gunUid, user);
+                Audio.PlayPredicted(gun.SoundEmpty, gunUid, executionTarget == null ? user : null); // #Forge-Change
                 return;
             }
 
@@ -432,7 +452,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
 
         // Handle burstfire
-        if (gun.SelectedMode == SelectiveFire.Burst)
+        if (executionTarget == null && gun.SelectedMode == SelectiveFire.Burst) // #Forge-Change
         {
             gun.BurstActivated = true;
         }
@@ -456,7 +476,10 @@ public abstract partial class SharedGunSystem : EntitySystem
             toCoordinates.Value,
             out var userImpulse,
             user,
-            throwItems: attemptEv.ThrowItems);
+            // #Forge-Change-Start
+            throwItems: attemptEv.ThrowItems,
+            executionTarget: executionTarget);
+            // #Forge-Change-End
         var shotEv = new GunShotEvent(user, ev.Ammo);
         RaiseLocalEvent(gunUid, ref shotEv);
 
@@ -491,7 +514,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         EntityCoordinates toCoordinates,
         out bool userImpulse,
         EntityUid? user = null,
-        bool throwItems = false);
+        // #Forge-Change-Start
+        bool throwItems = false,
+        EntityUid? executionTarget = null);
+        // #Forge-Change-End
 
     public void ShootProjectile(EntityUid uid, Vector2 direction, Vector2 gunVelocity, EntityUid gunUid, EntityUid? user = null, float speed = 20f)
     {

@@ -194,7 +194,9 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
     private void PreventCollision(EntityUid uid, ProjectileComponent component, ref PreventCollideEvent args)
     {
-        if (component.IgnoreShooter && (args.OtherEntity == component.Shooter || args.OtherEntity == component.Weapon))
+        // #Forge-Change-Start
+        if (component.IgnoreShooter && args.OtherEntity != component.ExecutionTarget &&
+            (args.OtherEntity == component.Shooter || args.OtherEntity == component.Weapon)) // #Forge-Change-End
         {
             args.Cancelled = true;
         }

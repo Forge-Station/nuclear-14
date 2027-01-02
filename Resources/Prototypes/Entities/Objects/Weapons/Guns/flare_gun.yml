@@ -50,7 +50,7 @@
 
 - type: entity
   name: security shell gun
-  parent: WeaponFlareGun
+  parent: [WeaponFlareGun, N14BaseFirearmExecution] #Forge-Change
   id: WeaponFlareGunSecurity
   description: A modified flare gun originally designed to be used by security to launch non-lethal shotgun shells, however it can also fire lethal shells without risk.
   components:

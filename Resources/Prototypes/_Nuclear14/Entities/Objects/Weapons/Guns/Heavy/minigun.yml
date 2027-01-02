@@ -1,6 +1,6 @@
 - type: entity
   name: minigun
-  parent: [ BaseItem, ForgeGunConditionProfileMinigun ]
+  parent: [ BaseItem, ForgeGunConditionProfileMinigun, N14BaseFirearmExecution ] #Forge-Change
   id: BaseWeaponMinigun
   abstract: true
   components:
@@ -68,7 +68,6 @@
     backStrength: 6
   - type: StaticPrice
     price: 500
-  - type: Execution
   - type: MeleeWeapon
     attackRate: 1.3333
     damage:

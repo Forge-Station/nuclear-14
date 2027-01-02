@@ -2,7 +2,7 @@
   id: PelletClusterRubber
   name: pellet (ball, Rubber)
   categories: [ HideSpawnMenu ]
-  parent: BaseBullet
+  parent: N14BaseBulletNonLethal #Forge-Change
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi

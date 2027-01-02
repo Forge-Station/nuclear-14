@@ -1335,11 +1335,19 @@
   - type: Sprite
 
 - type: entity
-  parent: ToyGunBase
+  parent: [ToyGunBase, N14BaseFirearmExecution] #Forge-Change
   id: RevolverCapGun
   name: cap gun
   description: Looks almost like the real thing! Ages 8 and up.
   components:
+  #Forge-Change-Start
+  - type: AmmoCounter
+  - type: AmmoCounterDisplay
+    hideVerb: gun-revolver-hide-cylinder
+    showVerb: gun-revolver-show-cylinder
+    hidePopup: gun-revolver-cylinder-hidden
+    showPopup: gun-revolver-cylinder-shown
+  #Forge-Change-End
   - type: Sprite
     sprite: Objects/Fun/toys.rsi
     layers:
