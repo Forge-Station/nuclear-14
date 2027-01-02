@@ -3,6 +3,7 @@ using Content.Server.Armor;
 using Content.Server.DoAfter;
 using Content.Server.Explosion.Components;
 using Content.Server.Explosion.EntitySystems;
+using Content.Server.Storage.EntitySystems;
 using Content.Shared._Forge.Armor.Components;
 using Content.Shared._Forge.Armor.Systems;
 using Content.Shared.Armor;
@@ -77,7 +78,9 @@ public sealed partial class ArmorConditionSystem : SharedArmorConditionSystem
         _xformQuery = GetEntityQuery<TransformComponent>();
 
         SubscribeLocalEvent<ArmorConditionComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<ArmorConditionComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<ArmorConditionComponent, InteractUsingEvent>(
+            OnInteractUsing,
+            before: new[] { typeof(StorageSystem), typeof(ToolRefinableSystem) });
         SubscribeLocalEvent<ArmorConditionComponent, ArmorConditionRepairDoAfterEvent>(OnToolRepairFinished);
         SubscribeLocalEvent<ArmorConditionComponent, ArmorConditionMaterialRepairDoAfterEvent>(OnMaterialRepairFinished);
         SubscribeLocalEvent<ArmorConditionComponent, BeforeExplodeEvent>(OnBeforeExplode);

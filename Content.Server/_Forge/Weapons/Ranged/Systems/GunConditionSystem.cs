@@ -3,6 +3,7 @@ using Content.Server.Body.Systems;
 using Content.Server.DoAfter;
 using Content.Server.Inventory;
 using Content.Server.Silicons.Borgs;
+using Content.Server.Storage.EntitySystems;
 using Content.Shared._Forge.Weapons.Ranged.Components;
 using Content.Shared._Forge.Weapons.Ranged.Systems;
 using Content.Shared.Body.Part;
@@ -77,7 +78,9 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         SubscribeLocalEvent<GunConditionComponent, TakeAmmoEvent>(OnTakeAmmo, after: new[] { typeof(ThrowingAmmoProviderSystem) });
         SubscribeLocalEvent<GunConditionComponent, AmmoShotEvent>(OnAmmoShot);
         SubscribeLocalEvent<GunConditionComponent, GunShotEvent>(OnGunShot);
-        SubscribeLocalEvent<GunConditionComponent, InteractUsingEvent>(OnInteractUsing);
+        SubscribeLocalEvent<GunConditionComponent, InteractUsingEvent>(
+            OnInteractUsing,
+            before: new[] { typeof(StorageSystem), typeof(ToolRefinableSystem) });
         SubscribeLocalEvent<GunConditionComponent, GunConditionRepairDoAfterEvent>(OnRepairFinished);
         SubscribeLocalEvent<GunConditionComponent, GunConditionUnjamDoAfterEvent>(OnUnjamFinished);
         SubscribeLocalEvent<DamageableComponent, HitScanReflectAttemptEvent>(

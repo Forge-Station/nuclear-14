@@ -8,6 +8,7 @@ armor-condition-broken-popup = The armor gives out and no longer provides protec
 armor-condition-examine-state = Armor condition: [color={$color}]{$state}[/color] ({$value}%).
 armor-condition-examine-ideal = [color=#38BDF8]Well-maintained armor provides enhanced protection and damage threshold (DT).[/color]
 armor-condition-examine-broken = [color=#EF4444]The armor is broken and provides no protection until repaired.[/color]
+armor-condition-examine-repair = Field repair: [color=#CBD5E1]{$materials}[/color].
 
 armor-condition-state-ideal = pristine
 armor-condition-state-good = good

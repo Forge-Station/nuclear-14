@@ -8,6 +8,7 @@ armor-condition-broken-popup = Броня полностью разрушена 
 armor-condition-examine-state = Состояние брони: [color={$color}]{$state}[/color] ({$value}%).
 armor-condition-examine-ideal = [color=#38BDF8]Ухоженная броня даёт повышенную защиту и порог урона (ПУ).[/color]
 armor-condition-examine-broken = [color=#EF4444]Броня сломана и не даёт защиты до ремонта.[/color]
+armor-condition-examine-repair = Полевой ремонт: [color=#CBD5E1]{$materials}[/color].
 
 armor-condition-state-ideal = идеальное
 armor-condition-state-good = хорошее

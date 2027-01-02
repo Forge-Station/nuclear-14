@@ -39,6 +39,12 @@
     repairTime: 2.5                 # время обслуживания набором (сек)
     materialRepairTime: 3.0         # время ремонта материалами (сек)
     repairMaterials:
+      N14Scrap:
+        cost: 4
+        repairAmount: 20
+      RawLeather:
+        cost: 3
+        repairAmount: 22
       Cloth:
         cost: 3
         repairAmount: 25
@@ -78,6 +84,12 @@
     repairTime: 3.0
     materialRepairTime: 3.5
     repairMaterials:
+      N14Scrap:
+        cost: 5
+        repairAmount: 16
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 20
       Cloth:
         cost: 4
         repairAmount: 18
@@ -120,6 +132,9 @@
     repairTime: 3.5
     materialRepairTime: 4.0
     repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 18
       Steel:
         cost: 4
         repairAmount: 25
@@ -160,6 +175,9 @@
     repairTime: 4.0
     materialRepairTime: 4.5
     repairMaterials:
+      N14ScrapSteel:
+        cost: 6
+        repairAmount: 15
       Steel:
         cost: 5
         repairAmount: 22
@@ -200,6 +218,9 @@
     repairTime: 4.5
     materialRepairTime: 5.0
     repairMaterials:
+      N14ScrapSteel:
+        cost: 6
+        repairAmount: 14
       Steel:
         cost: 5
         repairAmount: 20
@@ -240,6 +261,12 @@
     repairTime: 2.0
     materialRepairTime: 2.5
     repairMaterials:
+      N14Scrap:
+        cost: 3
+        repairAmount: 25
+      RawLeather:
+        cost: 2
+        repairAmount: 28
       Cloth:
         cost: 2
         repairAmount: 30
@@ -279,6 +306,9 @@
     repairTime: 2.5
     materialRepairTime: 3.0
     repairMaterials:
+      N14ScrapSteel:
+        cost: 3
+        repairAmount: 22
       Steel:
         cost: 2
         repairAmount: 30
@@ -315,6 +345,9 @@
     repairTime: 3.0
     materialRepairTime: 3.5
     repairMaterials:
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 20
       Steel:
         cost: 3
         repairAmount: 28
@@ -351,6 +384,9 @@
     repairTime: 3.2
     materialRepairTime: 3.8
     repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 18
       Steel:
         cost: 4
         repairAmount: 25
@@ -387,6 +423,9 @@
     repairTime: 3.5
     materialRepairTime: 4.0
     repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 16
       Steel:
         cost: 4
         repairAmount: 22
@@ -423,6 +462,9 @@
     repairTime: 2.0
     materialRepairTime: 2.5
     repairMaterials:
+      N14Scrap:
+        cost: 3
+        repairAmount: 25
       Cloth:
         cost: 2
         repairAmount: 35
@@ -462,6 +504,9 @@
     repairTime: 3.0
     materialRepairTime: 3.5
     repairMaterials:
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 18
       Steel:
         cost: 3
         repairAmount: 25

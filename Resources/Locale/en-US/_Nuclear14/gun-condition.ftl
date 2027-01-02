@@ -14,6 +14,6 @@ gun-condition-state-broken = broken
 # Forge-Change-Start
 
 gun-condition-repair-limit = This tool is not suitable for the weapon’s current condition.
-gun-condition-repair-tool-examine = Restores { $amount }% weapon condition per use at condition between { $minimum }% and { $limit }%.
+gun-condition-repair-tool-examine = Restores { $amount }% equipment condition per use at condition between { $minimum }% and { $limit }%.
 gun-condition-repair-tool-uses = Repair uses remaining: { $uses }.
 # Forge-Change-End

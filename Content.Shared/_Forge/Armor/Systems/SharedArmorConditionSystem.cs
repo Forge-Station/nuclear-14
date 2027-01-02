@@ -4,13 +4,15 @@ using Content.Shared.Armor;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
+using Content.Shared.Stacks;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 
 namespace Content.Shared._Forge.Armor.Systems;
 
 
-public abstract class SharedArmorConditionSystem : EntitySystem
+public abstract partial class SharedArmorConditionSystem : EntitySystem
 {
     /// <summary>
     ///     Боевые типы прямого удара/выстрела, на которые распространяется плоский порог урона (ПУ / DT) идеальной брони.
@@ -24,6 +26,8 @@ public abstract class SharedArmorConditionSystem : EntitySystem
         "Heat",
         "Shock",
     };
+
+    [Dependency] private IPrototypeManager _proto = default!;
 
     protected EntityQuery<ArmorComponent> ArmorQuery;
 
@@ -62,7 +66,38 @@ public abstract class SharedArmorConditionSystem : EntitySystem
                 args.PushMarkup(Loc.GetString("armor-condition-examine-ideal"));
             else if (state == ConditionState.Broken)
                 args.PushMarkup(Loc.GetString("armor-condition-examine-broken"));
+
+            if (c.Condition < c.MaxCondition && FormatRepairMaterials(c.RepairMaterials) is { } repairLine)
+                args.PushMarkup(repairLine);
         }
+    }
+
+    private string? FormatRepairMaterials(Dictionary<ProtoId<StackPrototype>, ArmorMaterialRepairEntry> materials)
+    {
+        if (materials.Count == 0)
+            return null;
+
+        var parts = new List<string>(materials.Count);
+        foreach (var (stackId, entry) in materials)
+        {
+            var name = stackId.Id;
+            if (_proto.TryIndex(stackId, out var stackProto))
+            {
+                if (_proto.TryIndex<EntityPrototype>(stackProto.Spawn, out var entProto) &&
+                    !string.IsNullOrWhiteSpace(entProto.Name))
+                {
+                    name = entProto.Name;
+                }
+                else if (!string.IsNullOrWhiteSpace(stackProto.Name))
+                {
+                    name = Loc.GetString(stackProto.Name);
+                }
+            }
+
+            parts.Add($"{name} (×{entry.Cost})");
+        }
+
+        return Loc.GetString("armor-condition-examine-repair", ("materials", string.Join(", ", parts)));
     }
 
     #endregion
