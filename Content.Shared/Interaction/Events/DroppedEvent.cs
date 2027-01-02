@@ -12,6 +12,7 @@ public sealed class DroppedEvent : HandledEntityEventArgs
     ///     Entity that dropped the item.
     /// </summary>
     public EntityUid User { get; }
+    public bool PlaySound { get; init; } = true; // #Forge-Change
 
     public DroppedEvent(EntityUid user)
     {

@@ -5,6 +5,7 @@ using Content.Shared.Database;
 using Content.Shared.Gravity;
 using Content.Shared.Physics;
 using Content.Shared.Movement.Pulling.Events;
+using Robust.Shared.Network; // #Forge-Change
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -19,6 +20,7 @@ namespace Content.Shared.Throwing
     public sealed partial class ThrownItemSystem : EntitySystem
     {
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] private INetManager _net = default!; // #Forge-Change
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private SharedBroadphaseSystem _broadphase = default!;
         [Dependency] private FixtureSystem _fixtures = default!;
@@ -92,6 +94,11 @@ namespace Content.Shared.Throwing
 
         public void StopThrow(EntityUid uid, ThrownItemComponent thrownItemComponent)
         {
+            // #Forge-Change-Start
+            if (_net.IsClient)
+                return;
+            // #Forge-Change-End
+
             if (TryComp<PhysicsComponent>(uid, out var physics))
             {
                 _physics.SetBodyStatus(uid, physics, BodyStatus.OnGround);
@@ -116,7 +123,8 @@ namespace Content.Shared.Throwing
 
         public void LandComponent(EntityUid uid, ThrownItemComponent thrownItem, PhysicsComponent physics, bool playSound)
         {
-            if (thrownItem.Landed || thrownItem.Deleted || _gravity.IsWeightless(uid) || Deleted(uid))
+            // #Forge-Change
+            if (_net.IsClient || thrownItem.Landed || thrownItem.Deleted || _gravity.IsWeightless(uid) || Deleted(uid))
                 return;
 
             thrownItem.Landed = true;
@@ -135,7 +143,7 @@ namespace Content.Shared.Throwing
         /// </summary>
         public void ThrowCollideInteraction(ThrownItemComponent component, EntityUid thrown, EntityUid target)
         {
-            if (HasComp<ThrownItemImmuneComponent>(target))
+            if (_net.IsClient || HasComp<ThrownItemImmuneComponent>(target)) // #Forge-Change
                 return;
 
             if (component.Thrower is not null)
@@ -154,6 +162,11 @@ namespace Content.Shared.Throwing
         public override void Update(float frameTime)
         {
             base.Update(frameTime);
+
+            // #Forge-Change-Start
+            if (_net.IsClient)
+                return;
+            // #Forge-Change-End
 
             var query = EntityQueryEnumerator<ThrownItemComponent, PhysicsComponent>();
             while (query.MoveNext(out var uid, out var thrown, out var physics))

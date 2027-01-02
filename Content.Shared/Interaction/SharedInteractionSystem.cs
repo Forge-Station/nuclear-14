@@ -1217,12 +1217,12 @@ namespace Content.Shared.Interaction
         }
         #endregion
 
-        public void DroppedInteraction(EntityUid user, EntityUid item)
+        public void DroppedInteraction(EntityUid user, EntityUid item, bool playSound = true) // #Forge-Change
         {
             if (IsDeleted(user) || IsDeleted(item))
                 return;
 
-            var dropMsg = new DroppedEvent(user);
+            var dropMsg = new DroppedEvent(user) { PlaySound = playSound }; // #Forge-Change
             RaiseLocalEvent(item, dropMsg, true);
             if (dropMsg.Handled)
                 _adminLogger.Add(LogType.Drop, LogImpact.Low, $"{ToPrettyString(user):user} dropped {ToPrettyString(item):entity}");

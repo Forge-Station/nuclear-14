@@ -144,7 +144,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             HasComp<ItemComponent>(user))
             return;
 
-        if (ent != GetEntity(msg.Gun))
+        if (ent != GetEntity(msg.Gun) || gun.BurstActivated) // #Forge-Change
             return;
 
         gun.ShootCoordinates = GetCoordinates(msg.Coordinates);
@@ -287,36 +287,51 @@ public abstract partial class SharedGunSystem : EntitySystem
         gun.ShotCounter = 0;
     }
 
-    private void AttemptShoot(EntityUid user, EntityUid gunUid, GunComponent gun)
+    // #Forge-Change-Start
+    protected static bool NeedsTriggerRelease(GunComponent gun)
     {
-        if (gun.FireRateModified <= 0f ||
-            !_actionBlockerSystem.CanAttack(user))
-            return;
+        return !gun.BurstActivated && gun.ShotCounter > 0 && gun.SelectedMode != SelectiveFire.FullAuto;
+    }
 
-        var toCoordinates = gun.ShootCoordinates;
+    private bool CanAttemptShot(EntityUid user, EntityUid gunUid, GunComponent gun)
+    {
+        if (gun.FireRateModified <= 0f || !_actionBlockerSystem.CanAttack(user))
+            return false;
 
-        if (toCoordinates == null)
-            return;
-
-        var curTime = Timing.CurTime;
-
-        // check if anything wants to prevent shooting
         var prevention = new ShotAttemptedEvent
         {
             User = user,
             Used = (gunUid, gun)
         };
         RaiseLocalEvent(gunUid, ref prevention);
-        if (prevention.Cancelled)
-            return;
+        if (!prevention.Cancelled)
+            RaiseLocalEvent(user, ref prevention);
 
-        RaiseLocalEvent(user, ref prevention);
-        if (prevention.Cancelled)
+        return !prevention.Cancelled;
+    }
+
+    protected void AttemptShoot(EntityUid user, EntityUid gunUid, GunComponent gun)
+    {
+        var toCoordinates = gun.ShootCoordinates;
+        if (toCoordinates == null || !CanAttemptShot(user, gunUid, gun))
+        {
+            // Losing the required grip must not leave a burst waiting for the next wield.
+            if (gun.BurstActivated)
+            {
+                gun.BurstActivated = false;
+                gun.BurstShotsCount = 0;
+                Dirty(gunUid, gun);
+            }
+
             return;
+        }
+
+        var curTime = Timing.CurTime;
+        // #Forge-Change-End
 
         // Need to do this to play the clicking sound for empty automatic weapons
         // but not play anything for burst fire.
-        if (gun.NextFire > curTime)
+        if (gun.NextFire > curTime || NeedsTriggerRelease(gun)) // #Forge-Change
             return;
 
         var rate = gun.FireRateModified;
@@ -370,7 +385,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                     throw new ArgumentOutOfRangeException($"No implemented shooting behavior for {gun.SelectedMode}!");
             }
         } else
-            shots = Math.Min(shots, gun.ShotsPerBurstModified - gun.ShotCounter);
+            shots = Math.Min(shots, gun.ShotsPerBurstModified - gun.BurstShotsCount); // #Forge-Change
 
         var attemptEv = new AttemptShootEvent(user, null);
         RaiseLocalEvent(gunUid, ref attemptEv);
@@ -495,6 +510,11 @@ public abstract partial class SharedGunSystem : EntitySystem
 
     public void ShootProjectile(EntityUid uid, Vector2 direction, Vector2 gunVelocity, EntityUid gunUid, EntityUid? user = null, float speed = 20f)
     {
+        // #Forge-Change-Start
+        if (_netManager.IsClient)
+            return;
+        // #Forge-Change-End
+
         var physics = EnsureComp<PhysicsComponent>(uid);
         Physics.SetBodyStatus(uid, physics, BodyStatus.InAir);
 

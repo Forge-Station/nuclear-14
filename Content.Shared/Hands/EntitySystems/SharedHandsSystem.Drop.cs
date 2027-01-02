@@ -110,7 +110,16 @@ public abstract partial class SharedHandsSystem
     /// <summary>
     ///     Drops a hands contents at the target location.
     /// </summary>
-    public bool TryDrop(EntityUid uid, Hand hand, EntityCoordinates? targetDropLocation = null, bool checkActionBlocker = true, bool doDropInteraction = true, HandsComponent? handsComp = null)
+    // #Forge-Change-Start
+    public bool TryDrop(
+        EntityUid uid,
+        Hand hand,
+        EntityCoordinates? targetDropLocation = null,
+        bool checkActionBlocker = true,
+        bool doDropInteraction = true,
+        HandsComponent? handsComp = null,
+        bool playSound = true)
+    // #Forge-Change-End
     {
         if (!Resolve(uid, ref handsComp))
             return false;
@@ -119,7 +128,7 @@ public abstract partial class SharedHandsSystem
             return false;
 
         var entity = hand.HeldEntity!.Value;
-        DoDrop(uid, hand, doDropInteraction: doDropInteraction, handsComp);
+        DoDrop(uid, hand, doDropInteraction, handsComp, playSound); // #Forge-Change
 
         if (TerminatingOrDeleted(entity))
             return true;
@@ -200,7 +209,14 @@ public abstract partial class SharedHandsSystem
     /// <summary>
     ///     Removes the contents of a hand from its container. Assumes that the removal is allowed. In general, you should not be calling this directly.
     /// </summary>
-    public virtual void DoDrop(EntityUid uid, Hand hand, bool doDropInteraction = true, HandsComponent? handsComp = null)
+    // #Forge-Change-Start
+    public virtual void DoDrop(
+        EntityUid uid,
+        Hand hand,
+        bool doDropInteraction = true,
+        HandsComponent? handsComp = null,
+        bool playSound = true)
+    // #Forge-Change-End
     {
         if (!Resolve(uid, ref handsComp))
             return;
@@ -222,7 +238,7 @@ public abstract partial class SharedHandsSystem
         Dirty(uid, handsComp);
 
         if (doDropInteraction)
-            _interactionSystem.DroppedInteraction(uid, entity);
+            _interactionSystem.DroppedInteraction(uid, entity, playSound); // #Forge-Change
 
         if (hand == handsComp.ActiveHand)
             RaiseLocalEvent(entity, new HandDeselectedEvent(uid));

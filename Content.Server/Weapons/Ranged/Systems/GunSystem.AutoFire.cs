@@ -32,6 +32,16 @@ public sealed partial class GunSystem
             else if (gun.BurstActivated)
             {
                 var parent = _transform.GetParentUid(uid);
+
+                // #Forge-Change-Start
+                // Keep the shooter and trigger state for held bursts. Server-initiated shots reset ShotCounter.
+                if (gun.ShotCounter > 0 && TryGetGun(parent, out var held, out _) && held == uid)
+                {
+                    AttemptShoot(parent, uid, gun);
+                    continue;
+                }
+                // #Forge-Change-End
+
                 if (HasComp<DamageableComponent>(parent))
                     AttemptShoot(parent, uid, gun, gun.ShootCoordinates ?? new EntityCoordinates(uid, gun.DefaultDirection));
                 else
