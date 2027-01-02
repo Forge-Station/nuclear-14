@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingMaskBase
+  parent: [ClothingMaskBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskCultist
   name: cultist mask
   description: Rough pieces of metal covering the upper part of the face

@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingHandsBase
+  parent: [ClothingHandsBase, ForgeArmorConditionProfilePowerArmorLimb] # Forge-Change
   id: N14ClothingPAGauntlets
   name: power armor gauntlets
   description: A pair of power suit gauntlets for rough work and battle.

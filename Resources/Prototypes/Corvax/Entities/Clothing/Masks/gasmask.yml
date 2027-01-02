@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasBrootherWestern
   name: brotherhoods combat gas mask
   description: A mask used in the Brotherhood of Steel's combat operations. Extremely effective during desert storms
@@ -20,7 +20,7 @@
         Heat: 0.90
 
 - type: entity
-  parent: ClothingMaskBase
+  parent: [ClothingMaskBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskGasWBoSRecon
   components:
   - type: Item
@@ -65,7 +65,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasCaptainsMask
   name: antique gas mask
   description: This gas mask seems to be old even by pre-war standards. But it does still work, right?
@@ -92,7 +92,7 @@
     - 0,0,1,0
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasMaskHose
   name: hosed gas mask
   description: A very old gas mask. This one has a long snorkel like tube with a filter on the end.

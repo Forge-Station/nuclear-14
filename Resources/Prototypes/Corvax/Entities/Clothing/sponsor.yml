@@ -140,7 +140,7 @@
     sprite: Corvax/Clothing/Uniforms/Jumpsuit/valkyrieraiderarmor.rsi
 
 - type: entity
-  parent: ClothingOuterHardsuitBase
+  parent: [ClothingOuterHardsuitBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterLegionPaladinKiller
   categories: [ HideSpawnMenu ]
   components:
@@ -206,7 +206,7 @@
     coefficient: 0.85
 
 - type: entity
-  parent: ClothingHeadHardsuitBase
+  parent: [ClothingHeadHardsuitBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHelmetLegionPaladinKiller
   categories: [ HideSpawnMenu ]
   components:

@@ -1,5 +1,5 @@
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterConusrobe
   name: Ряса Ку-Конус-Клана
   description: Загадочная белая ряса, созданная последователями Ку-Конус-Клана. Сшита из обрывков ткани и старой простыни.

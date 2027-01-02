@@ -10,7 +10,7 @@
     sprite: Corvax/Clothing/Hands/Gloves/legategloves.rsi
 
 - type: entity
-  parent: ClothingHandsBase
+  parent: [ClothingHandsBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHandsGlovesCenturion
   name: centurion bracers
   description: "Protective bracers."

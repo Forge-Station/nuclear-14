@@ -1,29 +1,49 @@
+using Content.Shared._Forge.Condition;
 using Content.Shared._Forge.Weapons.Ranged.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Wieldable;
 using Robust.Shared.Serialization;
 
+
 namespace Content.Shared._Forge.Weapons.Ranged.Systems;
+
 
 public abstract partial class SharedGunConditionSystem : EntitySystem
 {
+    [Dependency] protected SharedGunSystem Gun = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
+
+    private EntityQuery<GunComponent> _gunQuery;
+    private EntityQuery<MovementSpeedModifierComponent> _speedQuery;
 
     public override void Initialize()
     {
+        _gunQuery = GetEntityQuery<GunComponent>();
+        _speedQuery = GetEntityQuery<MovementSpeedModifierComponent>();
+
         SubscribeLocalEvent<GunUnjammingComponent, ComponentStartup>(OnUnjammingStartup);
         SubscribeLocalEvent<GunUnjammingComponent, ComponentShutdown>(OnUnjammingShutdown);
         SubscribeLocalEvent<GunUnjammingComponent, RefreshMovementSpeedModifiersEvent>(OnUnjammingSpeed);
-        SubscribeLocalEvent<GunConditionComponent, UseInHandEvent>(OnUseInHand,
+        SubscribeLocalEvent<GunConditionComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<GunConditionComponent, UseInHandEvent>(
+            OnUseInHand,
             before: new[] { typeof(WieldableSystem), typeof(SharedGunSystem) });
         SubscribeLocalEvent<GunConditionComponent, AttemptShootEvent>(OnAttemptShoot);
         SubscribeLocalEvent<GunConditionComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<GunConditionComponent, GunRefreshModifiersEvent>(
+            OnGunRefreshModifiers,
+            after: new[] { typeof(WieldableSystem) });
+        SubscribeLocalEvent<GunConditionComponent, GunGetAmmoSpreadEvent>(OnGetAmmoSpread);
     }
+
+    #region События
 
     private void OnUnjammingStartup(Entity<GunUnjammingComponent> ent, ref ComponentStartup args)
     {
@@ -38,10 +58,21 @@ public abstract partial class SharedGunConditionSystem : EntitySystem
     private void OnUnjammingSpeed(Entity<GunUnjammingComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (ent.Comp.LifeStage >= ComponentLifeStage.Stopping ||
-            !TryComp<MovementSpeedModifierComponent>(ent, out var speed) || speed.BaseSprintSpeed <= 0f)
+            !_speedQuery.TryComp(ent, out var speed) ||
+            speed.BaseSprintSpeed <= 0f)
+        {
             return;
+        }
 
         args.ModifySpeed(1f, Math.Min(1f, speed.BaseWalkSpeed / speed.BaseSprintSpeed), bypassImmunity: true);
+    }
+
+    private void OnMapInit(Entity<GunConditionComponent> ent, ref MapInitEvent args)
+    {
+        // При 100% прочности базовый SharedGunSystem.OnMapInit уже выставил исходные статы.
+        // Пересчитываем дополнительно только оружие, спавнящееся уже изношенным (например, самоделы на 80%).
+        if (ent.Comp.Condition < ent.Comp.MaxCondition && _gunQuery.TryComp(ent.Owner, out var gun))
+            Gun.RefreshModifiers((ent.Owner, gun));
     }
 
     private void OnUseInHand(Entity<GunConditionComponent> ent, ref UseInHandEvent args)
@@ -79,30 +110,71 @@ public abstract partial class SharedGunConditionSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        var percent = GetConditionPercent(ent.Comp);
-        var state = GetConditionState(ent.Comp);
-        var stateColor = GetConditionColor(state);
-
+        var c = ent.Comp;
         using (args.PushGroup(nameof(GunConditionComponent)))
         {
-            args.PushMarkup(
-                Loc.GetString(
-                    "gun-condition-examine-state",
-                    ("state", Loc.GetString($"gun-condition-state-{GetConditionStateId(state)}")),
-                    ("color", stateColor),
-                    ("value", $"{percent:0}")));
+            args.PushMarkup(ConditionUtility.FormatExamineStateLine(
+                "gun-condition",
+                c.Condition,
+                c.MaxCondition,
+                c.BrokenThreshold,
+                c.WornThreshold,
+                c.DamagedThreshold,
+                c.CriticalThreshold,
+                out _));
         }
     }
 
-    protected bool IsBroken(GunConditionComponent component) => component.Condition <= component.BrokenThreshold;
-
-    protected float GetJamChance(GunConditionComponent component)
+    private void OnGunRefreshModifiers(Entity<GunConditionComponent> ent, ref GunRefreshModifiersEvent args)
     {
-        var percent = GetConditionPercent(component);
+        var progress = GetDegradationProgress(ent.Comp);
+        if (progress <= 0f)
+            return;
+
+        var spreadMultiplier = GetSpreadMultiplier(ent.Comp, progress);
+        var speedMultiplier = GetProjectileSpeedMultiplier(ent.Comp, progress);
+
+        if (args.MinAngle.Theta > 0)
+            args.MinAngle = new Angle(args.MinAngle.Theta * spreadMultiplier);
+
+        if (args.MaxAngle.Theta > 0)
+            args.MaxAngle = new Angle(args.MaxAngle.Theta * spreadMultiplier);
+
+        if (args.AngleIncrease.Theta > 0)
+            args.AngleIncrease = new Angle(args.AngleIncrease.Theta * spreadMultiplier);
+
+        if (args.MinAngle.Theta > args.MaxAngle.Theta)
+            args.MaxAngle = args.MinAngle;
+
+        args.ProjectileSpeed *= speedMultiplier;
+    }
+
+    private void OnGetAmmoSpread(Entity<GunConditionComponent> ent, ref GunGetAmmoSpreadEvent args)
+    {
+        if (args.Spread.Theta <= 0)
+            return;
+
+        var progress = GetDegradationProgress(ent.Comp);
+        if (progress <= 0f)
+            return;
+
+        args.Spread = new Angle(args.Spread.Theta * GetSpreadMultiplier(ent.Comp, progress));
+    }
+
+    #endregion
+
+    #region Расчёты
+
+    public bool IsBroken(GunConditionComponent component)
+        => ConditionUtility.IsBroken(component.Condition, component.BrokenThreshold);
+
+    public float GetJamChance(GunConditionComponent component)
+    {
+        var percent = ConditionUtility.GetPercent(component.Condition, component.MaxCondition);
         var (startThreshold, peakThreshold) = GetJamThresholds(component);
 
-        // Выше порога начала клинов клин невозможен.
-        if (percent > startThreshold)
+        // На пороге начала клинов и выше (например, при 50% и выше) клин невозможен — только строго ниже порога.
+        if (startThreshold <= 0f || percent + ConditionUtility.PercentEpsilon >= startThreshold)
             return 0f;
 
         var minChance = Math.Clamp(component.JamChanceMin, 0f, 1f);
@@ -116,80 +188,41 @@ public abstract partial class SharedGunConditionSystem : EntitySystem
             return maxChance;
 
         var progress = Math.Clamp((startThreshold - percent) / window, 0f, 1f);
-        var curved = MathF.Pow(progress, GetJamCurve(component));
-        var chance = minChance + (maxChance - minChance) * curved;
-        return Math.Clamp(chance, 0f, 1f);
+        var curved = MathF.Pow(progress, Math.Max(component.JamCurve, 0.01f));
+        return Math.Clamp(minChance + (maxChance - minChance) * curved, 0f, 1f);
     }
 
-    protected float GetConditionFraction(GunConditionComponent component)
-    {
-        if (component.MaxCondition <= 0f)
-            return 0f;
+    public float GetDegradationProgress(GunConditionComponent component)
+        => ConditionUtility.GetDegradationProgress(
+            component.Condition,
+            component.MaxCondition,
+            component.BrokenThreshold,
+            component.DegradationStart,
+            component.DegradationCurve);
 
-        return Math.Clamp(component.Condition / component.MaxCondition, 0f, 1f);
-    }
+    public float GetDamageMultiplier(GunConditionComponent component)
+        => MathHelper.Lerp(1f, Math.Max(0f, component.MinDamageMultiplier), GetDegradationProgress(component));
 
-    protected float GetConditionPercent(GunConditionComponent component) => GetConditionFraction(component) * 100f;
+    public float GetSpreadMultiplier(GunConditionComponent component)
+        => GetSpreadMultiplier(component, GetDegradationProgress(component));
 
-    protected (float Start, float Peak) GetJamThresholds(GunConditionComponent component)
+    public float GetProjectileSpeedMultiplier(GunConditionComponent component)
+        => GetProjectileSpeedMultiplier(component, GetDegradationProgress(component));
+
+    private static float GetSpreadMultiplier(GunConditionComponent component, float progress)
+        => MathHelper.Lerp(1f, Math.Max(0f, component.MaxSpreadMultiplier), progress);
+
+    private static float GetProjectileSpeedMultiplier(GunConditionComponent component, float progress)
+        => MathHelper.Lerp(1f, Math.Max(0.05f, component.MinProjectileSpeedMultiplier), progress);
+
+    private static (float Start, float Peak) GetJamThresholds(GunConditionComponent component)
     {
         var start = component.JamStart;
         var peak = component.JamPeak;
-
-        if (start < peak)
-            (start, peak) = (peak, start);
-
-        return (start, peak);
+        return start < peak ? (peak, start) : (start, peak);
     }
 
-    protected float GetJamCurve(GunConditionComponent component)
-        => Math.Max(component.JamCurve, 0.01f);
-
-    private GunConditionState GetConditionState(GunConditionComponent component)
-    {
-        var percent = GetConditionPercent(component);
-
-        if (IsBroken(component))
-            return GunConditionState.Broken;
-
-        if (percent <= component.CriticalThreshold)
-            return GunConditionState.Critical;
-
-        if (percent <= component.DamagedThreshold)
-            return GunConditionState.Damaged;
-
-        if (percent <= component.WornThreshold)
-            return GunConditionState.Worn;
-
-        return GunConditionState.Good;
-    }
-
-    private string GetConditionStateId(GunConditionState state) => state switch
-    {
-        GunConditionState.Good => "good",
-        GunConditionState.Worn => "worn",
-        GunConditionState.Damaged => "damaged",
-        GunConditionState.Critical => "critical",
-        _ => "broken",
-    };
-
-    private string GetConditionColor(GunConditionState state) => state switch
-    {
-        GunConditionState.Good => "#4CAF50",
-        GunConditionState.Worn => "#EAB308",
-        GunConditionState.Damaged => "#F97316",
-        GunConditionState.Critical => "#EF4444",
-        _ => "#B91C1C",
-    };
-
-    private enum GunConditionState
-    {
-        Good,
-        Worn,
-        Damaged,
-        Critical,
-        Broken,
-    }
+    #endregion
 }
 
 [Serializable, NetSerializable]

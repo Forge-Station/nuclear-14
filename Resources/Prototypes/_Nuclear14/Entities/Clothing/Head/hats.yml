@@ -419,7 +419,7 @@
 
 #MARK: Tribal
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatTribalOutcastHood
   name: tribal outcast hood
   description: Shame! A hood worn by outcasts.
@@ -443,7 +443,7 @@
       amount: 2
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingDrylanderGoggles
   name: tribal goggled wraps
   description: Headgear fashioned of rags with a pair of goggles.
@@ -613,7 +613,7 @@
 
 # Vault
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatVaultRiot
   name: vault riot helmet
   description: The only thing standing between your face and a knife.
@@ -634,7 +634,7 @@
 
 # Craftable
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatAnimal
   name: canine hat
   description: Made from a dog-like creature, this wild looking hat will keep your head warm and safe.
@@ -656,7 +656,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatNightstalker
   name: nightstalker hat
   description: A warm and resistent hat made from the head of a nightstalker.

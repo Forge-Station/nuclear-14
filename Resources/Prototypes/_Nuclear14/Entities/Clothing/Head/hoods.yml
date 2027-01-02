@@ -27,7 +27,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatHoodRangerCloak
   name: ranger cloak hood
   description: A hood of a Ranger cloak, it is made from salvaged wasteland material.
@@ -49,7 +49,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatHoodPonchoCloak
   name: poncho cloak hood
   description: A hood of a poncho cloak, it is made from muslin cotton.

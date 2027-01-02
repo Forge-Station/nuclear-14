@@ -10,7 +10,7 @@
     sprite: Corvax/Clothing/Shoes/Boots/legateboots.rsi
 
 - type: entity
-  parent: ClothingShoesBase
+  parent: [ClothingShoesBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingBootsCenturion
   name: centurion boots
   description: "Protective boots for the needs of the Legion army."

@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingOuterBaseLarge
+  parent: [ClothingOuterBaseLarge, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterSuitChinaStealth
   name: китайская стелс-броня
   description: Это довоенная легкая броня, которая делает владельца незаметным, использовалась элитными китайскими войсками Crimson Dragoon.
