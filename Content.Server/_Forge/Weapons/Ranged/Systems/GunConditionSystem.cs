@@ -13,8 +13,10 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
+using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -36,6 +38,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private DamageableSystem _damage = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -49,6 +52,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
     private EntityQuery<StaminaDamageOnCollideComponent> _staminaProjectileQuery;
     private EntityQuery<GunConditionProjectileComponent> _projectileTrackerQuery;
     private EntityQuery<GunConditionRepairToolComponent> _repairToolQuery;
+    private EntityQuery<WelderComponent> _welderQuery;
     private EntityQuery<ChamberMagazineAmmoProviderComponent> _chamberQuery;
     private EntityQuery<BallisticAmmoProviderComponent> _ballisticQuery;
     private EntityQuery<CannonBoostedComponent> _cannonBoostedQuery;
@@ -67,6 +71,7 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
         _staminaProjectileQuery = GetEntityQuery<StaminaDamageOnCollideComponent>();
         _projectileTrackerQuery = GetEntityQuery<GunConditionProjectileComponent>();
         _repairToolQuery = GetEntityQuery<GunConditionRepairToolComponent>();
+        _welderQuery = GetEntityQuery<WelderComponent>();
         _chamberQuery = GetEntityQuery<ChamberMagazineAmmoProviderComponent>();
         _ballisticQuery = GetEntityQuery<BallisticAmmoProviderComponent>();
         _cannonBoostedQuery = GetEntityQuery<CannonBoostedComponent>();
@@ -435,7 +440,21 @@ public sealed partial class GunConditionSystem : SharedGunConditionSystem
 
         if (repairTool.RepairQuality is { } quality)
         {
-            _tool.UseTool(used, user, target, repairTool.RepairTime, quality, doAfterEvent, repairTool.RepairFuel);
+            if (!_tool.UseTool(used, user, target, repairTool.RepairTime, quality, doAfterEvent, repairTool.RepairFuel) &&
+                _welderQuery.TryComp(used, out var welder))
+            {
+                if (!_itemToggle.IsActivated(used))
+                {
+                    _popup.PopupEntity(Loc.GetString("welder-component-welder-not-lit-message"), used, user);
+                }
+                else
+                {
+                    var (fuel, _) = _tool.GetWelderFuelAndCapacity(used, welder);
+                    if (repairTool.RepairFuel > fuel)
+                        _popup.PopupEntity(Loc.GetString("welder-component-cannot-weld-message"), used, user);
+                }
+            }
+
             return true;
         }
 

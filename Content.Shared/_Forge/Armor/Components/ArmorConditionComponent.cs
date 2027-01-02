@@ -65,17 +65,17 @@ public sealed partial class ArmorConditionComponent : Component
     #region Бонус идеального состояния
 
     /// <summary>
-    ///     Дополнительный бонус к процентным резистам и взрывозащите в идеальном состоянии (0.04 = +4% к защите).
+    ///     Дополнительный бонус к процентным резистам и взрывозащите в идеальном состоянии (0.06 = +6% к защите).
     /// </summary>
     [DataField]
-    public float IdealResistanceBonus = 0.03f;
+    public float IdealResistanceBonus = 0.06f;
 
     /// <summary>
     ///     Дополнительный плоский порог урона (ПУ / DT) в идеальном состоянии для боевых типов урона,
     ///     от которых защищает эта броня.
     /// </summary>
     [DataField]
-    public float IdealFlatReduction = 0.5f;
+    public float IdealFlatReduction = 1.5f;
 
     #endregion
 
