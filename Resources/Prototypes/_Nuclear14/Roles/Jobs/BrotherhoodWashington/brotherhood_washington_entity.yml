@@ -1,5 +1,15 @@
+#Forge-Change-Start
 - type: entity
   parent: N14MobHumanBoS
+  id: N14MobHumanBoSWashingtonBase
+  abstract: true
+  components:
+  - type: FactionResearchAffiliation
+    faction: BrotherhoodWashington
+#Forge-Change-End
+
+- type: entity
+  parent: N14MobHumanBoSWashingtonBase #Forge-Change
   id: N14MobHumanBoSWashingtonPaladin
   name: BoSWashingtonPaladin
   components:
@@ -23,7 +33,7 @@
       - BrotherhoodWashington
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWashingtonBase #Forge-Change
   id: N14MobHumanBoSWashingtonCommander
   name: BoSWashingtonCommander
   components:
@@ -47,7 +57,7 @@
       - BrotherhoodWashington
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWashingtonBase #Forge-Change
   id: N14MobHumanBoSWashingtonInitiate
   name: BoSWashingtonInitiate
   components:
@@ -64,7 +74,7 @@
       - BrotherhoodWashington
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWashingtonBase #Forge-Change
   id: N14MobHumanBoSWashingtonScribe
   name: BoSWashingtonScribe
   components:
@@ -84,7 +94,7 @@
       - BrotherhoodWashington
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSWashingtonBase #Forge-Change
   id: N14MobHumanBoSWashingtonKnight
   name: BoSWashingtonKnight
   components:

@@ -1,5 +1,15 @@
+#Forge-Change-Start
 - type: entity
   parent: N14MobHumanBoS
+  id: N14MobHumanBoSMidBase
+  abstract: true
+  components:
+  - type: FactionResearchAffiliation
+    faction: BrotherhoodMidwest
+#Forge-Change-End
+
+- type: entity
+  parent: N14MobHumanBoSMidBase #Forge-Change
   id: BoSMidPaladinCommander
   name: BoSMidPaladinCommander
   components:
@@ -23,7 +33,7 @@
       - BrotherhoodMidwest
 
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSMidBase #Forge-Change
   id: N14MobHumanBoSMidKnight
   name: BoSMidKnight
   components:
@@ -38,7 +48,7 @@
       - Wastelander
       - BrotherhoodMidwest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSMidBase #Forge-Change
   id: N14MobHumanBoSMidPaladin
   name: BoSMidPaladin
   components:
@@ -60,7 +70,7 @@
       - Wastelander
       - BrotherhoodMidwest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSMidBase #Forge-Change
   id: N14MobHumanBoSMidScribe
   name: BoSMidScribe
   components:
@@ -78,7 +88,7 @@
       - Wastelander
       - BrotherhoodMidwest
 - type: entity
-  parent: N14MobHumanBoS
+  parent: N14MobHumanBoSMidBase #Forge-Change
   id: N14MobHumanBoSMidSquire
   name: BoSMidSquire
   components:

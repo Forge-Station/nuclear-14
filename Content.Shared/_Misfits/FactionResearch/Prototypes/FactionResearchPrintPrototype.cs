@@ -15,13 +15,15 @@ public sealed partial class FactionResearchPrintPrototype : IPrototype
     [DataField]
     public LocId? Category;
 
+    // #Forge-Change-Start
     /// <summary>
-    /// Tier-chain group key. Prints sharing the same faction + group form one progression:
-    /// tier N requires tier N-1 of the same group to be learned. If empty, the group is derived
-    /// from <see cref="Item"/>'s id (Weapons/Armor) for backwards compatibility.
+    /// Each faction and group starts at its lowest non-random tier. Higher tiers require
+    /// the immediately preceding tier to be learned on the same workbench.
+    /// If empty, the group is derived from the item or print ID for backwards compatibility.
     /// </summary>
     [DataField]
     public string Group = string.Empty;
+    // #Forge-Change-End
 
     [DataField(required: true)]
     public ProtoId<DepartmentPrototype> Faction;

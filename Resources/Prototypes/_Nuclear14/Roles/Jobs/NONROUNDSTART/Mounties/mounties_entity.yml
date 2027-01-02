@@ -3,6 +3,7 @@
   id: N14MobHumanRCMPSergeant
   name: RCMP mountie sergeant
   components:
+    - type: FactionResearchAffiliation #Forge-Change
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/mounties.rsi
       state: sergeant

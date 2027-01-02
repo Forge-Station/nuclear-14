@@ -1,15 +1,16 @@
 namespace Content.Server.Lathe.Components;
 
+// #Forge-Change-Start
 /// <summary>
-/// For EntityQuery to keep track of which lathes are producing
+/// Tracks the timing of the lathe's current recipe, including power outages.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class LatheProducingComponent : Component
 {
     /// <summary>
-    /// The time at which production began
+    /// Start time adjusted to exclude interruptions.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
+    [AutoPausedField, ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan StartTime;
 
     /// <summary>
@@ -17,5 +18,12 @@ public sealed partial class LatheProducingComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan ProductionLength;
+
+    /// <summary>
+    /// When power was cut during this recipe. A null value means production is running.
+    /// </summary>
+    [AutoPausedField, ViewVariables]
+    public TimeSpan? PoweredOffAt;
 }
+// #Forge-Change-End
 

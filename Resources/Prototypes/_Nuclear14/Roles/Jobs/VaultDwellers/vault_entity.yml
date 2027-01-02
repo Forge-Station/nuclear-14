@@ -3,6 +3,10 @@
   id: N14MobHumanVaultDweller
   name: VaultDweller
   components:
+    #Forge-Change-Start
+    - type: FactionResearchAffiliation
+      faction: Vault
+    #Forge-Change-End
     - type: Icon
       sprite: _Nuclear14/Markers/Jobs/vault.rsi
       state: dweller
