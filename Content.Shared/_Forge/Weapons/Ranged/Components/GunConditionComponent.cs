@@ -1,8 +1,11 @@
+using Content.Shared.Damage;
 using Content.Shared.Tools;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
+
 namespace Content.Shared._Forge.Weapons.Ranged.Components;
+
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class GunConditionComponent : Component
@@ -22,7 +25,7 @@ public sealed partial class GunConditionComponent : Component
     public float Condition = 100f;
 
     /// <summary>
-    ///     При этом значении прочности или ниже оружие не может стрелять.
+    ///     При этом значении прочности или ниже оружие сломано и не может стрелять.
     /// </summary>
     [DataField]
     public float BrokenThreshold;
@@ -32,13 +35,13 @@ public sealed partial class GunConditionComponent : Component
     #region Пороги износа
 
     /// <summary>
-    ///     Порог состояния "изношено" для отображения (Examine).
+    ///     Порог состояния "изношенное" для отображения (Examine).
     /// </summary>
     [DataField]
     public float WornThreshold = 70f;
 
     /// <summary>
-    ///     Порог состояния "повреждено" для отображения (Examine).
+    ///     Порог состояния "повреждённое" для отображения (Examine).
     /// </summary>
     [DataField]
     public float DamagedThreshold = 40f;
@@ -54,11 +57,11 @@ public sealed partial class GunConditionComponent : Component
     #region Заклинивание
 
     /// <summary>
-    ///     Процент прочности, начиная с которого вообще может появляться клин.
-    ///     Выше этого значения клин не случается.
+    ///     Процент прочности, строго ниже которого может появляться клин.
+    ///     На этом пороге и выше клин не случается.
     /// </summary>
     [DataField]
-    public float JamStart = 70f;
+    public float JamStart = 50f;
 
     /// <summary>
     ///     Процент прочности, на котором шанс клина достигает <see cref="JamChanceMax"/>.
@@ -67,10 +70,10 @@ public sealed partial class GunConditionComponent : Component
     public float JamPeak = 15f;
 
     /// <summary>
-    ///     Минимальный шанс клина (на пороге <see cref="JamStart"/>).
+    ///     Минимальный шанс клина (у начала зоны ниже <see cref="JamStart"/>).
     /// </summary>
     [DataField]
-    public float JamChanceMin = 0f;
+    public float JamChanceMin;
 
     /// <summary>
     ///     Максимальный шанс клина (на пороге <see cref="JamPeak"/> и ниже).
@@ -79,17 +82,53 @@ public sealed partial class GunConditionComponent : Component
     public float JamChanceMax = 0.30f;
 
     /// <summary>
-    ///     Форма роста шанса клина между JamStart и JamPeak.
+    ///     Форма роста шанса клина между <see cref="JamStart"/> и <see cref="JamPeak"/>.
     ///     1.0 = линейно, >1.0 = растёт медленнее в начале, <1.0 = быстрее в начале.
     /// </summary>
     [DataField]
     public float JamCurve = 1f;
 
     /// <summary>
-    ///     Флаг активного клина: если true, оружие не стреляет.
+    ///     Флаг активного клина: если true, оружие не стреляет до устранения.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Jammed;
+
+    #endregion
+
+    #region Деградация характеристик
+
+    /// <summary>
+    ///     Процент прочности, ниже которого начинают нарастать штрафы к урону, разбросу и скорости пули.
+    ///     При 100 штрафы плавно растут от полной прочности до <see cref="BrokenThreshold"/>.
+    /// </summary>
+    [DataField]
+    public float DegradationStart = 100f;
+
+    /// <summary>
+    ///     Форма роста штрафов к характеристикам от <see cref="DegradationStart"/> до <see cref="BrokenThreshold"/>.
+    ///     1.0 = линейно, >1.0 = медленнее в начале, <1.0 = быстрее в начале.
+    /// </summary>
+    [DataField]
+    public float DegradationCurve = 1f;
+
+    /// <summary>
+    ///     Минимальный множитель урона на пороге поломки (0.70 = снижение урона максимум на 30%).
+    /// </summary>
+    [DataField]
+    public float MinDamageMultiplier = 0.70f;
+
+    /// <summary>
+    ///     Максимальный множитель разброса на пороге поломки (1.60 = увеличение разброса максимум на 60%).
+    /// </summary>
+    [DataField]
+    public float MaxSpreadMultiplier = 1.60f;
+
+    /// <summary>
+    ///     Минимальный множитель скорости пули на пороге поломки (0.75 = снижение скорости пули максимум на 25%).
+    /// </summary>
+    [DataField]
+    public float MinProjectileSpeedMultiplier = 0.75f;
 
     #endregion
 
@@ -158,4 +197,18 @@ public sealed partial class GunConditionRepairToolComponent : Component
 
     [DataField]
     public float RepairTime = 4f;
+}
+
+/// <summary>
+///     Хранит исходный базовый урон снаряда до применения штрафа от состояния оружия,
+///     чтобы повторный выстрел одним и тем же снарядом не умножал штраф повторно.
+/// </summary>
+[RegisterComponent]
+public sealed partial class GunConditionProjectileComponent : Component
+{
+    [DataField]
+    public DamageSpecifier? BaseDamage;
+
+    [DataField]
+    public float? BaseStaminaDamage;
 }

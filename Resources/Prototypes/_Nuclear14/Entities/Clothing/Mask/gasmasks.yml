@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskGasZealotGasMask
   name: zealot gas mask
   description: An old riot gas mask modified by someone religious. The night vision is broken but it gives decent protection.
@@ -25,7 +25,7 @@
     - HidesBeard
 
 - type: entity
-  parent: ClothingMaskBase
+  parent: [ClothingMaskBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskHazmatHelmet
   name: hazmat suit mask
   description: A advance mask used pre war to handle viruses and dangerous environments.
@@ -46,7 +46,7 @@
     - HidesBeard
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasFire
   name: fire gas mask
   description: A gasmask with extra protection against fire.
@@ -67,7 +67,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasMiner
   name: miner gas mask
   description: A gasmask used to keep the breath clear in mines.
@@ -99,7 +99,7 @@
 # NCR Rangers, Vets
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasCombat
   name: combat gas mask
   description: An advanced pre-war military gas mask.
@@ -197,7 +197,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasRangerWeathered
   name: weathered ranger gas mask
   description: A well-used Desert Ranger helmet passed down through generations. Though this one's stripped of night vision and it's kevlar lining, it's even more lightweight.
@@ -240,7 +240,7 @@
         Heat: 0.95
 
 - type: entity
-  parent: ClothingMaskGas
+  parent: [ClothingMaskGas, ForgeArmorConditionProfileMask] # Forge-Change
   id: ClothingMaskGasRangerBroken
   name: broken riot gas mask
   description: An old riot gas mask, out of use around the time of the war.

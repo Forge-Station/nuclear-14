@@ -184,7 +184,7 @@
     # strengthModifier: 1
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatDuster
   name: duster
   description: Don't get dust on it, partner.
@@ -210,7 +210,7 @@
       amount: 1
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatLeatherDuster
   name: leather duster
   description: Why, yes, I do own a brahmin farm. How did you know?
@@ -236,7 +236,7 @@
       amount: 1
 
 - type: entity
-  parent: ClothingOuterBase
+  parent: [ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatLeatherJacket
   name: leather jacket
   description: A slick and smooth leather jacket. Perfect for any greaser.
@@ -262,7 +262,7 @@
       amount: 1
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatLeatherCoat
   name: leather coat
   description: A slick and smooth long black leather coat.
@@ -286,7 +286,7 @@
       amount: 2
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatSoldierCoat
   name: soldier coat
   description: A dapper-looking soldier's coat.
@@ -305,7 +305,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase # balance this?
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterPoliceOfficer
   name: police officer uniform
   description: Respect my authoritay.
@@ -324,7 +324,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase # balance this?
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterPoliceLieutenant
   name: police lieutenant uniform
   description: A police uniform worn by lieutenants.
@@ -343,7 +343,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase # balance this?
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterPoliceChief
   name: police chief uniform
   description: A police uniform worn by the chief of police.
@@ -362,7 +362,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: ClothingOuterStorageFoldableBase
+  parent: [ClothingOuterStorageFoldableBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatLab
   name: lab coat
   description: A coat that protects against staining, chemical or otherwise, a quality particularly useful in these less civilised times.
@@ -388,7 +388,7 @@
 
 #MARK: Armored Coats
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterCoatWinterArmored
   name: armored winter coat
   description: A winter coat equipped with makeshift armor for when you need to protect yourself from something other than the cold.
@@ -409,7 +409,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterBattlecoatCoat
   name: battlecoat
   description: For when you're going into battle.
@@ -445,7 +445,7 @@
     sprite: _Nuclear14/Clothing/OuterClothing/Coats/falloutbattlecoattan.rsi
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterCoatCombatDuster
   name: combat duster
   description: Refurbished combat armor under a weathered duster. Simple metal plates replace the ceramic plates that have gotten damaged over time.
@@ -520,7 +520,7 @@
     # strengthModifier: 1
 
 - type: entity
-  parent: N14ClothingOuterBattlecoatCoat
+  parent: [N14ClothingOuterBattlecoatCoat, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterNCRTrenchCoat
   name: NCR officer trench coat
   description: Warm and comfy, this nice white coat is used by officers of the 3rd battalion to warm themselves.
@@ -595,7 +595,7 @@
 
 #MARK: Midwest BoS
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterMidwestBoSCoat
   name: scribe quilted armor
   description: A piece of quilted cloth with Midwest Brotherhood marks and metal plates, it has some pouches for tools storage.
@@ -638,7 +638,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterBrotherhoodMidwestMedicalScribeRobes
   name: Midwest Brotherhood medical Scribe coat
   description: A finely made robe affixed with leather worn by medical Scribes, a symbol of the Brotherhood emblazoned across the chest and back.
@@ -664,7 +664,7 @@
 
 #MARK: Washington BoS
 - type: entity
-  parent: N14ClothingOuterBattlecoatCoat
+  parent: [N14ClothingOuterBattlecoatCoat, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterBrotherhoodWashingtonScribe
   name: scribe clothes
   description: An outfit traditionally worn by Brotherhood Scribes.
@@ -717,7 +717,7 @@
 
 #MARK: Tribal
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterTribalCoat
   name: tribal armored coat
   description: A heavy armor with ballistic inserts, now sleeveless for temperature control and hanging an ornamental animal skull from the back.
@@ -759,7 +759,7 @@
 
 #MARK: Town
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterTownCoat
   name: town trenchcoat
   description: A non-descript black trenchcoat.
@@ -778,7 +778,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterTownMediumCoat
   name: armored town trenchcoat
   description: An armored trench coat with added shoulderpads, a chestplate, and leg guards.
@@ -797,7 +797,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterTownHeavyCoat
   name: combat town trenchcoat
   description: A trenchcoat which does not attempt to hide the full-body worn-down combat armor beneath it.
@@ -816,7 +816,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterTownSpecialCoat
   name: embroidered trenchcoat
   description: A custom armored trench coat with extra-length and a raised collar. There's a flower embroidered onto the back, although the color is a little faded.
@@ -836,7 +836,7 @@
 
 #MARK: Vancouver preventor
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileHeavy] # Forge-Change
   id: N14ClothingOuterPreventorJacket
   name: preventor paded jacket
   description: A winter leather jacket with internal armor layers, the regular piece of armor used by the vancouver law enforcers and preventors.
@@ -863,7 +863,7 @@
 #MARK: Enviorement
 
 - type: entity
-  parent: ClothingOuterHardsuitBase
+  parent: [ClothingOuterHardsuitBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterRadSuit
   name: radiation suit
   description: Designed to protect its wearer from radiation.
@@ -882,7 +882,7 @@
     slot: head
 
 - type: entity
-  parent: ClothingOuterHardsuitBase
+  parent: [ClothingOuterHardsuitBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterHazmatSuit
   name: hazmat suit
   description: Designed to protect its wearer from viruses and environments.
@@ -917,7 +917,7 @@
     slot: head
 
 - type: entity
-  parent: ClothingOuterHardsuitBase
+  parent: [ClothingOuterHardsuitBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterFirefighterSuit
   name: fire resistant suit
   description: Designed to protect its wearer from high temperatures and fires.
@@ -936,7 +936,7 @@
 
 # Town's Guard
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterTownGuardCoat
   name: the Guard's coat
   description: An old coat from a war, or a replica of one. It was designed to be highly useful with pockets and provide some protection too.

@@ -1,6 +1,11 @@
 using Content.Shared._Forge.Weapons.Ranged.Systems;
 
+
 namespace Content.Client._Forge.Weapons.Ranged.Systems;
 
-/// <summary>Предикция блокировки стрельбы и скорости при устранении клина.</summary>
-public sealed class GunConditionPredictionSystem : SharedGunConditionSystem;
+
+/// <summary>
+/// Клиентская реализация <see cref="SharedGunConditionSystem"/> для предикции блокировки стрельбы,
+/// скорости персонажа при устранении клина, осмотра оружия и модификаторов разброса/скорости пули.
+/// </summary>
+public sealed partial class GunConditionPredictionSystem : SharedGunConditionSystem;

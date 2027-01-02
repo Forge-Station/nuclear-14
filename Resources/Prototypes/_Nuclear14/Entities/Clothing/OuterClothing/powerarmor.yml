@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingOuterHardsuitBase
+  parent: [ClothingOuterHardsuitBase, ForgeArmorConditionProfilePowerArmor] # Forge-Change
   id: N14ClothingOuterPowerArmorT45
   name: t-45 power armor
   description: An old suit of T-45 Power Armor. It's amazing these still exist.

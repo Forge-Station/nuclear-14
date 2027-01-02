@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingShoesBase
+  parent: [ClothingShoesBase, ForgeArmorConditionProfilePowerArmorLimb] # Forge-Change
   id: N14ClothingPABoots
   name: power armor boots
   description: A pair of mechanical boots made from durable materials.

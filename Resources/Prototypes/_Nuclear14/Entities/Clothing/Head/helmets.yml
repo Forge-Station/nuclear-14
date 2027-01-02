@@ -77,7 +77,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatBaseHelmetWithHair
   abstract: true
   components:
@@ -93,7 +93,7 @@
     damageCoefficient: 0.95
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatBaseHelmetMetal
   name: metal helmet
   abstract: true
@@ -118,7 +118,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadHatBaseHelmetMK2
   name: MK2 metal helmet
   abstract: true
@@ -164,7 +164,7 @@
     priceMultiplier: 0.5
 
 - type: entity
-  parent: N14ClothingHeadHatCombatHelmet
+  parent: [N14ClothingHeadHatCombatHelmet, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadHatCombatHelmetCargo
   name: combat helmet
   description: A ballistic helmet of the pre-war era.
@@ -217,7 +217,7 @@
     priceMultiplier: 0
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatBaseHelmetmarine
   name: marine helmet
   description: An extremely advanced combat helmet.
@@ -278,7 +278,7 @@
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/brotherhoodhelmetcaptain.rsi
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatBrotherhoodHelmetPaladin
   name: Brotherhood of Steel paladin helmet
   description: A helmet worn by Paladins of the Brotherhood of Steel.
@@ -462,7 +462,7 @@
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/ncrhelmetmedic3.rsi
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmet
   name: ranger combat helmet
   description: A helmet offering advanced protection, this one is commonly used by Rangers.
@@ -476,7 +476,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetOld
   name: old ranger combat helmet
   description: An old combat helmet, out of use around the time of the war.
@@ -490,7 +490,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetDesert
   name: desert ranger combat helmet
   description: An U.S Marine Corps helmet, used by the legendary Desert Rangers.
@@ -504,7 +504,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetPrice
   name: spider ranger combat helmet
   description: A customised riot helmet reminiscient of the more advanced riot helmets found in the Divide, sporting purple lenses over the traditional red or green and a pair of red fangs painted over the respirator. The back of the helmet has a the face of an albino spider painted over it.
@@ -518,7 +518,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetElite
   name: elite ranger combat helmet
   description: An old combat helmet seen in the Divide, repurposed for higher-ranking Rangers.
@@ -532,7 +532,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetEliteOld
   name: worn elite ranger combat helmet
   description: Worn riot helmet from before the war. Faded by time and use, this helmet still sees use as a form of protection for the law bringers of the New California Republic.
@@ -546,7 +546,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetFox
   name: fox ranger combat helmet
   description: A customized and well-worn helmet of riot gear with parts of the suit reinforced with leather armor and slain Centurion armor pieces by the wearer. A sniper's veil is wrapped around the neck.
@@ -560,7 +560,7 @@
     - HidesHair
 
 - type: entity
-  parent: N14ClothingHeadHatBaseHelmetMK2
+  parent: [N14ClothingHeadHatBaseHelmetMK2, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatRangerHelmetModif
   name: modified ranger combat helmet
   description: A thicker than average helmet worn by rangers out in the field.
@@ -718,7 +718,7 @@
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/prewarmilitaryhelmet.rsi
 
 - type: entity
-  parent: N14ClothingHeadSuitbase
+  parent: [N14ClothingHeadSuitbase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatHelmetRadHelmet
   name: radiation suit helmet
   description: A advance helmet used pre war to handle radioactive material.
@@ -738,7 +738,7 @@
     - HidesBeard
 
 - type: entity
-  parent: N14ClothingHeadSuitbase
+  parent: [N14ClothingHeadSuitbase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatHelmetFirefighterHelmet
   name: fire resistant helmet
   description: A advance helmet used pre war to handle high temperatures.
@@ -870,7 +870,7 @@
 
 # Town Guard helmets
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadTownGuardBrodie
   name: brodie helmet
   description: A metal helmet offering some protection for the Town's Guard.
@@ -906,7 +906,7 @@
     damageCoefficient: 0.9
 
 - type: entity
-  parent: N14ClothingHeadTownGuardBrodie
+  parent: [N14ClothingHeadTownGuardBrodie, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadTownGuardBrodieVisor
   name: brodie helmet
   description: A metal helmet offering some protection for the Town's Guard. This one has a visor to protect the eyes from direct damage.

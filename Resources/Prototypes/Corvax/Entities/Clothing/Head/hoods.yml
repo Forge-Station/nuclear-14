@@ -29,7 +29,7 @@
     - Hair
 
 - type: entity
-  parent: N14ClothingHeadSuitbase
+  parent: [N14ClothingHeadSuitbase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatHelmetRadHelmetEnclave
   name: radiation suit helmet Enclave
   description: A advance helmet used pre war to handle radioactive material.
@@ -49,7 +49,7 @@
     - HidesBeard
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatWBoSReconHood
   components:
   - type: Sprite

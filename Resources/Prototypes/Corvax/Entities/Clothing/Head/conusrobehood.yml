@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatConusRobeHood
   name: Капюшон Ку-Конус-Клана
   description: Скромный тканевый мешок, с прорезью для глаз,увенчанный дорожным конусом, искусно прикреплённым таинственным образом.

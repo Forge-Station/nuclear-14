@@ -1,0 +1,383 @@
+# Forge: профили состояния брони по классам.
+# Использование: parent: [<БазоваяБроня>, <ForgeПрофиль>]
+#
+# Градации состояния брони:
+#   85%..100% — идеальное (действует бонус к резистам и плоский порог урона ПУ / DT)
+#   60%..84%  — хорошее (ровно 100% базовых резистов прототипа, без штрафов)
+#   < 60%     — изношенное / повреждённое / критическое (плавное снижение защиты до 0% на 0%)
+
+# ============================================
+# Профили нагрудной брони (абстрактные)
+# ============================================
+
+# Лёгкая броня / бронированные плащи / кожаная броня (~200 попаданий 7.62 до 0%).
+- type: entity
+  id: ForgeArmorConditionProfileLight
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.05      # +5% к резистам и взрывозащите
+    idealFlatReduction: 1.0         # -1.0 плоского урона (ПУ) до умножения на резист
+    # Деградация защиты (только строго ниже 60%)
+    degradationCurve: 1.3           # кривая падения (1 = линейно, >1 = плавнее в начале)
+    # Износ и ремонт
+    wearPerDamage: 0.022            # потеря прочности за 1 ед. входящего урона по зоне
+    piercingWearMultiplier: 1.0     # множитель износа от пуль (Piercing)
+    repairAmount: 55                # восстановление универсальным набором
+    repairTime: 2.5                 # время обслуживания набором (сек)
+    materialRepairTime: 3.0         # время ремонта материалами (сек)
+    repairMaterials:
+      N14Scrap:
+        cost: 4
+        repairAmount: 20
+      RawLeather:
+        cost: 3
+        repairAmount: 22
+      Cloth:
+        cost: 3
+        repairAmount: 25
+      Leather:
+        cost: 2
+        repairAmount: 35
+      Durathread:
+        cost: 1
+        repairAmount: 40
+
+# Средняя броня / металлические и стандартные боевые жилеты (~350 попаданий 7.62 до 0%).
+- type: entity
+  id: ForgeArmorConditionProfileMedium
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.06
+    idealFlatReduction: 1.5
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.35
+    # Износ и ремонт
+    wearPerDamage: 0.013
+    piercingWearMultiplier: 0.95
+    repairAmount: 45
+    repairTime: 3.0
+    materialRepairTime: 3.5
+    repairMaterials:
+      N14Scrap:
+        cost: 5
+        repairAmount: 16
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 20
+      Cloth:
+        cost: 4
+        repairAmount: 18
+      Leather:
+        cost: 3
+        repairAmount: 25
+      Steel:
+        cost: 3
+        repairAmount: 30
+      Durathread:
+        cost: 2
+        repairAmount: 35
+
+# Тяжёлая боевая броня уровня Mk.2 (~510 попаданий 7.62 до 0%).
+- type: entity
+  id: ForgeArmorConditionProfileHeavy
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.07
+    idealFlatReduction: 2.0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.45
+    # Износ и ремонт
+    wearPerDamage: 0.010
+    piercingWearMultiplier: 0.85
+    repairAmount: 40
+    repairTime: 3.5
+    materialRepairTime: 4.0
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 18
+      Steel:
+        cost: 4
+        repairAmount: 25
+      Durathread:
+        cost: 3
+        repairAmount: 30
+      Plasteel:
+        cost: 2
+        repairAmount: 40
+
+# Элитная броня выше Mk.2: центурион, легат, тяжёлая броня Легиона, ветеран-рейнджер, паладин БС, морпех, Mk.3
+# (~850 попаданий 7.62 до 0%, пониженный на 40% износ от пуль).
+- type: entity
+  id: ForgeArmorConditionProfileElite
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.08
+    idealFlatReduction: 2.5
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.55
+    # Износ и ремонт
+    wearPerDamage: 0.0085
+    piercingWearMultiplier: 0.60
+    repairAmount: 38
+    repairTime: 4.0
+    materialRepairTime: 4.5
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 6
+        repairAmount: 15
+      Steel:
+        cost: 5
+        repairAmount: 22
+      Durathread:
+        cost: 3
+        repairAmount: 28
+      Plasteel:
+        cost: 2
+        repairAmount: 40
+
+# Силовая броня: T-45, T-51, T-60, X-01, Hellfire и др.
+# (~1330 попаданий 7.62 до 0%, пониженный на 50% износ от пуль).
+- type: entity
+  id: ForgeArmorConditionProfilePowerArmor
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%): у СБ уже есть собственный базовый ПУ 2..5 в прототипах
+    idealResistanceBonus: 0.10
+    idealFlatReduction: 1.5
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.65
+    # Износ и ремонт
+    wearPerDamage: 0.0065
+    piercingWearMultiplier: 0.50
+    repairAmount: 35
+    repairTime: 4.5
+    materialRepairTime: 5.0
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 6
+        repairAmount: 14
+      Steel:
+        cost: 5
+        repairAmount: 20
+      Plasteel:
+        cost: 2
+        repairAmount: 38
+
+# ============================================
+# Профили шлемов, масок и элементов брони
+# ============================================
+
+# Лёгкие шлемы и бронированные капюшоны.
+- type: entity
+  id: ForgeArmorConditionProfileHelmetLight
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.05
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.3
+    # Износ и ремонт
+    wearPerDamage: 0.022
+    piercingWearMultiplier: 1.0
+    repairAmount: 55
+    repairTime: 2.0
+    materialRepairTime: 2.5
+    repairMaterials:
+      N14Scrap:
+        cost: 3
+        repairAmount: 25
+      RawLeather:
+        cost: 2
+        repairAmount: 28
+      Cloth:
+        cost: 2
+        repairAmount: 30
+      Leather:
+        cost: 1
+        repairAmount: 35
+      Steel:
+        cost: 2
+        repairAmount: 35
+
+# Средние металлические и армейские шлемы.
+- type: entity
+  id: ForgeArmorConditionProfileHelmetMedium
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.06
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.35
+    # Износ и ремонт
+    wearPerDamage: 0.013
+    piercingWearMultiplier: 0.95
+    repairAmount: 50
+    repairTime: 2.5
+    materialRepairTime: 3.0
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 3
+        repairAmount: 22
+      Steel:
+        cost: 2
+        repairAmount: 30
+      Durathread:
+        cost: 1
+        repairAmount: 35
+
+# Тяжёлые боевые шлемы уровня Mk.2.
+- type: entity
+  id: ForgeArmorConditionProfileHelmetHeavy
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.07
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.45
+    # Износ и ремонт
+    wearPerDamage: 0.010
+    piercingWearMultiplier: 0.85
+    repairAmount: 45
+    repairTime: 3.0
+    materialRepairTime: 3.5
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 20
+      Steel:
+        cost: 3
+        repairAmount: 28
+      Plasteel:
+        cost: 1
+        repairAmount: 40
+
+# Элитные боевые шлемы: центурион, легат, тяжёлый Легион, ветеран-рейнджер, паладин БС, морпех.
+- type: entity
+  id: ForgeArmorConditionProfileHelmetElite
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.08
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.55
+    # Износ и ремонт
+    wearPerDamage: 0.0085
+    piercingWearMultiplier: 0.60
+    repairAmount: 42
+    repairTime: 3.2
+    materialRepairTime: 3.8
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 18
+      Steel:
+        cost: 4
+        repairAmount: 25
+      Plasteel:
+        cost: 1
+        repairAmount: 40
+
+# Шлемы силовой брони.
+- type: entity
+  id: ForgeArmorConditionProfileHelmetPowerArmor
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.10
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.65
+    # Износ и ремонт
+    wearPerDamage: 0.0065
+    piercingWearMultiplier: 0.50
+    repairAmount: 40
+    repairTime: 3.5
+    materialRepairTime: 4.0
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 5
+        repairAmount: 16
+      Steel:
+        cost: 4
+        repairAmount: 22
+      Plasteel:
+        cost: 1
+        repairAmount: 38
+
+# Бронированные маски и противогазы.
+- type: entity
+  id: ForgeArmorConditionProfileMask
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.05
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.35
+    # Износ и ремонт
+    wearPerDamage: 0.011
+    piercingWearMultiplier: 0.90
+    repairAmount: 60
+    repairTime: 2.0
+    materialRepairTime: 2.5
+    repairMaterials:
+      N14Scrap:
+        cost: 3
+        repairAmount: 25
+      Cloth:
+        cost: 2
+        repairAmount: 35
+      Plastic:
+        cost: 2
+        repairAmount: 35
+      Steel:
+        cost: 2
+        repairAmount: 40
+
+# Перчатки и ботинки силовой брони.
+- type: entity
+  id: ForgeArmorConditionProfilePowerArmorLimb
+  abstract: true
+  components:
+  - type: ArmorCondition
+    # Бонус идеального состояния (85%..100%)
+    idealResistanceBonus: 0.07
+    idealFlatReduction: 0
+    # Деградация защиты (строго ниже 60%)
+    degradationCurve: 1.65
+    # Износ и ремонт
+    wearPerDamage: 0.0075
+    piercingWearMultiplier: 0.50
+    repairAmount: 45
+    repairTime: 3.0
+    materialRepairTime: 3.5
+    repairMaterials:
+      N14ScrapSteel:
+        cost: 4
+        repairAmount: 18
+      Steel:
+        cost: 3
+        repairAmount: 25
+      Plasteel:
+        cost: 1
+        repairAmount: 45

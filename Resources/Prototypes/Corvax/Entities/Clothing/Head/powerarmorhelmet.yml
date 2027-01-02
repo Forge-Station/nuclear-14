@@ -87,7 +87,7 @@
     sprite: Corvax/Clothing/Head/PowerArmorHelmets/wboshelmet.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetPowerArmor] # Forge-Change
   id: N14ClothingHeadHelmetPowerArmorRaider
   name: рейдерский шлем силовой брони
   description: Самодельный шлем силовой брони, интересно, а он вообще защищает?

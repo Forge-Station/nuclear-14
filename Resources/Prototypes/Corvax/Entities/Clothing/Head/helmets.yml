@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatLegateHelmet
   name: helmet legate
   description: "A large helmet with a transverse crest and a face protection plate."
@@ -30,7 +30,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatCenturionHelmet
   name: centurion galea
   description: "A protective helmet with a transverse crest."
@@ -61,7 +61,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatCenturionConquerorHelmet
   name: centurion conqueror galea
   description: "A protective helmet with a transverse crest."
@@ -92,7 +92,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatCenturionCinderHelmet
   name: centurion cinder galea
   description: "A richly decorated galley, white lines are visible on its scarlet crest."
@@ -123,7 +123,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatDeanVeteranHelmet
   name: galea
   description: "A protective helmet with a transverse crest."
@@ -154,7 +154,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatDeanPrimeHelmet
   name: galea
   description: "A protective helmet with a transverse crest."
@@ -185,7 +185,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatDeanRecruitHelmet
   name: galea
   description: "A protective helmet with a transverse crest."
@@ -216,7 +216,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadHatBaseballHelmet
   name: baseball helmet
   description: "A helmet designed for playing baseball. Strike!"
@@ -250,7 +250,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatLightBaseballHelmet
   name: light baseball helmet
   description: "A helmet designed for playing baseball. Strike!"
@@ -383,7 +383,7 @@
     altPrefix: alt
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetElite] # Forge-Change
   id: N14ClothingHeadHatPrincepsGalea
   name: princeps galea
   description: "A protective helmet with a transverse crest."
@@ -436,7 +436,7 @@
     sprite: Corvax/Clothing/Head/Helmets/chinastealth.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatBrotherHelmet
   name: the brotherhoods standard helmet
   description: The standard Western Brotherhood of Steel military helmet. "Want to take over the world? Put on your helmet and run!"
@@ -457,7 +457,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatBrotherCapralHelmet
   name: the corporals helmet of the steel brotherhood
   description: The helmet is given to knights who have earned great respect but have not yet earned the title of paladin
@@ -478,7 +478,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatBoSInquisitorBattleHelmet
   components:
   - type: Sprite
@@ -508,7 +508,7 @@
     sprite: Corvax/Clothing/Head/Helmets/InquisitorHelmetHood.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadHatNCRCombatHelmet
   name: NCR combat helmet
   description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
@@ -569,7 +569,7 @@
     sprite: Corvax/Clothing/Head/Helmets/falloutNCRhelmetSnow.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatWBoSBattleHelmet
   components:
   - type: Sprite
@@ -604,7 +604,7 @@
     - FacialHair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatDog
   name: Dog helmet
   description: "A dog head hat with built-in goggles"
@@ -628,7 +628,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatRaiderbag
   name: raider bag helmet
   description: A bag on the head with slits for the eyes.
@@ -649,7 +649,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: N14ClothingHeadHatEyeBot
   name: eye bot helmet
   description: The body of the eye bot without the insides.
@@ -670,7 +670,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetHeavy] # Forge-Change
   id: N14ClothingHeadVaultTecCombatHelmet
   name: vault-tec combat helmet
   description: An attempt to replicate the success of the Mk II combat armor.
@@ -702,7 +702,7 @@
     sprite: Corvax/Clothing/Head/Helmets/hockeymask.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadSackMetal
   name: raider sackmetal
   description: A sack hood reinforced with metal and crude spikes. Looks quite intimidating... for a sack.
@@ -728,7 +728,7 @@
     - 0,0,1,0
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetMedium] # Forge-Change
   id: MisfitsClothingHeadKhanHelmet
   name: great khan helmet
   description: A piece of headwear commonly worn by the Great Khans that appears to resemble stereotypical traditional Mongolian helmets - likely adapted from a pre-War motorcycle helmet. It is black with two horns on either side and a small spike jutting from the top, much like a pickelhaube. A leather covering protects the wearer's neck and ears from sunburn.
@@ -746,7 +746,7 @@
         Heat: 0.9
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, ForgeArmorConditionProfileHelmetLight] # Forge-Change
   id: N14ClothingHeadHatScavengerHelmet
   name: scavenger helmet
   description: A battered helmet cobbled together from scrap by wasteland scavengers.

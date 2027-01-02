@@ -1,5 +1,5 @@
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterLegateArmor
   name: legate armor
   description: "Armor with truly good protection, for important people."
@@ -27,7 +27,7 @@
 #    strengthModifier: 10
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterHeavyCenturionArmor
   name: сenturion heavy armor
   description: "Heavy armor assembled from captured pieces of power armor of defeated enemies."
@@ -60,7 +60,7 @@
 #    strengthModifier: 2
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterConquerorCenturionArmor
   name: сenturion conqueror armor
   description: "Smelted armor is issued only to particularly distinguished centurions"
@@ -122,7 +122,7 @@
     coefficient: 0.85
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterDeanLegionnaireVeteranArmor
   name: heavy legionary armor
   description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
@@ -238,7 +238,7 @@
     sprite: Corvax/Clothing/OuterClothing/Armor/assassinarmor+.rsi
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterDeanLegionnairePrimeArmor
   name: heavy legionary armor
   description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
@@ -266,7 +266,7 @@
 #    strengthModifier: 2
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterDeanLegionnaireRecruitArmor
   name: heavy legionary armor
   description: "The heavy version of legionary armor slows down the wearer, but gives good protection from external threats."
@@ -401,7 +401,7 @@
     sprintModifier: 1.05
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterLegionnaireRecruitArmor
   name: light legionnaire armor
   description: "Not very reliable, but very light legionnaire armor."
@@ -424,7 +424,7 @@
     damageCoefficient: 0.95
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileHeavy] # Forge-Change
   id: NCClothingOuterBosReconArmor
   name: bos armor
   description: The armor of the brotherhood of steel is sturdy and reliable. "The steel is inside! The steel is outside!"
@@ -446,7 +446,7 @@
     clothingPrototype: NCClothingHeadHatBoSReaconHood
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileHeavy] # Forge-Change
   id: N14ClothingOuterKnightWesternArmor
   name: armor of the knight of the western brotherhood
   description: Excellent armor produced by the Western Brotherhood. It looks like the designer was based on a power
@@ -677,7 +677,7 @@
     damageCoefficient: 0.7
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterRangerCoyote
   components:
   - type: Sprite
@@ -699,7 +699,7 @@
     sprintModifier: 1.05
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: N14ClothingOuterRangerScorpion
   components:
   - type: Sprite
@@ -799,7 +799,7 @@
     damageCoefficient: 0.8
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterWBoSLordBattleArmor
   components:
   - type: ToolRefinable
@@ -829,7 +829,7 @@
     sprintModifier: 1.05
 
 - type: entity
-  parent: N14ClothingOuterWBoSKnightBattleArmor
+  parent: [N14ClothingOuterWBoSKnightBattleArmor, ForgeArmorConditionProfileHeavy] # Forge-Change
   id: N14ClothingOuterWBoSReconBattleArmor
   components:
   - type: ToolRefinable
@@ -912,7 +912,7 @@
     sprite: Corvax/Clothing/OuterClothing/Armor/legiodustermk2.rsi
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterTireArmor
   name: tire armor
   description: "Armor made from burnt car tires."
@@ -959,7 +959,7 @@
     sprintModifier: 0.95
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileHeavy] # Forge-Change
   id: N14ClothingOuterVaultTecCombatArmor
   name: vault-tec combat armor
   description: "A combination of two versions of combat armor developed by the corporation"
@@ -979,7 +979,7 @@
     damageCoefficient: 0.95
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: N14ClothingOuterArmoredKit
   name: armor kit
   description: Light armor worn over clothing. Its better then nothing.
@@ -1015,7 +1015,7 @@
         Heat: 0.85
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileLight] # Forge-Change
   id: M14ClothingOuterKhanLeather
   name: great khan leather vest
   description: A black leather jacket. There is an illustration on the back - an aggressive, red-eyed skull wearing a fur hat with horns. The skull has a mongoloid moustache - it's obviously a Great Khans emblem.
@@ -1033,7 +1033,7 @@
         Heat: 0.9
 
 - type: entity
-  parent: N14ClothingOuterBase
+  parent: [N14ClothingOuterBase, ForgeArmorConditionProfileMedium] # Forge-Change
   id: M14ClothingOuterKhanLeatherArmored
   name: great khan armored leather vest
   description: A black leather jacket. There is an illustration on the back - an aggressive, red-eyed skull wearing a fur hat with horns. The skull has a mongoloid moustache - it's obviously a Great Khans emblem.
@@ -1051,7 +1051,7 @@
         Heat: 0.85
 
 - type: entity
-  parent: N14FalloutArmorBase
+  parent: [N14FalloutArmorBase, ForgeArmorConditionProfileElite] # Forge-Change
   id: N14ClothingOuterLegionnaireHeavyArmor
   name: тяжёлая легионерская броня
   description: Сделана из самой тяжелой и защищёной бронепластины, которую только смогли добыть на пустошах.

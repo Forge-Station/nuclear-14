@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingMaskPullableBase
+  parent: [ClothingMaskPullableBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskHockey
   name: hockey mask
   description: A light white mask with red lines and holes to breath through.
@@ -22,7 +22,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingMaskPullableBase
+  parent: [ClothingMaskPullableBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskPlate
   name: plate mask
   description: A steel plate with 2 eyeholes, shaped to cover the face.
@@ -45,7 +45,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingMaskPullableBase
+  parent: [ClothingMaskPullableBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskGrill
   name: steel grill mask
   description: A steel mask with a grill-shaped visor.
@@ -121,7 +121,7 @@
   - type: IdentityBlocker
 
 - type: entity
-  parent: ClothingMaskPullableBase
+  parent: [ClothingMaskPullableBase, ForgeArmorConditionProfileMask] # Forge-Change
   id: N14ClothingMaskSkirmisher
   name: skirmisher mask
   description: A leather mask with hanging chain mail to protect the mouth area, not the best but it can stop sharpnel pretty well.
