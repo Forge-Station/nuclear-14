@@ -204,9 +204,9 @@
     wornThreshold: 60
     damagedThreshold: 35
     criticalThreshold: 15
-    # Бонус идеального состояния (85%..100%)
+    # Бонус идеального состояния (85%..100%): у СБ уже есть собственный базовый ПУ 2..5 в прототипах
     idealResistanceBonus: 0.10
-    idealFlatReduction: 3.0
+    idealFlatReduction: 1.5
     # Деградация защиты (строго ниже 60%)
     degradationStart: 60
     degradationCurve: 1.65
