@@ -123,8 +123,6 @@
   - type: SpawnItemsOnUse
     items:
       - id: N14WeaponSniper45-70BrushGun
-      - id: SpeedLoader45-70Tube
-        amount: 2
       - id: MagazineBox45-70
       - id: N14WeaponPistol45Colt
       - id: N14MagazinePistol45
